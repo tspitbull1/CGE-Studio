@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.sqlite
+*.db
+.DS_Store
+bootstrap_cge.py
