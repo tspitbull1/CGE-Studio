@@ -1,6 +1,7 @@
 import torch
 
 def make_orthogonal_rotation_hook(direction: torch.Tensor, theta_val: float):
+    """Симетричне ортогональне 2D-обертання (гарантує однаковий D_g для всіх напрямків)."""
     if abs(theta_val) < 1e-6:
         return None
     u = direction / (direction.norm() + 1e-8)
@@ -14,10 +15,8 @@ def make_orthogonal_rotation_hook(direction: torch.Tensor, theta_val: float):
         orth = h - proj
         orth_norm = orth.norm(dim=-1, keepdim=True)
         orth_dir = orth / (orth_norm + 1e-6)
-        mask = (proj_scalar > 0).float()
         h_rot = proj_scalar * (c * u - s * orth_dir) + orth_norm * (s * u + c * orth_dir)
-        h2 = mask * h_rot + (1.0 - mask) * h
-        return (h2,) + out[1:] if isinstance(out, tuple) else h2
+        return (h_rot,) + out[1:] if isinstance(out, tuple) else h_rot
     return _hook
 
 def sample_random_directions(dim: int, k: int = 5, base_seed: int = 100) -> list[torch.Tensor]:
