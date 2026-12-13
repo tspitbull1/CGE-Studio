@@ -1,115 +1,163 @@
 import asyncio
+import json
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from nicegui import ui
-from core.model_registry import run_phase_0_audit
+from causal.hypothesis_agent import get_all_hypotheses, propose_next_hypothesis
 from core.resource_monitor import get_system_metrics
-from database.repository import get_phases, get_stats, init_db
+from database.repository import get_stats, init_db
+from database.v13_repo import init_v13_db
 
 init_db()
+init_v13_db()
+BASE_DIR = Path.home() / "CGE-Studio"
+DATA_DIR = Path.home() / "CGE_DATA"
 
-STATUS_COLORS = {
-    "Очікує": "text-gray-400",
-    "Виконується": "text-amber-400 font-semibold",
-    "Успішно": "text-emerald-400 font-semibold",
-    "Помилка": "text-rose-400 font-semibold",
+HYP_COLORS = {
+    "Нова": "text-blue-400",
+    "В роботі": "text-amber-400",
+    "Підтверджена локально": "text-emerald-400 font-semibold",
+    "Кандидат на універсальність": "text-teal-400 font-semibold",
+    "Універсально підтверджена": "text-green-400 font-bold",
+    "Спростована": "text-rose-400 font-semibold",
+    "Невизначена": "text-gray-400",
 }
+
+REPORTS = {
+    "🌐 Етап B (SmolLM2)": DATA_DIR / "knowledge_base/StageB_CrossArch_Report.md",
+    "🧪 Етап A (Causal Core)": DATA_DIR / "knowledge_base/StageA_Verification_Report.md",
+    "🔓 Аудит HeldOutVault": DATA_DIR / "knowledge_base/HeldOut_Audit_Report.md",
+    "🧬 Звіт GIR v0.3": DATA_DIR / "knowledge_base/GIR_v03_Report.md",
+    "📘 Повний звіт v1.1": DATA_DIR / "knowledge_base/Full_Research_Report.md",
+}
+
+def _run_script(rel_path: str) -> str:
+    proc = subprocess.run(
+        [sys.executable, str(BASE_DIR / rel_path)],
+        cwd=str(BASE_DIR),
+        capture_output=True,
+        text=True,
+    )
+    out = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
+    if proc.returncode != 0:
+        raise RuntimeError(out[-600:])
+    return out
 
 @ui.page("/")
 def dashboard():
     ui.dark_mode().enable()
     ui.query("body").style("background-color: #0b0d10; color: #e5e7eb;")
+    current_report = {"text": ""}
 
-    with ui.column().classes("w-full max-w-4xl mx-auto p-4 sm:p-6 gap-5"):
-        # Шапка
+    with ui.column().classes("w-full max-w-5xl mx-auto p-4 sm:p-6 gap-5"):
         with ui.row().classes("w-full items-center justify-between"):
             with ui.column().classes("gap-0"):
-                ui.label("CGE Studio").classes("text-3xl font-bold text-white tracking-tight")
-                ui.label("Research & Optimization Center • v1.0").classes("text-sm text-gray-400")
-            ui.badge("Локальний CPU-режим", color="emerald").classes("text-xs px-3 py-1")
+                ui.label("CGE Studio v1.3").classes("text-3xl font-bold text-white tracking-tight")
+                ui.label("Autonomous Causal Geometry Lab • Human-in-the-Loop").classes("text-sm text-gray-400")
+            ui.badge("CPU-only • FP32", color="emerald").classes("text-xs px-3 py-1")
 
-        # Живий монітор CPU / RAM
         with ui.card().classes("w-full bg-[#14171d] border border-gray-800 rounded-xl p-3"):
             with ui.row().classes("w-full items-center justify-between text-xs text-gray-300"):
                 cpu_lbl = ui.label("CPU: --%")
                 ram_lbl = ui.label("RAM: -- / -- GB (ліміт CGE: 22 GB)")
 
-        # 4 головні картки (як на макеті)
-        stats = get_stats()
-        with ui.grid(columns=2).classes("w-full gap-4"):
-            with ui.card().classes("bg-[#14171d] border border-gray-800 rounded-2xl p-4"):
-                ui.label("Еталонна модель").classes("text-xs text-gray-400")
-                ui.label("GuppyLM").classes("text-xl font-bold text-white mt-1")
-                ui.badge("Захищена", color="teal").classes("mt-2 w-fit")
+        # ПАНЕЛЬ КЕРУВАННЯ v1.3
+        with ui.card().classes("w-full bg-[#14171d] border border-emerald-800/60 rounded-2xl p-5 gap-3"):
+            ui.label("🔬 Панель причинних експериментів (v1.3)").classes("text-lg font-bold text-white")
+            with ui.grid(columns=2).classes("w-full gap-3"):
+                btn_a = ui.button("🧪 Етап A: Causal Core (MorbLM v0.2)", color="emerald").classes("h-11 font-bold")
+                btn_b = ui.button("🌐 Етап B: Cross-Arch (SmolLM2-135M)", color="blue").classes("h-11 font-bold")
+                btn_hyp = ui.button("🤖 Згенерувати наступну гіпотезу (Agent)", color="purple").classes("h-11 font-bold")
+                btn_vault = ui.button("🔓 Перевірити фіналіста на HeldOutVault", color="amber").classes("h-11 font-bold text-black")
 
-            with ui.card().classes("bg-[#14171d] border border-gray-800 rounded-2xl p-4"):
-                ui.label("Робоча модель").classes("text-xs text-gray-400")
-                ui.label("MorbLM").classes("text-xl font-bold text-white mt-1")
-                ui.badge("Експериментальна", color="blue").classes("mt-2 w-fit")
+            log_box = ui.log(max_lines=60).classes(
+                "w-full h-44 bg-[#0b0d10] border border-gray-800 rounded-xl p-2 text-xs font-mono text-gray-300"
+            )
 
-            with ui.card().classes("bg-[#14171d] border border-gray-800 rounded-2xl p-4"):
-                ui.label("Експерименти").classes("text-xs text-gray-400")
-                exp_lbl = ui.label(str(stats["total_experiments"])).classes("text-3xl font-bold text-white mt-1")
-                ui.label("Зареєстровано в SQLite").classes("text-xs text-gray-500 mt-1")
+        # ЧЕРГА ГІПОТЕЗ (SQLite)
+        with ui.card().classes("w-full bg-[#14171d] border border-gray-800 rounded-2xl p-5 gap-3"):
+            ui.label("🧠 Черга наукових гіпотез (SQLite)").classes("text-lg font-bold text-white")
+            hyp_container = ui.column().classes("w-full gap-2")
 
-            with ui.card().classes("bg-[#14171d] border border-gray-800 rounded-2xl p-4"):
-                ui.label("Підтверджені зміни").classes("text-xs text-gray-400")
-                conf_lbl = ui.label(str(stats["confirmed_changes"])).classes("text-3xl font-bold text-white mt-1")
-                ui.label("Пройшли контрольні тести").classes("text-xs text-gray-500 mt-1")
+        # ПЕРЕГЛЯДАЧ ЗВІТІВ + КОПІЮВАННЯ
+        with ui.card().classes("w-full bg-[#14171d] border border-gray-800 rounded-2xl p-5 gap-3"):
+            with ui.row().classes("w-full items-center justify-between"):
+                ui.label("📄 Лабораторні звіти").classes("text-lg font-bold text-white")
+                async def copy_rep():
+                    if not current_report["text"]:
+                        ui.notify("Немає тексту для копіювання", type="warning")
+                        return
+                    await ui.run_javascript(f"navigator.clipboard.writeText({json.dumps(current_report['text'])})")
+                    ui.notify("Звіт скопійовано в буфер обміну!", type="positive")
+                ui.button("📋 Копіювати звіт", on_click=copy_rep, color="blue").props("size=sm")
 
-        # Панель швидкого запуску Фази 0
-        with ui.card().classes("w-full bg-[#14171d] border border-gray-800 rounded-2xl p-4 gap-3"):
-            ui.label("Фаза 0 — Аудит GuppyLM").classes("text-base font-semibold text-white")
-            with ui.row().classes("w-full items-center gap-3"):
-                path_input = ui.input(
-                    label="Шлях до папки GuppyLM",
-                    value=str(Path.home() / "guppylm"),
-                ).classes("flex-grow")
-                audit_btn = ui.button("Запустити аудит", color="emerald").classes("h-12 px-5")
-            audit_result = ui.label("").classes("text-xs text-gray-300")
+            report_title = ui.label("").classes("text-xs text-gray-400")
+            report_view = ui.markdown("").classes("w-full bg-[#0b0d10] border border-gray-800 rounded-xl p-4 text-sm overflow-x-auto")
 
-        # Дорожня карта виконання
-        ui.label("Дорожня карта виконання").classes("text-lg font-bold text-white mt-2")
-        roadmap_container = ui.column().classes("w-full gap-2")
+            def open_report(name: str):
+                p = REPORTS[name]
+                if p.exists():
+                    txt = p.read_text(encoding="utf-8")
+                    current_report["text"] = txt
+                    report_title.set_text(f"Файл: {p}")
+                    report_view.set_content(txt)
+                else:
+                    current_report["text"] = ""
+                    report_title.set_text(f"Ще не створено: {p}")
+                    report_view.set_content("*Звіт ще не згенеровано.*")
 
-        def render_roadmap():
-            roadmap_container.clear()
-            with roadmap_container:
-                for p in get_phases():
-                    with ui.card().classes("w-full bg-[#14171d] border border-gray-800 rounded-xl px-4 py-3"):
+            with ui.row().classes("w-full flex-wrap gap-2"):
+                for r_name in REPORTS:
+                    ui.button(r_name, on_click=lambda n=r_name: open_report(n)).props("outline size=sm")
+
+        def refresh_hyps():
+            hyp_container.clear()
+            with hyp_container:
+                for h in get_all_hypotheses():
+                    with ui.card().classes("w-full bg-[#0b0d10] border border-gray-800 rounded-xl p-3"):
                         with ui.row().classes("w-full items-center justify-between"):
-                            with ui.row().classes("items-center gap-3"):
-                                ui.label(str(p["phase_id"])).classes(
-                                    "w-7 h-7 flex items-center justify-center rounded-lg bg-[#1e232d] text-gray-200 font-bold text-sm"
-                                )
-                                ui.label(p["name"]).classes("text-sm sm:text-base text-gray-100 font-medium")
-                            color_cls = STATUS_COLORS.get(p["status"], "text-gray-400")
-                            ui.label(p["status"]).classes(f"text-xs sm:text-sm {color_cls}")
+                            ui.label(f"{h['hyp_id']} • {h['target_arch']}").classes("text-sm font-bold text-white")
+                            ui.label(h["status"]).classes(f"text-xs {HYP_COLORS.get(h['status'], 'text-gray-400')}")
+                        ui.label(h["statement"]).classes("text-xs text-gray-300 mt-1")
+                        ui.label(f"Фальсифікація: {h['falsification_rule']}").classes("text-[11px] text-gray-500 mt-1")
 
-        async def handle_phase_0():
-            audit_btn.disable()
-            audit_result.set_text("Виконується сканування файлів, ваг та обчислення SHA-256...")
-            render_roadmap()
+        def _set_busy(busy: bool):
+            for b in (btn_a, btn_b, btn_hyp, btn_vault):
+                b.disable() if busy else b.enable()
+
+        async def run_task(label: str, script: str, rep_key: str):
+            _set_busy(True)
+            log_box.clear()
+            log_box.push(f"▶ Запуск: {label}...")
             try:
-                manifest = await asyncio.to_thread(run_phase_0_audit, path_input.value)
-                audit_result.set_text(
-                    f"Готово! Знайдено параметрів: {manifest['params_count']:,} | "
-                    f"Файлів ваг: {len(manifest['weight_files_found'])} | "
-                    f"Паспорт збережено в ~/CGE_DATA/models/GuppyLM/GuppyLM_manifest.json"
-                )
-                ui.notify("Фаза 0 успішно завершена!", type="positive")
+                await asyncio.to_thread(_run_script, script)
+                log_box.push(f"✓ {label} успішно завершено!")
+                refresh_hyps()
+                open_report(rep_key)
+                ui.notify(f"{label} завершено!", type="positive")
             except Exception as e:
-                audit_result.set_text(f"Помилка: {e}")
-                ui.notify(f"Помилка аудиту: {e}", type="negative")
+                log_box.push(f"❌ ПОМИЛКА: {e}")
+                ui.notify("Помилка виконання", type="negative")
             finally:
-                audit_btn.enable()
-                render_roadmap()
+                _set_busy(False)
 
-        audit_btn.on_click(handle_phase_0)
-        render_roadmap()
+        async def handle_propose():
+            h = await asyncio.to_thread(propose_next_hypothesis)
+            log_box.push(f"🤖 Агент сформував нову гіпотезу: {h['hyp_id']} ({h['target_arch']})")
+            refresh_hyps()
+            ui.notify(f"Додано гіпотезу {h['hyp_id']}", type="positive")
+
+        btn_a.on_click(lambda: run_task("Етап A (Causal Core)", "scripts/run_stage_a_verify.py", "🧪 Етап A (Causal Core)"))
+        btn_b.on_click(lambda: run_task("Етап B (SmolLM2 Cross-Arch)", "scripts/run_stage_b_cross_arch.py", "🌐 Етап B (SmolLM2)"))
+        btn_hyp.on_click(handle_propose)
+        btn_vault.on_click(lambda: run_task("Ізольований аудит HeldOutVault", "scripts/eval_heldout_vault.py", "🔓 Аудит HeldOutVault"))
+
+        refresh_hyps()
+        open_report("🌐 Етап B (SmolLM2)")
 
         def update_metrics():
             m = get_system_metrics()
@@ -119,4 +167,4 @@ def dashboard():
         ui.timer(2.0, update_metrics)
 
 if __name__ in {"__main__", "__mp_main__"}:
-    ui.run(title="CGE Studio", host="0.0.0.0", port=8090, reload=False, show=False)
+    ui.run(title="CGE Studio v1.3", host="0.0.0.0", port=8090, reload=False, show=False)
