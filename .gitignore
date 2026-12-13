@@ -10,3 +10,10 @@ __pycache__/
 *.db
 .DS_Store
 bootstrap_cge.py
+.venv/
+__pycache__/
+*.pt
+*.safetensors
+*.gguf
+*.db-wal
+*.db-shm
