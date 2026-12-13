@@ -1,4 +1,5 @@
 import app.reports_viewer  # noqa: F401
+ui.button("📄 Звіти", on_click=lambda: ui.navigate.to("/reports")).props("flat color=white")
 import asyncio
 import json
 import subprocess
