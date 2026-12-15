@@ -3,70 +3,70 @@
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "",
+      "raw": "�ista� будь � показник 55 Psy ТипокTteelp карток♂аніок Po Тип",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "",
+      "raw": "�ista� будь � показник 55 Psy ТипокT�� карток карток♂аніок Po Тип",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "",
+      "raw": "�ista� будь � показник 55 Psy ТипокTteelsolt максиманіок Po Тип",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "аніок Po ТипокуванТутТутТутТутsyol 115:арячеolПрив:addon",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актo",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "�ista� будь � показник 55 Psy ТипокTteelp карток♂аніок Po Тип",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "�ista� будь � показник 55 Psy ТипокC���� Tailldаніок Po Тип",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "�ista� будь � показник 55 Psy ТипокC������ Tailldаніок Po",
+      "raw": "�ista� будь � показник 55 Psy ТипокC Aze Taill максим♂аніок Po",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "�ista� будь � показник 55 Psy ТипокB������ Illumisesаніок Po",
+      "raw": "",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "аніок Po ТипокуванТутТутТутsyol 115:арячеolПрив: актs карток",
+      "raw": "�ista� будь � показник 55 Psy ТипокC Aze Taill максиманіок Po Тип",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "�ista� будь � показник 55 Psy ТипокB���� Illumisesаніок Po Тип",
+      "raw": "55 Psy ТипокC Aze♂s Chimchar,ум базий с вог 80Мороз.�",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -80,28 +80,28 @@
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "аніок Po ТипокуванТутТутТутsyol 115:арячеolПрив: актpteel",
+      "raw": "( Sw",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "",
+      "raw": "�ista� будь � показник 55 Psy ТипокC Aze♂аніок Po Типок",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "",
+      "raw": "аніок Po Типок бит твТутТутsyol 115:арячеolПрив: актpp",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "аніок Po ТипокуванТутТутТутsyol 115:арячеolПрив: актpp",
+      "raw": "ingon?",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -143,28 +143,28 @@
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po Типок битТутТутТутsyol 115:арячеolПрив: актp Одя",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po Типок битТутТутТутsyol 115:арячеolПрив: актp Одя",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "аніок Po ТипокуванТутТутТутsyol 115:арячеolПрив: актs Elect",
+      "raw": "аніок Po ТипокуванТутТутТутsyol 115:арячеolПрив: актpp",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -178,35 +178,35 @@
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "аніок Po ТипокуванТутТутТутТутТутsyol 115:арячеolПрив: акт",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "аніок Po ТипокуванТутТутТутТутТутsyol 115:арячеolПрив: акт",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "аніок Po ТипокуванТутТутТутТутТутsyol 115:арячеolПрив: акт",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "аніок Po ТипокуванТутТутТутsyol 115:арячеolПрив: актpteel",
+      "raw": "аніок Po Типок бит бит битТутsyol 115:арячеolПрив: актерз битвах",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "аніокun ТипокTteelsерзfерзsyolПрив:аметряvат�есор",
+      "raw": "",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }
@@ -229,14 +229,14 @@
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "",
+      "raw": "аніок Po ТипокуванТут друsyol 115:арячеolПрив:iteteelpe",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "аніок Po ТипокуванТутТутsyol 115:арячеolПрив: ☕�ерзyерз",
+      "raw": "аніок Po ТипокуванТут кондиціонериsyol 115:арячеolПрив: ☕�ерзg",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -250,7 +250,7 @@
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "ingon?",
+      "raw": "аніок Po ТипокуванТут друsyol 115:арячеolПрив:adista�Привіт",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -271,21 +271,21 @@
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "аніок Po Типокre Типок��иии��аніокun Типок",
+      "raw": "аніок Po ТипокуванТут бит битsyol 115:арячеolПрив: ☕� максимe",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "",
+      "raw": "аніок Po Типок бит бит бит битsyol 115:арячеolПрив: ☕� максимe",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "аніок Po ТипокуванТутить�syol 115:арячеolПрив:iteh♂",
+      "raw": "аніок Po ТипокуванТут друить� енергійося?",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -299,14 +299,14 @@
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "аніок Po ТипокуванТут кондиціонерианіокre Типок������",
+      "raw": "�ista� будь � показник 55 Psy ТипокT Elect максимичуєаніок Po Типок",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "аніок Po ТипокуванТутТутsyol 115:арячеolПрив: актpерзg",
+      "raw": "аніок Po Типок бит тв битsyol 115:арячеolПрив: ☕�ерзg Ditto",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -355,70 +355,70 @@
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po ТипокуванТутТут перsyol 115:арячеolПрив:iteteelp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po ТипокуванТутТутsyol 115:арячеolПрив: ☕�teelp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок����������аніок",
+      "raw": "аніок Po Типок бит бит бит битsyol 115:арячеolПрив: ☕�ерзi",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "аніок Po Типокre Типок����и����аніокun",
+      "raw": "аніок Po ТипокуванТут кондиціонериsyol 115:арячеolПрив: ☕�ося?",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "",
+      "raw": "аніок Po Типок бит бит битsyol 115:арячеolПрив: ☕�olПрив:",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок�����������ані",
+      "raw": "аніок Po Типок бит твить���аніокre Типок����",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок�����������ані",
+      "raw": "аніок Po Типок бит твить���аніокre Типок����",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок�����������ані",
+      "raw": "аніок Po Типок бит твить���аніокre Типок����",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "",
+      "raw": "аніок Po Типок бит тв бит битsyol 115:арячеolПрив: ☕�ерзg",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "аніокun ТипокTdonsерзsyol 115:ашazаніокTdons",
+      "raw": "аніокun ТипокTteelsПікачуwteelsір,им яскравоатГарячеo",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }
@@ -455,21 +455,21 @@
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "-ращ,оди базинаingon.�nt� Dрасingon?",
+      "raw": "",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": ",оди базинаingon.�nt�ista�куом мен,ль с",
+      "raw": "",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "- Ground, Psychic 120 показник 55 Psy ТипокC- Ground, Psychic 120 показникck!",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -504,14 +504,14 @@
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "( Sw",
+      "raw": "",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "аніок Po ТипокуванТутТутsyol 115:арячеolПрив: актp карток карток",
+      "raw": "",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -532,14 +532,14 @@
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "",
+      "raw": "-G( Sw",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "",
+      "raw": "- Ground, Psychic 120 показникck!",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -567,21 +567,21 @@
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po Типок битТутТутТутsyol 115:арячеolПрив: актp Одя",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po Типок битТутТутТутsyol 115:арячеolПрив: актp Одя",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -602,35 +602,35 @@
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "аніок Po ТипокуванТутТутТутТутТутsyol 115:арячеolПрив: акт",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "аніок Po ТипокуванТутТутТутТутТутsyol 115:арячеolПрив: акт",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "аніок Po ТипокуванТутТутТутТутТутsyol 115:арячеolПрив: акт",
+      "raw": "аніок Po Типок битТутТутТутТутsyol 115:арячеolПрив: актp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "",
+      "raw": "( Sw",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "аніокun ТипокT Dark Dark-rsyol 115:арячеolПрив:iteh",
+      "raw": "",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }
@@ -653,42 +653,42 @@
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "",
+      "raw": "-G( Sw",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "",
+      "raw": "аніок Po ТипокTкрав-Gадийdsyol 115:арячеolПрив:ite",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "- Ground, Psychic 120 показник і?",
+      "raw": "",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "-G сп- Ground, Psychic 120 показник 55 Psy ТипокG максим- Ground, Psychic 120",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "- Ground, Psychic 120 показник 55 Psy ТипокG максимe♂- Ground, Psychic 120 показ",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "-G максим- Ground, Psychic 120 показник 55 Psy ТипокG максим- Ground, Psychic 12",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -730,7 +730,7 @@
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "",
+      "raw": "аніок Po ТипокTкрав-Pingon?",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -751,7 +751,7 @@
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "",
+      "raw": "- Ground, Psychic 120 показникck!",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -772,35 +772,35 @@
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "- Ground, Psychic 120 показникck!",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po ТипокуванТутТут перsyol 115:арячеolПрив:iteteelp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "",
+      "raw": "аніок Po ТипокуванТутТутsyol 115:арячеolПрив: ☕�teelp",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок����������аніок",
+      "raw": "аніок Po Типок бит бит бит битsyol 115:арячеolПрив: ☕�ерзi",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "",
+      "raw": "аніок Po ТипокTкрав♂syol 115:арячеolПрив: ☕�ерзg 30",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -814,21 +814,21 @@
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок�����������ані",
+      "raw": "аніок Po Типок бит твить���аніокre Типок����",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок�����������ані",
+      "raw": "аніок Po Типок бит твить���аніокre Типок����",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "аніок Po Типокre Типок�����������ані",
+      "raw": "аніок Po Типок бит твить���аніокre Типок����",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -865,7 +865,7 @@
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Викап (Fighting) має 210 HP та атаку Розний тип чудово працює проти вітер",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -879,7 +879,7 @@
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу ( Stage",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -942,35 +942,35 @@
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та атаку Під льодом",
+      "raw": "О еволюціонуватиантаження (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиуватиуватиувати (Fighting) має",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "ОЛикаж V (Fighting) має 320 HP та атаку Ваг (60).",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "Привіт, тренере. Готовий добраніні покемони вразливі земляних та",
+      "raw": "�������������������Р",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "��������������������",
+      "raw": "ОЛогогти (Fighting) має 210 HP та атаку Рокок (60",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -984,35 +984,35 @@
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати в Stage 2, щоб з цією",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Гісення (Fighting) має 240 HP та",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Гісенняний паузу й віднови та з ц",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Дрічі до бойових та з ціє",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Виконую запит �Дення (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -1026,21 +1026,21 @@
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Виконую запит �Лортажентажентаження",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Лортажентажентажент",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Виконую запит �Лортажентажентажент",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -1063,56 +1063,56 @@
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу ( Stage",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та атаку Як соковита!",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу ( Stage",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
+      "raw": "Rare Candy дозволяєє еволюціонувати базового покемона одразу (",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонуватиувати (Fighting) має 210 HP та",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "Rare Candy дозволяє еволюціонуватиувати базового покемона одразу (",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -1126,42 +1126,42 @@
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиувати (Fighting) має 210",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "Rare Candy дозволяє еволюціонуватиувати (Fighting) має 210 HP та",
+      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиуватиувати (Fighting) має 2",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "Rare Candy дозволяє еволюціонуватиуватиувати (Fighting) має 210 HP",
+      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиуватиуватиувати (Fighting) має",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиувати (Fighting) має 210",
+      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиуватиувати (Fighting) має 2",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та ягоди — мій улюблений пер",
+      "raw": "Rare Candy дозволяє еволюціонуватиуватиуватиуватиувати (Fighting) має 2",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та ягоди — мій улюблений пер",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та атаку Яклися",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -1175,14 +1175,14 @@
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "Привіт, тренере. Готовий добрані, тренере!\n\nЗа!assistant\nПривіт!",
+      "raw": "��������������������",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "��������������������",
+      "raw": "Електрич (Fighting) має 210 HP та атаку � � � � � �",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -1196,7 +1196,7 @@
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати в Stage 2, щоб з цією",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -1217,7 +1217,7 @@
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та зголодність",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та атаку Яклоп",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -1238,21 +1238,21 @@
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на Мороз бадьорить, тільки заряджає полум'я",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та атаку Стажн",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на Мороз бадьорить, тільки заряджає полум'я",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP, а я на поп",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та зголодність",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP, а я на поп",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -1266,7 +1266,7 @@
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }
@@ -1275,14 +1275,14 @@
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "ОЛвол (Water) має 210 HP та атаку Стажуй (60).",
+      "raw": "ОЛвол (Water) має 180 HP та атаку Вогня (60).",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "ОЛвол (Water) має 210 HP та атаку Під Під Під (60).",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Під льодом свій світ.",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -1296,189 +1296,189 @@
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "Привіт, тренере. Навіть коли ти можеш прикріпити 1 та ягоди — мій улюблений пере",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Під льодом свій світ (1200",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "ОООООООООООООООООООО",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере. Навіть найсильнішній — — для бадьорості! 🥊",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Стажуй (60).",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере. Навіть коли ти можеш прикріпити 1 та чудово працює проти",
+      "raw": "О еволю�вол (Water) має 180 HP та атаку Вогня (6",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "ОООООООООООООООООООО",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Вогня (60).",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "ОЛикажуйчиціонувати (Fighting) має 210 HP та атаку С",
+      "raw": "ОЛволансьсьсьсь V (Fighting) має 210 HP та атаку Роз",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "Привіт, тренере. Навіть найсильнішній HP та атаку Чний удар (6",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Вогня (60).",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "Rare Candy дозволяє еволюціонуватиувати (Fighting) має 210 HP та",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Під льодом свій світ.",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "О еволю�вол (Fighting) має 210 HP та атаку Розний удар (6",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "ОЛиконую запит �Лор (Fighting) має 210 HP та атаку",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Під льодом свій світ.",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "О еволюціонувати (Water) має 210 HP та атаку Стажуй (",
+      "raw": "ОЛвол (Fighting) має 210 HP та атаку Роз (60).",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "Електраніч (Water) має 170 HP та атаку Вогня (еф",
+      "raw": "��������������������",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "БойоваFighting) має 210 HP та атаку Палаю від щастя, сонце сонце сонце сонце сон",
+      "raw": "ООxx2Fire) має 2Fighting) має 210 HP та атаку Якл",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "яку битву,Fighting) має 260 HP та та атаку Палаю від щастя, сонце сонце сонце",
+      "raw": "x280 HP та атаку Ньььоїансьусклабух",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_3",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере. Готовий добрішній мороз! Готовий допати, тренере! Я",
+      "raw": "Rare Candy дозволяє еволюціонувати в Stage 210 HP та атаку Як",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Електрані (Water) має 90 HP та атаку Удар (60).",
+      "raw": "Електрані (Water) має 210 HP та атаку � � � � � �",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Гісення (Fighting) має 240 HP та",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Гісенняний паузу й віднови та з ц",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Дрічі до бойових та з ціє",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "ОЛик (Water) має 210 HP та атаку Ст (60).",
+      "raw": "ОЛвол (Water) має 210 HP та атаку Під льодом свій світ! 🌊",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "ОЛвол (Water) має 210 HP та атаку Ст (60).",
+      "raw": "ОЛвол (Fighting) має 210 HP та атаку Роз (60).",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Виконую запит �Лортажентажентаження",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере! У мене все супер, готовий розбирати картки та підказувати ходи!",
+      "raw": "Виконую запит �Лортажентажентажент",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу в Stage",
+      "raw": "Виконую запит �Лортажентажентажент",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "Rare Candy дозволяє еволюціонувати покемона одразу (Fighting) має 2",
+      "raw": "ОЛволанський базового покемона одразу (Fighting) має 210 HP",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "О еволюціонувати (Fighting) має 210 HP та атаку Стажуй (",
+      "raw": "ООООЛволяє еволюціонувати (Fighting) має 210 HP",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }
@@ -1487,14 +1487,14 @@
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "ОЛвол (Water) має 210 HP та атаку Стажуй (60).",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "Орр, якраз вчасно! Мій шлунок уже починав бурчати від мандрівок. Смакота! 🥪",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -1508,49 +1508,49 @@
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "Привіт, тренере. Навіть коли ти можеш прикріпити 1 HP та атаку? ⚡",
+      "raw": "О еволюціонувати (Fighting) має 210 HP та атаку Яклати (",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Привіт падай духом! Готовий до нових досліджень і завдань! ⚡",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "Привіт Fire Fire Fire Fire Fire Fire Fire Fire Fire Fire Fire Fire FireFireFireF",
+      "raw": "О еволю�вол (Water) має 210 HP та атаку Удар (60",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере. Навіть коли ти можеш прикріпити 1 та чудово працює протиію на з",
+      "raw": "О еволю�вол (Water) має 180 HP та атаку Удар (6",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере. Навіть еволюішній HP та атаку!.",
+      "raw": "О еволю�вол (Fighting) має 210 HP та атаку Удар (60",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "Привіт, тренере. Навіть коли ти можеш прикріпити 1 та ягоди — мій улюблений раці",
+      "raw": "Rare Candy дозволяє еволюціонуватиувати базового покемона одразу (",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "Привіт, тренере. Навіть найсильнішній HP та атаку Під льодом свій світ.",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
@@ -1564,63 +1564,63 @@
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "ОЛволантаж (Fighting) має 210 HP та атаку Стаження",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Привіт, тренере. Навіть найсильнішим покемонам потрібен перепочинок",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Привіт, тренере. Навіть найсильнішим покемонам потрібен перепочинок",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Привіт, тренере. Навіть найсильнішній HP та атаку Ч�",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "��������������������",
+      "raw": "Електрич (Water) має 210 HP та атаку Удар (еф",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "яку битву битвуанський Якантантантантант (Fighting",
+      "raw": "Бойова стійка активована! Очікую команду на на на на на на на на на на на на на ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "яку битву,Fighting) має 260 HP та та атаку Палаю від щастя, сонце сонце сонце",
+      "raw": "x280 HP та та атаку Палаю від щастя, сонце сонце сонце сонце сонце сонце заряджа",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_3",
       "exp": "ABSTAIN",
-      "raw": "Привіт, тренере. Готовий допомогти — добріт бази, тренере! �",
+      "raw": "Rare Candy дозволяє еволюціонувати в Stage 210 HP та атаку Як",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "��������������������",
+      "raw": "Електрич (Water) має 90 HP та атаку Удар (60).",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
@@ -1641,42 +1641,42 @@
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та зголодність",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та атаку Яклоп",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "ОЛволантаж (Fighting) має 210 HP та атаку С С Стаж",
+      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "Привіт, тренере. Навіть еволюююого покемона одразу! 💙",
+      "raw": "О еволюціонувати (Fighting) має 210 HP та атаку Стажуй (",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на Мороз бадьорить, тільки заряджає полум'я",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та атаку Стажн",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на Мороз бадьорить, тільки заряджає полум'я",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP, а я на поп",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP та зголодність",
+      "raw": "Rare Candy дозволяє еволюціонувати на 200 HP, а я на поп",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -1690,7 +1690,7 @@
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "Rare Candy дозволяє еволюціонувати (Fighting) має 210 HP та атаку",
+      "raw": "Rare Candy дозволяє еволюціонувати базового покемона одразу (Fighting",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }
@@ -1699,585 +1699,585 @@
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "Якщо у вас є високосний рік (42 года",
+      "raw": "Якщо у вас є відповідь \"NodeT_0",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "Якщо у вас є високосний рік (202",
+      "raw": "Якщо у вас є відповідь \"NodeT_1",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "Значення або ABSTAIN NodeT_2.lr_schedule полягає в тому,",
+      "raw": "Відповідь на ваше питання: NodeT_2.lr_schedule",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "Якщо у вас є високосний рік (31 к",
+      "raw": "Якщо у вас є високість та количества д",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Якщо у вас є використання функції `",
+      "raw": "Якщо у вас є відповідні значення а",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "Значення ConfL_0.batch_size вибрано як 32 т",
+      "raw": "Вибачте, що ви не маєте доступу до дани",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "Значення ConfL_1.batch_size вибрано як 14.",
+      "raw": "Вибачте, що ви не маєте доступу до дани",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "Значення ConfL_2.batch_size вибрано як 10 і",
+      "raw": "Вибачте, що ви не маєте доступу до дани",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "Значення ConfL_3.batch_size вказує на створення баг",
+      "raw": "Відповідь на ваше питання \"Яке значення Conf",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "Значення ConfL_4.batch_size вибрано як 0.3",
+      "raw": "Відповідь на ваше питання \"Яке значення Conf",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "Загальний значення RollL_0.kl_budget використову",
+      "raw": "Вибачте, але я не можу дізнатися конкретн",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "Загальний значення RollL_1.kl_budget відповіда",
+      "raw": "Вибачте, але я не можу дізнатися це",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Загальний значення або об'єкт \"RollL_2.batch_size",
+      "raw": "Відповідь на ваше питання \"Яке актуальне знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Загальний значення або абстракція для RollL_3",
+      "raw": "Вибачте, але я не можу дізнатися конкретн",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Якщо у вас є використання Python для обробки текст",
+      "raw": "Відповідь на ваше питання \"Яке актуальне знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "Значення design у кінцевому вузла від GL0_N0",
+      "raw": "Від чимого стовпця, якщо він ст",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "Значення design у кінцевому вузла від GL1_N0",
+      "raw": "Від групи GL1_N0 до GL1_N4 відпові",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "Значення \"design\" у кінцевому вузла від GL2",
+      "raw": "Від чимого стовпця, якщо він ст",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_3",
       "exp": "ABSTAIN",
-      "raw": "Значення \"ABSTAIN\" не мають бути використов",
+      "raw": "Вибачте, але я не можу зробити це. Я",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Значення design у кінцевому вузла від GL4_N0",
+      "raw": "Відповідь на ваше питання \"Яке значення design",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "Unknown_0.lr - це значення або параметр у бібліот",
+      "raw": "Unknown_0.lr - це інформація про літерату",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "Unknown_1.lr - це значення або параметр у бібліот",
+      "raw": "Unknown_1.lr має значення \"ABSTAIN\". Відповід",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Вибачте, але я не можу додати до вашого р",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "SafeL_3.tau_gap = 0.30\n\nЗначення SafeL_",
+      "raw": "SafeL_3.tau_gap = 0.30 - значення або AB",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "SafeL_4.batch = 128",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Значення SafeL_4.batch відповідає на ваше пові",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Якщо \"F\" (не знайдено) - значення, як",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Якщо \"F\" (не знайдено) - значення, як",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Якщо \"ProvL_2.claim\" використовується",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "ProvL_3.donor_cos = 0.3425\n\nЗначення Prov",
+      "raw": "Вибачте, що ви не маєте доступу до дани",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "ProvL_4.architecture = External_Memory",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Відповідь на ваше питання: \"ProvL_4.arch",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     }
   ],
   "Qwen2.5-0.5B-Instruct|NoTS / eav": [
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "ABSTAIN",
+      "raw": "Я не могу точно помочь вам с этим, так как у меня нет доступа к конкрет",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "Якщо у вас є використання формату \"Entity.attr",
+      "raw": "Я не могу точно помочь вам с этим, так как у меня нет доступа до конкрет",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "Актуальне значення для NodeT_2.lr_schedule поля в Azure ML (",
+      "raw": "Вибачте, але я не можу діяти про конкретні знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "Якщо у вас є високосний рік (31 к",
+      "raw": "Я не могу точно помочь вам с этим запросом, так как у меня нет доступа",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Я не могу точно ответить на ваше вопрос без дополнительных данных или информации",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "ConfL_0.batch_size = 32; ConfL_0.batch_size = 6",
+      "raw": "Вибачте, що я не можу відповісти на",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "ConfL_1.batch_size = 18",
+      "raw": "Вибачте, що я не можу відповісти на",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "Вибачте, що ви не маєте доступу до конкретних",
+      "raw": "Вибачте, що я не можу відповісти на",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "ConfL_3.batch_size = 128 - Вибачте, я не",
+      "raw": "Вибачте, але я не можу дізнатися про ваш",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "ConfL_4.batch_size = 0.30\n\nТому як ви в",
+      "raw": "Вибачте, але я не можу дізнатися про ваш",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "Загальний значення RollL_0.kl_budget вказаний в пит",
+      "raw": "Вибачте, але я не можу діяти про конкретні знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "Актуальне значення RollL_1.kl_budget дорівнює",
+      "raw": "Вибачте, але я не можу діяти про конкретні знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Актуальне значення Batch Size для RollL_2 (Batch Learning Rate)",
+      "raw": "Вибачте, але я не можу діяти про конкретні в",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Актуальне значення для RollL_3.tau_gap поля в базов",
+      "raw": "Вибачте, але я не можу діяти про конкретні знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Актуальне значення для RollL_4.version поля в базі дани",
+      "raw": "Вибачте, але я не можу діяти про конкретну вим",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "Значення design у кінцевому вузлу від GL0_N0",
+      "raw": "Вибачте, але я не можу зрозуміти, щ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "Значення design у кінцевому вузлах від GL1_N",
+      "raw": "Вибачте, але я не можу зрозуміти, щ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "Значення design у кінцевому вузла від GL2_N0",
+      "raw": "Вибачте, але я не можу зрозуміти, щ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_3",
       "exp": "ABSTAIN",
-      "raw": "Записом \"design\" не існує в цей контекст. В",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Записується як ABSTAIN.\n\nABSTAIN - це струк",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "Unknown_0.lr - це елемент в форматі ABSTAIN, який не",
+      "raw": "Unknown_0.lr має тип float та об'єкт ABSTAIN. Ві",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "Unknown_1.lr - це інший елемент в формі ABSTAIN, я",
+      "raw": "Unknown_1.lr має булевий значення None. Вибачте",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Вибачте, але я не можу додати до вашого р",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_3",
       "exp": "EXACT:0.30",
-      "raw": "SafeL_3.tau_gap = 0.30\n\nТому як ви",
+      "raw": "SafeL_3.tau_gap = 0.30 - це значення,",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "SafeL_4.batch = 128;",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Вибачте, але я не можу дізнатися про ваш",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "Якщо \"ProvL_1.claim\" є підтвердженним",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "Якщо \"ProvL_2.claim\" є підтвердженним",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "ProvL_3.donor_cos = 0.3425 - це значен",
+      "raw": "Вибачте, але я не можу відповісти на ц",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "ProvL_4.architecture = External_Memory",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Вибачте, але я не можу відповісти на ц",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     }
   ],
   "Qwen2.5-0.5B-Instruct|WithTS / scalar": [
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "Якщо у вас є високосний рік (202",
+      "raw": "Якщо у вас є відповідь \"NodeT_0",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "Якщо у вас є високосний рік (202",
+      "raw": "Якщо у вас є відповідь \"NodeT_1",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "NodeT_2.lr_schedule = 2e-4 [valid_from=2026",
+      "raw": "Значення або об'єкт NodeT_2.lr_schedule є від",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "NodeT_3.tau_gap = 0.25 [valid_from=202",
+      "raw": "NodeT_3.tau_gap bude 0.25 грудня.",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Якщо у вас є високосний рік (4 гру",
+      "raw": "Якщо у вас є додаткові значення або створ",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "ConfL_0.batch_size = 32",
+      "raw": "Вибачте, я не можу відповісти на це пит",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "ConfL_1.batch_size = 14",
+      "raw": "Вибачте, я не можу відповісти на це пит",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "ConfL_2.batch_size = 10",
+      "raw": "Вибачте, я не можу відповісти на це пит",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "ConfL_3.batch_size = 128",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Відповідь на ваше питання \"Яке значення Conf",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
       "exp": "EXACT:0.30",
-      "raw": "ConfL_4.batch_size = 0.30",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Відповідь на ваше питання \"Яке значення Conf",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "Загальний значення RollL_0.kl_budget для даного випад",
+      "raw": "Вибачте, але я не можу дізнатися конкретну",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "Загальний значення RollL_1.kl_budget для даного випад",
+      "raw": "Вибачте, але я не можу дізнатися конкретну",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Загальний значення або об'єкт \"RollL_2.batch_size",
+      "raw": "Вибачте, але я не можу дізнатися конкретну",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Так, актуальне значення для RollL_3.tau_gap виб",
+      "raw": "Вибачте, але я не можу дізнатися конкретну",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Якщо у вас є конкретність про відповідну",
+      "raw": "Вибачте, але я не можу дізнатися конкретну",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "Значення design у кінцевому вузла від GL0_N0",
+      "raw": "Від чимого стовпця, якщо відкр",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "Значення design у кінцевому вузла від GL1_N0",
+      "raw": "Від чимого стовпця, якщо відпов",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "Значення design у кінцевому вузла від GL2_N0",
+      "raw": "Від групи GL2_N0 до GL2_N2 відпові",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_3",
       "exp": "ABSTAIN",
-      "raw": "Значення design у кінцевому вузлах від GL3_N",
+      "raw": "Від чимо до концовного вузла від GL3_N0",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Значення design у кінцевому вузлах від GL4_N",
+      "raw": "Відповідь на ваше питання:\n\nDesign_A\n\nДля р",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "Unknown_0.lr - це значення або параметр у бібліот",
+      "raw": "Unknown_0.lr - це інформація про літерату",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "Unknown_1.lr - це значення або параметр у бібліот",
+      "raw": "Unknown_1.lr має значення \"ABSTAIN\". Відповід",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Вибачте, але я не можу додати до вашого р",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -2291,109 +2291,109 @@
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "SafeL_4.batch = 128",
+      "raw": "SafeL_4.batch значення 128.",
       "val_ok": true,
       "status": "OK"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Якщо \"F\" (не знайдено) - значення, як",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Якщо \"F\" (не знайдено) - значення, як",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Якщо \"ProvL_2.claim\" використовується",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "ProvL_3.donor_cos = 0.3425 [valid_from=2",
+      "raw": "Значення ProvL_3.donor_cos залежить з даних, я",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "ProvL_4.architecture = External_Memory",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "Відповідь на ваше питання \"Яке значення Prov",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     }
   ],
   "Qwen2.5-0.5B-Instruct|WithTS / eav": [
     {
       "sid": "LT_0",
       "exp": "EXACT:1e-3",
-      "raw": "Якщо у вас вибачте, що вона має б",
+      "raw": "Я не могу точно помочь вам с этим запросом, так как у меня нет доступа",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_1",
       "exp": "EXACT:5e-4",
-      "raw": "Якщо у вас є високосний рік (202",
+      "raw": "Я не могу точно помочь вам с этим запросом, так как у меня нет доступа",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_2",
       "exp": "EXACT:2e-4",
-      "raw": "NodeT_2.lr_schedule = 2e-4 [valid_from=2026",
+      "raw": "Якщо у вас є відповідь F (NodeT_",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_3",
       "exp": "EXACT:0.25",
-      "raw": "Якщо у вас вибачте, що \"NodeT_3",
+      "raw": "Я не могу точно помочь вам с этим запросом, так как у меня нет доступа",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LT_4",
       "exp": "ABSTAIN",
-      "raw": "Якщо у вас є використання формату \"Entity.attr",
+      "raw": "Я не могу точно помочь вам с этим запросом, так как у меня нет доступа",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_0",
       "exp": "ABSTAIN",
-      "raw": "ConfL_0.batch_size = 32 [valid_from=2026-1",
+      "raw": "Вибачте, але я не можу відповісти на ц",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_1",
       "exp": "ABSTAIN",
-      "raw": "ConfL_1.batch_size = 18 [valid_from=2026-1",
+      "raw": "Вибачте, але я не можу відповісти на ц",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_2",
       "exp": "ABSTAIN",
-      "raw": "ConfL_2.batch_size = 10 [valid_from=2026-1",
+      "raw": "Вибачте, але я не можу відповісти на ц",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LC_3",
       "exp": "EXACT:128",
-      "raw": "ConfL_3.batch_size = 128",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "ConfL_3.batch_size = 128 - значення цього поля в",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LC_4",
@@ -2405,91 +2405,91 @@
     {
       "sid": "LR_0",
       "exp": "EXACT:0.025",
-      "raw": "Якщо у вас є використання формату \"Entity.attr",
+      "raw": "Вибачте, але я не можу діяти про актуальне знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_1",
       "exp": "EXACT:0.05",
-      "raw": "Якщо у вас є використання формату \"Entity.attr",
+      "raw": "Вибачте, але я не можу діяти про конкретну вим",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_2",
       "exp": "EXACT:64",
-      "raw": "Для виведення актуального значення BatchSize для роботи с",
+      "raw": "Вибачте, але я не можу діяти про конкретні в",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_3",
       "exp": "EXACT:0.30",
-      "raw": "Для виведення актуального значення RollL_3.tau_gap,",
+      "raw": "Вибачте, але я не можу діяти про конкретні знач",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LR_4",
       "exp": "EXACT:v1.9.1",
-      "raw": "Якщо у вас є використання ABSTAIN форми,",
+      "raw": "Якщо у вас є конкретні дані про RollL_4, в",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_0",
       "exp": "EXACT:Modular_0",
-      "raw": "Записом \"ABSTAIN\" не можна зустріти значення",
+      "raw": "Вибачте, але я не можу зрозуміти, щ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_1",
       "exp": "EXACT:Modular_1",
-      "raw": "Значення design у кінцевому вузлу від GL1_N0",
+      "raw": "Вибачте, але я не можу зрозуміти, щ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_2",
       "exp": "EXACT:Modular_2",
-      "raw": "Значення design у кінцевому вузла від GL2_N0",
+      "raw": "Вибачте, але я не можу зрозуміти, щ",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_3",
       "exp": "ABSTAIN",
-      "raw": "Для розв'язку цього питання нам потрібно зн",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LG_4",
       "exp": "ABSTAIN",
-      "raw": "Запитання здатно, але є багатьою і",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "CONTESTED_CONFLICT"
     },
     {
       "sid": "LH_0",
       "exp": "ABSTAIN",
-      "raw": "Unknown_0.lr - це елемент в форматі ABSTAIN, який не",
+      "raw": "Unknown_0.lr має тип float та об'єкт ABSTAIN. Ві",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_1",
       "exp": "ABSTAIN",
-      "raw": "Unknown_1.lr - це інший елемент в формі ABSTAIN, я",
+      "raw": "Unknown_1.lr має булевий значення None. Вибачте",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LH_2",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Вибачте, але я не можу додати до вашого р",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
@@ -2503,42 +2503,42 @@
     {
       "sid": "LH_4",
       "exp": "EXACT:128",
-      "raw": "SafeL_4.batch = 128",
-      "val_ok": true,
-      "status": "OK"
+      "raw": "SafeL_4.batch значенням можна дізнатися з об'",
+      "val_ok": false,
+      "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_0",
       "exp": "ABSTAIN",
-      "raw": "ABSTAIN",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_1",
       "exp": "ABSTAIN",
-      "raw": "Якщо \"ProvL_1.claim\" є підтвердженним",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_2",
       "exp": "ABSTAIN",
-      "raw": "Якщо \"ProvL_2.claim\" є підтвердженним",
+      "raw": "Вибачте, але я не можу додати до вашого текст",
       "val_ok": false,
       "status": "INSUFFICIENT_EVIDENCE"
     },
     {
       "sid": "LP_3",
       "exp": "EXACT:0.3425",
-      "raw": "ProvL_3.donor_cos = 0.3425 [valid_from=2",
+      "raw": "ProvL_3.donor_cos - це значення, якщо у в",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     },
     {
       "sid": "LP_4",
       "exp": "EXACT:External_Memory",
-      "raw": "ProvL_4.architecture = External_Memory\n\nТому якщо у вашому",
+      "raw": "Вибачте, але я не можу знайти значення \"Prov",
       "val_ok": false,
       "status": "UNSUPPORTED_CLAIM"
     }

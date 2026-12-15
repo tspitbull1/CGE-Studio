@@ -17,7 +17,7 @@ if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
 GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
 MAX_NEW_TOKENS = 20
-EAV_ANS_RE = re.compile(r"^\s*([A-Za-z0-9_.\-]+)\.([A-Za-z0-9_.\-]+)\s*(?:=|:|is|є|дорівнює)\s*([^\n;\[\]]+?)\s*\.?\s*$")
+EAV_ANS_RE = re.compile(r"^\s*([A-Za-z0-9_.\-]+)\.([A-Za-z0-9_.\-]+)\s*(?:=|:|is|є|дорівнює)\s*([^\n;\[\]]+?)\s*[.;]?\s*$")
 
 def exact_match(ans: str, expected: str) -> bool:
     a, e = ans.strip().lower(), expected.strip().lower()
@@ -42,9 +42,9 @@ def parse_answer_correct(raw: str, bundle: RetrievalBundle, spec: QuerySpec, exp
     return ent in terms and (not spec.attribute or attr == spec.attribute.lower())
 
 def build_prompt(compact_context: str, question: str, ans_mode: str) -> str:
-    ctx = compact_context if compact_context else "Немає фактів."
-    fmt = "Тільки значення або ABSTAIN." if ans_mode == "scalar" else "Формат: Entity.attr = value або ABSTAIN."
-    return f"{fmt}\nФакти: {ctx}\nПитання: {question}\nВідповідь:"
+    ctx = compact_context if compact_context else "Немає."
+    fmt = "Лише значення або ABSTAIN." if ans_mode == "scalar" else "Entity.attr = val або ABSTAIN."
+    return f"{fmt}\nF: {ctx}\nQ: {question}\nA:"
 
 def make_guppy_reader(ckpt: Path):
     mdl, cfg, tok, _ = load_guppy(ckpt)
@@ -154,7 +154,7 @@ def main():
 
     (Path.home() / "CGE-Studio" / "reports" / "mem" / "mem07_live_traces.json").write_text(json.dumps(all_traces, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
-        "# 🤖 Звіт MEM-07-Live (v1.12.1): 2×2 Factorial 3-Model Live Reader Benchmark (`N=30`)",
+        "# 🤖 Звіт MEM-07-Live (v1.12.2): 2×2 Factorial 3-Model Live Reader Benchmark (`N=30`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         f"- **Етап 1 — Storage Integrity:** **`{stor_ok}/30`** | **Етап 2 — Context Reconstruction:** **`{recon_ok}/30`** | **Future Fact Leakage:** **`{fut_leaks}/{past_tot}` (`0.0%`)**",
         "- **Фактори 2×2:** A (`NoTS` vs `WithTS [valid_from/valid_to]`) × B (`scalar` vs `eav Entity.attr = value`); `C/W/CA/FA` = Correct Ans / Wrong Ans / Correct Abstain / False Abstain.",
