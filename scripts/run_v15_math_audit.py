@@ -71,7 +71,7 @@ def main():
 
         hh = model.blocks[LAYER_IDX].register_forward_hook(_gh)
         with torch.enable_grad():
-            o2 = model(torch.tensor([c["ids"]], dtype=torch.long))
+            o2 = model(torch.tensor([_c["ids"]], dtype=torch.long))
             l_out = o2[0][0, -1, :] if isinstance(o2, tuple) else o2[0, -1, :]
             (l_out[c["c_tid"]] - l_out[c["w_tid"]]).backward()
         hh.remove()
@@ -81,15 +81,15 @@ def main():
         c["u"], c["gn"] = u, gn
         vecs.append(u)
 
-        def eval_m_kl(alpha: float):
-            hk = make_additive_local_hook(u, alpha, last_token_only=True)
+        def eval_m_kl(alpha: float, _u=u, _c=c):
+            hk = make_additive_local_hook(_u, alpha, last_token_only=True)
             h_reg = model.blocks[LAYER_IDX].register_forward_hook(hk) if hk is not None else None
             try:
                 with torch.no_grad():
-                    om = model(torch.tensor([c["ids"]], dtype=torch.long))
+                    om = model(torch.tensor([_c["ids"]], dtype=torch.long))
                     lm = (om[0][0, -1, :] if isinstance(om, tuple) else om[0, -1, :]).detach().float()
-                m_val = float(lm[c["w_tid"]].item() - lm[c["c_tid"]].item())
-                kl_val = float(F.kl_div(F.log_softmax(lm, dim=-1), F.softmax(c["logits0"], dim=-1), reduction="sum").item())
+                m_val = float(lm[_c["w_tid"]].item() - lm[_c["c_tid"]].item())
+                kl_val = float(F.kl_div(F.log_softmax(lm, dim=-1), F.softmax(_c["logits0"], dim=-1), reduction="sum").item())
                 return m_val, kl_val
             finally:
                 if h_reg is not None:
