@@ -1,10 +1,23 @@
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import re
 from memory.atomic_memory import AtomicMemoryStore
 from memory.observer_reflector import MemoryObserver, MemoryReflector
 from memory.retrieval_engine import ContextReconstructor, RetrievalBundle
 from memory.temporal_graph import TemporalMemoryGraph
+
+NUM_RE = re.compile(r"(?<![A-Za-z0-9_])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![A-Za-z0-9_])")
+CONTRA_RE = re.compile(
+    r"\b(але|проте|однак|фактично|іншого атрибута|не є|but|however|actually|different attribute|wrong attribute)\b",
+    re.IGNORECASE,
+)
+
+def parse_decimal(text: str) -> Decimal | None:
+    try:
+        return Decimal(text.strip()).normalize()
+    except (InvalidOperation, ValueError):
+        return None
 
 @dataclass
 class QuerySpec:
@@ -21,60 +34,62 @@ class MemoryResponse:
     answer: str
     validated: bool
     est_tokens: int
+    bundle: RetrievalBundle | None = None
 
 class EvidenceValidator:
-    """Strict post-generation verifier checking claim alignment against QuerySpec and rejecting extraneous numbers."""
+    """Strict post-generation verifier: Decimal numeric equality, exact word-boundary strings, contradiction guard."""
     def _target_values(self, bundle: RetrievalBundle, spec: QuerySpec | None) -> list[str]:
         if spec is None:
-            vals = [f.value.strip().lower() for f in bundle.facts]
-            vals.extend(e.dst_entity.strip().lower() for e in bundle.edges)
-            return vals
+            return [f.value.strip().lower() for f in bundle.facts] + [e.dst_entity.strip().lower() for e in bundle.edges]
         if spec.allowed_values:
             return [v.strip().lower() for v in spec.allowed_values if v.strip()]
         if spec.answer_type == "entity_target":
-            targets = [e.dst_entity.strip().lower() for e in bundle.edges]
-            if spec.entity:
-                e_low = spec.entity.lower()
-                reachable = [e.dst_entity.strip().lower() for e in bundle.edges if e.src_entity.lower() != e_low or len(bundle.edges) == 1]
-                targets = reachable or targets
-            reached_vals = [f.value.strip().lower() for f in bundle.facts if f.entity.strip().lower() in targets]
-            return reached_vals + targets
-        matched = []
-        for f in bundle.facts:
-            if spec.entity and f.entity.lower() != spec.entity.lower():
-                continue
-            if spec.attribute and f.attribute.lower() != spec.attribute.lower():
-                continue
-            matched.append(f.value.strip().lower())
-        return matched
+            all_src = {e.src_entity.strip().lower() for e in bundle.edges}
+            all_dst = list(dict.fromkeys(e.dst_entity.strip().lower() for e in bundle.edges))
+            terminals = [d for d in all_dst if d not in all_src] or all_dst
+            vals = [
+                f.value.strip().lower() for f in bundle.facts
+                if f.entity.strip().lower() in terminals
+                and (not spec.attribute or f.attribute.lower() == spec.attribute.lower())
+            ]
+            return vals if spec.attribute else (vals + terminals)
+        return [
+            f.value.strip().lower() for f in bundle.facts
+            if (not spec.entity or f.entity.lower() == spec.entity.lower())
+            and (not spec.attribute or f.attribute.lower() == spec.attribute.lower())
+        ]
 
     def validate(self, answer: str, bundle: RetrievalBundle, spec: QuerySpec | None = None) -> tuple[bool, str]:
         if bundle.status != "OK":
             return False, bundle.status
         ans_clean = answer.strip().lower()
-        if not ans_clean:
+        if not ans_clean or CONTRA_RE.search(ans_clean):
             return False, "UNSUPPORTED_CLAIM"
         target_vals = self._target_values(bundle, spec)
         if not target_vals:
             return False, "UNSUPPORTED_CLAIM"
 
-        # 1. Заборона на сторонні або застарілі числа у відповіді (напр. "0.30 — але 0.25")
-        ans_nums = set(re.findall(r"[-+]?\d+(?:\.\d+)?", ans_clean))
-        tgt_nums = set(re.findall(r"[-+]?\d+(?:\.\d+)?", " ".join(target_vals)))
-        if ans_nums and not ans_nums.issubset(tgt_nums):
+        tgt_decs = {d for tv in target_vals if (d := parse_decimal(tv)) is not None}
+        ans_decs = {d for m in NUM_RE.findall(ans_clean) if (d := parse_decimal(m)) is not None}
+        if ans_decs and not ans_decs.issubset(tgt_decs):
             return False, "UNSUPPORTED_CLAIM"
 
-        # 2. Заборона на підміну значенням з іншого факту контексту
-        other_vals = [
-            f.value.strip().lower() for f in bundle.facts
-            if f.value.strip().lower() not in target_vals and len(f.value.strip()) >= 3
-        ]
-        if any(ov in ans_clean for ov in other_vals):
+        if spec and spec.answer_type == "scalar" and spec.entity:
+            other_ents = {f.entity.strip().lower() for f in bundle.facts if f.entity.lower() != spec.entity.lower()}
+            if any(re.search(rf"(?<![A-Za-z0-9_]){re.escape(oe)}(?![A-Za-z0-9_])", ans_clean) for oe in other_ents):
+                return False, "UNSUPPORTED_CLAIM"
+
+        other_vals = [f.value.strip().lower() for f in bundle.facts if f.value.strip().lower() not in target_vals and parse_decimal(f.value) is None and len(f.value.strip()) >= 3]
+        if any(re.search(rf"(?<![A-Za-z0-9_]){re.escape(ov)}(?![A-Za-z0-9_])", ans_clean) for ov in other_vals):
             return False, "UNSUPPORTED_CLAIM"
 
-        # 3. Перевірка фактичної присутності цільового доказу
-        if any(tv in ans_clean or ans_clean == tv for tv in target_vals):
-            return True, "OK"
+        for tv in target_vals:
+            tv_dec = parse_decimal(tv)
+            if tv_dec is not None:
+                if ans_decs == {tv_dec}:
+                    return True, "OK"
+            elif ans_clean == tv or re.search(rf"(?<![A-Za-z0-9_]){re.escape(tv)}(?![A-Za-z0-9_])", ans_clean):
+                return True, "OK"
         return False, "UNSUPPORTED_CLAIM"
 
 class AutonomousMemoryEngine:
@@ -102,19 +117,25 @@ class AutonomousMemoryEngine:
 
     def query_with_reader(
         self, retrieval_query: str, question_text: str, reader_fn=None,
-        as_of: str | None = None, spec: QuerySpec | None = None, direct_lookup: bool = False,
+        as_of: str | None = None, spec: QuerySpec | None = None,
+        direct_lookup: bool = False, use_graph: bool = True, use_validator: bool = True,
     ) -> MemoryResponse:
         eff_as_of = as_of or (spec.as_of if spec else None)
-        bundle = self.reconstructor.reconstruct_graph_context(retrieval_query, as_of=eff_as_of)
+        bundle = (
+            self.reconstructor.reconstruct_graph_context(retrieval_query, as_of=eff_as_of)
+            if use_graph else self.reconstructor.retrieve_temporal_bm25(retrieval_query, as_of=eff_as_of)
+        )
         compact = self.format_compact_context(bundle)
         if bundle.status != "OK":
-            return MemoryResponse(bundle.status, compact, f"ABSTAIN ({bundle.status})", True, bundle.est_tokens)
+            return MemoryResponse(bundle.status, compact, f"ABSTAIN ({bundle.status})", True, bundle.est_tokens, bundle)
         if direct_lookup or reader_fn is None:
             tvals = self.validator._target_values(bundle, spec)
             ans = tvals[0] if tvals else "ABSTAIN (UNSUPPORTED_CLAIM)"
-            ok, st = self.validator.validate(ans, bundle, spec)
-            return MemoryResponse(st, compact, ans, ok, bundle.est_tokens)
+            ok, st = self.validator.validate(ans, bundle, spec) if use_validator else (True, "OK")
+            return MemoryResponse(st, compact, ans, ok, bundle.est_tokens, bundle)
         raw_ans = reader_fn(question_text, compact)
+        if not use_validator:
+            return MemoryResponse("OK", compact, raw_ans, True, bundle.est_tokens, bundle)
         ok, v_status = self.validator.validate(raw_ans, bundle, spec)
         final_ans = raw_ans if ok else f"ABSTAIN ({v_status}: ungrounded '{raw_ans[:40]}')"
-        return MemoryResponse(v_status, compact, final_ans, ok, bundle.est_tokens)
+        return MemoryResponse(v_status, compact, final_ans, ok, bundle.est_tokens, bundle)

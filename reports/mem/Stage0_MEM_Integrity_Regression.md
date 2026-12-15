@@ -1,5 +1,5 @@
 # 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T22:47:53.990253
+- **Дата:** 2026-12-15T22:58:45.278268
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
@@ -10,3 +10,6 @@
 | P0-5: Validator Rejects Cross-Attribute Value ('0.3425' на gate_threshold) | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P0-6: Validator Accepts Exact Grounded Claim ('0.30') | ✅ PASS | `st=OK` |
 | P1-1: Registry-Controlled Equal Rank Preserves Conflict | ✅ PASS | `st=CONTESTED_CONFLICT` |
+| P1-2: Decimal Rejects Precision Drift ('0.3001' vs '0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-3: Decimal Rejects Scale Drift ('100' vs '10') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-4: Scope Guard Rejects Contradictory Caveat ('128, але для іншого атрибута') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |

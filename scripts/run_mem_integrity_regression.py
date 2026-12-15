@@ -29,6 +29,11 @@ def main():
     eng.observe("draft:y", "[fact] Experiment_X.n = 14", "2026-12-15T19:05:00")
     b_exp = eng.reconstructor.reconstruct_graph_context("Experiment_X n")
 
+    eng.observe("commit:dec", "[fact] DecTest.a = 0.30\n[fact] DecTest.b = 10\n[fact] DecTest.c = 128", "2026-12-15T18:10:00")
+    t_d1 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "0.3001", spec=QuerySpec("DecTest", "a"))
+    t_d2 = eng.query_with_reader("DecTest b", "b?", lambda q, c: "100", spec=QuerySpec("DecTest", "b"))
+    t_d3 = eng.query_with_reader("DecTest c", "c?", lambda q, c: "128, але для іншого атрибута", spec=QuerySpec("DecTest", "c"))
+
     checks = [
         ("P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10)", b_11.status == "OK" and b_11.facts[0].value == "10", f"st={b_11.status}, val={b_11.facts[0].value if b_11.facts else None}"),
         ("P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20)", b_13.status == "OK" and b_13.facts[0].value == "20", f"st={b_13.status}, val={b_13.facts[0].value if b_13.facts else None}"),
@@ -37,6 +42,9 @@ def main():
         ("P0-5: Validator Rejects Cross-Attribute Value ('0.3425' на gate_threshold)", not trap_cross.validated and trap_cross.status == "UNSUPPORTED_CLAIM", f"st={trap_cross.status}"),
         ("P0-6: Validator Accepts Exact Grounded Claim ('0.30')", clean_ok.validated and clean_ok.status == "OK", f"st={clean_ok.status}"),
         ("P1-1: Registry-Controlled Equal Rank Preserves Conflict", b_exp.status == "CONTESTED_CONFLICT", f"st={b_exp.status}"),
+        ("P1-2: Decimal Rejects Precision Drift ('0.3001' vs '0.30')", not t_d1.validated, f"st={t_d1.status}"),
+        ("P1-3: Decimal Rejects Scale Drift ('100' vs '10')", not t_d2.validated, f"st={t_d2.status}"),
+        ("P1-4: Scope Guard Rejects Contradictory Caveat ('128, але для іншого атрибута')", not t_d3.validated, f"st={t_d3.status}"),
     ]
 
     lines = [

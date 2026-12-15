@@ -93,6 +93,9 @@ class ContextReconstructor:
         return self._pack("naive_bm25", "OK" if hits else "INSUFFICIENT_EVIDENCE", hits, [])
 
     def retrieve_temporal_bm25(self, query: str, as_of: str | None = None, top_k: int = 3, min_score: float = 0.6) -> RetrievalBundle:
+        contested = self.tgraph.get_relevant_conflicts(as_of=as_of, query=query)
+        if contested:
+            return self._pack("temporal_bm25", "CONTESTED_CONFLICT", contested, [])
         docs = [(f.fact_id, f"{f.entity} {f.attribute} {f.value} {f.evidence_quote}", f) for f in self._valid_facts(as_of)]
         hits = [f for sc, f in BM25Scorer(docs).search(query, top_k=top_k) if sc >= min_score]
         return self._pack("temporal_bm25", "OK" if hits else "INSUFFICIENT_EVIDENCE", hits, [])
@@ -112,8 +115,11 @@ class ContextReconstructor:
         seed_entities = list(dict.fromkeys([f.entity for f in hits]))
         edges, seen_e, fact_map = [], set(), {f.fact_id: f for f in hits}
         for ent in seed_entities:
-            for path in self.tgraph.trace_causal_paths(ent, as_of=eff_time, max_depth=4):
+            for path in self.tgraph.trace_causal_paths(ent, as_of=eff_time, max_depth=8):
                 for e in path:
+                    node_conf = self.tgraph.get_relevant_conflicts(entity=e.dst_entity, as_of=as_of)
+                    if node_conf:
+                        return self._pack("graph_reconstruct", "CONTESTED_CONFLICT", node_conf, edges)
                     if e.edge_id not in seen_e:
                         seen_e.add(e.edge_id)
                         edges.append(e)
