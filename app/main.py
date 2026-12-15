@@ -50,6 +50,7 @@ def _run_script(rel_path: str) -> str:
 
 @ui.page("/")
 def dashboard():
+    ui.button("📄 Звіти", on_click=lambda: ui.navigate.to("/reports")).props("flat color=white")
     ui.dark_mode().enable()
     ui.query("body").style("background-color: #0b0d10; color: #e5e7eb;")
     current_report = {"text": ""}
@@ -168,5 +169,4 @@ def dashboard():
         ui.timer(2.0, update_metrics)
 
 if __name__ in {"__main__", "__mp_main__"}:
-ui.button("📄 Звіти", on_click=lambda: ui.navigate.to("/reports")).props("flat color=white")
     ui.run(title="CGE Studio v1.4", host="0.0.0.0", port=8090, reload=False, show=False)
