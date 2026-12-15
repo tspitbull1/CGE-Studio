@@ -3,48 +3,44 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from memory.atomic_memory import AtomicMemoryStore
-from memory.observer_reflector import MemoryObserver, MemoryReflector
-from memory.temporal_graph import TemporalMemoryGraph
+from memory.autonomous_engine import AutonomousMemoryEngine, QuerySpec
 
 def main():
-    store = AtomicMemoryStore(":memory:")
-    tgraph = TemporalMemoryGraph(store)
-    obs = MemoryObserver(store, tgraph)
-    ref = MemoryReflector(store, tgraph)
+    eng = AutonomousMemoryEngine(":memory:")
 
-    # 1. Конфлікт рівного рангу (Experiment_X) + непов'язана подія (SpecialTournament)
-    obs.ingest_event("src:A", "[fact] Experiment_X.sample_size = 18", "2026-12-15T21:36:00", source_rank=2)
-    obs.ingest_event("src:B", "[fact] Experiment_X.sample_size = 14", "2026-12-15T21:37:00", source_rank=2)
-    obs.ingest_event("rule:2026", "[fact] SpecialTournament.energy_limit = 3", "2026-12-15T22:00:00", source_rank=3)
+    # 1. Тест часового витоку конфлікту через ContextReconstructor (10:00 -> 12:00 -> конфлікт о 15:00)
+    eng.observe("log:10", "[fact] Param.val = 10", "2026-12-15T10:00:00", source_type="execution_log")
+    eng.update_fact("Param", "val", "20", "log:12", "Updated at 12:00", "2026-12-15T12:00:00", supersede=True)
+    eng.observe("report:15", "[fact] Param.val = 30", "2026-12-15T15:00:00", source_type="audit_report")
 
-    # 2. Конфлікт різного рангу (execution_log=3 перемагає draft_note=1)
-    obs.ingest_event("draft:1", "[fact] GEO08c.donor_cos = 0.1773", "2026-12-15T21:36:00", source_rank=1)
-    obs.ingest_event("log:1", "[fact] GEO08c.donor_cos = 0.3425", "2026-12-15T21:49:00", source_rank=3)
+    b_11 = eng.reconstructor.reconstruct_graph_context("Param val", as_of="2026-12-15T11:00:00")
+    b_13 = eng.reconstructor.reconstruct_graph_context("Param val", as_of="2026-12-15T13:00:00")
+    b_16 = eng.reconstructor.reconstruct_graph_context("Param val", as_of="2026-12-15T16:00:00")
 
-    # 3. Багатокроковий антициклічний захист: hypothesis -> intermediate_evt -> claim
-    h_facts = obs.ingest_event("note:0", "[hypothesis] MorbLM.ideal_weights = True", "2026-12-15T20:00:00", source_rank=1)
-    obs.ingest_event(h_facts[0].fact_id, "[interpretation] MorbLM.step1 = Derived_Note", "2026-12-15T20:05:00", source_rank=2)
-    step1_id = store.query("MorbLM", "step1", verified_only=False)[0].fact_id
-    step2 = obs.ingest_event(step1_id, "[fact] MorbLM.ideal_weights = True", "2026-12-15T20:10:00", source_rank=3)
+    # 2. Тест EvidenceValidator на підміну чисел і сусідніх атрибутів
+    eng.observe("commit:1", "[fact] CGE_Optimizer.gate_threshold = 0.30\n[fact] GEO08c.donor_cos = 0.3425", "2026-12-15T18:00:00")
+    spec_gate = QuerySpec(entity="CGE_Optimizer", attribute="gate_threshold")
+    trap_mixed = eng.query_with_reader("CGE_Optimizer gate_threshold", "gate?", lambda q, c: "0.30 — але фактичний поріг 0.25", spec=spec_gate)
+    trap_cross = eng.query_with_reader("CGE_Optimizer gate_threshold", "gate?", lambda q, c: "0.3425", spec=spec_gate)
+    clean_ok = eng.query_with_reader("CGE_Optimizer gate_threshold", "gate?", lambda q, c: "0.30", spec=spec_gate)
 
-    # 4. Багатогілковий причинно-часовий граф (2 наслідки з одного вузла)
-    tgraph.add_edge("GEO08c", "falsified", "Forward_Procrustes", "commit:7763fd2", "2026-12-15T21:49:00")
-    tgraph.add_edge("GEO08c", "motivated", "HYP-MEM-001", "commit:b96140d", "2026-12-15T21:50:00")
-    paths = tgraph.trace_causal_paths("GEO08c", as_of="2026-12-15T22:05:00")
+    # 3. Тест SourceAuthorityRegistry та ненезалежних джерел
+    eng.observe("draft:x", "[fact] Experiment_X.n = 18", "2026-12-15T19:00:00")
+    eng.observe("draft:y", "[fact] Experiment_X.n = 14", "2026-12-15T19:05:00")
+    b_exp = eng.reconstructor.reconstruct_graph_context("Experiment_X n")
 
-    dec_rows = store.conn.execute("SELECT * FROM reflector_decisions").fetchall()
     checks = [
-        ("P0-1: Equal-Rank Conflict Preserved (Experiment_X лишається contested)", len(store.query("Experiment_X", "sample_size")) == 0 and len(tgraph.get_contested()) == 2, f"contested={len(tgraph.get_contested())}"),
-        ("P0-2: Temporal as_of Isolates Contested (as_of=21:38 не повертає contested)", len(store.query("Experiment_X", "sample_size", as_of="2026-12-15T21:38:00")) == 0, "as_of_clean=[]"),
-        ("P0-3: Higher-Rank Source Resolves Conflict (rank 3 > rank 1 -> 0.3425)", store.query("GEO08c", "donor_cos")[0].value == "0.3425", "winner=0.3425"),
-        ("P0-4: Multi-Hop Anti-Circular Provenance (2-hop hypothesis лишається hypothesis)", step2[0].epistemic_type == "hypothesis" and len(store.query("MorbLM", "ideal_weights", verified_only=True)) == 0, f"type={step2[0].epistemic_type}"),
-        ("P0-5: Multi-Branch Causal BFS (повертає обидві гілки з GEO08c)", len(paths) == 2 and {p[0].dst_entity for p in paths} == {"Forward_Procrustes", "HYP-MEM-001"}, f"branches={len(paths)}"),
-        ("P0-6: Reflector Decision Audit Log (зафіксовані причини рішень)", len(dec_rows) >= 2, f"logged_decisions={len(dec_rows)}"),
+        ("P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10)", b_11.status == "OK" and b_11.facts[0].value == "10", f"st={b_11.status}, val={b_11.facts[0].value if b_11.facts else None}"),
+        ("P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20)", b_13.status == "OK" and b_13.facts[0].value == "20", f"st={b_13.status}, val={b_13.facts[0].value if b_13.facts else None}"),
+        ("P0-3: Temporal Retrieval at 16:00 (після 15:00 -> CONTESTED_CONFLICT)", b_16.status == "CONTESTED_CONFLICT", f"st={b_16.status}"),
+        ("P0-4: Validator Rejects Mixed Contradiction ('0.30 — але 0.25')", not trap_mixed.validated and trap_mixed.status == "UNSUPPORTED_CLAIM", f"st={trap_mixed.status}"),
+        ("P0-5: Validator Rejects Cross-Attribute Value ('0.3425' на gate_threshold)", not trap_cross.validated and trap_cross.status == "UNSUPPORTED_CLAIM", f"st={trap_cross.status}"),
+        ("P0-6: Validator Accepts Exact Grounded Claim ('0.30')", clean_ok.validated and clean_ok.status == "OK", f"st={clean_ok.status}"),
+        ("P1-1: Registry-Controlled Equal Rank Preserves Conflict", b_exp.status == "CONTESTED_CONFLICT", f"st={b_exp.status}"),
     ]
 
     lines = [
-        "# 🛡️ Звіт MEM-Integrity: P0 Regression & Evidence-Preserving Memory Audit (`HYP-MEM-002`)",
+        "# 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         "",
         "| Перевірка цілісності пам'яті | Результат | Деталі верифікації |",

@@ -1,11 +1,12 @@
-# 🛡️ Звіт MEM-Integrity: P0 Regression & Evidence-Preserving Memory Audit (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T22:36:24.849803
+# 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)
+- **Дата:** 2026-12-15T22:43:23.378564
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
-| P0-1: Equal-Rank Conflict Preserved (Experiment_X лишається contested) | ✅ PASS | `contested=2` |
-| P0-2: Temporal as_of Isolates Contested (as_of=21:38 не повертає contested) | ✅ PASS | `as_of_clean=[]` |
-| P0-3: Higher-Rank Source Resolves Conflict (rank 3 > rank 1 -> 0.3425) | ✅ PASS | `winner=0.3425` |
-| P0-4: Multi-Hop Anti-Circular Provenance (2-hop hypothesis лишається hypothesis) | ✅ PASS | `type=hypothesis` |
-| P0-5: Multi-Branch Causal BFS (повертає обидві гілки з GEO08c) | ✅ PASS | `branches=2` |
-| P0-6: Reflector Decision Audit Log (зафіксовані причини рішень) | ✅ PASS | `logged_decisions=2` |
+| P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10) | ✅ PASS | `st=OK, val=10` |
+| P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20) | ✅ PASS | `st=OK, val=20` |
+| P0-3: Temporal Retrieval at 16:00 (після 15:00 -> CONTESTED_CONFLICT) | ❌ FAIL | `st=OK` |
+| P0-4: Validator Rejects Mixed Contradiction ('0.30 — але 0.25') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P0-5: Validator Rejects Cross-Attribute Value ('0.3425' на gate_threshold) | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P0-6: Validator Accepts Exact Grounded Claim ('0.30') | ✅ PASS | `st=OK` |
+| P1-1: Registry-Controlled Equal Rank Preserves Conflict | ✅ PASS | `st=CONTESTED_CONFLICT` |

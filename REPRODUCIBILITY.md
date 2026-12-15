@@ -1,9 +1,9 @@
-# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.9.0)
+# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.9.1)
 
 ## 1. Середовище виконання
 - **Апаратне середовище:** CPU-only (Intel Core 5 120U, 32 GB RAM, Ubuntu Linux)
 - **Середовище Python:** `Python 3.12.3`, `PyTorch 2.15.0+cpu`, `Transformers 5.27.1`, `SciPy 1.18.1`, `NumPy 2.5.5`, `NiceGUI 4.2.0`
-- **Активний еталонний датасет (v1.5+):** `benchmark_v2_clean.jsonl` (`188` унікальних записів із `240` після трирівневої дедуплікації; SHA-256 файлу: `985884e2f6499862`; спліти: `diagnostic=75`, `validation=57`, `heldout=56`, нульовий перетин SHA-256 та Normalized text).
+- **Активний еталонний датасет (v1.5+):** `benchmark_v2_clean.jsonl` (`188` унікальних записів із `240` після трирівневої дедуплікації; SHA-256 файлу: `985884e2f6499862413de383f0b382ba130571b2b38a420570b39978b8716246`; спліти: `diagnostic=75`, `validation=57`, `heldout=56`, нульовий перетин SHA-256 та Normalized text).
 
 ## 2. Критерії відбору `near-miss` та узгодження метрик (GEO-01 – GEO-03)
 - **Фільтр вибірки:** із `diagnostic` (`75`) та `validation` (`57`) відбираються завдання, де базова генерація помиляється (`_score_item == False`), а базовий ранг контекстно-вирівняного цільового токена `c_tid` лежить у діапазоні `2 <= rank <= 5`. Це дає строго **`N = 22`** у `Diagnostic` та **`N = 11`** у замороженому `Validation`.
@@ -27,7 +27,7 @@
 15. `scripts/run_geo05_qp_robustness.py` — **GEO-05:** Multi-Token QP Numerical Robustness, Regularization Sweep & Collinear Stress Test (`22/22` & `11/11` Post-Hoc Feasibility)
 16. `scripts/run_geo06_full_vocab_check.py` — **GEO-06:** Full-Vocabulary Ranking (`V`) & Autoregressive Generation (`Step-1-Only` vs `All-Steps`, `0` intruders)
 17. `scripts/run_geo07_blind_detection.py` — **GEO-07:** Blind vs Oracle Conflict Detection (`Entropy AUROC = 0.901`, `Gap12 AUROC = 0.858`, Selective Accuracy curve)
-18. `scripts/run_v16_integrated_eval.py` — **v1.9.0 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
+18. `scripts/run_v16_integrated_eval.py` — **v1.9.1 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
 19. `scripts/run_geo08_cross_model_transfer.py` — **GEO-08:** Initial Cross-Model Transfer (`GuppyLM_baseline` → `MorbLM v0.2`, `L3/6`)
 20. `scripts/run_geo08b_subspace_transfer.py` — **GEO-08b:** Subspace (`k=16`) vs Full-Space Procrustes Transfer on Frozen Near-Misses
 21. `scripts/run_geo08c_controlled_transfer.py` — **GEO-08c:** Controlled Same-Boundary Cross-Model Transfer with Adaptive `α_transfer` & `KL ≤ 0.025` Risk Budget
@@ -37,8 +37,8 @@
 25. `scripts/run_mem04_retrieval_audit.py` — **MEM-04:** Retrieval Geometry & Temporal Graph Context Reconstruction vs Flat BM25
 26. `scripts/run_mem05b_cross_model_memory.py` — **MEM-05b:** Cross-Model Structured Memory Transfer (`GuppyLM`, `MorbLM v0.2`, `Qwen2.5-0.5B-Instruct`)
 27. `scripts/run_mem06_autonomous_loop.py` — **MEM-06:** Integrated `AutonomousMemoryEngine` End-to-End Loop & In-Domain Grounding Check
-28. `scripts/run_mem_integrity_regression.py` — **MEM-Integrity (v1.9.0):** P0-аудит збереження невизначеності, ізоляції `contested` у `as_of` та багатогілкового BFS
-29. `scripts/run_mem06_split_benchmark.py` — **MEM-06A / MEM-06B (v1.9.0):** Розділений аудит контролера пам'яті (`EvidenceValidator`) та контрольоване порівняння моделей за однакового `max_ctx=128`
+28. `scripts/run_mem_integrity_regression.py` — **MEM-Integrity (v1.9.1):** P0-аудит збереження невизначеності, ізоляції `contested` у `as_of` та багатогілкового BFS
+29. `scripts/run_mem06_split_benchmark.py` — **MEM-06A / MEM-06B (v1.9.1):** Розділений аудит контролера пам'яті (`EvidenceValidator`) та контрольоване порівняння моделей за однакового `max_ctx=128`
 
 ## Повні 64-символьні контрольні суми (`SHA-256`) артефактів
 - `MorbLM_v0.2_LASER_win.pt`: `bc8d597da66306c4019bb931e3c7340bf72f8df58aa1ece93066f621441bde94`

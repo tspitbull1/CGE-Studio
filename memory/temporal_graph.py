@@ -97,6 +97,33 @@ class TemporalMemoryGraph:
         )
         return new_fact, []
 
+    def get_relevant_conflicts(
+        self, entity: str | None = None, attribute: str | None = None,
+        as_of: str | None = None, query: str | None = None,
+    ) -> list[AtomicFact]:
+        rows = self.get_contested()
+        q_low = (query or "").lower()
+        q_toks = set(q_low.replace(".", " ").split())
+        filtered: list[AtomicFact] = []
+        for f in rows:
+            if entity and f.entity.lower() != entity.lower():
+                continue
+            if attribute and f.attribute.lower() != attribute.lower():
+                continue
+            if query and not (
+                f.entity.lower() in q_toks or f.attribute.lower() in q_toks or f.entity.lower() in q_low
+            ):
+                continue
+            if as_of and not (f.valid_from <= as_of and (f.valid_to is None or f.valid_to > as_of)):
+                continue
+            filtered.append(f)
+        if as_of:
+            by_pair: dict[tuple[str, str], list[AtomicFact]] = {}
+            for f in filtered:
+                by_pair.setdefault((f.entity, f.attribute), []).append(f)
+            return [f for grp in by_pair.values() if len(grp) >= 2 for f in grp]
+        return filtered
+
     def get_contested(self) -> list[AtomicFact]:
         rows = self.conn.execute(
             "SELECT * FROM atomic_facts WHERE status='contested' ORDER BY valid_from ASC"

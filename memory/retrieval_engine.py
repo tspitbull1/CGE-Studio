@@ -94,9 +94,7 @@ class ContextReconstructor:
         return self._pack("temporal_bm25", "OK" if hits else "INSUFFICIENT_EVIDENCE", hits, [])
 
     def reconstruct_graph_context(self, query: str, as_of: str | None = None, top_k: int = 3, min_score: float = 0.6) -> RetrievalBundle:
-        q_toks = set(_tokenize(query))
-        q_low = query.lower()
-        contested = [f for f in self.tgraph.get_contested() if f.entity.lower() in q_toks or f.attribute.lower() in q_toks or f.entity.lower() in q_low]
+        contested = self.tgraph.get_relevant_conflicts(as_of=as_of, query=query)
         if contested:
             return self._pack("graph_reconstruct", "CONTESTED_CONFLICT", contested, [])
 
