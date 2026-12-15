@@ -64,14 +64,18 @@ class ContextReconstructor:
     def _valid_facts(self, as_of: str | None = None) -> list[AtomicFact]:
         if as_of:
             rows = self.conn.execute(
-                "SELECT * FROM atomic_facts WHERE epistemic_type='fact' AND status IN ('active','superseded') "
+                "SELECT * FROM atomic_facts WHERE epistemic_type='fact' AND status IN ('active','superseded','contested') "
                 "AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?)",
                 (as_of, as_of),
             ).fetchall()
-        else:
-            rows = self.conn.execute(
-                "SELECT * FROM atomic_facts WHERE epistemic_type='fact' AND status='active'"
-            ).fetchall()
+            facts = [AtomicFact(**dict(r)) for r in rows]
+            by_pair: dict[tuple[str, str], list[AtomicFact]] = {}
+            for f in facts:
+                by_pair.setdefault((f.entity, f.attribute), []).append(f)
+            return [f for grp in by_pair.values() if not (len(grp) >= 2 and any(x.status == "contested" for x in grp)) for f in grp]
+        rows = self.conn.execute(
+            "SELECT * FROM atomic_facts WHERE epistemic_type='fact' AND status='active'"
+        ).fetchall()
         return [AtomicFact(**dict(r)) for r in rows]
 
     def _pack(self, mode: str, status: str, facts: list[AtomicFact], edges: list[TemporalEdge]) -> RetrievalBundle:

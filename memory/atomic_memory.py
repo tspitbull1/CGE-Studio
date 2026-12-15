@@ -95,13 +95,15 @@ class AtomicMemoryStore:
         if verified_only:
             sql += " AND epistemic_type='fact'"
         if as_of:
-            allowed = "('active','superseded','contested')" if include_contested else "('active','superseded')"
-            sql += f" AND status IN {allowed} AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?)"
+            sql += " AND status IN ('active','superseded','contested') AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?)"
             params.extend([as_of, as_of])
-        else:
-            allowed = "('active','contested')" if include_contested else "('active')"
-            sql += f" AND status IN {allowed}"
-        sql += " ORDER BY valid_from ASC, created_at ASC"
+            sql += " ORDER BY valid_from ASC, created_at ASC"
+            rows = [AtomicFact(**dict(r)) for r in self.conn.execute(sql, params).fetchall()]
+            if not include_contested and len(rows) >= 2 and any(f.status == "contested" for f in rows):
+                return []
+            return rows
+        allowed = "('active','contested')" if include_contested else "('active')"
+        sql += f" AND status IN {allowed} ORDER BY valid_from ASC, created_at ASC"
         return [AtomicFact(**dict(r)) for r in self.conn.execute(sql, params).fetchall()]
 
     def get_audit_history(self, entity: str, attribute: str | None = None) -> list[AtomicFact]:
