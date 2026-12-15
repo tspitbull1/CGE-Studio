@@ -180,6 +180,24 @@ def main():
             f"| `{r['a_opt']}` (`{r['m_opt']}` / `{r['kl_opt']}`) | {r['ok_budget']} |"
         )
 
+    # 4. Multi-α E_pred Grid
+    alpha_grid = [0.05, 0.10, 0.20, 0.35, 0.50]
+    lines += [
+        "",
+        "## 4. Помилка лінійного прогнозу `E_pred = |Δm_actual - α·‖∇h‖|` на сітці `α`",
+        "| ID | `α=0.05` | `α=0.10` | `α=0.20` | `α=0.35` | `α=0.50` |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for c, jr in zip(cases, jac_rows):
+        eval_fn = jr["eval_fn"]
+        errs = []
+        for a in alpha_grid:
+            m_a, _ = eval_fn(a)
+            dm_act = c["m0"] - m_a
+            e_p = abs(dm_act - a * c["gn"])
+            errs.append(f"`{e_p:.4f}`")
+        lines.append(f"| `{c['id']}` | " + " | ".join(errs) + " |")
+
     out_p = Path.home() / "CGE-Studio" / "reports" / "v15" / "Stage1_MathAudit_Report.md"
     out_p.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out_p.read_text(encoding="utf-8"))
