@@ -1,11 +1,11 @@
-# 🔬 CGE Studio v1.12.3 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.13.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.12.3)
+## Основні гіпотези та результати (v1.3 – v1.13.0)
 - **v1.5 – v1.6-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
 - **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.12.3 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+- **v1.8.0 – v1.13.0 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -39,6 +39,7 @@
 - [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
 - [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
 - [MEM-07-Live: 30-сценарний бенчмарк трьох живих читачів (GuppyLM, MorbLM v0.2, Qwen2.5-0.5B)](reports/mem/Stage7b_MEM07_LiveReaders_Report.md)
+- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.13.0)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
 - [MEM-08: Observer v2 — вилучення фактів і переходів стану з природної мови (UK/EN)](reports/mem/Stage8_MEM08_ObserverV2_Report.md)
 
 ## Threat Model (v1.12.0)
@@ -58,7 +59,7 @@
 
 ---
 
-# 🤖 Звіт MEM-07-Live (v1.12.3): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
+# 🤖 Звіт MEM-07-Live (v1.13.0): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
 - **Дата:** 2026-12-16T00:51:30.479990
 - **Етап 1 — Storage Integrity:** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
 - **Фактори 2×2:** A (`NoTS` vs `WithTS` адаптивні `[YYYY-MM-DD]` / `[YYYY-MM-DD HH:MM]`) × B (`scalar` vs `eav`); повні мітки `Факти: / Питання: / Відповідь:`.
@@ -80,7 +81,7 @@
 | **Qwen2.5-0.5B-Instruct** | `WithTS / eav` | `182/4096 (trunc=0)` | `2/1/7/14` | `11/11 (esc=0, gr_esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
 ---
 
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.3`)
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.13.0`)
 - **Дата:** 2026-12-16T00:45:36.437662
 
 | Стрес-тест | Результат | Деталі |
@@ -150,7 +151,7 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.12.3: P0 Hardening Regression (`HYP-MEM-002`)
+# 🛡️ Звіт MEM-Integrity v1.13.0: P0 Hardening Regression (`HYP-MEM-002`)
 - **Дата:** 2026-12-16T00:45:36.389914
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |

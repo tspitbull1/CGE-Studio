@@ -168,5 +168,12 @@ def dashboard():
 
         ui.timer(2.0, update_metrics)
 
+
+from app.memory_audit_ui import render_memory_audit_page
+
+@ui.page('/memory-audit')
+def memory_audit_route():
+    render_memory_audit_page()
+
 if __name__ in {"__main__", "__mp_main__"}:
     ui.run(title="CGE Studio v1.4", host="0.0.0.0", port=8090, reload=False, show=False)
