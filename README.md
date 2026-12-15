@@ -1,8 +1,8 @@
-# 🔬 CGE Studio v1.8.0 — Causal Geometric Engineering & Structured Memory Lab
+# 🔬 CGE Studio v1.8.1 — Causal Geometric Engineering & Structured Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та модель-незалежної зовнішньої пам'яті (`HYP-MEM-001`) на CPU.
 
-## Зведення результатів дослідження (v1.3 – v1.8.0)
+## Зведення результатів дослідження (v1.3 – v1.8)
 - **v1.3 – v1.4 (`B.1–C.4b`):** Спростовано переносимість глобального `mean_dir` (`HYP-V13-001A`); виявлено індивідуальну ортогональність локальних градієнтів конфліктів та усунуто витік даних у Context-Gated Steering (`C.4b`, `N=45`).
 - **v1.5.5 – v1.6.1-hardened (`GEO-01` – `GEO-07` & `causal/geometric_optimizer.py`):**
   - Верифіковано `last_token_only=True`, повну KKT-перевірку Multi-Token QP (`Top-5`), нуль-параметричну оцінку кривизни Фішера (`R²_val = 0.9633`) та `Step-1-Only Hook`.
@@ -10,12 +10,42 @@
 - **v1.7.0 (`GEO-08` – `GEO-08c`):** Показано, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як пряме перенесення градієнта на тій самій межі дає `cos = +0.3425` (`9/14` у бюджеті `KL ≤ 0.025`).
 - **v1.8.0 (`MEM-01` – `MEM-06` & `memory/autonomous_engine.py`, гіпотеза `HYP-MEM-001`):**
   - Побудовано зовнішню структуровану пам'ять (`AtomicMemoryStore` + `TemporalMemoryGraph` + `Observer/Reflector` + `ContextReconstructor` + контролер утримання `ABSTAIN`).
-  - Підтверджено переносимість пам'яті на `Qwen2.5-0.5B-Instruct` без зміни ваг і виявлено вимогу базової навички *in-context reading* (6-шаровий `MorbLM v0.2` потребує SFT-донавчання для читання контекстного блока).
+  - Підтверджено переносимість пам'яті на `Qwen2.5-0.5B-Instruct` (`6/7`, `85.7%`) без зміни ваг і виявлено вимогу базової навички *in-context reading* (6-шаровий `MorbLM v0.2` потребує SFT-донавчання для читання контекстного блока).
+
+## Навігаційний індекс звітів (`reports/`)
+
+### v1.5 — Базовий аудит та локальна геометрія (`reports/v15/`)
+- [Маніфест чистого датасету `benchmark_v2_clean.jsonl` (`N=188`)](reports/v15/Benchmark_v2_Clean_Manifest.md)
+- [GEO-01: Математичний аудит, точковий хук і LOO-ортогональність](reports/v15/Stage1_MathAudit_Report.md)
+- [GEO-02: Траєкторія збереження ефекту по шарах `L0–L5`](reports/v15/Stage2_GEO02_LayerTrajectory_Report.md)
+- [GEO-03: Multi-Token Least-Norm QP (`Top-5` конкурентів)](reports/v15/Stage3_GEO03_MultiToken_Report.md)
+
+### v1.6 / v1.6.1 — Кривизна Фішера та оптимізатор (`reports/v16/`)
+- [GEO-04: Fisher Information Curvature & Entropy Mapping (`R²_val = 0.9633`)](reports/v16/Stage1_GEO04_CurvatureMapping_Report.md)
+- [GEO-05: Стійкість QP, KKT-перевірка та колінеарний стрес-тест](reports/v16/Stage4_GEO05_QPRobustness_Report.md)
+- [GEO-06: Повний словник (`V`) та генерація `Step-1-Only Hook`](reports/v16/Stage2_GEO06_FullVocabGen_Report.md)
+- [GEO-07: Сліпий детектор конфліктів (`Gap12` / `Entropy` AUROC)](reports/v16/Stage3_GEO07_BlindDetection_Report.md)
+- [v1.6.1 Integrated: Наскрізна оцінка `causal/geometric_optimizer.py`](reports/v16/Stage5_v16_Integrated_Report.md)
+
+### v1.7 — Крос-модельне перенесення (`reports/v17/`)
+- [GEO-08: Початковий тест `GuppyLM → MorbLM v0.2`](reports/v17/Stage1_GEO08_CrossModelTransfer_Report.md)
+- [GEO-08b: Subspace (`k=16`) vs Full-Space Procrustes (`N=14`)](reports/v17/Stage2_GEO08b_SubspaceTransfer_Report.md)
+- [GEO-08c: Контрольоване перенесення на тій самій межі + адаптивний `α`](reports/v17/Stage3_GEO08c_ControlledTransfer_Report.md)
+
+### v1.8 — CGE Memory Engine, гіпотеза `HYP-MEM-001` (`reports/mem/`)
+- [MEM-01: `AtomicMemoryStore` (SQLite, Provenance, Epistemic Isolation)](reports/mem/Stage1_MEM01_AtomicAudit_Report.md)
+- [MEM-02: `TemporalMemoryGraph` (конфлікти `contested` та відкат `retracted`)](reports/mem/Stage2_MEM02_TemporalAudit_Report.md)
+- [MEM-03: `MemoryObserver` & `MemoryReflector` (консолідація без циклів)](reports/mem/Stage3_MEM03_ObserverAudit_Report.md)
+- [MEM-04: `ContextReconstructor` (Temporal Graph vs Flat BM25)](reports/mem/Stage4_MEM04_RetrievalAudit_Report.md)
+- [MEM-05: Перший крос-модельний тест (`GuppyLM` vs `MorbLM v0.2`)](reports/mem/Stage5_MEM05_CrossModelMemory_Report.md)
+- [MEM-05b: Компактний контекст, Controller Gate та `Qwen2.5-0.5B-Instruct`](reports/mem/Stage5b_MEM05b_Diagnostics_And_Transfer.md)
+- [MEM-06: Інтегрований `AutonomousMemoryEngine` (серіалізація ребер графа)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
 
 ## Запуск на CPU
 Усі 27 відтворюваних етапів зафіксовані в [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 - Автономний цикл пам'яті: `python scripts/run_mem06_autonomous_loop.py`
 - Оптимізатор меж рішень: `python scripts/run_v16_integrated_eval.py`
+- Веб-дашборд NiceGUI: `python -m app.main`
 
 ---
 
