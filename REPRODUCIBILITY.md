@@ -1,4 +1,4 @@
-# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.5.5)
+# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.6.0)
 
 ## 1. Середовище виконання
 - **Апаратне середовище:** CPU-only (Intel Core 5 120U, 32 GB RAM, Ubuntu Linux)
@@ -9,7 +9,7 @@
 - **Фільтр вибірки:** із `diagnostic` (`75`) та `validation` (`57`) відбираються завдання, де базова генерація помиляється (`_score_item == False`), а базовий ранг контекстно-вирівняного цільового токена `c_tid` лежить у діапазоні `2 <= rank <= 5`. Це дає строго **`N = 22`** у `Diagnostic` та **`N = 11`** у замороженому `Validation`.
 - **Різниця `α*` між GEO-01 та GEO-03:** у `GEO-01` критерієм успіху є обгін лише топ-1 конкурента (`m_1(α) <= -0.05`), тоді як у `GEO-03` обидва методи (`Single-Pair Dir` і `Multi-Token QP`) оцінюються за жорсткішим багатоконкурентним критерієм `Rank = 1` проти всіх `Top-5` конкурентів із запасом `δ = 0.05`.
 
-## 3. Перелік 13 відтворюваних експериментів
+## 3. Перелік 18 відтворюваних експериментів
 1. `scripts/run_stage_b4_2a_jac_vs_pooled.py` — Індивідуальний Jacobian vs `u_pooled` (`MorbLM v0.2`, `L3/6`)
 2. `scripts/run_stage_b4_2b_orth_decomp.py` — Ортогональний розклад локальних напрямків (`MorbLM v0.2`, `L3/6`)
 3. `scripts/run_stage_b4_3_geometry_map.py` — Local Geometry Mapping (`MorbLM v0.2`, `L3/6`)
@@ -23,3 +23,8 @@
 11. `scripts/run_v15_math_audit.py` — **GEO-01.1–01.5:** Context Token Alignment, Multi-ε Jacobian FD, Leave-One-Out Orthogonality & Grid Constrained Optimizer (`Diagnostic N=22` + `Validation N=11`)
 12. `scripts/run_geo02_layer_trajectory.py` — **GEO-02:** Layer-wise Output Effect Persistence & Relative Sensitivity (`MorbLM v0.2`, `L0–L5`, `N=22` + `N=11`)
 13. `scripts/run_geo03_multitoken_opt.py` — **GEO-03:** Multi-Token Least-Norm QP з верифікацією KKT проти Single-Pair Direction (`Top-5`, `N=22` + `N=11`)
+14. `scripts/run_geo04_curvature_mapping.py` — **GEO-04:** Fisher Information Curvature & Entropy Mapping (`M0` 0-param Fisher `R²_val = 0.9633`)
+15. `scripts/run_geo05_qp_robustness.py` — **GEO-05:** Multi-Token QP Numerical Robustness, Regularization Sweep & Collinear Stress Test (`22/22` & `11/11` Post-Hoc Feasibility)
+16. `scripts/run_geo06_full_vocab_check.py` — **GEO-06:** Full-Vocabulary Ranking (`V`) & Autoregressive Generation (`Step-1-Only` vs `All-Steps`, `0` intruders)
+17. `scripts/run_geo07_blind_detection.py` — **GEO-07:** Blind vs Oracle Conflict Detection (`Entropy AUROC = 0.901`, `Gap12 AUROC = 0.858`, Selective Accuracy curve)
+18. `scripts/run_v16_integrated_eval.py` — **v1.6.0 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
