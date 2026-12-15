@@ -1,4 +1,4 @@
-# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.6.0)
+# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.7.0)
 
 ## 1. Середовище виконання
 - **Апаратне середовище:** CPU-only (Intel Core 5 120U, 32 GB RAM, Ubuntu Linux)
@@ -9,7 +9,7 @@
 - **Фільтр вибірки:** із `diagnostic` (`75`) та `validation` (`57`) відбираються завдання, де базова генерація помиляється (`_score_item == False`), а базовий ранг контекстно-вирівняного цільового токена `c_tid` лежить у діапазоні `2 <= rank <= 5`. Це дає строго **`N = 22`** у `Diagnostic` та **`N = 11`** у замороженому `Validation`.
 - **Різниця `α*` між GEO-01 та GEO-03:** у `GEO-01` критерієм успіху є обгін лише топ-1 конкурента (`m_1(α) <= -0.05`), тоді як у `GEO-03` обидва методи (`Single-Pair Dir` і `Multi-Token QP`) оцінюються за жорсткішим багатоконкурентним критерієм `Rank = 1` проти всіх `Top-5` конкурентів із запасом `δ = 0.05`.
 
-## 3. Перелік 18 відтворюваних експериментів
+## 3. Перелік 21 відтворюваних експериментів
 1. `scripts/run_stage_b4_2a_jac_vs_pooled.py` *(archived)* — Індивідуальний Jacobian vs `u_pooled` (`MorbLM v0.2`, `L3/6`)
 2. `scripts/run_stage_b4_2b_orth_decomp.py` *(archived)* — Ортогональний розклад локальних напрямків (`MorbLM v0.2`, `L3/6`)
 3. `scripts/run_stage_b4_3_geometry_map.py` — Local Geometry Mapping (`MorbLM v0.2`, `L3/6`)
@@ -27,4 +27,7 @@
 15. `scripts/run_geo05_qp_robustness.py` — **GEO-05:** Multi-Token QP Numerical Robustness, Regularization Sweep & Collinear Stress Test (`22/22` & `11/11` Post-Hoc Feasibility)
 16. `scripts/run_geo06_full_vocab_check.py` — **GEO-06:** Full-Vocabulary Ranking (`V`) & Autoregressive Generation (`Step-1-Only` vs `All-Steps`, `0` intruders)
 17. `scripts/run_geo07_blind_detection.py` — **GEO-07:** Blind vs Oracle Conflict Detection (`Entropy AUROC = 0.901`, `Gap12 AUROC = 0.858`, Selective Accuracy curve)
-18. `scripts/run_v16_integrated_eval.py` — **v1.6.0 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
+18. `scripts/run_v16_integrated_eval.py` — **v1.7.0 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
+19. `scripts/run_geo08_cross_model_transfer.py` — **GEO-08:** Initial Cross-Model Transfer (`GuppyLM_baseline` → `MorbLM v0.2`, `L3/6`)
+20. `scripts/run_geo08b_subspace_transfer.py` — **GEO-08b:** Subspace (`k=16`) vs Full-Space Procrustes Transfer on Frozen Near-Misses
+21. `scripts/run_geo08c_controlled_transfer.py` — **GEO-08c:** Controlled Same-Boundary Cross-Model Transfer with Adaptive `α_transfer` & `KL ≤ 0.025` Risk Budget
