@@ -1,5 +1,5 @@
 # 🧭 Звіт MEM-04: Retrieval Geometry & Context Reconstruction Benchmark
-- **Дата:** 2026-12-15T21:57:35.294037
+- **Дата:** 2026-12-15T21:58:58.810513
 - **Модуль:** `memory/retrieval_engine.py` (`ContextReconstructor`, `N=6` контрольних сценаріїв)
 
 | Алгоритм відновлення | Sufficiency (повнота фактів/хопів) | Temporal & Epistemic Purity | Abstain / Conflict Guard | Середня ціна (токенів) |
