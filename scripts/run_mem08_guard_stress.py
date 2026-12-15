@@ -99,7 +99,62 @@ def main():
     ok_oo = bool(v10 and v10[0].value == "0.25" and v11 and v11[0].value == "0.28" and v12 and v12[0].value == "0.30" and vnow and vnow[0].value == "0.30")
     checks.append(("T-7: Out-of-Order Update Preserves Timeline (0.25->0.28->0.30)", ok_oo, f"10:30={v10[0].value}, 11:30={v11[0].value}, curr={vnow[0].value}"))
 
-    lines = ["# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.11.2`)", f"- **Дата:** {datetime.now().isoformat()}", "", "| Стрес-тест | Результат | Деталі |", "| :--- | :---: | :--- |"]
+
+    # 15. G-8: Wrong Attribute Spoofing (цитата про поріг 0.30, запропоновано learning_rate=0.30)
+    e, o = new_pair()
+    st, rj = o.ingest_claims("log:a1", "CGE_Optimizer має поріг 0.30, а batch size дорівнює 16.", [ExtractedClaim("CGE_Optimizer", "learning_rate", "0.30", "fact", "assert", "CGE_Optimizer має поріг 0.30", "log:a1", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-8: Attribute-to-Quote Mismatch Rejected (learning_rate vs поріг)", len(st) == 0 and rj == 1 and o.rejected_log[-1][0] == "ATTRIBUTE_NOT_ENTAILED_IN_QUOTE", f"reason={o.rejected_log[-1][0]}"))
+
+    # 16. G-9: Entity Missing From Quote Without Pronoun
+    e, o = new_pair()
+    st, rj = o.ingest_claims("log:a2", "CGE_Optimizer пройшов тест. Поріг становить 0.30.", [ExtractedClaim("CGE_Optimizer", "gate_threshold", "0.30", "fact", "assert", "Поріг становить 0.30.", "log:a2", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-9: Entity Missing From Quote (No Pronoun) Rejected", len(st) == 0 and rj == 1 and o.rejected_log[-1][0] == "ENTITY_NOT_IN_QUOTE", f"reason={o.rejected_log[-1][0]}"))
+
+    # 17. T-8: Late Update Before All History With Unverified Prior (09:00 before 10:00 & 12:00)
+    e, o = new_pair()
+    o.observe_text("log:t8a", "Поріг CGE_Optimizer становить 0.25.", "2026-12-15T10:00:00", "execution_log")
+    o.observe_text("log:t8b", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", "2026-12-15T12:00:00", "execution_log")
+    o.observe_text("log:t8c", "Ми змінили поріг CGE_Optimizer з 0.90 на 0.20.", "2026-12-15T09:00:00", "execution_log")
+    tr8 = e.store.conn.execute("SELECT outcome FROM transition_audit WHERE source_id='log:t8c'").fetchone()["outcome"]
+    ok8 = tr8 == "OUT_OF_ORDER_UNVERIFIED_PRIOR" and len(e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T09:30:00")) == 0 and e.store.query("CGE_Optimizer", "gate_threshold")[0].value == "0.30"
+    checks.append(("T-8: Pre-History Late Update Quarantined (Unverified Prior)", ok8, f"outcome={tr8}"))
+
+    # 18. T-9: Two Divergent Late Updates At Identical Timestamp (11:00 -> 0.28 vs 0.29)
+    e, o = new_pair()
+    o.observe_text("log:t9a", "Поріг CGE_Optimizer становить 0.25.", "2026-12-15T10:00:00", "execution_log")
+    o.observe_text("log:t9b", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", "2026-12-15T12:00:00", "execution_log")
+    o.observe_text("log:t9c", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.28.", "2026-12-15T11:00:00", "execution_log")
+    o.observe_text("log:t9d", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.29.", "2026-12-15T11:00:00", "execution_log")
+    b11 = e.reconstructor.reconstruct_graph_context("CGE_Optimizer gate_threshold", as_of="2026-12-15T11:30:00")
+    bnow = e.reconstructor.reconstruct_graph_context("CGE_Optimizer gate_threshold")
+    checks.append(("T-9: Same-TS Divergent Late Updates -> Window Conflict Only", b11.status == "CONTESTED_CONFLICT" and bnow.status == "OK" and bnow.facts[0].value == "0.30", f"11:30={b11.status}, now={bnow.status}"))
+
+    # 19. T-10: Late Update Into Contested History Preserves Conflict
+    e, o = new_pair()
+    o.observe_text("report:t10a", "Поріг CGE_Optimizer становить 0.25.", "2026-12-15T10:00:00", "audit_report")
+    o.observe_text("report:t10b", "Поріг CGE_Optimizer становить 0.26.", "2026-12-15T10:05:00", "audit_report")
+    o.observe_text("report:t10c", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.28.", "2026-12-15T10:02:00", "audit_report")
+    tr10 = e.store.conn.execute("SELECT outcome FROM transition_audit WHERE source_id='report:t10c'").fetchone()["outcome"]
+    checks.append(("T-10: Late Update On Contested History Preserves Conflict", tr10 == "OUT_OF_ORDER_CONTESTED_HISTORY" and len(e.store.query("CGE_Optimizer", "gate_threshold")) == 0, f"outcome={tr10}"))
+
+    # 20. T-11: Duplicate Redelivery Of Late Update -> Idempotent Noop
+    e, o = new_pair()
+    o.observe_text("log:t11a", "Поріг CGE_Optimizer становить 0.25.", "2026-12-15T10:00:00", "execution_log")
+    o.observe_text("log:t11b", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", "2026-12-15T12:00:00", "execution_log")
+    o.observe_text("log:t11c", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.28.", "2026-12-15T11:00:00", "execution_log")
+    o.observe_text("log:t11d", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.28.", "2026-12-15T11:00:00", "execution_log")
+    tr11 = e.store.conn.execute("SELECT outcome FROM transition_audit WHERE source_id='log:t11d'").fetchone()["outcome"]
+    checks.append(("T-11: Duplicate Late Redelivery -> Idempotent Noop", tr11 == "IDEMPOTENT_NOOP" and e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T11:30:00")[0].value == "0.28", f"outcome={tr11}"))
+
+    # 21. T-12: Late Hypothesis Does Not Alter Confirmed Timeline
+    e, o = new_pair()
+    o.observe_text("log:t12a", "Поріг CGE_Optimizer становить 0.25.", "2026-12-15T10:00:00", "execution_log")
+    o.observe_text("log:t12b", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", "2026-12-15T12:00:00", "execution_log")
+    o.observe_text("note:t12c", "Мабуть, поріг CGE_Optimizer змінили з 0.25 на 0.45.", "2026-12-15T11:00:00", "manual_note")
+    v11 = e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T11:30:00")
+    checks.append(("T-12: Late Hypothesis Isolated From Verified Timeline", bool(v11 and v11[0].value == "0.25") and e.store.query("CGE_Optimizer", "gate_threshold")[0].value == "0.30", f"11:30={v11[0].value}"))
+
+    lines = ["# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.1`)", f"- **Дата:** {datetime.now().isoformat()}", "", "| Стрес-тест | Результат | Деталі |", "| :--- | :---: | :--- |"]
     for name, ok, det in checks:
         lines.append(f"| {name} | {'✅ PASS' if ok else '❌ FAIL'} | `{det}` |")
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage8a_MEM08_GuardStress_Report.md"

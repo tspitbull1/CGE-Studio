@@ -1,5 +1,5 @@
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.11.2`)
-- **Дата:** 2026-12-15T23:31:15.231394
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.1`)
+- **Дата:** 2026-12-15T23:54:12.326798
 
 | Стрес-тест | Результат | Деталі |
 | :--- | :---: | :--- |
@@ -17,3 +17,10 @@
 | G-6: Swapped Transition Order Rejected | ✅ PASS | `reason=TRANSITION_ORDER_MISMATCH` |
 | G-7: Spoofed Entity Not In Source Rejected | ✅ PASS | `reason=ENTITY_NOT_IN_SOURCE` |
 | T-7: Out-of-Order Update Preserves Timeline (0.25->0.28->0.30) | ✅ PASS | `10:30=0.25, 11:30=0.28, curr=0.30` |
+| G-8: Attribute-to-Quote Mismatch Rejected (learning_rate vs поріг) | ✅ PASS | `reason=ATTRIBUTE_NOT_ENTAILED_IN_QUOTE` |
+| G-9: Entity Missing From Quote (No Pronoun) Rejected | ✅ PASS | `reason=ENTITY_NOT_IN_QUOTE` |
+| T-8: Pre-History Late Update Quarantined (Unverified Prior) | ✅ PASS | `outcome=OUT_OF_ORDER_UNVERIFIED_PRIOR` |
+| T-9: Same-TS Divergent Late Updates -> Window Conflict Only | ✅ PASS | `11:30=CONTESTED_CONFLICT, now=OK` |
+| T-10: Late Update On Contested History Preserves Conflict | ✅ PASS | `outcome=OUT_OF_ORDER_CONTESTED_HISTORY` |
+| T-11: Duplicate Late Redelivery -> Idempotent Noop | ✅ PASS | `outcome=IDEMPOTENT_NOOP` |
+| T-12: Late Hypothesis Isolated From Verified Timeline | ✅ PASS | `11:30=0.25` |

@@ -12,6 +12,7 @@ CONTRA_RE = re.compile(
     r"\b(але|проте|однак|фактично|іншого атрибута|не є|but|however|actually|different attribute|wrong attribute)\b",
     re.IGNORECASE,
 )
+EAV_PAIR_RE = re.compile(r"\b([A-Za-z][A-Za-z0-9_\-]+)\.([A-Za-z][A-Za-z0-9_]+)\b")
 WORD_RE = re.compile(r"[a-zа-яіїєґ][a-zа-яіїєґ0-9_\-]*", re.IGNORECASE)
 LABEL_STOP = {"відповідь", "значення", "answer", "value", "is", "є", "дорівнює", "equals"}
 
@@ -92,6 +93,12 @@ class EvidenceValidator:
             for part in (spec.entity, spec.attribute):
                 if part:
                     grounded_words.update(WORD_RE.findall(part.lower()))
+        for pe, pa in EAV_PAIR_RE.findall(ans_clean):
+            if spec and spec.answer_type == "scalar":
+                if (spec.entity and pe != spec.entity.lower()) or (spec.attribute and pa != spec.attribute.lower()):
+                    return False, "UNSUPPORTED_CLAIM"
+            elif spec and spec.attribute and pa != spec.attribute.lower():
+                return False, "UNSUPPORTED_CLAIM"
         ans_words = set(WORD_RE.findall(NUM_RE.sub(" ", ans_clean)))
         if not ans_words.issubset(grounded_words):
             return False, "UNSUPPORTED_CLAIM"
@@ -123,9 +130,15 @@ class AutonomousMemoryEngine:
     def link(self, src: str, relation: str, dst: str, source_id: str, valid_from: str):
         return self.tgraph.add_edge(src, relation, dst, source_id, valid_from)
 
-    def format_compact_context(self, bundle: RetrievalBundle) -> str:
-        parts = [f"{f.entity}.{f.attribute} = {f.value}" for f in bundle.facts]
-        parts.extend(f"Causal link: {e.src_entity} -> {e.dst_entity} ({e.relation})" for e in bundle.edges)
+    def format_compact_context(self, bundle: RetrievalBundle, include_timestamps: bool = True) -> str:
+        parts = []
+        for f in bundle.facts:
+            if include_timestamps:
+                ts = f" [valid_from={f.valid_from}" + (f", valid_to={f.valid_to}]" if f.valid_to else "]")
+                parts.append(f"{f.entity}.{f.attribute} = {f.value}{ts}")
+            else:
+                parts.append(f"{f.entity}.{f.attribute} = {f.value}")
+        parts.extend(f"{e.src_entity}->{e.dst_entity}({e.relation})" for e in bundle.edges)
         return "; ".join(parts)
 
     def query_with_reader(

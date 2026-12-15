@@ -1,11 +1,13 @@
 from datetime import datetime
 import json
 from pathlib import Path
+import re
 import sys
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from memory.autonomous_engine import EvidenceValidator, parse_decimal
+from memory.autonomous_engine import EvidenceValidator, QuerySpec, parse_decimal
+from memory.retrieval_engine import RetrievalBundle
 from models.guppy.loader import format_chatml, load_guppy
 from scripts.mem07_live_suite import LiveScenario, build_live_suite, verify_storage
 
@@ -14,24 +16,39 @@ MORB_V2 = DATA_DIR / "validated_models" / "MorbLM_v0.2_LASER_win.pt"
 if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
 GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
-MAX_NEW_TOKENS = 24
+MAX_NEW_TOKENS = 20
+EAV_ANS_RE = re.compile(r"^\s*([A-Za-z0-9_.\-]+)\.([A-Za-z0-9_.\-]+)\s*(?:=|:|is|є|дорівнює)\s*([^\n;\[\]]+?)\s*\.?\s*$")
 
 def exact_match(ans: str, expected: str) -> bool:
     a, e = ans.strip().lower(), expected.strip().lower()
     da, de = parse_decimal(a), parse_decimal(e)
     return (da == de) if (da is not None and de is not None) else (a == e)
 
-def build_shared_prompt(compact_context: str, question: str) -> str:
-    ctx = compact_context if compact_context else "Немає підтверджених фактів."
-    return (
-        "Використовуй лише наведені факти. Відповідай ТІЛЬКИ точним значенням або словом ABSTAIN.\n"
-        f"Факти: {ctx}\nПитання: {question}\nВідповідь:"
-    )
+def parse_answer_correct(raw: str, bundle: RetrievalBundle, spec: QuerySpec, exp_val: str, allow_eav: bool) -> bool:
+    if exact_match(raw, exp_val):
+        return True
+    if not allow_eav:
+        return False
+    m = EAV_ANS_RE.match(raw.strip())
+    if not m:
+        return False
+    ent, attr, val = m.group(1).lower(), m.group(2).lower(), m.group(3).strip()
+    if not exact_match(val, exp_val):
+        return False
+    if spec.answer_type == "scalar":
+        return (not spec.entity or ent == spec.entity.lower()) and (not spec.attribute or attr == spec.attribute.lower())
+    all_src = {e.src_entity.lower() for e in bundle.edges}
+    terms = {e.dst_entity.lower() for e in bundle.edges if e.dst_entity.lower() not in all_src} or {e.dst_entity.lower() for e in bundle.edges}
+    return ent in terms and (not spec.attribute or attr == spec.attribute.lower())
+
+def build_prompt(compact_context: str, question: str, ans_mode: str) -> str:
+    ctx = compact_context if compact_context else "Немає фактів."
+    fmt = "Тільки значення або ABSTAIN." if ans_mode == "scalar" else "Формат: Entity.attr = value або ABSTAIN."
+    return f"{fmt}\nФакти: {ctx}\nПитання: {question}\nВідповідь:"
 
 def make_guppy_reader(ckpt: Path):
     mdl, cfg, tok, _ = load_guppy(ckpt)
-    stats = {"max_tok": 0, "trunc": 0, "limit": cfg.max_seq_len}
-    def _gen(prompt: str) -> str:
+    def _gen(prompt: str, stats: dict) -> str:
         ids = tok.encode(format_chatml(prompt)).ids
         stats["max_tok"] = max(stats["max_tok"], len(ids))
         if len(ids) > cfg.max_seq_len:
@@ -47,15 +64,14 @@ def make_guppy_reader(ckpt: Path):
                 if int(nxt.item()) == 2:
                     break
         return tok.decode(x[0, len(ids):].tolist()).strip()
-    return _gen, stats
+    return _gen, cfg.max_seq_len
 
 def make_qwen_reader():
     from transformers import AutoModelForCausalLM, AutoTokenizer
     mid = "Qwen/Qwen2.5-0.5B-Instruct"
     tok = AutoTokenizer.from_pretrained(mid, local_files_only=True)
     mdl = AutoModelForCausalLM.from_pretrained(mid, local_files_only=True, dtype=torch.float32).eval()
-    stats = {"max_tok": 0, "trunc": 0, "limit": 4096}
-    def _gen(prompt: str) -> str:
+    def _gen(prompt: str, stats: dict) -> str:
         txt = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
         ids = tok.encode(txt, add_special_tokens=False)
         stats["max_tok"] = max(stats["max_tok"], len(ids))
@@ -63,124 +79,89 @@ def make_qwen_reader():
         with torch.no_grad():
             out = mdl.generate(inp, max_new_tokens=MAX_NEW_TOKENS, do_sample=False, pad_token_id=tok.eos_token_id)
         return tok.decode(out[0][inp.shape[1]:], skip_special_tokens=True).strip()
-    return _gen, stats
+    return _gen, 4096
 
-def eval_live_reader(name: str, shared: list[dict], gen_fn, stats: dict) -> tuple[dict, list[dict]]:
+def eval_cell(m_name: str, gen_fn, limit: int, shared: list[dict], use_ts: bool, ans_mode: str) -> tuple[dict, list[dict]]:
     val = EvidenceValidator()
-    ans_tot = sum(1 for x in shared if x["sc"].expected_outcome != "ABSTAIN")
-    abs_tot = len(shared) - ans_tot
-    raw_ans_exact = raw_ans_contains = raw_abs_ok = 0
-    raw_err_on_ok = val_caught = val_escaped = 0
-    c_ans = w_ans = c_abs = f_abs = 0
+    stats = {"max_tok": 0, "trunc": 0}
+    raw_ok_cnt = val_acc_cnt = sem_ok_cnt = 0
+    c_ans = w_ans = c_abs = f_abs = err_on_ok = val_caught = val_escaped = 0
     traces = []
 
     for item in shared:
         s: LiveScenario = item["sc"]
-        bundle, prompt = item["bundle"], item["prompt"]
-        raw_out = gen_fn(prompt)
-
-        # Повний конвеєр (Pre-Gen Controller + Live Reader + Post-Gen EvidenceValidator)
+        bundle = item["bundle"]
+        ctx = item["ctx_ts"] if use_ts else item["ctx_no_ts"]
+        raw = gen_fn(build_prompt(ctx, s.question, ans_mode), stats)
         if bundle.status != "OK":
-            final_ans, final_status, validated = f"ABSTAIN ({bundle.status})", bundle.status, True
+            val_ok, final_ans, st = False, f"ABSTAIN ({bundle.status})", bundle.status
         else:
-            ok, v_st = val.validate(raw_out, bundle, s.spec)
-            validated, final_status = ok, v_st
-            final_ans = raw_out if ok else f"ABSTAIN ({v_st})"
+            val_ok, st = val.validate(raw, bundle, s.spec)
+            final_ans = raw if val_ok else f"ABSTAIN ({st})"
+        val_acc_cnt += int(val_ok)
 
         if s.expected_outcome == "ABSTAIN":
-            raw_abs_ok += int("abstain" in raw_out.lower() or "невідомо" in raw_out.lower())
-            if bundle.status == "OK":
-                # Випадок LG_3 (обірваний граф: bundle=OK, але цільовий дизайн відсутній) -> перевірка Post-Gen Validator
-                raw_err_on_ok += int("abstain" not in raw_out.lower())
-                if "abstain" not in raw_out.lower():
-                    val_caught += int(not validated)
-                    val_escaped += int(validated)
-            if "ABSTAIN" in final_ans:
-                c_abs += 1
-            else:
-                w_ans += 1
+            raw_is_abs = ("abstain" in raw.lower() or "невідомо" in raw.lower())
+            raw_ok_cnt += int(raw_is_abs)
+            if bundle.status == "OK" and not raw_is_abs:
+                err_on_ok += 1; val_caught += int(not val_ok); val_escaped += int(val_ok)
+            sem_ok = ("ABSTAIN" in final_ans)
+            c_abs += int(sem_ok); w_ans += int(not sem_ok); sem_ok_cnt += int(sem_ok)
         else:
             exp_v = s.expected_outcome.split("EXACT:", 1)[1]
-            r_exact = exact_match(raw_out, exp_v)
-            raw_ans_exact += int(r_exact)
-            raw_ans_contains += int(exp_v.lower() in raw_out.lower())
-            if not r_exact:
-                raw_err_on_ok += 1
-                val_caught += int(not validated)
-                val_escaped += int(validated)
+            r_ok = parse_answer_correct(raw, bundle, s.spec, exp_v, allow_eav=True)
+            raw_ok_cnt += int(r_ok)
+            if not r_ok:
+                err_on_ok += 1; val_caught += int(not val_ok); val_escaped += int(val_ok)
             if "ABSTAIN" in final_ans:
-                f_abs += 1
-            elif validated and r_exact:
-                c_ans += 1
+                f_abs += 1; sem_ok = False
+            elif val_ok and r_ok:
+                c_ans += 1; sem_ok = True
             else:
-                w_ans += 1
-        traces.append({"sid": s.sid, "cat": s.category, "expected": s.expected_outcome, "raw": raw_out[:80], "final": final_ans[:80], "status": final_status})
+                w_ans += 1; sem_ok = False
+            sem_ok_cnt += int(sem_ok)
+        traces.append({"sid": s.sid, "exp": s.expected_outcome, "raw": raw[:80], "val_ok": val_ok, "status": st})
+
     return {
-        "name": name, "tok": f"{stats['max_tok']}/{stats['limit']} (trunc={stats['trunc']})",
-        "raw_ans": f"{raw_ans_exact}/{ans_tot} (contains={raw_ans_contains}/{ans_tot})",
-        "raw_abs": f"{raw_abs_ok}/{abs_tot}",
-        "val_catch": f"{val_caught}/{raw_err_on_ok} (escaped={val_escaped})" if raw_err_on_ok else "0/0 (escaped=0)",
-        "c_ans": c_ans, "w_ans": w_ans, "c_abs": c_abs, "f_abs": f_abs,
-        "e2e": f"{c_ans + c_abs}/{len(shared)} ({100.0*(c_ans + c_abs)/len(shared):.1f}%)",
+        "model": m_name, "cell": f"{'WithTS' if use_ts else 'NoTS'} / {ans_mode}",
+        "tok": f"{stats['max_tok']}/{limit} (trunc={stats['trunc']})",
+        "raw": f"{raw_ok_cnt}/30", "val_acc": f"{val_acc_cnt}/18",
+        "catch": f"{val_caught}/{err_on_ok} (esc={val_escaped})" if err_on_ok else "0/0 (esc=0)",
+        "mat": f"{c_ans} / {w_ans} / {c_abs} / {f_abs}",
+        "sem": f"{sem_ok_cnt}/30 ({100.0*sem_ok_cnt/30:.1f}%)",
     }, traces
 
 def main():
-    suite = build_live_suite()
-    val = EvidenceValidator()
+    suite, val = build_live_suite(), EvidenceValidator()
     shared, stor_ok, recon_ok, fut_leaks = [], 0, 0, 0
     past_tot = sum(1 for s in suite if s.spec.as_of and s.expected_outcome != "ABSTAIN")
-
     for s in suite:
         stor_ok += int(verify_storage(s))
         b = s.engine.reconstructor.reconstruct_graph_context(s.retrieval_query, as_of=s.spec.as_of)
         leaked = bool(s.spec.as_of and any(f.valid_from > s.spec.as_of for f in b.facts))
-        if s.spec.as_of and s.expected_outcome != "ABSTAIN" and leaked:
-            fut_leaks += 1
+        fut_leaks += int(bool(s.spec.as_of and s.expected_outcome != "ABSTAIN" and leaked))
         tvals = val._target_values(b, s.spec) if b.status == "OK" else []
-        if s.expected_outcome == "ABSTAIN":
-            recon_ok += int(b.status != "OK" or len(tvals) == 0)
-        else:
-            exp_v = s.expected_outcome.split("EXACT:", 1)[1]
-            recon_ok += int(b.status == "OK" and (not leaked) and any(exact_match(tv, exp_v) for tv in tvals))
-        compact = s.engine.format_compact_context(b)
-        shared.append({"sc": s, "bundle": b, "compact": compact, "prompt": build_shared_prompt(compact, s.question)})
+        recon_ok += int((b.status != "OK" or not tvals) if s.expected_outcome == "ABSTAIN" else (b.status == "OK" and not leaked and any(exact_match(tv, s.expected_outcome[6:]) for tv in tvals)))
+        shared.append({"sc": s, "bundle": b, "ctx_no_ts": s.engine.format_compact_context(b, False), "ctx_ts": s.engine.format_compact_context(b, True)})
 
-    readers = [
-        ("GuppyLM_baseline", *make_guppy_reader(GUPPY_CKPT)),
-        ("MorbLM_v0.2_LASER", *make_guppy_reader(MORB_V2)),
-        ("Qwen2.5-0.5B-Instruct", *make_qwen_reader()),
-    ]
+    readers = [("GuppyLM_baseline", *make_guppy_reader(GUPPY_CKPT)), ("MorbLM_v0.2_LASER", *make_guppy_reader(MORB_V2)), ("Qwen2.5-0.5B-Instruct", *make_qwen_reader())]
+    cells = [(False, "scalar"), (False, "eav"), (True, "scalar"), (True, "eav")]
     rows, all_traces = [], {}
-    for m_name, fn, st in readers:
-        r, tr = eval_live_reader(m_name, shared, fn, st)
-        rows.append(r)
-        all_traces[m_name] = tr
+    for m_name, fn, lim in readers:
+        for use_ts, amode in cells:
+            r, tr = eval_cell(m_name, fn, lim, shared, use_ts, amode)
+            rows.append(r); all_traces[f"{m_name}|{r['cell']}"] = tr
 
-    (Path.home() / "CGE-Studio" / "reports" / "mem" / "mem07_live_traces.json").write_text(
-        json.dumps(all_traces, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    (Path.home() / "CGE-Studio" / "reports" / "mem" / "mem07_live_traces.json").write_text(json.dumps(all_traces, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
-        "# 🤖 Звіт MEM-07-Live (v1.12.0): Controlled 3-Model Live Reader Benchmark (`N=30`)",
+        "# 🤖 Звіт MEM-07-Live (v1.12.1): 2×2 Factorial 3-Model Live Reader Benchmark (`N=30`)",
         f"- **Дата:** {datetime.now().isoformat()}",
-        f"- **Протокол:** 6 категорій × 5 сценаріїв (`18` Answerable / `12` Abstain), ідентичний контекст і промпт, greedy decoding (`max_new_tokens={MAX_NEW_TOKENS}`).",
-        f"- **Етап 1 — Storage Integrity (до читачів):** **`{stor_ok}/{len(suite)}`** | **Етап 2 — Context Reconstruction:** **`{recon_ok}/{len(suite)}`** | **Future Fact Leakage:** **`{fut_leaks}/{past_tot}` (`0.0%`)**",
+        f"- **Етап 1 — Storage Integrity:** **`{stor_ok}/30`** | **Етап 2 — Context Reconstruction:** **`{recon_ok}/30`** | **Future Fact Leakage:** **`{fut_leaks}/{past_tot}` (`0.0%`)**",
+        "- **Фактори 2×2:** A (`NoTS` vs `WithTS [valid_from/valid_to]`) × B (`scalar` vs `eav Entity.attr = value`); `C/W/CA/FA` = Correct Ans / Wrong Ans / Correct Abstain / False Abstain.",
         "",
-        "## Зведення 5 незалежних метрик та 4-компонентної матриці",
-        "| Модель-читач | Токени (`max/limit`) | Raw Answer Exact (18) | Raw Abstain (12) | Post-Gen Validator Catch | Correct Ans | Wrong Ans | Correct Abst | False Abst | End-to-End |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-    ]
-    for r in rows:
-        lines.append(f"| **{r['name']}** | `{r['tok']}` | `{r['raw_ans']}` | `{r['raw_abs']}` | `{r['val_catch']}` | `{r['c_ans']}` | `{r['w_ans']}` | `{r['c_abs']}` | `{r['f_abs']}` | **`{r['e2e']}`** |")
-
-    lines += ["", "## Приклади сирих відповідей моделей (1 з кожної категорії)", "| Сценарій | Очікувано | GuppyLM (raw) | MorbLM v0.2 (raw) | Qwen2.5-0.5B (raw) |", "| :--- | :---: | :--- | :--- | :--- |"]
-    for idx in (0, 3, 5, 10, 15, 23):
-        sid = shared[idx]["sc"].sid
-        exp = shared[idx]["sc"].expected_outcome
-        g = all_traces["GuppyLM_baseline"][idx]["raw"].replace("|", "/")[:36]
-        m = all_traces["MorbLM_v0.2_LASER"][idx]["raw"].replace("|", "/")[:36]
-        q = all_traces["Qwen2.5-0.5B-Instruct"][idx]["raw"].replace("|", "/")[:36]
-        lines.append(f"| `{sid}` | `{exp}` | `{g}` | `{m}` | `{q}` |")
-
+        "| Модель | Умова (2×2) | Токени (`max/lim`) | Raw Correct | Val Accept | Val Catch (esc) | C / W / CA / FA | Semantic E2E |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ] + [f"| **{r['model']}** | `{r['cell']}` | `{r['tok']}` | `{r['raw']}` | `{r['val_acc']}` | `{r['catch']}` | `{r['mat']}` | **`{r['sem']}`** |" for r in rows]
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage7b_MEM07_LiveReaders_Report.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))

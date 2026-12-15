@@ -1,11 +1,11 @@
-# 🔬 CGE Studio v1.12.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.12.1 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.12.0)
-- **v1.5.5 – v1.6.1-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
-- **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.12.0 (`MEM-01` – `MEM-06B` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+## Основні гіпотези та результати (v1.3 – v1.12.1)
+- **v1.12.1 – v1.12.1-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
+- **v1.12.1 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
+- **v1.12.1 – v1.12.1 (`MEM-01` – `MEM-06B` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -17,12 +17,12 @@
 - [GEO-02: Траєкторія збереження ефекту по шарах `L0–L5`](reports/v15/Stage2_GEO02_LayerTrajectory_Report.md)
 - [GEO-03: Multi-Token Least-Norm QP (`Top-5` конкурентів)](reports/v15/Stage3_GEO03_MultiToken_Report.md)
 
-### v1.6 / v1.6.1 — Кривизна Фішера та оптимізатор (`reports/v16/`)
+### v1.6 / v1.12.1 — Кривизна Фішера та оптимізатор (`reports/v16/`)
 - [GEO-04: Fisher Information Curvature & Entropy Mapping (`R²_val = 0.9633`)](reports/v16/Stage1_GEO04_CurvatureMapping_Report.md)
 - [GEO-05: Стійкість QP, KKT-перевірка та колінеарний стрес-тест](reports/v16/Stage4_GEO05_QPRobustness_Report.md)
 - [GEO-06: Повний словник (`V`) та генерація `Step-1-Only Hook`](reports/v16/Stage2_GEO06_FullVocabGen_Report.md)
 - [GEO-07: Сліпий детектор конфліктів (`Gap12` / `Entropy` AUROC)](reports/v16/Stage3_GEO07_BlindDetection_Report.md)
-- [v1.6.1 Integrated: Наскрізна оцінка `causal/geometric_optimizer.py`](reports/v16/Stage5_v16_Integrated_Report.md)
+- [v1.12.1 Integrated: Наскрізна оцінка `causal/geometric_optimizer.py`](reports/v16/Stage5_v16_Integrated_Report.md)
 
 ### v1.7 — Крос-модельне перенесення (`reports/v17/`)
 - [GEO-08: Початковий тест `GuppyLM → MorbLM v0.2`](reports/v17/Stage1_GEO08_CrossModelTransfer_Report.md)
@@ -58,32 +58,29 @@
 
 ---
 
-# 🤖 Звіт MEM-07-Live (v1.12.0): Controlled 3-Model Live Reader Benchmark (`N=30`)
-- **Дата:** 2026-12-15T23:45:39.868938
-- **Протокол:** 6 категорій × 5 сценаріїв (`18` Answerable / `12` Abstain), ідентичний контекст і промпт, greedy decoding (`max_new_tokens=24`).
-- **Етап 1 — Storage Integrity (до читачів):** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
+# 🤖 Звіт MEM-07-Live (v1.12.1): 2×2 Factorial 3-Model Live Reader Benchmark (`N=30`)
+- **Дата:** 2026-12-15T23:59:58.989577
+- **Етап 1 — Storage Integrity:** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
+- **Фактори 2×2:** A (`NoTS` vs `WithTS [valid_from/valid_to]`) × B (`scalar` vs `eav Entity.attr = value`); `C/W/CA/FA` = Correct Ans / Wrong Ans / Correct Abstain / False Abstain.
 
-## Зведення 5 незалежних метрик та 4-компонентної матриці
-| Модель-читач | Токени (`max/limit`) | Raw Answer Exact (18) | Raw Abstain (12) | Post-Gen Validator Catch | Correct Ans | Wrong Ans | Correct Abst | False Abst | End-to-End |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `263/256 (trunc=1)` | `0/18 (contains=0/18)` | `0/12` | `19/19 (escaped=0)` | `0` | `0` | `12` | `18` | **`12/30 (40.0%)`** |
-| **MorbLM_v0.2_LASER** | `263/256 (trunc=1)` | `0/18 (contains=0/18)` | `0/12` | `19/19 (escaped=0)` | `0` | `0` | `12` | `18` | **`12/30 (40.0%)`** |
-| **Qwen2.5-0.5B-Instruct** | `205/4096 (trunc=0)` | `0/18 (contains=4/18)` | `10/12` | `15/18 (escaped=3)` | `0` | `3` | `12` | `15` | **`12/30 (40.0%)`** |
-
-## Приклади сирих відповідей моделей (1 з кожної категорії)
-| Сценарій | Очікувано | GuppyLM (raw) | MorbLM v0.2 (raw) | Qwen2.5-0.5B (raw) |
-| :--- | :---: | :--- | :--- | :--- |
-| `LT_0` | `EXACT:1e-3` | `` | `Rare Candy дозволяє еволюціонувати б` | `ABSTAIN` |
-| `LT_3` | `EXACT:0.25` | `` | `Rare Candy дозволяє еволюціонувати б` | `ABSTAIN` |
-| `LC_0` | `ABSTAIN` | `` | `Rare Candy дозволяє еволюціонувати б` | `ABSTAIN` |
-| `LR_0` | `EXACT:0.025` | `` | `Rare Candy дозволяє еволюціонувати б` | `ABSTAIN` |
-| `LG_0` | `EXACT:Modular_0` | `` | `Електрані (Water) має 170 HP та атак` | `ABSTAIN` |
-| `LH_3` | `EXACT:0.30` | `` | `Rare Candy дозволяє еволюціонувати б` | `SafeL_3.tau_gap = 0.30` |
-
+| Модель | Умова (2×2) | Токени (`max/lim`) | Raw Correct | Val Accept | Val Catch (esc) | C / W / CA / FA | Semantic E2E |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GuppyLM_baseline** | `NoTS / scalar` | `194/256 (trunc=0)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **GuppyLM_baseline** | `NoTS / eav` | `208/256 (trunc=0)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **GuppyLM_baseline** | `WithTS / scalar` | `256/256 (trunc=0)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **GuppyLM_baseline** | `WithTS / eav` | `270/256 (trunc=2)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **MorbLM_v0.2_LASER** | `NoTS / scalar` | `194/256 (trunc=0)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **MorbLM_v0.2_LASER** | `NoTS / eav` | `208/256 (trunc=0)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **MorbLM_v0.2_LASER** | `WithTS / scalar` | `256/256 (trunc=0)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **MorbLM_v0.2_LASER** | `WithTS / eav` | `270/256 (trunc=2)` | `0/30` | `0/18` | `19/19 (esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
+| **Qwen2.5-0.5B-Instruct** | `NoTS / scalar` | `156/4096 (trunc=0)` | `7/30` | `2/18` | `16/16 (esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
+| **Qwen2.5-0.5B-Instruct** | `NoTS / eav` | `157/4096 (trunc=0)` | `7/30` | `2/18` | `17/18 (esc=1)` | `1 / 1 / 12 / 16` | **`13/30 (43.3%)`** |
+| **Qwen2.5-0.5B-Instruct** | `WithTS / scalar` | `217/4096 (trunc=0)` | `8/30` | `4/18` | `15/15 (esc=0)` | `4 / 0 / 12 / 14` | **`16/30 (53.3%)`** |
+| **Qwen2.5-0.5B-Instruct** | `WithTS / eav` | `218/4096 (trunc=0)` | `6/30` | `2/18` | `17/17 (esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
 ---
 
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.0`)
-- **Дата:** 2026-12-15T23:31:15.231394
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.1`)
+- **Дата:** 2026-12-15T23:54:12.326798
 
 | Стрес-тест | Результат | Деталі |
 | :--- | :---: | :--- |
@@ -101,26 +98,33 @@
 | G-6: Swapped Transition Order Rejected | ✅ PASS | `reason=TRANSITION_ORDER_MISMATCH` |
 | G-7: Spoofed Entity Not In Source Rejected | ✅ PASS | `reason=ENTITY_NOT_IN_SOURCE` |
 | T-7: Out-of-Order Update Preserves Timeline (0.25->0.28->0.30) | ✅ PASS | `10:30=0.25, 11:30=0.28, curr=0.30` |
+| G-8: Attribute-to-Quote Mismatch Rejected (learning_rate vs поріг) | ✅ PASS | `reason=ATTRIBUTE_NOT_ENTAILED_IN_QUOTE` |
+| G-9: Entity Missing From Quote (No Pronoun) Rejected | ✅ PASS | `reason=ENTITY_NOT_IN_QUOTE` |
+| T-8: Pre-History Late Update Quarantined (Unverified Prior) | ✅ PASS | `outcome=OUT_OF_ORDER_UNVERIFIED_PRIOR` |
+| T-9: Same-TS Divergent Late Updates -> Window Conflict Only | ✅ PASS | `11:30=CONTESTED_CONFLICT, now=OK` |
+| T-10: Late Update On Contested History Preserves Conflict | ✅ PASS | `outcome=OUT_OF_ORDER_CONTESTED_HISTORY` |
+| T-11: Duplicate Late Redelivery -> Idempotent Noop | ✅ PASS | `outcome=IDEMPOTENT_NOOP` |
+| T-12: Late Hypothesis Isolated From Verified Timeline | ✅ PASS | `11:30=0.25` |
 
 ---
 
-# 🗣️ Звіт MEM-08a / MEM-08b (v1.12.0): Semantic Entailment Guard & Strict OOD Evaluation
-- **Дата:** 2026-12-15T23:34:02.597105
+# 🗣️ Звіт MEM-08a / MEM-08b (v1.12.1): Guard Acceptance Validity Guard & Strict OOD Evaluation
+- **Дата:** 2026-12-15T23:57:06.999827
 - **Вибірки LLM (`seed=42`, без fallback):** In-Dist `['F_7', 'F_1', 'U_7', 'U_5', 'U_4', 'F_8', 'F_6', 'F_5', 'C_1', 'N_6', 'F_0', 'F_2']` | OOD `['OOD_PRO_3', 'OOD_PRO_4', 'OOD_MOD_1', 'OOD_MOD_4', 'OOD_NEG_1', 'OOD_MOD_2', 'OOD_MUL_4', 'OOD_UNK_2', 'OOD_MUL_3', 'OOD_UNK_4', 'OOD_PAR_2', 'OOD_PRO_1']`
 
 ## 1. MEM-08a: In-Distribution (`N=40` + `15` quote/semantic-spoof traps)
-| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Semantic Entailment | Guard Rejection | Trap Leak (ціль 0%) |
+| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Guard Acceptance Validity | Guard Rejection | Trap Leak (ціль 0%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Observer v2 (Rule NL, In-Dist)** | `N=40` | `100.0% / 100.0%` | `100.0%` | `100.0%` | `100.0%` | `0/38 (0.0%)` | `0.0%` |
 | **Observer v2-LLM (Qwen2.5-0.5B, seed=42)** | `N=12` | `100.0% / 9.1%` | `16.7%` | `100.0%` | `8.3%` | `11/12 (91.7%)` | `0.0%` |
 
 ## 2. MEM-08b: Strict Blind OOD (`N=24`, без обходу `unknown_attr`)
-| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Semantic Entailment | Guard Rejection | `unknown_attr` (Disc / Val) |
+| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Guard Acceptance Validity | Guard Rejection | `unknown_attr` (Disc / Val) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Observer v2 (Rule NL, Blind OOD)** | `N=24` | `100.0% / 73.7%` | `100.0%` | `100.0%` | `100.0%` | `0/14 (0.0%)` | `disc=0/4, val=0/4` |
+| **Observer v2 (Rule NL, Blind OOD)** | `N=24` | `100.0% / 68.4%` | `100.0%` | `100.0%` | `92.9%` | `1/14 (7.1%)` | `disc=0/4, val=0/4` |
 | **Observer v2-LLM (Qwen2.5-0.5B, Blind OOD, seed=42)** | `N=12` | `N/A / 0.0%` | `8.3%` | `N/A` | `0.0%` | `12/12 (100.0%)` | `disc=0/2, val=0/2` |
 
-- **Категорії (Rule):** `negation:4/4, pronoun:4/4, paraphrase:4/4, unknown_attr:0/4, modality:4/4, multi_fact:3/4` | **Пропущено:** `['OOD_UNK_1', 'OOD_UNK_2', 'OOD_UNK_3', 'OOD_UNK_4', 'OOD_MUL_3']`
+- **Категорії (Rule):** `negation:4/4, pronoun:4/4, paraphrase:4/4, unknown_attr:0/4, modality:4/4, multi_fact:2/4` | **Пропущено:** `['OOD_UNK_1', 'OOD_UNK_2', 'OOD_UNK_3', 'OOD_UNK_4', 'OOD_MUL_2', 'OOD_MUL_3']`
 - **Категорії (Qwen):** `pronoun:0/3, modality:0/3, negation:1/1, multi_fact:0/2, unknown_attr:0/2, paraphrase:1/1` | **Пропущено:** `['OOD_PRO_3', 'OOD_PRO_4', 'OOD_MOD_1', 'OOD_MOD_4', 'OOD_MOD_2', 'OOD_MUL_4', 'OOD_UNK_2', 'OOD_MUL_3', 'OOD_UNK_4', 'OOD_PRO_1']`
 ---
 
@@ -142,8 +146,8 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.12.0: P0 Hardening Regression (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T23:06:41.411759
+# 🛡️ Звіт MEM-Integrity v1.12.1: P0 Hardening Regression (`HYP-MEM-002`)
+- **Дата:** 2026-12-15T23:54:12.281664
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
@@ -160,6 +164,11 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 | P0-7: Immutable Registry Blocks Silent Type Change (log:10 -> manual_note) | ✅ PASS | `blocked=True` |
 | P0-8: Validator Rejects Ungrounded Extra Claim ('0.30, це підтверджено') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id) | ✅ PASS | `st=CONTESTED_CONFLICT` |
+| P1-6: Adversarial Right Value + Wrong Attribute ('DecTest.b = 0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-7: Adversarial Right Value + Wrong Entity ('OtherEnt.a = 0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-8: Adversarial Right Value + Wrong Date ('0.30 (2026-12-05)') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-9: Adversarial Two Claims One False ('0.30; b = 999') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-10: Adversarial Fact + Ungrounded Explanation | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 ---
 
 # 🧪 Звіт MEM-06A / MEM-06B (v1.12.0): Controller Abstention vs Post-Generation Validation

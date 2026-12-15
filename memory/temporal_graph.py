@@ -114,6 +114,8 @@ class TemporalMemoryGraph:
                 f.entity.lower() in q_toks or f.attribute.lower() in q_toks or f.entity.lower() in q_low
             ):
                 continue
+            if as_of is None and f.valid_to is not None:
+                continue
             if as_of and not (f.valid_from <= as_of and (f.valid_to is None or f.valid_to > as_of)):
                 continue
             filtered.append(f)

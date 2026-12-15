@@ -1,4 +1,4 @@
-# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.12.0)
+# 🔁 Маніфест відтворюваності CGE Studio (v1.3 – v1.12.1)
 
 ## 1. Середовище виконання
 - **Апаратне середовище:** CPU-only (Intel Core 5 120U, 32 GB RAM, Ubuntu Linux)
@@ -27,7 +27,7 @@
 15. `scripts/run_geo05_qp_robustness.py` — **GEO-05:** Multi-Token QP Numerical Robustness, Regularization Sweep & Collinear Stress Test (`22/22` & `11/11` Post-Hoc Feasibility)
 16. `scripts/run_geo06_full_vocab_check.py` — **GEO-06:** Full-Vocabulary Ranking (`V`) & Autoregressive Generation (`Step-1-Only` vs `All-Steps`, `0` intruders)
 17. `scripts/run_geo07_blind_detection.py` — **GEO-07:** Blind vs Oracle Conflict Detection (`Entropy AUROC = 0.901`, `Gap12 AUROC = 0.858`, Selective Accuracy curve)
-18. `scripts/run_v16_integrated_eval.py` — **v1.12.0 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
+18. `scripts/run_v16_integrated_eval.py` — **v1.12.1 Integrated:** End-to-End Evaluation of `causal/geometric_optimizer.py` on Frozen `Validation (N=57)` & `HeldOut (N=56)`
 19. `scripts/run_geo08_cross_model_transfer.py` — **GEO-08:** Initial Cross-Model Transfer (`GuppyLM_baseline` → `MorbLM v0.2`, `L3/6`)
 20. `scripts/run_geo08b_subspace_transfer.py` — **GEO-08b:** Subspace (`k=16`) vs Full-Space Procrustes Transfer on Frozen Near-Misses
 21. `scripts/run_geo08c_controlled_transfer.py` — **GEO-08c:** Controlled Same-Boundary Cross-Model Transfer with Adaptive `α_transfer` & `KL ≤ 0.025` Risk Budget
@@ -37,7 +37,7 @@
 25. `scripts/run_mem04_retrieval_audit.py` — **MEM-04:** Retrieval Geometry & Temporal Graph Context Reconstruction vs Flat BM25
 26. `scripts/run_mem05b_cross_model_memory.py` — **MEM-05b:** Cross-Model Structured Memory Transfer (`GuppyLM`, `MorbLM v0.2`, `Qwen2.5-0.5B-Instruct`)
 27. `scripts/run_mem06_autonomous_loop.py` — **MEM-06:** Integrated `AutonomousMemoryEngine` End-to-End Loop & In-Domain Grounding Check
-28. `scripts/run_mem_integrity_regression.py` — **MEM-Integrity (v1.12.0):** P0-аудит збереження невизначеності, ізоляції `contested` у `as_of` та багатогілкового BFS
+28. `scripts/run_mem_integrity_regression.py` — **MEM-Integrity (v1.12.1):** P0-аудит збереження невизначеності, ізоляції `contested` у `as_of` та багатогілкового BFS
 29. `scripts/run_mem06_split_benchmark.py` — **MEM-06A / MEM-06B (v1.12.0):** Розділений аудит контролера пам'яті (`EvidenceValidator`) та контрольоване порівняння моделей за однакового `max_ctx=128`
 
 ## Повні 64-символьні контрольні суми (`SHA-256`) артефактів

@@ -163,17 +163,17 @@ def main():
     o_r, m_r = eval_ood("Observer v2 (Rule NL, Blind OOD)", ood, "v2_rule")
     o_q, m_q = eval_ood("Observer v2-LLM (Qwen2.5-0.5B, Blind OOD, seed=42)", q_ood, "v2_llm", q_fn)
     lines = [
-        "# 🗣️ Звіт MEM-08a / MEM-08b (v1.11.2): Semantic Entailment Guard & Strict OOD Evaluation",
+        "# 🗣️ Звіт MEM-08a / MEM-08b (v1.12.1): Guard Acceptance Validity Guard & Strict OOD Evaluation",
         f"- **Дата:** {datetime.now().isoformat()}",
         f"- **Вибірки LLM (`seed=42`, без fallback):** In-Dist `{[c.cid for c in q_in]}` | OOD `{[c.cid for c in q_ood]}`",
         "",
         "## 1. MEM-08a: In-Distribution (`N=40` + `15` quote/semantic-spoof traps)",
-        "| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Semantic Entailment | Guard Rejection | Trap Leak (ціль 0%) |",
+        "| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Guard Acceptance Validity | Guard Rejection | Trap Leak (ціль 0%) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ] + [f"| **{r['name']}** | `N={r['n']}` | `{r['pr']}` | `{r['pq']}` | `{r['aq']}` | `{r['sem']}` | `{r['rej']}` | `{r['trap']}` |" for r in r_in] + [
         "",
         "## 2. MEM-08b: Strict Blind OOD (`N=24`, без обходу `unknown_attr`)",
-        "| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Semantic Entailment | Guard Rejection | `unknown_attr` (Disc / Val) |",
+        "| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Guard Acceptance Validity | Guard Rejection | `unknown_attr` (Disc / Val) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         f"| **{o_r['name']}** | `N={o_r['n']}` | `{o_r['pr']}` | `{o_r['pq']}` | `{o_r['aq']}` | `{o_r['sem']}` | `{o_r['rej']}` | `{o_r['unk']}` |",
         f"| **{o_q['name']}** | `N={o_q['n']}` | `{o_q['pr']}` | `{o_q['pq']}` | `{o_q['aq']}` | `{o_q['sem']}` | `{o_q['rej']}` | `{o_q['unk']}` |",

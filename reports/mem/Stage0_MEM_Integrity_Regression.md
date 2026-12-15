@@ -1,5 +1,5 @@
-# 🛡️ Звіт MEM-Integrity v1.10.3: P0 Hardening Regression (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T23:06:41.411759
+# 🛡️ Звіт MEM-Integrity v1.12.1: P0 Hardening Regression (`HYP-MEM-002`)
+- **Дата:** 2026-12-15T23:54:12.281664
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
@@ -16,3 +16,8 @@
 | P0-7: Immutable Registry Blocks Silent Type Change (log:10 -> manual_note) | ✅ PASS | `blocked=True` |
 | P0-8: Validator Rejects Ungrounded Extra Claim ('0.30, це підтверджено') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id) | ✅ PASS | `st=CONTESTED_CONFLICT` |
+| P1-6: Adversarial Right Value + Wrong Attribute ('DecTest.b = 0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-7: Adversarial Right Value + Wrong Entity ('OtherEnt.a = 0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-8: Adversarial Right Value + Wrong Date ('0.30 (2026-12-05)') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-9: Adversarial Two Claims One False ('0.30; b = 999') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-10: Adversarial Fact + Ungrounded Explanation | ✅ PASS | `st=UNSUPPORTED_CLAIM` |

@@ -45,6 +45,13 @@ def main():
     eng.observe("log:copy_b", "[fact] OrigTest.v = 20", "2026-12-15T19:15:00", source_type="execution_log", origin_id="orig:sheet_1")
     b_orig = eng.reconstructor.reconstruct_graph_context("OrigTest v")
 
+    # 5. Adversarial EvidenceValidator tests (v1.12.1)
+    t_adv1 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "DecTest.b = 0.30", spec=QuerySpec("DecTest", "a"))
+    t_adv2 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "OtherEnt.a = 0.30", spec=QuerySpec("DecTest", "a"))
+    t_adv3 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "0.30 (2026-12-05)", spec=QuerySpec("DecTest", "a"))
+    t_adv4 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "DecTest.a = 0.30; DecTest.b = 999", spec=QuerySpec("DecTest", "a"))
+    t_adv5 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "0.30, оскільки тест пройшов успішно", spec=QuerySpec("DecTest", "a"))
+
     checks = [
         ("P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10)", b_11.status == "OK" and b_11.facts[0].value == "10", f"st={b_11.status}, val={b_11.facts[0].value if b_11.facts else None}"),
         ("P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20)", b_13.status == "OK" and b_13.facts[0].value == "20", f"st={b_13.status}, val={b_13.facts[0].value if b_13.facts else None}"),
@@ -59,10 +66,15 @@ def main():
         ("P0-7: Immutable Registry Blocks Silent Type Change (log:10 -> manual_note)", mut_blocked and eng.observer.registry.get_rank("log:10") == 3, f"blocked={mut_blocked}"),
         ("P0-8: Validator Rejects Ungrounded Extra Claim ('0.30, це підтверджено')", not t_extra.validated and t_extra.status == "UNSUPPORTED_CLAIM", f"st={t_extra.status}"),
         ("P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id)", b_orig.status == "CONTESTED_CONFLICT", f"st={b_orig.status}"),
+        ("P1-6: Adversarial Right Value + Wrong Attribute ('DecTest.b = 0.30')", not t_adv1.validated, f"st={t_adv1.status}"),
+        ("P1-7: Adversarial Right Value + Wrong Entity ('OtherEnt.a = 0.30')", not t_adv2.validated, f"st={t_adv2.status}"),
+        ("P1-8: Adversarial Right Value + Wrong Date ('0.30 (2026-12-05)')", not t_adv3.validated, f"st={t_adv3.status}"),
+        ("P1-9: Adversarial Two Claims One False ('0.30; b = 999')", not t_adv4.validated, f"st={t_adv4.status}"),
+        ("P1-10: Adversarial Fact + Ungrounded Explanation", not t_adv5.validated, f"st={t_adv5.status}"),
     ]
 
     lines = [
-        "# 🛡️ Звіт MEM-Integrity v1.10.3: P0 Hardening Regression (`HYP-MEM-002`)",
+        "# 🛡️ Звіт MEM-Integrity v1.12.1: P0 Hardening Regression (`HYP-MEM-002`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         "",
         "| Перевірка цілісності пам'яті | Результат | Деталі верифікації |",

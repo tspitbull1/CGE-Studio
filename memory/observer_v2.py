@@ -21,6 +21,7 @@ ATTR_ALIASES = [
 UNCERTAIN_RE = re.compile(r"\b(можливо|ймовірно|припуска\w*|здається|мабуть|схоже|гіпотез\w*|може бути|maybe|probably|perhaps|likely|assume|hypothesis|might be|possibly|seems)\b", re.I)
 INTERP_RE = re.compile(r"\b(означає|свідчить|вказує|suggests|indicates|implies)\b", re.I)
 NEGATION_RE = re.compile(r"(?<![A-Za-zА-Яа-яІіЇїЄєҐґ])(не|ніколи|немає|not|never|didn't|wasn't|isn't|aren't|haven't|don't|cannot|can't)(?![A-Za-zА-Яа-яІіЇїЄєҐґ])", re.I)
+PRONOUN_RE = re.compile(r"(?<![A-Za-zА-Яа-яІіЇїЄєҐґ])(його|її|їх|він|вона|воно|its|their|his|her|it)(?![A-Za-zА-Яа-яІіЇїЄєҐґ])", re.I)
 NUM_RE = re.compile(r"(?<![A-Za-z0-9_])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![A-Za-z0-9_])")
 BAD_VALS = {"not", "no", "never", "none", "null", "n/a", "unknown", "не", "ні", "немає", "невідомо", "старим", "нижчим", "вищим", "unchanged", "lower", "higher", "smaller"}
 
@@ -56,6 +57,23 @@ def _val_positions(val: str, text_low: str) -> list[int]:
     pat = rf"(?<![A-Za-z0-9_]){re.escape(val.strip().lower())}(?![A-Za-z0-9_])"
     return [m.start() for m in re.finditer(pat, text_low)]
 
+def _attr_entailed(attr: str, q_low: str) -> bool:
+    a = attr.strip().lower()
+    if re.search(rf"(?<![A-Za-z0-9_]){re.escape(a)}(?![A-Za-z0-9_])", q_low):
+        return True
+    if a.replace("_", " ") in q_low:
+        return True
+    matched_known = False
+    for pat, canon in ATTR_ALIASES:
+        if canon == a:
+            matched_known = True
+            if re.search(pat, q_low, re.I):
+                return True
+    if matched_known:
+        return False
+    toks = [t for t in re.split(r"[_\s\-]+", a) if len(t) >= 4]
+    return bool(toks) and all(t[:4] in q_low for t in toks)
+
 def classify_epistemic(text: str, proposed: str = "fact") -> tuple[str, float]:
     if UNCERTAIN_RE.search(text) or proposed == "hypothesis":
         return "hypothesis", 0.65
@@ -64,7 +82,7 @@ def classify_epistemic(text: str, proposed: str = "fact") -> tuple[str, float]:
     return "fact", 0.95
 
 class EvidenceSemanticGuard:
-    """Verifies source_id, verbatim quote, negation, entity presence & semantic value/order entailment."""
+    """Structural-semantic guard: source_id, quote, negation, entity-in-quote, attribute-in-quote & value/order."""
     def check(self, c: ExtractedClaim, raw_text: str, expected_source_id: str) -> tuple[bool, str]:
         if c.source_id != expected_source_id:
             return False, "SOURCE_ID_MISMATCH"
@@ -78,6 +96,10 @@ class EvidenceSemanticGuard:
         ent_pat = rf"(?<![A-Za-z0-9_]){re.escape(c.entity.strip().lower())}(?![A-Za-z0-9_])"
         if not re.search(ent_pat, raw_low):
             return False, "ENTITY_NOT_IN_SOURCE"
+        if not re.search(ent_pat, q_low) and not PRONOUN_RE.search(q_low):
+            return False, "ENTITY_NOT_IN_QUOTE"
+        if not _attr_entailed(c.attribute, q_low):
+            return False, "ATTRIBUTE_NOT_ENTAILED_IN_QUOTE"
         val_pos = _val_positions(c.value, q_low)
         if not val_pos:
             return False, "VALUE_NOT_ENTAILED_IN_QUOTE"
@@ -129,7 +151,7 @@ class RuleBasedNLExtractor:
         return claims
 
 class ObserverV2:
-    """Hybrid NL observer: Semantic Entailment Guard + temporal out-of-order state-transition controller."""
+    """Hybrid NL observer: Entity/Attr/Value Guard + strict temporal out-of-order transition controller."""
     def __init__(self, store: AtomicMemoryStore, tgraph: TemporalMemoryGraph, extractor=None):
         self.store, self.tgraph, self.conn = store, tgraph, store.conn
         self.registry = SourceAuthorityRegistry(self.conn)
@@ -149,18 +171,43 @@ class ObserverV2:
     def _handle_update(self, c: ExtractedClaim, source_id: str, timestamp: str, conf: float) -> AtomicFact:
         rows = self.conn.execute(
             "SELECT * FROM atomic_facts WHERE entity=? AND attribute=? AND epistemic_type='fact' "
-            "AND status IN ('active','superseded') ORDER BY valid_from ASC, created_at ASC", (c.entity, c.attribute),
+            "AND status IN ('active','superseded','contested') ORDER BY valid_from ASC, created_at ASC", (c.entity, c.attribute),
         ).fetchall()
         hist = [AtomicFact(**dict(r)) for r in rows]
-        prev_f = [x for x in hist if x.valid_from <= timestamp]
+        same_exact = [x for x in hist if x.valid_from == timestamp and x.value == c.value and x.status != "contested"]
+        if same_exact:  # T-11: Повторна доставка тієї самої події
+            self._log_trans(c.entity, c.attribute, c.previous_value, same_exact[-1].value, c.value, "IDEMPOTENT_NOOP", source_id, timestamp)
+            return same_exact[-1]
+
+        prev_f = [x for x in hist if x.valid_from < timestamp]
+        same_ts = [x for x in hist if x.valid_from == timestamp and x.value != c.value]
         next_f = [x for x in hist if x.valid_from > timestamp]
         pa = prev_f[-1].value if prev_f else None
 
-        if next_f:  # Запізніле історичне оновлення (out-of-order)
+        if any(x.status == "contested" for x in hist) and (not same_ts):  # T-10: Запізніла подія на фоні конфліктної історії
+            f = self.store.record_claim(c.entity, c.attribute, c.value, "fact", source_id, c.evidence_quote, timestamp, conf, False)
+            vto = next_f[0].valid_from if next_f else None
+            self.conn.execute("UPDATE atomic_facts SET status='contested', valid_to=? WHERE fact_id=?", (vto, f.fact_id))
+            self._log_trans(c.entity, c.attribute, c.previous_value, pa, c.value, "OUT_OF_ORDER_CONTESTED_HISTORY", source_id, timestamp)
+            return self.store.get_by_id(f.fact_id)
+
+        if same_ts:  # T-9: Два різні запізнілі оновлення з однаковим timestamp
+            f = self.store.record_claim(c.entity, c.attribute, c.value, "fact", source_id, c.evidence_quote, timestamp, conf, False)
+            vto = next_f[0].valid_from if next_f else None
+            self.conn.execute("UPDATE atomic_facts SET status='contested', valid_to=? WHERE fact_id=?", (vto, f.fact_id))
+            for sx in same_ts:
+                self.conn.execute("UPDATE atomic_facts SET status='contested', valid_to=? WHERE fact_id=?", (vto, sx.fact_id))
+            self._log_trans(c.entity, c.attribute, c.previous_value, pa, c.value, "OUT_OF_ORDER_SAME_TS_CONFLICT", source_id, timestamp)
+            return self.store.get_by_id(f.fact_id)
+
+        if next_f:
             nf = next_f[0]
-            if not prev_f or not c.previous_value or pa == c.previous_value:
-                if prev_f:
-                    self.conn.execute("UPDATE atomic_facts SET valid_to=? WHERE fact_id=?", (timestamp, prev_f[-1].fact_id))
+            if not prev_f:  # T-8: Подія до всієї відомої історії -> карантин як непідтверджена гіпотеза
+                f = self.store.record_claim(c.entity, c.attribute, c.value, "hypothesis", source_id, c.evidence_quote, timestamp, 0.50, False)
+                self._log_trans(c.entity, c.attribute, c.previous_value, None, c.value, "OUT_OF_ORDER_UNVERIFIED_PRIOR", source_id, timestamp)
+                return f
+            if not c.previous_value or pa == c.previous_value:
+                self.conn.execute("UPDATE atomic_facts SET valid_to=? WHERE fact_id=?", (timestamp, prev_f[-1].fact_id))
                 f = self.store.record_claim(c.entity, c.attribute, c.value, "fact", source_id, c.evidence_quote, timestamp, conf, False)
                 self.conn.execute("UPDATE atomic_facts SET status='superseded', valid_to=? WHERE fact_id=?", (nf.valid_from, f.fact_id))
                 self._log_trans(c.entity, c.attribute, c.previous_value, pa, c.value, "OUT_OF_ORDER_HISTORICAL_INSERT", source_id, timestamp)
