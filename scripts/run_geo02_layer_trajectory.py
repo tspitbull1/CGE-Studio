@@ -13,134 +13,124 @@ from models.guppy.loader import format_chatml, generate_reply, load_guppy
 
 DATA_DIR = Path.home() / "CGE_DATA"
 BENCH_FILE = DATA_DIR / "benchmarks" / "benchmark_v2_clean.jsonl"
-if not BENCH_FILE.exists():
-    BENCH_FILE = DATA_DIR / "benchmarks" / "benchmark_v1.jsonl"
-
 MORB_V2 = DATA_DIR / "validated_models" / "MorbLM_v0.2_LASER_win.pt"
 if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
 
-KL_BUDGET = 0.004
+PROBE_ALPHA = 0.20
 DELTA_MARGIN = 0.05
-PROBE_ALPHA = 0.25
+ALPHA_GRID = [round(i * 0.025, 4) for i in range(61)]
 
-def main():
-    print("🧭 [v1.5 / GEO-02] Layer-wise Jacobian Trajectory (MorbLM v0.2, L0–L5)...")
-    raw = [json.loads(l) for l in BENCH_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
-    diag = [it for it in raw if it.get("split") == "diagnostic"]
+def get_aligned_target(tok, prompt: str, expected: str, max_len: int):
+    p_str = format_chatml(prompt)
+    p_ids = tok.encode(p_str).ids
+    f_ids = tok.encode(p_str + expected).ids
+    div = 0
+    while div < len(p_ids) and div < len(f_ids) and p_ids[div] == f_ids[div]:
+        div += 1
+    if div >= len(f_ids):
+        return None
+    return f_ids[:div][:max_len], int(f_ids[div])
 
-    model, cfg, tok, _ = load_guppy(MORB_V2)
-    for p in model.parameters():
-        p.requires_grad_(False)
+def eval_split_layers(model, cfg, tok, items: list[dict]):
     n_layers = len(model.blocks)
+    acc = {l: {"rel_sens": [], "persist": [], "kl_star": [], "low_risk": 0} for l in range(n_layers)}
+    n_cases = 0
 
-    cases = []
-    for it in diag:
-        ids = tok.encode(format_chatml(it["prompt"])).ids[: cfg.max_seq_len]
+    for it in items:
+        al = get_aligned_target(tok, it["prompt"], it["expected"], cfg.max_seq_len)
+        if al is None:
+            continue
+        ctx_ids, c_tid = al
         with torch.no_grad():
-            out = model(torch.tensor([ids], dtype=torch.long))
+            out = model(torch.tensor([ctx_ids], dtype=torch.long))
             logits0 = (out[0][0, -1, :] if isinstance(out, tuple) else out[0, -1, :]).detach().float()
         rep = generate_reply(model, cfg, tok, it["prompt"], max_new_tokens=36)["text"]
         if _score_item(rep, it["expected"], it.get("eval_method", "contains_keyword")):
             continue
-        exp_ids = tok.encode(it["expected"]).ids
-        c_tid = exp_ids[0] if exp_ids else 0
         w_tid = int(logits0.argmax().item())
         rank = int((logits0 > logits0[c_tid]).sum().item()) + 1
-        if 2 <= rank <= 5:
-            m0 = float(logits0[w_tid].item() - logits0[c_tid].item())
-            cases.append({"id": it["id"], "ids": ids, "c_tid": c_tid, "w_tid": w_tid, "m0": m0, "rank": rank, "logits0": logits0})
-        if len(cases) == 5:
-            break
+        if not (2 <= rank <= 5):
+            continue
 
-    lines = [
-        "# 🧭 Звіт v1.5 / GEO-02: Layer-wise Jacobian Trajectory (`MorbLM v0.2`, `L0–L5`)",
-        f"- **Дата:** {datetime.now().isoformat()}",
-        f"- **Датасет:** `{BENCH_FILE.name}` | **Параметри:** `α_probe = {PROBE_ALPHA}`, `δ = {DELTA_MARGIN}`, `KL_budget = {KL_BUDGET}`",
-        "",
-    ]
-
-    layer_stats = {l: {"norms": [], "epreds": [], "solved_ok": 0} for l in range(n_layers)}
-
-    for c in cases:
-        lines += [
-            f"## Приклад `{c['id']}` (`Rank={c['rank']}`, `m(0)={c['m0']:.4f}`)",
-            "| Шар | `‖J_l‖` | `cos(u_l, u_{l-1})` | `Δm` при `α=0.25` | `E_pred` | `α*` (`KL`) | У бюджеті KL |",
-            "| :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-        ]
-        prev_u = None
+        n_cases += 1
+        m0 = float(logits0[w_tid].item() - logits0[c_tid].item())
         for l in range(n_layers):
             cap_h = []
             def _gh(_m, _i, o):
                 h = o[0] if isinstance(o, tuple) else o
-                h_req = h.detach().clone().requires_grad_(True)
-                cap_h.append(h_req)
-                return (h_req,) + o[1:] if isinstance(o, tuple) else h_req
-
+                hr = h.detach().clone().requires_grad_(True)
+                cap_h.append(hr)
+                return (hr,) + o[1:] if isinstance(o, tuple) else hr
             hh = model.blocks[l].register_forward_hook(_gh)
             with torch.enable_grad():
-                o2 = model(torch.tensor([c["ids"]], dtype=torch.long))
-                l_out = o2[0][0, -1, :] if isinstance(o2, tuple) else o2[0, -1, :]
-                (l_out[c["c_tid"]] - l_out[c["w_tid"]]).backward()
+                o2 = model(torch.tensor([ctx_ids], dtype=torch.long))
+                lo = o2[0][0, -1, :] if isinstance(o2, tuple) else o2[0, -1, :]
+                (lo[c_tid] - lo[w_tid]).backward()
             hh.remove()
 
+            h_norm = float(cap_h[0][0, -1, :].detach().float().norm().item())
             g = cap_h[0].grad[0, -1, :].detach().float()
             gn = float(g.norm().item())
             u = g / (gn + 1e-12)
-            cos_prev = f"{float(torch.dot(u, prev_u).item()):+.3f}" if prev_u is not None else "—"
-            prev_u = u
 
-            def eval_m_kl(alpha: float):
-                hk = make_additive_local_hook(u, alpha, last_token_only=True)
+            def eval_mk(a: float):
+                hk = make_additive_local_hook(u, a, last_token_only=True)
                 hr = model.blocks[l].register_forward_hook(hk) if hk is not None else None
                 try:
                     with torch.no_grad():
-                        om = model(torch.tensor([c["ids"]], dtype=torch.long))
+                        om = model(torch.tensor([ctx_ids], dtype=torch.long))
                         lm = (om[0][0, -1, :] if isinstance(om, tuple) else om[0, -1, :]).detach().float()
-                    mv = float(lm[c["w_tid"]].item() - lm[c["c_tid"]].item())
-                    kv = float(F.kl_div(F.log_softmax(lm, dim=-1), F.softmax(c["logits0"], dim=-1), reduction="sum").item())
+                    mv = float(lm[w_tid].item() - lm[c_tid].item())
+                    kv = float(F.kl_div(F.log_softmax(lm, dim=-1), F.softmax(logits0, dim=-1), reduction="sum").item())
                     return mv, kv
                 finally:
                     if hr is not None:
                         hr.remove()
 
-            m_p, _ = eval_m_kl(PROBE_ALPHA)
-            dm_act = c["m0"] - m_p
-            e_pred = abs(dm_act - PROBE_ALPHA * gn)
+            mp, _ = eval_mk(PROBE_ALPHA)
+            dm_act = m0 - mp
+            persist = dm_act / (PROBE_ALPHA * gn + 1e-12)
+            feas = [(a, *eval_mk(a)) for a in ALPHA_GRID]
+            cross = [p for p in feas if p[1] <= -DELTA_MARGIN]
+            kl_s = cross[0][2] if cross else 0.0
 
-            # Бінарний пошук мінімального α* (діапазон до 2.0)
-            lo, hi = 0.0, 2.0
-            best_a, best_kl = None, 0.0
-            for _ in range(18):
-                mid = 0.5 * (lo + hi)
-                mm, km = eval_m_kl(mid)
-                if mm <= -DELTA_MARGIN:
-                    best_a, best_kl = mid, km
-                    hi = mid
-                else:
-                    lo = mid
-            ok_b = (best_a is not None) and (best_kl <= KL_BUDGET)
+            acc[l]["rel_sens"].append(gn / (h_norm + 1e-12))
+            acc[l]["persist"].append(persist)
+            acc[l]["kl_star"].append(kl_s)
+            if cross and kl_s <= 0.004:
+                acc[l]["low_risk"] += 1
+    return n_cases, acc
 
-            layer_stats[l]["norms"].append(gn)
-            layer_stats[l]["epreds"].append(e_pred)
-            if ok_b:
-                layer_stats[l]["solved_ok"] += 1
+def main():
+    assert BENCH_FILE.exists(), f"Missing {BENCH_FILE}"
+    raw = [json.loads(l) for l in BENCH_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
+    model, cfg, tok, _ = load_guppy(MORB_V2)
+    for p in model.parameters():
+        p.requires_grad_(False)
 
-            a_str = f"`{best_a:.4f}` (`{best_kl:.5f}`)" if best_a is not None else "`N/A`"
-            lines.append(
-                f"| `L{l}` | `{gn:.4f}` | `{cos_prev}` | `{dm_act:+.4f}` | `{e_pred:.4f}` | {a_str} | {'✅' if ok_b else '⚠️'} |"
-            )
-        lines.append("")
+    nd, ad = eval_split_layers(model, cfg, tok, [x for x in raw if x.get("split") == "diagnostic"])
+    nv, av = eval_split_layers(model, cfg, tok, [x for x in raw if x.get("split") == "validation"])
 
-    lines += [
-        "## Зведена таблиця по шарах (`MorbLM v0.2`, 5 near-miss)",
-        "| Шар | Середня `‖J_l‖` | Середня `E_pred` (`α=0.25`) | Вирішено в межах `KL ≤ 0.004` |",
-        "| :---: | :---: | :---: | :---: |",
+    lines = [
+        "# 🧭 Звіт v1.5.5 / GEO-02: Layer-wise Trajectory & Output Persistence (`MorbLM v0.2`, `L0–L5`)",
+        f"- **Дата:** {datetime.now().isoformat()}",
+        f"- **Вибірка:** `Diagnostic N={nd}` + Frozen `Validation N={nv}` (`benchmark_v2_clean.jsonl`)",
+        "- **Метрики:** `Relative Sensitivity = ‖J_l‖ / ‖h_l‖`; `Output Effect Persistence = Δm_final / (α·‖J_l‖)` при `α = 0.20` (1.00 = зсув на шарі `l` доходить до фінальних логітів без згасання).",
+        "",
+        "| Шар | `Diag` RelSens | `Diag` Persistence | `Diag` Mean `KL(α*)` | `Val` Persistence | `Val` Mean `KL(α*)` | `LOW_RISK` (`Diag` / `Val`) |",
+        "| :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
-    for l in range(n_layers):
-        avg_n = sum(layer_stats[l]["norms"]) / len(cases)
-        avg_e = sum(layer_stats[l]["epreds"]) / len(cases)
-        lines.append(f"| `L{l}` | `{avg_n:.4f}` | `{avg_e:.4f}` | **{layer_stats[l]['solved_ok']}/{len(cases)}** |")
+    for l in range(len(model.blocks)):
+        rs_d = sum(ad[l]["rel_sens"]) / nd
+        pr_d = sum(ad[l]["persist"]) / nd
+        kl_d = sum(ad[l]["kl_star"]) / nd
+        pr_v = sum(av[l]["persist"]) / nv
+        kl_v = sum(av[l]["kl_star"]) / nv
+        lines.append(
+            f"| `L{l}` | `{rs_d:.4f}` | `{pr_d:.4f}` | `{kl_d:.5f}` | `{pr_v:.4f}` | `{kl_v:.5f}` "
+            f"| `{ad[l]['low_risk']}/{nd}` / `{av[l]['low_risk']}/{nv}` |"
+        )
 
     out_p = Path.home() / "CGE-Studio" / "reports" / "v15" / "Stage2_GEO02_LayerTrajectory_Report.md"
     out_p.write_text("\n".join(lines) + "\n", encoding="utf-8")
