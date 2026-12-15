@@ -15,3 +15,7 @@
 4. `scripts/run_stage_b4_4_smollm_geometry_map.py` — Local Geometry Mapping (`SmolLM2-135M`)
 5. `scripts/run_stage_c1_gated_steering.py` — Context-Gated Steering (`MorbLM v0.2`)
 6. `scripts/run_stage_c2_qwen_geometry.py` — Local Geometry Mapping (`Qwen2.5-0.5B`)
+7. `scripts/run_stage_c3_qwen_gated_steering.py` — Context-Gated Steering (`Qwen2.5-0.5B`, `L17/24`)
+8. `scripts/run_stage_c4_gated_audit.py` — Gate Audit & Ablations (`MorbLM v0.2`, `L3/6`, виявлення витоку даних)
+9. `scripts/run_stage_c4b_zero_leak_audit.py` — Zero-Leakage Audit (`MorbLM v0.2`, `diag∩val=0`, `diag∩held=0`, `val∩held=0`)
+10. `scripts/run_v15_math_audit.py` — GEO-01: Jacobian vs Finite-Difference, Orthogonality & Adaptive `α*`

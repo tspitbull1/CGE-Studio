@@ -82,7 +82,7 @@ def main():
         vecs.append(u)
 
         def eval_m_kl(alpha: float):
-            hk = make_additive_local_hook(u, alpha)
+            hk = make_additive_local_hook(u, alpha, last_token_only=True)
             h_reg = model.blocks[LAYER_IDX].register_forward_hook(hk) if hk is not None else None
             try:
                 with torch.no_grad():
