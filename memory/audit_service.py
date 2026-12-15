@@ -2,9 +2,10 @@ from datetime import datetime
 import hashlib
 from memory.autonomous_engine import AutonomousMemoryEngine, QuerySpec
 from memory.observer_v2 import ObserverV2
+from memory.retrieval_engine import RetrievalBundle
 
 class MemoryAuditService:
-    """Audit explorer + atomic append-only event/validator tracer (v1.13.1)."""
+    """Audit explorer + atomic append-only event/validator tracer (v1.13.2)."""
     def __init__(self, db_path: str = ":memory:"):
         self.db_path = db_path
         self.engine = AutonomousMemoryEngine(db_path)
@@ -66,50 +67,48 @@ class MemoryAuditService:
         if not rows:
             return {"ok": False, "error": "FACT_NOT_FOUND", "steps": [], "gaps": ["FACT_NOT_FOUND"]}
         f = rows[0]
-        evt_id = "evt_" + hashlib.sha256(f"{f['source_id']}|{f['valid_from']}|".encode()).hexdigest()[:8]
         raw = self._rows("SELECT * FROM raw_events WHERE source_id=? AND timestamp=? ORDER BY rowid DESC LIMIT 1", (f["source_id"], f["valid_from"]))
-        if not raw:
-            raw = self._rows("SELECT * FROM raw_events WHERE source_id=? ORDER BY timestamp DESC LIMIT 1", (f["source_id"],))
         exact_evt = raw[0]["event_id"] if raw else None
-        claim_id = "clm_" + hashlib.sha256(f"{exact_evt or f['source_id']}|{f['entity']}|{f['attribute']}|{f['value']}".encode()).hexdigest()[:12]
-        grd = self._rows("SELECT * FROM guard_audit WHERE claim_id=? ORDER BY timestamp DESC LIMIT 1", (claim_id,))
-        if not grd:
-            grd = self._rows("SELECT * FROM guard_audit WHERE source_id=? AND entity=? AND attribute=? AND value=? AND timestamp=? LIMIT 1", (f["source_id"], f["entity"], f["attribute"], f["value"], f["valid_from"]))
-        trn = self._rows("SELECT * FROM transition_audit WHERE source_id=? AND entity=? AND attribute=? AND new_val=? AND timestamp=? LIMIT 1", (f["source_id"], f["entity"], f["attribute"], f["value"], f["valid_from"]))
+        claim_id = "clm_" + hashlib.sha256(f"{exact_evt}|{f['entity']}|{f['attribute']}|{f['value']}".encode()).hexdigest()[:12] if exact_evt else None
+        grd = self._rows("SELECT * FROM guard_audit WHERE claim_id=? AND source_id=? AND entity=? AND attribute=? AND value=? AND timestamp=? ORDER BY rowid DESC LIMIT 1", (claim_id, f["source_id"], f["entity"], f["attribute"], f["value"], f["valid_from"])) if claim_id else []
+        trn = self._rows("SELECT * FROM transition_audit WHERE claim_id=? AND source_id=? AND entity=? AND attribute=? AND new_val=? AND timestamp=? ORDER BY rowid DESC LIMIT 1", (claim_id, f["source_id"], f["entity"], f["attribute"], f["value"], f["valid_from"])) if claim_id else []
         ref = self._rows("SELECT * FROM reflector_decisions WHERE entity=? AND attribute=? ORDER BY rowid DESC LIMIT 2", (f["entity"], f["attribute"]))
         paths = self.engine.tgraph.trace_causal_paths(f["entity"], as_of="2099-12-31T23:59:59", max_depth=4)
         gaps = []
         if not raw:
-            gaps.append("MISSING_RAW_SOURCE")
+            gaps.append("MISSING_EXACT_RAW_SOURCE")
         if not f.get("evidence_quote"):
             gaps.append("MISSING_EVIDENCE_QUOTE")
         if not grd:
-            gaps.append("NO_GUARD_AUDIT_RECORD")
+            gaps.append("MISSING_EXACT_GUARD_AUDIT")
         steps = [
-            {"stage": "1. Raw Source", "status": "OK" if raw else "GAP", "detail": f"[{exact_evt or evt_id}] {raw[0]['raw_text']}" if raw else f"source_id={f['source_id']} відсутній у raw_events"},
-            {"stage": "2. Guard Audit", "status": "OK" if grd else "GAP", "detail": f"[{claim_id}] {grd[0]['reason']} (acc={grd[0]['accepted']})" if grd else "Немає точного guard_audit для цього факту"},
+            {"stage": "1. Raw Source", "status": "OK" if raw else "GAP", "detail": f"[{exact_evt}] {raw[0]['raw_text']}" if raw else f"Немає точної події для source_id={f['source_id']} та ts={f['valid_from']}"},
+            {"stage": "2. Guard Audit", "status": "OK" if grd else "GAP", "detail": f"[{claim_id}] {grd[0]['reason']} (acc={grd[0]['accepted']})" if grd else "Немає точного guard_audit за claim_id/ts/value"},
             {"stage": "3. Atomic Fact", "status": f["status"].upper(), "detail": f"[{f['fact_id']}] {f['entity']}.{f['attribute']} = {f['value']} [{f['epistemic_type']}]"},
-            {"stage": "4. Transition Audit", "status": trn[0]["outcome"] if trn else "ASSERT", "detail": f"[{claim_id}] prev={trn[0]['prev_actual']} -> {trn[0]['new_val']}" if trn else "Пряме твердження (assert)"},
+            {"stage": "4. Transition Audit", "status": trn[0]["outcome"] if trn else "ASSERT", "detail": f"[{claim_id}] prev={trn[0]['prev_actual']} -> {trn[0]['new_val']}" if trn else "Пряме твердження або відсутній точний transition_audit"},
             {"stage": "5. Reflector", "status": f"{len(ref)} rec" if ref else "NONE", "detail": str(ref[0])[:110] if ref else "Конфліктів не зафіксовано"},
             {"stage": "6. Temporal Graph", "status": f"{len(paths)} paths", "detail": f"valid_from={f['valid_from']}, valid_to={f['valid_to']}"},
         ]
         return {"ok": len(gaps) == 0, "gaps": gaps, "fact_id": f["fact_id"], "claim_id": claim_id, "steps": steps}
 
-    def ingest_event(self, source_id: str, source_type: str, raw_text: str, timestamp: str | None = None, origin_id: str | None = None) -> dict:
+    def ingest_event(self, source_id: str, source_type: str, raw_text: str, timestamp: str | None = None, origin_id: str | None = None, fail_after_guard: bool = False) -> dict:
         ts = timestamp or datetime.now().isoformat(timespec="seconds")
         claims = self.observer.extractor.extract(raw_text, source_id)
         evt_id = "evt_" + hashlib.sha256(f"{source_id}|{ts}|{raw_text}".encode()).hexdigest()[:12]
-        prev_auto = self.observer.base_obs
         try:
             for c in claims:
                 ok, reason = self.observer.guard.check(c, raw_text, source_id)
                 clm_id = "clm_" + hashlib.sha256(f"{evt_id}|{c.entity}|{c.attribute}|{c.value}".encode()).hexdigest()[:12]
                 gid = "gd_" + hashlib.sha256(f"{clm_id}|{ts}".encode()).hexdigest()[:12]
                 self.conn.execute("INSERT OR REPLACE INTO guard_audit VALUES (?,?,?,?,?,?,?,?,?,?,?)", (gid, evt_id, clm_id, source_id, c.entity, c.attribute, c.value, c.evidence_quote, int(ok), reason, ts))
+            if fail_after_guard:
+                raise RuntimeError("Simulated failure after guard_audit write")
             stored, rejected = self.observer.ingest_claims(source_id, raw_text, claims, ts, source_type=source_type, auto_consolidate=False, origin_id=origin_id)
             for c in claims:
                 if c.operation == "update":
-                    self.observer._log_trans(c.entity, c.attribute, c.previous_value, None, c.value, "AUDIT_INGEST_UPDATE", source_id, ts)
+                    clm_id = "clm_" + hashlib.sha256(f"{evt_id}|{c.entity}|{c.attribute}|{c.value}".encode()).hexdigest()[:12]
+                    tid = "tr_" + hashlib.sha256(f"{clm_id}|{ts}|{c.value}".encode()).hexdigest()[:12]
+                    self.conn.execute("INSERT OR REPLACE INTO transition_audit(tid, entity, attribute, prev_expected, prev_actual, new_val, outcome, source_id, timestamp, event_id, claim_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)", (tid, c.entity, c.attribute, c.previous_value, None, c.value, "AUDIT_INGEST_UPDATE", source_id, ts, evt_id, clm_id))
             touched = {(f.entity, f.attribute) for f in stored if f.epistemic_type == "fact"}
             if touched:
                 from memory.observer_reflector import MemoryReflector
@@ -125,10 +124,10 @@ class MemoryAuditService:
         spec = QuerySpec(entity.strip() or None, attribute.strip() or None, as_of_clean, "scalar")
         bundle = self.engine.reconstructor.reconstruct_graph_context(retrieval_query, as_of=as_of_clean)
         if bundle.status != "OK" and spec.entity and spec.attribute:
-            v_facts = self.engine.store.query(spec.entity, spec.attribute, as_of=as_of_clean, verified_only=True)
-            if v_facts and len({f.value for f in v_facts if f.status == "active"}) == 1:
-                from memory.retrieval_engine import RetrievalBundle
-                bundle = RetrievalBundle(status="OK", facts=[f for f in v_facts if f.status == "active"], edges=[])
+            v_facts = [f for f in self.engine.store.query(spec.entity, spec.attribute, as_of=as_of_clean, verified_only=True) if f.status == "active"]
+            if len({f.value for f in v_facts}) == 1 and len(v_facts) == 1:
+                ctxt = f"{v_facts[0].entity}.{v_facts[0].attribute} = {v_facts[0].value}"
+                bundle = RetrievalBundle(mode="graph", status="OK", facts=v_facts, edges=[], context_text=ctxt, est_tokens=max(1, len(ctxt) // 4))
         ctx = self.engine.format_compact_context(bundle, include_timestamps=True)
         if bundle.status != "OK":
             return {"bundle_status": bundle.status, "context": ctx, "validated": False, "validator_status": bundle.status, "final_answer": f"ABSTAIN ({bundle.status})"}
