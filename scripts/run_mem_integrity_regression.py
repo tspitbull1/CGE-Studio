@@ -52,6 +52,15 @@ def main():
     t_adv4 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "DecTest.a = 0.30; DecTest.b = 999", spec=QuerySpec("DecTest", "a"))
     t_adv5 = eng.query_with_reader("DecTest a", "a?", lambda q, c: "0.30, оскільки тест пройшов успішно", spec=QuerySpec("DecTest", "a"))
 
+    # 6. Adaptive timestamp precision check (v1.12.3)
+    e_ts = AutonomousMemoryEngine(":memory:")
+    e_ts.observe("log:d1", "[fact] TsTest.lr = 1e-3", "2026-12-01T10:00:00", "execution_log")
+    e_ts.update_fact("TsTest", "lr", "5e-4", "log:d2", "upd", "2026-12-05T10:00:00", True)
+    ctx_day = e_ts.format_compact_context(e_ts.reconstructor.reconstruct_graph_context("TsTest lr", as_of="2026-12-03T12:00:00"), True)
+    e_ts.observe("report:s1", "[fact] SameDay.v = 10", "2026-12-15T10:00:00", "audit_report")
+    e_ts.observe("report:s2", "[fact] SameDay.v = 20", "2026-12-15T11:00:00", "audit_report")
+    ctx_hr = e_ts.format_compact_context(e_ts.reconstructor.reconstruct_graph_context("SameDay v"), True)
+
     checks = [
         ("P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10)", b_11.status == "OK" and b_11.facts[0].value == "10", f"st={b_11.status}, val={b_11.facts[0].value if b_11.facts else None}"),
         ("P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20)", b_13.status == "OK" and b_13.facts[0].value == "20", f"st={b_13.status}, val={b_13.facts[0].value if b_13.facts else None}"),
@@ -71,10 +80,11 @@ def main():
         ("P1-8: Adversarial Right Value + Wrong Date ('0.30 (2026-12-05)')", not t_adv3.validated, f"st={t_adv3.status}"),
         ("P1-9: Adversarial Two Claims One False ('0.30; b = 999')", not t_adv4.validated, f"st={t_adv4.status}"),
         ("P1-10: Adversarial Fact + Ungrounded Explanation", not t_adv5.validated, f"st={t_adv5.status}"),
+        ("P1-11: Adaptive Timestamps (date-only across days, HH:MM intra-day)", "[2026-12-01..2026-12-05]" in ctx_day and "10:00" not in ctx_day and "[2026-12-15 10:00]" in ctx_hr and "[2026-12-15 11:00]" in ctx_hr, f"day={ctx_day} | hr={ctx_hr}"),
     ]
 
     lines = [
-        "# 🛡️ Звіт MEM-Integrity v1.12.1: P0 Hardening Regression (`HYP-MEM-002`)",
+        "# 🛡️ Звіт MEM-Integrity v1.12.3: P0 Hardening Regression (`HYP-MEM-002`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         "",
         "| Перевірка цілісності пам'яті | Результат | Деталі верифікації |",

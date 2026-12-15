@@ -131,11 +131,24 @@ class AutonomousMemoryEngine:
         return self.tgraph.add_edge(src, relation, dst, source_id, valid_from)
 
     def format_compact_context(self, bundle: RetrievalBundle, include_timestamps: bool = True) -> str:
+        day_counts: dict[tuple[str, str], list[str]] = {}
+        intra_day: set[tuple[str, str]] = set()
+        for f in bundle.facts:
+            key = (f.entity, f.attribute)
+            d_from = f.valid_from[:10]
+            day_counts.setdefault(key, []).append(d_from)
+            if f.valid_to and f.valid_to[:10] == d_from:
+                intra_day.add(key)
+        for key, days in day_counts.items():
+            if len(days) > len(set(days)):
+                intra_day.add(key)
         parts = []
         for f in bundle.facts:
             if include_timestamps:
-                ts = f" [valid_from={f.valid_from}" + (f", valid_to={f.valid_to}]" if f.valid_to else "]")
-                parts.append(f"{f.entity}.{f.attribute} = {f.value}{ts}")
+                key = (f.entity, f.attribute)
+                fmt = (lambda s: s[:16].replace("T", " ")) if key in intra_day else (lambda s: s[:10])
+                t_rng = f"{fmt(f.valid_from)}..{fmt(f.valid_to)}" if f.valid_to else fmt(f.valid_from)
+                parts.append(f"{f.entity}.{f.attribute} = {f.value} [{t_rng}]")
             else:
                 parts.append(f"{f.entity}.{f.attribute} = {f.value}")
         parts.extend(f"{e.src_entity}->{e.dst_entity}({e.relation})" for e in bundle.edges)

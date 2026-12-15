@@ -1,5 +1,5 @@
-# 🛡️ Звіт MEM-Integrity v1.12.1: P0 Hardening Regression (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T23:54:12.281664
+# 🛡️ Звіт MEM-Integrity v1.12.3: P0 Hardening Regression (`HYP-MEM-002`)
+- **Дата:** 2026-12-16T00:45:36.389914
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
@@ -21,3 +21,4 @@
 | P1-8: Adversarial Right Value + Wrong Date ('0.30 (2026-12-05)') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P1-9: Adversarial Two Claims One False ('0.30; b = 999') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P1-10: Adversarial Fact + Ungrounded Explanation | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-11: Adaptive Timestamps (date-only across days, HH:MM intra-day) | ✅ PASS | `day=TsTest.lr = 1e-3 [2026-12-01..2026-12-05] | hr=SameDay.v = 10 [2026-12-15 10:00]; SameDay.v = 20 [2026-12-15 11:00]` |

@@ -154,7 +154,27 @@ def main():
     v11 = e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T11:30:00")
     checks.append(("T-12: Late Hypothesis Isolated From Verified Timeline", bool(v11 and v11[0].value == "0.25") and e.store.query("CGE_Optimizer", "gate_threshold")[0].value == "0.30", f"11:30={v11[0].value}"))
 
-    lines = ["# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.1`)", f"- **Дата:** {datetime.now().isoformat()}", "", "| Стрес-тест | Результат | Деталі |", "| :--- | :---: | :--- |"]
+
+    # 22. G-10: Multi-Parameter Quote Cross-Binding (batch_size=0.30 у реченні з поріг 0.30 і batch_size 16)
+    e, o = new_pair()
+    q_mp = "CGE_Optimizer має поріг 0.30, а batch_size дорівнює 16."
+    st_bad, rj_bad = o.ingest_claims("log:mp1", q_mp, [ExtractedClaim("CGE_Optimizer", "batch_size", "0.30", "fact", "assert", q_mp, "log:mp1", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    st_ok, rj_ok = o.ingest_claims("log:mp2", q_mp, [ExtractedClaim("CGE_Optimizer", "batch_size", "16", "fact", "assert", q_mp, "log:mp2", 0.9)], "2026-12-15T10:01:00", "execution_log")
+    checks.append(("G-10: Multi-Param Cross-Binding Blocked (batch_size=0.30 vs 16)", len(st_bad) == 0 and rj_bad == 1 and o.rejected_log[-1][0] == "ATTR_VALUE_CROSS_BINDING" and len(st_ok) == 1, f"rej_reason={o.rejected_log[-1][0]}, ok={len(st_ok)}"))
+
+    # 23. G-11: Valid Synonym Attribute Binding (tau gap -> gate_threshold)
+    e, o = new_pair()
+    q_syn = "The tau gap of CGE_Optimizer is 0.30."
+    st_syn, rj_syn = o.ingest_claims("log:syn1", q_syn, [ExtractedClaim("CGE_Optimizer", "gate_threshold", "0.30", "fact", "assert", q_syn, "log:syn1", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-11: Valid Attribute Synonym Accepted (tau gap -> gate_threshold)", len(st_syn) == 1 and rj_syn == 0, f"stored={len(st_syn)}"))
+
+    # 24. G-12: Confusable Attribute Name Rejected (batch_size vs sample_size)
+    e, o = new_pair()
+    q_amb = "Batch size of CGE_Optimizer equals 64."
+    st_amb, rj_amb = o.ingest_claims("log:amb1", q_amb, [ExtractedClaim("CGE_Optimizer", "sample_size", "64", "fact", "assert", q_amb, "log:amb1", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-12: Confusable Attribute Rejected (sample_size vs batch_size)", len(st_amb) == 0 and rj_amb == 1 and o.rejected_log[-1][0] == "ATTRIBUTE_NOT_ENTAILED_IN_QUOTE", f"reason={o.rejected_log[-1][0]}"))
+
+    lines = ["# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.3`)", f"- **Дата:** {datetime.now().isoformat()}", "", "| Стрес-тест | Результат | Деталі |", "| :--- | :---: | :--- |"]
     for name, ok, det in checks:
         lines.append(f"| {name} | {'✅ PASS' if ok else '❌ FAIL'} | `{det}` |")
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage8a_MEM08_GuardStress_Report.md"

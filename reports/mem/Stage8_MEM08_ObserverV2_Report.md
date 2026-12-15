@@ -1,5 +1,5 @@
 # 🗣️ Звіт MEM-08a / MEM-08b (v1.12.1): Guard Acceptance Validity & Strict OOD Evaluation
-- **Дата:** 2026-12-15T23:57:06.999827
+- **Дата:** 2026-12-16T00:48:31.179601
 - **Вибірки LLM (`seed=42`, без fallback):** In-Dist `['F_7', 'F_1', 'U_7', 'U_5', 'U_4', 'F_8', 'F_6', 'F_5', 'C_1', 'N_6', 'F_0', 'F_2']` | OOD `['OOD_PRO_3', 'OOD_PRO_4', 'OOD_MOD_1', 'OOD_MOD_4', 'OOD_NEG_1', 'OOD_MOD_2', 'OOD_MUL_4', 'OOD_UNK_2', 'OOD_MUL_3', 'OOD_UNK_4', 'OOD_PAR_2', 'OOD_PRO_1']`
 
 ## 1. MEM-08a: In-Distribution (`N=40` + `15` quote/semantic-spoof traps)

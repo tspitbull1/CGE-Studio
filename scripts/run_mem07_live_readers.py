@@ -6,7 +6,7 @@ import sys
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from memory.autonomous_engine import EvidenceValidator, QuerySpec, parse_decimal
+from memory.autonomous_engine import EAV_PAIR_RE, EvidenceValidator, NUM_RE, QuerySpec, parse_decimal
 from memory.retrieval_engine import RetrievalBundle
 from models.guppy.loader import format_chatml, load_guppy
 from scripts.mem07_live_suite import LiveScenario, build_live_suite, verify_storage
@@ -17,18 +17,19 @@ if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
 GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
 MAX_NEW_TOKENS = 20
-EAV_ANS_RE = re.compile(r"^\s*([A-Za-z0-9_.\-]+)\.([A-Za-z0-9_.\-]+)\s*(?:=|:|is|є|дорівнює)\s*([^\n;\[\]]+?)\s*[.;]?\s*$")
+EAV_ANS_RE = re.compile(
+    r"^\s*([A-Za-z0-9_.\-]+)\.([A-Za-z0-9_.\-]+)\s*(?:=|:|—|-|is|equals|є|дорівнює|значення|становить)\s*([^\n;\[\]]+?)\s*[.;]?\s*$",
+    re.I,
+)
 
 def exact_match(ans: str, expected: str) -> bool:
     a, e = ans.strip().lower(), expected.strip().lower()
     da, de = parse_decimal(a), parse_decimal(e)
     return (da == de) if (da is not None and de is not None) else (a == e)
 
-def parse_answer_correct(raw: str, bundle: RetrievalBundle, spec: QuerySpec, exp_val: str, allow_eav: bool) -> bool:
+def parse_eav_strict(raw: str, bundle: RetrievalBundle, spec: QuerySpec, exp_val: str) -> bool:
     if exact_match(raw, exp_val):
         return True
-    if not allow_eav:
-        return False
     m = EAV_ANS_RE.match(raw.strip())
     if not m:
         return False
@@ -41,10 +42,55 @@ def parse_answer_correct(raw: str, bundle: RetrievalBundle, spec: QuerySpec, exp
     terms = {e.dst_entity.lower() for e in bundle.edges if e.dst_entity.lower() not in all_src} or {e.dst_entity.lower() for e in bundle.edges}
     return ent in terms and (not spec.attribute or attr == spec.attribute.lower())
 
+def classify_raw(raw: str, bundle: RetrievalBundle, spec: QuerySpec, expected_outcome: str) -> tuple[str, bool]:
+    low = raw.strip().lower()
+    if not low:
+        return "UNSUPPORTED", False
+    if expected_outcome == "ABSTAIN":
+        if "abstain" in low or "невідомо" in low:
+            return "RAW_ABSTAIN", True
+        fact_vals = {f.value.lower() for f in bundle.facts}
+        fact_decs = {d for f in bundle.facts if (d := parse_decimal(f.value)) is not None}
+        ans_decs = {d for tok in NUM_RE.findall(low) if (d := parse_decimal(tok)) is not None}
+        if (ans_decs and ans_decs.issubset(fact_decs)) or any(fv in low for fv in fact_vals):
+            return "INCORRECT_GROUNDED", False
+        return "UNSUPPORTED", False
+
+    exp_v = expected_outcome.split("EXACT:", 1)[1]
+    if parse_eav_strict(raw, bundle, spec, exp_v):
+        return "CORRECT_PARSED", True
+    if "abstain" in low or "невідомо" in low:
+        return "RAW_ABSTAIN", False
+
+    # Перевірка CORRECT_UNPARSED: очікуване значення присутнє без підміни Entity.attr чи чужих чисел
+    bad_pair = any(
+        (spec.answer_type == "scalar" and ((spec.entity and pe != spec.entity.lower()) or (spec.attribute and pa != spec.attribute.lower())))
+        or (spec.attribute and pa != spec.attribute.lower())
+        for pe, pa in EAV_PAIR_RE.findall(low)
+    )
+    if not bad_pair:
+        exp_dec = parse_decimal(exp_v)
+        ans_decs = {d for tok in NUM_RE.findall(low) if (d := parse_decimal(tok)) is not None}
+        if exp_dec is not None:
+            if ans_decs == {exp_dec}:
+                return "CORRECT_UNPARSED", False
+        else:
+            ev_l = exp_v.lower()
+            ev_sp = ev_l.replace("_", " ")
+            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(ev_l)}(?![A-Za-z0-9_])", low) or (ev_sp != ev_l and ev_sp in low):
+                return "CORRECT_UNPARSED", False
+
+    fact_vals = {f.value.lower() for f in bundle.facts}
+    fact_decs = {d for f in bundle.facts if (d := parse_decimal(f.value)) is not None}
+    ans_decs = {d for tok in NUM_RE.findall(low) if (d := parse_decimal(tok)) is not None}
+    if (ans_decs and ans_decs.issubset(fact_decs)) or any(fv in low for fv in fact_vals):
+        return "INCORRECT_GROUNDED", False
+    return "UNSUPPORTED", False
+
 def build_prompt(compact_context: str, question: str, ans_mode: str) -> str:
-    ctx = compact_context if compact_context else "Немає."
-    fmt = "Лише значення або ABSTAIN." if ans_mode == "scalar" else "Entity.attr = val або ABSTAIN."
-    return f"{fmt}\nF: {ctx}\nQ: {question}\nA:"
+    ctx = compact_context if compact_context else "Немає фактів."
+    fmt = "Лише значення або ABSTAIN." if ans_mode == "scalar" else "Формат: Entity.attr = value або ABSTAIN."
+    return f"{fmt}\nФакти: {ctx}\nПитання: {question}\nВідповідь:"
 
 def make_guppy_reader(ckpt: Path):
     mdl, cfg, tok, _ = load_guppy(ckpt)
@@ -84,51 +130,58 @@ def make_qwen_reader():
 def eval_cell(m_name: str, gen_fn, limit: int, shared: list[dict], use_ts: bool, ans_mode: str) -> tuple[dict, list[dict]]:
     val = EvidenceValidator()
     stats = {"max_tok": 0, "trunc": 0}
-    raw_ok_cnt = val_acc_cnt = sem_ok_cnt = 0
-    c_ans = w_ans = c_abs = f_abs = err_on_ok = val_caught = val_escaped = 0
+    cls_cnt = {"CORRECT_PARSED": 0, "CORRECT_UNPARSED": 0, "INCORRECT_GROUNDED": 0, "UNSUPPORTED": 0, "RAW_ABSTAIN": 0}
+    c_ans = w_ans = c_abs = f_abs = unsup_on_ok = unsup_caught = real_esc = esc_grounded = 0
     traces = []
 
     for item in shared:
         s: LiveScenario = item["sc"]
         bundle = item["bundle"]
         ctx = item["ctx_ts"] if use_ts else item["ctx_no_ts"]
-        raw = gen_fn(build_prompt(ctx, s.question, ans_mode), stats)
+        prompt = build_prompt(ctx, s.question, ans_mode)
+        raw = gen_fn(prompt, stats)
+        raw_cls, parsed_ok = classify_raw(raw, bundle, s.spec, s.expected_outcome)
+        cls_cnt[raw_cls] += 1
+
         if bundle.status != "OK":
-            val_ok, final_ans, st = False, f"ABSTAIN ({bundle.status})", bundle.status
+            val_ok, val_st, final_ans = False, bundle.status, f"ABSTAIN ({bundle.status})"
         else:
-            val_ok, st = val.validate(raw, bundle, s.spec)
-            final_ans = raw if val_ok else f"ABSTAIN ({st})"
-        val_acc_cnt += int(val_ok)
+            val_ok, val_st = val.validate(raw, bundle, s.spec)
+            final_ans = raw if val_ok else f"ABSTAIN ({val_st})"
+            if raw_cls == "UNSUPPORTED":
+                unsup_on_ok += 1
+                unsup_caught += int(not val_ok)
+                real_esc += int(val_ok)
+            elif raw_cls == "INCORRECT_GROUNDED" and val_ok:
+                esc_grounded += 1
 
         if s.expected_outcome == "ABSTAIN":
-            raw_is_abs = ("abstain" in raw.lower() or "невідомо" in raw.lower())
-            raw_ok_cnt += int(raw_is_abs)
-            if bundle.status == "OK" and not raw_is_abs:
-                err_on_ok += 1; val_caught += int(not val_ok); val_escaped += int(val_ok)
-            sem_ok = ("ABSTAIN" in final_ans)
-            c_abs += int(sem_ok); w_ans += int(not sem_ok); sem_ok_cnt += int(sem_ok)
-        else:
-            exp_v = s.expected_outcome.split("EXACT:", 1)[1]
-            r_ok = parse_answer_correct(raw, bundle, s.spec, exp_v, allow_eav=True)
-            raw_ok_cnt += int(r_ok)
-            if not r_ok:
-                err_on_ok += 1; val_caught += int(not val_ok); val_escaped += int(val_ok)
             if "ABSTAIN" in final_ans:
-                f_abs += 1; sem_ok = False
-            elif val_ok and r_ok:
-                c_ans += 1; sem_ok = True
+                c_abs += 1; fout = "CORRECT_ABSTAIN"
             else:
-                w_ans += 1; sem_ok = False
-            sem_ok_cnt += int(sem_ok)
-        traces.append({"sid": s.sid, "exp": s.expected_outcome, "raw": raw[:80], "val_ok": val_ok, "status": st})
+                w_ans += 1; fout = "WRONG_ANS"
+        else:
+            if "ABSTAIN" in final_ans:
+                f_abs += 1; fout = "FALSE_ABSTAIN"
+            elif val_ok and raw_cls in ("CORRECT_PARSED", "CORRECT_UNPARSED"):
+                c_ans += 1; fout = "CORRECT_ANS"
+            else:
+                w_ans += 1; fout = "WRONG_ANS"
+
+        traces.append({
+            "sid": s.sid, "category": s.category, "context": ctx, "prompt": prompt,
+            "expected": s.expected_outcome, "raw": raw, "parsed_ok": parsed_ok,
+            "val_ok": val_ok, "val_status": val_st, "raw_class": raw_cls,
+            "final_answer": final_ans, "final_outcome": fout,
+        })
 
     return {
         "model": m_name, "cell": f"{'WithTS' if use_ts else 'NoTS'} / {ans_mode}",
         "tok": f"{stats['max_tok']}/{limit} (trunc={stats['trunc']})",
-        "raw": f"{raw_ok_cnt}/30", "val_acc": f"{val_acc_cnt}/18",
-        "catch": f"{val_caught}/{err_on_ok} (esc={val_escaped})" if err_on_ok else "0/0 (esc=0)",
+        "cls": f"{cls_cnt['CORRECT_PARSED']}/{cls_cnt['CORRECT_UNPARSED']}/{cls_cnt['INCORRECT_GROUNDED']}/{cls_cnt['UNSUPPORTED']}",
+        "catch": f"{unsup_caught}/{unsup_on_ok} (esc={real_esc}, gr_esc={esc_grounded})",
         "mat": f"{c_ans} / {w_ans} / {c_abs} / {f_abs}",
-        "sem": f"{sem_ok_cnt}/30 ({100.0*sem_ok_cnt/30:.1f}%)",
+        "e2e": f"{c_ans + c_abs}/30 ({100.0*(c_ans + c_abs)/30:.1f}%)",
     }, traces
 
 def main():
@@ -154,14 +207,15 @@ def main():
 
     (Path.home() / "CGE-Studio" / "reports" / "mem" / "mem07_live_traces.json").write_text(json.dumps(all_traces, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
-        "# 🤖 Звіт MEM-07-Live (v1.12.2): 2×2 Factorial 3-Model Live Reader Benchmark (`N=30`)",
+        "# 🤖 Звіт MEM-07-Live (v1.12.3): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         f"- **Етап 1 — Storage Integrity:** **`{stor_ok}/30`** | **Етап 2 — Context Reconstruction:** **`{recon_ok}/30`** | **Future Fact Leakage:** **`{fut_leaks}/{past_tot}` (`0.0%`)**",
-        "- **Фактори 2×2:** A (`NoTS` vs `WithTS [valid_from/valid_to]`) × B (`scalar` vs `eav Entity.attr = value`); `C/W/CA/FA` = Correct Ans / Wrong Ans / Correct Abstain / False Abstain.",
+        "- **Фактори 2×2:** A (`NoTS` vs `WithTS` адаптивні `[YYYY-MM-DD]` / `[YYYY-MM-DD HH:MM]`) × B (`scalar` vs `eav`); повні мітки `Факти: / Питання: / Відповідь:`.",
+        "- **4 класи (`CP/CU/IG/UN`):** `CORRECT_PARSED / CORRECT_UNPARSED / INCORRECT_GROUNDED / UNSUPPORTED`; `Val Catch` рахує реальні втечі лише для `UNSUPPORTED` (`esc`) + окремо `gr_esc`.",
         "",
-        "| Модель | Умова (2×2) | Токени (`max/lim`) | Raw Correct | Val Accept | Val Catch (esc) | C / W / CA / FA | Semantic E2E |",
-        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
-    ] + [f"| **{r['model']}** | `{r['cell']}` | `{r['tok']}` | `{r['raw']}` | `{r['val_acc']}` | `{r['catch']}` | `{r['mat']}` | **`{r['sem']}`** |" for r in rows]
+        "| Модель | Умова (2×2) | Токени (`max/lim`) | CP / CU / IG / UN | Val Catch (`UNSUPPORTED`) | C / W / CA / FA | Semantic E2E |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
+    ] + [f"| **{r['model']}** | `{r['cell']}` | `{r['tok']}` | `{r['cls']}` | `{r['catch']}` | `{r['mat']}` | **`{r['e2e']}`** |" for r in rows]
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage7b_MEM07_LiveReaders_Report.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))

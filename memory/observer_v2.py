@@ -74,6 +74,20 @@ def _attr_entailed(attr: str, q_low: str) -> bool:
     toks = [t for t in re.split(r"[_\s\-]+", a) if len(t) >= 4]
     return bool(toks) and all(t[:4] in q_low for t in toks)
 
+
+def _find_attr_mentions(q_low: str, target_attr: str) -> list[tuple[int, str]]:
+    mentions: list[tuple[int, str]] = []
+    for pat, canon in ATTR_ALIASES:
+        for m in re.finditer(pat, q_low, re.I):
+            mentions.append((m.start(), canon))
+    ta = target_attr.strip().lower()
+    if not any(c == ta for _, c in mentions):
+        for ps in (rf"(?<![A-Za-z0-9_]){re.escape(ta)}(?![A-Za-z0-9_])", re.escape(ta.replace("_", " "))):
+            for m in re.finditer(ps, q_low):
+                mentions.append((m.start(), ta))
+    mentions.sort(key=lambda x: x[0])
+    return mentions
+
 def classify_epistemic(text: str, proposed: str = "fact") -> tuple[str, float]:
     if UNCERTAIN_RE.search(text) or proposed == "hypothesis":
         return "hypothesis", 0.65
@@ -103,6 +117,18 @@ class EvidenceSemanticGuard:
         val_pos = _val_positions(c.value, q_low)
         if not val_pos:
             return False, "VALUE_NOT_ENTAILED_IN_QUOTE"
+        mentions = _find_attr_mentions(q_low, c.attribute)
+        if len({canon for _, canon in mentions}) >= 2:
+            ta = c.attribute.strip().lower()
+            bound = False
+            for vp in val_pos:
+                prec = [m for m in mentions if m[0] < vp]
+                nearest = prec[-1][1] if prec else min(mentions, key=lambda m: abs(m[0] - vp))[1]
+                if nearest == ta:
+                    bound = True
+                    break
+            if not bound:
+                return False, "ATTR_VALUE_CROSS_BINDING"
         if c.operation == "update" and c.previous_value:
             prev_pos = _val_positions(c.previous_value, q_low)
             if not prev_pos:

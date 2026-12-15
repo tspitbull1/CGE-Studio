@@ -1,5 +1,5 @@
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.1`)
-- **Дата:** 2026-12-15T23:54:12.326798
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.12.3`)
+- **Дата:** 2026-12-16T00:45:36.437662
 
 | Стрес-тест | Результат | Деталі |
 | :--- | :---: | :--- |
@@ -24,3 +24,6 @@
 | T-10: Late Update On Contested History Preserves Conflict | ✅ PASS | `outcome=OUT_OF_ORDER_CONTESTED_HISTORY` |
 | T-11: Duplicate Late Redelivery -> Idempotent Noop | ✅ PASS | `outcome=IDEMPOTENT_NOOP` |
 | T-12: Late Hypothesis Isolated From Verified Timeline | ✅ PASS | `11:30=0.25` |
+| G-10: Multi-Param Cross-Binding Blocked (batch_size=0.30 vs 16) | ✅ PASS | `rej_reason=ATTR_VALUE_CROSS_BINDING, ok=1` |
+| G-11: Valid Attribute Synonym Accepted (tau gap -> gate_threshold) | ✅ PASS | `stored=1` |
+| G-12: Confusable Attribute Rejected (sample_size vs batch_size) | ✅ PASS | `reason=ATTRIBUTE_NOT_ENTAILED_IN_QUOTE` |
