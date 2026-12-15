@@ -26,7 +26,7 @@ def item_hash(it: dict) -> str:
     return hashlib.sha256((it["prompt"] + "|" + it["expected"]).encode("utf-8")).hexdigest()[:12]
 
 def main():
-    print("🧮 [v1.5 / Етап 1] Запуск Mathematical Audit (MorbLM v0.2, L3/6)...")
+    print("🧮 [v1.5 / GEO-01] Запуск Mathematical Audit (MorbLM v0.2, L3/6)...")
     raw = [json.loads(l) for l in BENCH_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
     seen, diag = set(), []
     for it in raw:
@@ -71,7 +71,7 @@ def main():
 
         hh = model.blocks[LAYER_IDX].register_forward_hook(_gh)
         with torch.enable_grad():
-            o2 = model(torch.tensor([_c["ids"]], dtype=torch.long))
+            o2 = model(torch.tensor([c["ids"]], dtype=torch.long))
             l_out = o2[0][0, -1, :] if isinstance(o2, tuple) else o2[0, -1, :]
             (l_out[c["c_tid"]] - l_out[c["w_tid"]]).backward()
         hh.remove()
@@ -126,7 +126,7 @@ def main():
         a_heur = min(0.45, max(0.15, 1.2 * c["m0"] / c["gn"]))
         m_h, kl_h = eval_fn(a_heur)
 
-        lo, hi = 0.0, 1.0
+        lo, hi = 0.0, 2.0
         best_a, best_m, best_kl = None, c["m0"], 0.0
         for _ in range(18):
             mid = 0.5 * (lo + hi)
@@ -146,7 +146,7 @@ def main():
         })
 
     lines = [
-        "# 🧮 Звіт v1.5 / Етап 1: Mathematical Audit (`MorbLM v0.2`, `L3/6`)",
+        "# 🧮 Звіт v1.5 / GEO-01: Mathematical Audit (`MorbLM v0.2`, `L3/6`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         f"- **Параметри аудиту:** `ε = {eps}`, `δ = {DELTA_MARGIN}`, `KL_budget = {KL_BUDGET}`",
         "",
@@ -180,7 +180,6 @@ def main():
             f"| `{r['a_opt']}` (`{r['m_opt']}` / `{r['kl_opt']}`) | {r['ok_budget']} |"
         )
 
-    # 4. Multi-α E_pred Grid
     alpha_grid = [0.05, 0.10, 0.20, 0.35, 0.50]
     lines += [
         "",
@@ -190,12 +189,7 @@ def main():
     ]
     for c, jr in zip(cases, jac_rows):
         eval_fn = jr["eval_fn"]
-        errs = []
-        for a in alpha_grid:
-            m_a, _ = eval_fn(a)
-            dm_act = c["m0"] - m_a
-            e_p = abs(dm_act - a * c["gn"])
-            errs.append(f"`{e_p:.4f}`")
+        errs = [f"`{abs((c['m0'] - eval_fn(a)[0]) - a * c['gn']):.4f}`" for a in alpha_grid]
         lines.append(f"| `{c['id']}` | " + " | ".join(errs) + " |")
 
     out_p = Path.home() / "CGE-Studio" / "reports" / "v15" / "Stage1_MathAudit_Report.md"

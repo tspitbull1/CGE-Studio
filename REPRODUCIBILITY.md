@@ -19,3 +19,9 @@
 8. `scripts/run_stage_c4_gated_audit.py` — Gate Audit & Ablations (`MorbLM v0.2`, `L3/6`, виявлення витоку даних)
 9. `scripts/run_stage_c4b_zero_leak_audit.py` — Zero-Leakage Audit (`MorbLM v0.2`, `diag∩val=0`, `diag∩held=0`, `val∩held=0`)
 10. `scripts/run_v15_math_audit.py` — GEO-01: Jacobian vs Finite-Difference, Orthogonality & Adaptive `α*`
+11. `scripts/build_benchmark_v2_clean.py` — Трирівнева дедуплікація та стратифікований спліт (`benchmark_v2_clean.jsonl`, 188 записів, SHA-256: `985884e2f6499862`)
+12. `scripts/run_geo02_layer_trajectory.py` — GEO-02: Layer-wise Jacobian Trajectory (`MorbLM v0.2`, `L0–L5`)
+13. `scripts/run_geo03_multitoken_opt.py` — GEO-03: Multi-Token Boundary Optimization (`Top-5` Least-Norm QP vs `1-vs-1` Jacobian)
+
+### Уточнення ядра інтервенцій (v1.5+)
+- У `causal/local_intervention.py` додано параметр `last_token_only=True` для точкового зсуву `h[:, -1, :] += α·u` без спотворення `Key/Value` попередніх токенів послідовності.
