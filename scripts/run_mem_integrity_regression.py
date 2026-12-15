@@ -11,7 +11,7 @@ def main():
     # 1. Тест часового витоку конфлікту через ContextReconstructor (10:00 -> 12:00 -> конфлікт о 15:00)
     eng.observe("log:10", "[fact] Param.val = 10", "2026-12-15T10:00:00", source_type="execution_log")
     eng.update_fact("Param", "val", "20", "log:12", "Updated at 12:00", "2026-12-15T12:00:00", supersede=True)
-    eng.observe("report:15", "[fact] Param.val = 30", "2026-12-15T15:00:00", source_type="audit_report")
+    eng.observe("log:15", "[fact] Param.val = 30", "2026-12-15T15:00:00", source_type="execution_log")
 
     b_11 = eng.reconstructor.reconstruct_graph_context("Param val", as_of="2026-12-15T11:00:00")
     b_13 = eng.reconstructor.reconstruct_graph_context("Param val", as_of="2026-12-15T13:00:00")

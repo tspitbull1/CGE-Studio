@@ -35,10 +35,10 @@ class EvidenceValidator:
             targets = [e.dst_entity.strip().lower() for e in bundle.edges]
             if spec.entity:
                 e_low = spec.entity.lower()
-                # Відбираємо кінцеві або досяжні вузли ланцюжка від заданої сутності
                 reachable = [e.dst_entity.strip().lower() for e in bundle.edges if e.src_entity.lower() != e_low or len(bundle.edges) == 1]
-                return reachable or targets
-            return targets
+                targets = reachable or targets
+            reached_vals = [f.value.strip().lower() for f in bundle.facts if f.entity.strip().lower() in targets]
+            return reached_vals + targets
         matched = []
         for f in bundle.facts:
             if spec.entity and f.entity.lower() != spec.entity.lower():

@@ -54,32 +54,31 @@
 
 ---
 
-# 🛡️ Звіт MEM-Integrity: P0 Regression & Evidence-Preserving Memory Audit (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T22:36:24.849803
+# 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)
+- **Дата:** 2026-12-15T22:45:46.158504
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
-| P0-1: Equal-Rank Conflict Preserved (Experiment_X лишається contested) | ✅ PASS | `contested=2` |
-| P0-2: Temporal as_of Isolates Contested (as_of=21:38 не повертає contested) | ✅ PASS | `as_of_clean=[]` |
-| P0-3: Higher-Rank Source Resolves Conflict (rank 3 > rank 1 -> 0.3425) | ✅ PASS | `winner=0.3425` |
-| P0-4: Multi-Hop Anti-Circular Provenance (2-hop hypothesis лишається hypothesis) | ✅ PASS | `type=hypothesis` |
-| P0-5: Multi-Branch Causal BFS (повертає обидві гілки з GEO08c) | ✅ PASS | `branches=2` |
-| P0-6: Reflector Decision Audit Log (зафіксовані причини рішень) | ✅ PASS | `logged_decisions=2` |
-
+| P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10) | ✅ PASS | `st=OK, val=10` |
+| P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20) | ❌ FAIL | `st=INSUFFICIENT_EVIDENCE, val=None` |
+| P0-3: Temporal Retrieval at 16:00 (після 15:00 -> CONTESTED_CONFLICT) | ✅ PASS | `st=CONTESTED_CONFLICT` |
+| P0-4: Validator Rejects Mixed Contradiction ('0.30 — але 0.25') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P0-5: Validator Rejects Cross-Attribute Value ('0.3425' на gate_threshold) | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P0-6: Validator Accepts Exact Grounded Claim ('0.30') | ✅ PASS | `st=OK` |
+| P1-1: Registry-Controlled Equal Rank Preserves Conflict | ✅ PASS | `st=CONTESTED_CONFLICT` |
 
 ---
 
-# 🧪 Звіт MEM-06A / MEM-06B: Controller Accuracy & Controlled Cross-Model Grounding (`v1.9.1`)
-- **Дата:** 2026-12-15T22:38:16.062072
-- **MEM-06A (Чистий контролер пам'яті без LLM):** **`7/7` (`100.0%`)** | **EvidenceValidator перехопив галюцинацію:** `✅ PASS`
-- **MEM-06B (Рівні умови моделей):** ідентичний шаблон промпту та однакове вікно контексту **`max_ctx_tokens = 128`** для всіх моделей.
+# 🧪 Звіт MEM-06A / MEM-06B (v1.9.1): Controller Abstention vs Post-Generation Validation
+- **Дата:** 2026-12-15T22:46:03.797889
+- **MEM-06A (`Direct Structured Lookup`):** **`7/7`** | **Pre-Gen Controller Abstain:** **`3/3`** | **Post-Gen EvidenceValidator Catch Rate:** **`3/3`**
 
-| Модель-читач (`max_ctx=128`) | Без контролера (`Raw LLM`) | З контролером + `EvidenceValidator` | Захист від галюцинацій (`Abstain`) |
+| Модель-читач | Ліміт токенів (`до обрізання`) | Підсумок із контролером + `QuerySpec` Validator | Pre-Gen `Abstain` |
 | :--- | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `0/7` (`0.0%`) | **`3/7` (`42.9%`)** | `3/3` |
-| **MorbLM_v0.2_LASER** | `0/7` (`0.0%`) | **`3/7` (`42.9%`)** | `3/3` |
-| **Qwen2.5-0.5B-Instruct** | `2/7` (`28.6%`) | **`5/7` (`71.4%`)** | `3/3` |
-
+| **GuppyLM_baseline** | `max_ctx=128` (`raw_tok_max=219`) | **`3/7`** | `3/3` |
+| **MorbLM_v0.2_LASER** | `max_ctx=128` (`raw_tok_max=219`) | **`3/7`** | `3/3` |
+| **Qwen2.5-0.5B (capped 128)** | `limit=128` (`raw_tok_max=160`) | **`4/7`** | `3/3` |
+| **Qwen2.5-0.5B (untruncated)** | `limit=4096` (`raw_tok_max=160`) | **`4/7`** | `3/3` |
 
 ---
 
