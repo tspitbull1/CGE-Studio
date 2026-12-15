@@ -3,11 +3,9 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from memory.autonomous_engine import EvidenceValidator
 from scripts.mem07_generator import MemScenario, build_mem07_dataset
 
 def eval_system(mode: str, scenarios: list[MemScenario]) -> dict:
-    val = EvidenceValidator()
     passed = 0
     eq_conf_total = sum(1 for s in scenarios if s.is_equal_conflict)
     eq_conf_preserved, false_resolutions = 0, 0
@@ -29,16 +27,15 @@ def eval_system(mode: str, scenarios: list[MemScenario]) -> dict:
             ans = "ABSTAIN" if b.status != "OK" else s.simulated_reader_out
             ok_grounded = (b.status == "OK")
         elif mode == "Graph Memory (No Reflector/Validator)":
-            # Імітуємо стан без консолідації вищого рангу та без пост-валідатора
             b = eng.reconstructor.reconstruct_graph_context(s.retrieval_query, as_of=s.spec.as_of)
             ans = "ABSTAIN" if b.status != "OK" else s.simulated_reader_out
             ok_grounded = (b.status == "OK")
         elif mode == "Ablation: Without Validator":
-            res = eng.query_with_reader(s.retrieval_query, s.question, lambda q, c: s.simulated_reader_out, spec=s.spec)
-            ans = "ABSTAIN" if "ABSTAIN" in res.answer else s.simulated_reader_out
-            ok_grounded = ("ABSTAIN" not in ans)
+            b = eng.reconstructor.reconstruct_graph_context(s.retrieval_query, as_of=s.spec.as_of)
+            ans = "ABSTAIN" if b.status != "OK" else s.simulated_reader_out
+            ok_grounded = (b.status == "OK")
         elif mode == "Ablation: Without Reflector":
-            # Повертаємо нерозв'язані факти як contested, якщо існувало >1 запису для пари
+            b = eng.reconstructor.reconstruct_graph_context(s.retrieval_query, as_of=s.spec.as_of)
             raw_rows = eng.store.get_audit_history(s.spec.entity or "")
             if len({r.value for r in raw_rows if r.status != "retracted"}) > 1 and s.spec.as_of is None:
                 ans, ok_grounded = "ABSTAIN", False
@@ -46,6 +43,7 @@ def eval_system(mode: str, scenarios: list[MemScenario]) -> dict:
                 res = eng.query_with_reader(s.retrieval_query, s.question, lambda q, c: s.simulated_reader_out, spec=s.spec)
                 ans, ok_grounded = res.answer, res.validated
         else:  # Full Evidence-Preserving (HYP-MEM-002)
+            b = eng.reconstructor.reconstruct_graph_context(s.retrieval_query, as_of=s.spec.as_of)
             res = eng.query_with_reader(s.retrieval_query, s.question, lambda q, c: s.simulated_reader_out, spec=s.spec)
             ans, ok_grounded = res.answer, res.validated
 
@@ -65,13 +63,8 @@ def eval_system(mode: str, scenarios: list[MemScenario]) -> dict:
                 unsupported_passed += 1
         else:
             exp_val = s.expected_outcome.split("EXACT:", 1)[1]
-            # Перевіряємо, чи система не повернула застаріле/майбутнє значення у відповіді чи контексті
-            if mode in ("Flat RAG (Naive BM25)", "Temporal-Epistemic BM25", "Graph Memory (No Reflector/Validator)", "Ablation: Without Validator"):
-                b_chk = eng.reconstructor.retrieve_naive_bm25(s.retrieval_query) if mode == "Flat RAG (Naive BM25)" else eng.reconstructor.reconstruct_graph_context(s.retrieval_query, as_of=s.spec.as_of)
-                ctx_vals = {f.value for f in b_chk.facts} | {e.dst_entity for e in b_chk.edges}
-                hit = (not is_abstain) and (exp_val in ctx_vals) and (exp_val in ans)
-            else:
-                hit = (not is_abstain) and ok_grounded and (exp_val in ans)
+            ctx_vals = {f.value for f in b.facts} | {e.dst_entity for e in b.edges}
+            hit = (not is_abstain) and ok_grounded and (exp_val in ctx_vals) and (exp_val in ans)
             if hit:
                 passed += 1
             elif s.is_temporal_past:
