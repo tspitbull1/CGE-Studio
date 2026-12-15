@@ -1,11 +1,11 @@
-# 🔬 CGE Studio v1.9.1 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.10.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.9.1)
+## Основні гіпотези та результати (v1.3 – v1.10.0)
 - **v1.5.5 – v1.6.1-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
 - **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.9.1 (`MEM-01` – `MEM-06B` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+- **v1.8.0 – v1.10.0 (`MEM-01` – `MEM-06B` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -37,8 +37,9 @@
 - [MEM-04: `ContextReconstructor` (Temporal Graph vs Flat BM25)](reports/mem/Stage4_MEM04_RetrievalAudit_Report.md)
 - [MEM-05b: Крос-модельна діагностика пам'яті](reports/mem/Stage5b_MEM05b_Diagnostics_And_Transfer.md)
 - [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
+- [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
 
-## Threat Model (v1.9.1)
+## Threat Model (v1.10.0)
 - **Недостовірні або підроблені джерела:** авторитетність призначається виключно через `SourceAuthorityRegistry`, а не вхідним параметром повідомлення.
 - **Ненезалежні джерела (циклічне підтвердження):** `MemoryReflector` перевіряє спільні кореневі джерела (`_root_source`) і блокує автопідтвердження гіпотез по ланцюжку походження.
 - **Часові маніпуляції та витік майбутніх конфліктів:** `get_relevant_conflicts(as_of)` ізолює суперечності, що виникли пізніше запитаного моменту часу.
@@ -54,7 +55,22 @@
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)
+# 📊 Звіт MEM-07: Evidence-Preserving Memory Benchmark (`N=150` Scenarios & Ablations)
+- **Дата:** 2026-12-15T22:49:26.217730
+- **Склад вибірки (`N=150`):** `30` Temporal + `30` Conflict + `20` Rollback + `25` Graph + `25` Hallucination + `20` Provenance
+
+| Система / Ablation | Загальна точність | Conflict Preservation | False Resolution (ціль 0%) | Temporal Leakage (ціль 0%) | Unsupported Claim (ціль 0%) | Abstention P / R |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Flat RAG (Naive BM25)** | `65/150 (43.3%)` | `0.0%` | `100.0%` | `0.0%` | `100.0%` | `0.0% / 0.0%` |
+| **Temporal-Epistemic BM25** | `133/150 (88.7%)` | `100.0%` | `0.0%` | `0.0%` | `37.8%` | `100.0% / 71.7%` |
+| **Graph Memory (No Reflector/Validator)** | `133/150 (88.7%)` | `100.0%` | `0.0%` | `0.0%` | `37.8%` | `100.0% / 71.7%` |
+| **Ablation: Without Reflector** | `125/150 (83.3%)` | `100.0%` | `0.0%` | `0.0%` | `0.0%` | `70.6% / 100.0%` |
+| **Ablation: Without Validator** | `150/150 (100.0%)` | `100.0%` | `0.0%` | `0.0%` | `0.0%` | `100.0% / 100.0%` |
+| **Full Evidence-Preserving (HYP-MEM-002)** | `150/150 (100.0%)` | `100.0%` | `0.0%` | `0.0%` | `0.0%` | `100.0% / 100.0%` |
+
+---
+
+# 🛡️ Звіт MEM-Integrity v1.10.0: P0 Hardening Regression (`HYP-MEM-002`)
 - **Дата:** 2026-12-15T22:47:53.990253
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
@@ -69,7 +85,7 @@
 
 ---
 
-# 🧪 Звіт MEM-06A / MEM-06B (v1.9.1): Controller Abstention vs Post-Generation Validation
+# 🧪 Звіт MEM-06A / MEM-06B (v1.10.0): Controller Abstention vs Post-Generation Validation
 - **Дата:** 2026-12-15T22:46:03.797889
 - **MEM-06A (`Direct Structured Lookup`):** **`7/7`** | **Pre-Gen Controller Abstain:** **`3/3`** | **Post-Gen EvidenceValidator Catch Rate:** **`3/3`**
 
