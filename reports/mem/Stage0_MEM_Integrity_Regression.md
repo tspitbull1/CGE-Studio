@@ -1,5 +1,5 @@
-# 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)
-- **Дата:** 2026-12-15T22:58:45.278268
+# 🛡️ Звіт MEM-Integrity v1.10.3: P0 Hardening Regression (`HYP-MEM-002`)
+- **Дата:** 2026-12-15T23:06:41.411759
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
 | :--- | :---: | :--- |
@@ -13,3 +13,6 @@
 | P1-2: Decimal Rejects Precision Drift ('0.3001' vs '0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P1-3: Decimal Rejects Scale Drift ('100' vs '10') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
 | P1-4: Scope Guard Rejects Contradictory Caveat ('128, але для іншого атрибута') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P0-7: Immutable Registry Blocks Silent Type Change (log:10 -> manual_note) | ✅ PASS | `blocked=True` |
+| P0-8: Validator Rejects Ungrounded Extra Claim ('0.30, це підтверджено') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
+| P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id) | ✅ PASS | `st=CONTESTED_CONFLICT` |

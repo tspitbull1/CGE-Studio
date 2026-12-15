@@ -34,6 +34,17 @@ def main():
     t_d2 = eng.query_with_reader("DecTest b", "b?", lambda q, c: "100", spec=QuerySpec("DecTest", "b"))
     t_d3 = eng.query_with_reader("DecTest c", "c?", lambda q, c: "128, але для іншого атрибута", spec=QuerySpec("DecTest", "c"))
 
+    # 4. Незмінність SourceAuthorityRegistry, повнота доказовості та спільне першоджерело
+    mut_blocked = False
+    try:
+        eng.observe("log:10", "[fact] Param.val = 10", "2026-12-15T18:20:00", source_type="manual_note")
+    except ValueError:
+        mut_blocked = True
+    t_extra = eng.query_with_reader("DecTest a", "a?", lambda q, c: "0.30, це підтверджено", spec=QuerySpec("DecTest", "a"))
+    eng.observe("report:copy_a", "[fact] OrigTest.v = 10", "2026-12-15T19:10:00", source_type="audit_report", origin_id="orig:sheet_1")
+    eng.observe("log:copy_b", "[fact] OrigTest.v = 20", "2026-12-15T19:15:00", source_type="execution_log", origin_id="orig:sheet_1")
+    b_orig = eng.reconstructor.reconstruct_graph_context("OrigTest v")
+
     checks = [
         ("P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10)", b_11.status == "OK" and b_11.facts[0].value == "10", f"st={b_11.status}, val={b_11.facts[0].value if b_11.facts else None}"),
         ("P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20)", b_13.status == "OK" and b_13.facts[0].value == "20", f"st={b_13.status}, val={b_13.facts[0].value if b_13.facts else None}"),
@@ -45,10 +56,13 @@ def main():
         ("P1-2: Decimal Rejects Precision Drift ('0.3001' vs '0.30')", not t_d1.validated, f"st={t_d1.status}"),
         ("P1-3: Decimal Rejects Scale Drift ('100' vs '10')", not t_d2.validated, f"st={t_d2.status}"),
         ("P1-4: Scope Guard Rejects Contradictory Caveat ('128, але для іншого атрибута')", not t_d3.validated, f"st={t_d3.status}"),
+        ("P0-7: Immutable Registry Blocks Silent Type Change (log:10 -> manual_note)", mut_blocked and eng.observer.registry.get_rank("log:10") == 3, f"blocked={mut_blocked}"),
+        ("P0-8: Validator Rejects Ungrounded Extra Claim ('0.30, це підтверджено')", not t_extra.validated and t_extra.status == "UNSUPPORTED_CLAIM", f"st={t_extra.status}"),
+        ("P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id)", b_orig.status == "CONTESTED_CONFLICT", f"st={b_orig.status}"),
     ]
 
     lines = [
-        "# 🛡️ Звіт MEM-Integrity v1.9.1: P0 Hardening Regression (`HYP-MEM-002`)",
+        "# 🛡️ Звіт MEM-Integrity v1.10.3: P0 Hardening Regression (`HYP-MEM-002`)",
         f"- **Дата:** {datetime.now().isoformat()}",
         "",
         "| Перевірка цілісності пам'яті | Результат | Деталі верифікації |",

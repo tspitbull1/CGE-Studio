@@ -12,6 +12,8 @@ CONTRA_RE = re.compile(
     r"\b(але|проте|однак|фактично|іншого атрибута|не є|but|however|actually|different attribute|wrong attribute)\b",
     re.IGNORECASE,
 )
+WORD_RE = re.compile(r"[a-zа-яіїєґ][a-zа-яіїєґ0-9_\-]*", re.IGNORECASE)
+LABEL_STOP = {"відповідь", "значення", "answer", "value", "is", "є", "дорівнює", "equals"}
 
 def parse_decimal(text: str) -> Decimal | None:
     try:
@@ -83,6 +85,17 @@ class EvidenceValidator:
         if any(re.search(rf"(?<![A-Za-z0-9_]){re.escape(ov)}(?![A-Za-z0-9_])", ans_clean) for ov in other_vals):
             return False, "UNSUPPORTED_CLAIM"
 
+        grounded_words = set(LABEL_STOP)
+        for tv in target_vals:
+            grounded_words.update(WORD_RE.findall(NUM_RE.sub(" ", tv)))
+        if spec:
+            for part in (spec.entity, spec.attribute):
+                if part:
+                    grounded_words.update(WORD_RE.findall(part.lower()))
+        ans_words = set(WORD_RE.findall(NUM_RE.sub(" ", ans_clean)))
+        if not ans_words.issubset(grounded_words):
+            return False, "UNSUPPORTED_CLAIM"
+
         for tv in target_vals:
             tv_dec = parse_decimal(tv)
             if tv_dec is not None:
@@ -101,8 +114,8 @@ class AutonomousMemoryEngine:
         self.reconstructor = ContextReconstructor(self.store, self.tgraph)
         self.validator = EvidenceValidator()
 
-    def observe(self, source_id: str, raw_text: str, timestamp: str, source_type: str | None = None, auto_consolidate: bool = True):
-        return self.observer.ingest_event(source_id, raw_text, timestamp, source_type=source_type, auto_consolidate=auto_consolidate)
+    def observe(self, source_id: str, raw_text: str, timestamp: str, source_type: str | None = None, auto_consolidate: bool = True, origin_id: str | None = None):
+        return self.observer.ingest_event(source_id, raw_text, timestamp, source_type=source_type, auto_consolidate=auto_consolidate, origin_id=origin_id)
 
     def update_fact(self, entity: str, attr: str, val: str, source_id: str, quote: str, valid_from: str, supersede: bool = True):
         return self.tgraph.record_with_conflict_check(entity, attr, val, source_id, quote, valid_from, confidence=1.0, supersede_existing=supersede)

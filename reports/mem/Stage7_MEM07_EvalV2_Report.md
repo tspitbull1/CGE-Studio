@@ -1,5 +1,5 @@
 # 📊 Звіт MEM-07 (v1.10.2): Independent Ablation & Evidence-Preserving Benchmark (`N=150`)
-- **Дата:** 2026-12-15T22:58:35.816993
+- **Дата:** 2026-12-15T23:06:58.739661
 - **Методологія:** кожна з 6 конфігурацій будує власне незалежне сховище з однакового потоку подій; перевірка чисел через `Decimal`, рядків — точний збіг; `Future Fact Leakage` вимірюється безпосередньо по `valid_from > as_of` у знайденому контексті.
 
 | Конфігурація (незалежна БД) | Загальна точність | Conflict Pres. / False Res. | Temp. Retr. / Ans. | Future Fact Leakage | Hist. Abstain | Unsupported Claim | Abstention P / R |
