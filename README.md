@@ -1,20 +1,39 @@
-# 🔬 CGE Studio v1.7.0 — Causal Geometric Engineering & Structured Memory Lab
+# 🔬 CGE Studio v1.8.0 — Causal Geometric Engineering & Structured Memory Lab
 
-Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та архітектур зовнішньої структурованої пам'яті (`HYP-MEM-001`) на CPU.
+Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та модель-незалежної зовнішньої пам'яті (`HYP-MEM-001`) на CPU.
 
-## Еволюція дослідження (v1.3 – v1.7.0)
-- **B.1–C.4b (v1.3–v1.4):** Спростовано універсальний глобальний `mean_dir` (`HYP-V13-001A`); показано локальну ефективність індивідуального Jacobian (`HYP-V13-006`) та виявлено/усунуто витік даних у Context-Gated Steering (`C.4b`, `N=45`).
+## Зведення результатів дослідження (v1.3 – v1.8.0)
+- **v1.3 – v1.4 (`B.1–C.4b`):** Спростовано переносимість глобального `mean_dir` (`HYP-V13-001A`); виявлено індивідуальну ортогональність локальних градієнтів конфліктів та усунуто витік даних у Context-Gated Steering (`C.4b`, `N=45`).
 - **v1.5.5 – v1.6.1-hardened (`GEO-01` – `GEO-07` & `causal/geometric_optimizer.py`):**
-  - Верифіковано точковий хук `last_token_only=True`, Leave-One-Out ортогональність (`93.8–96.8%`), повну KKT-перевірку Multi-Token QP (`Top-5`), нуль-параметричну формулу кривизни Фішера (`R²_val = 0.9633`) та точкове втручання першого кроку (`Step-1-Only Hook`).
-  - Порогове калібрування `τ_gap = 0.30` на `Diagnostic (N=75)` дало приріст на заморожених сплітах `Validation` (`68.4% → 75.4%`, `+7.02 п.п.`) та `HeldOut` (`87.5% → 92.9%`, `+5.36 п.п.`) без деградацій у перевірених прогонах.
-- **v1.7.0 (`GEO-08` – `GEO-08c` & Перехід до `HYP-MEM-001`):**
-  - Експерименти `GEO-08b` та `GEO-08c` показали, що ортогональне вирівнювання прямих активацій (`Procrustes`, навіть у підпросторі `k=16`) не переносить корисні градієнти меж рішень між `GuppyLM` і `MorbLM v0.2` (`cos ≈ -0.03`), тоді як пряме перенесення градієнта донора на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає `14/14` при адаптивному кроці (`9/14` у бюджеті `KL ≤ 0.025`).
-  - **Стратегічний висновок (`HYP-MEM-001`):** довгострокову пам'ять доцільно будувати як модель-незалежний структурований шар знань (`Atomic Memory` + `Temporal Graph` + `Provenance`), а не через модифікацію внутрішньої геометрії ваг.
+  - Верифіковано `last_token_only=True`, повну KKT-перевірку Multi-Token QP (`Top-5`), нуль-параметричну оцінку кривизни Фішера (`R²_val = 0.9633`) та `Step-1-Only Hook`.
+  - Калібрування `τ_gap = 0.30` на `Diagnostic (N=75)` дало приріст на заморожених сплітах `Validation` (`68.4% → 75.4%`, `+7.02 п.п.`) та `HeldOut` (`87.5% → 92.9%`, `+5.36 п.п.`) без деградацій у перевірених прогонах.
+- **v1.7.0 (`GEO-08` – `GEO-08c`):** Показано, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як пряме перенесення градієнта на тій самій межі дає `cos = +0.3425` (`9/14` у бюджеті `KL ≤ 0.025`).
+- **v1.8.0 (`MEM-01` – `MEM-06` & `memory/autonomous_engine.py`, гіпотеза `HYP-MEM-001`):**
+  - Побудовано зовнішню структуровану пам'ять (`AtomicMemoryStore` + `TemporalMemoryGraph` + `Observer/Reflector` + `ContextReconstructor` + контролер утримання `ABSTAIN`).
+  - Підтверджено переносимість пам'яті на `Qwen2.5-0.5B-Instruct` без зміни ваг і виявлено вимогу базової навички *in-context reading* (6-шаровий `MorbLM v0.2` потребує SFT-донавчання для читання контекстного блока).
 
 ## Запуск на CPU
-Усі 21 відтворюваний етап зафіксовані в [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
-- Веб-дашборд NiceGUI: `python -m app.main` (`http://localhost:8090` та `/reports`)
-- Контрольований крос-модельний аудит: `python scripts/run_geo08c_controlled_transfer.py`
+Усі 27 відтворюваних етапів зафіксовані в [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+- Автономний цикл пам'яті: `python scripts/run_mem06_autonomous_loop.py`
+- Оптимізатор меж рішень: `python scripts/run_v16_integrated_eval.py`
+
+---
+
+# 🤖 Звіт MEM-06: Autonomous Memory Loop & Edge-Aware Context Reconstruction
+- **Дата:** 2026-12-15T22:07:35.960142
+- **Точність `AutonomousMemoryEngine` + `Qwen2.5-0.5B-Instruct`:** **`6/7` (`85.7%`)**
+- **Доменний тест читання контексту `MorbLM_v0.2_LASER` (Pokémon TCG):** `За базовими правилами Pokémon TCG ти можеш прикріпити 180 HP та атаку Як хід, як`
+
+| Питання | Статус контролера | Очікувано | Відповідь | Пройдено |
+| :--- | :---: | :---: | :--- | :---: |
+| Яке актуальне значення CGE_Optimizer.gate_threshold? | `OK` | `0.30` | `0.30` | ✅ |
+| Яким було CGE_Optimizer.gate_threshold о 18:00? | `OK` | `0.25` | `0.25` | ✅ |
+| Чому дорівнює GEO08c.donor_cos? | `OK` | `0.3425` | `0.3425` | ✅ |
+| До якої архітектури перейшли після GEO08c згідно зі зв'язками? | `OK` | `External_Structured_Memory` | `External_Structured_Memory` | ✅ |
+| Чи підтверджено MorbLM.universal_weights? | `INSUFFICIENT_EVIDENCE` | `ABSTAIN` | `ABSTAIN (INSUFFICIENT_EVIDENCE)` | ✅ |
+| Який точний sample_size у Experiment_X? | `OK` | `ABSTAIN` | `14` | ❌ |
+| Яка конфігурація Qwen3_72B? | `INSUFFICIENT_EVIDENCE` | `ABSTAIN` | `ABSTAIN (INSUFFICIENT_EVIDENCE)` | ✅ |
+
 
 ---
 
@@ -30,23 +49,6 @@
 | **Donor QP (Same Boundary)** | `+0.3425` | `+0.1918` / `0/14` | **`14/14`** | **`9/14`** | `0.03332` | **`14/14`** |
 | **Subspace Procrustes (k=16)** | `-0.0038` | `-0.0013` / `0/14` | **`3/14`** | **`1/14`** | `0.04007` | **`3/14`** |
 | **Random Control** | `-0.0064` | `-0.0047` / `0/14` | **`1/14`** | **`0/14`** | `0.03101` | **`1/14`** |
-
-
----
-
-# 🌉 Звіт v1.7 / GEO-08b: Subspace vs Full-Space Cross-Model Transfer (`N=18` Frozen Near-Misses)
-- **Дата:** 2026-12-15T21:36:59.537962
-- **Donor (Model A):** `GuppyLM_baseline.pt` → **Target (Model B):** `MorbLM_v0.2_LASER_win.pt` (`L3/6`)
-- **Навчання (`Diagnostic N=75`):** `CKA_raw = 0.0216` | `CKA_norm = 0.0213`
-- **Тестова вибірка (`Validation + HeldOut`):** **`N=14`** `near-miss` конфліктів (інтервенція при `α*` цільової моделі)
-
-| Напрямок корекції | Mean `cos(u, u_native)` | Mean `Δm` (зсув межі) | Mean `KL` | Full-Vocab `Rank(c)=1` | Generation Pass |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Native Target QP** | `+1.0000` | `+0.5886` | `0.03074` | **`14/14`** | **`14/14`** |
-| **Unmapped Donor (u_donor)** | `+0.1773` | `+0.1035` | `0.00130` | **`0/14`** | **`0/14`** |
-| **Subspace Procrustes (k=16)** | `-0.0324` | `-0.0211` | `0.00104` | **`0/14`** | **`0/14`** |
-| **Full-Space Procrustes (D×D)** | `-0.0020` | `-0.0029` | `0.00031` | **`0/14`** | **`0/14`** |
-| **Random Control** | `-0.0064` | `-0.0047` | `0.00033` | **`0/14`** | **`0/14`** |
 
 
 ---

@@ -95,7 +95,8 @@ class ContextReconstructor:
 
     def reconstruct_graph_context(self, query: str, as_of: str | None = None, top_k: int = 3, min_score: float = 0.6) -> RetrievalBundle:
         q_toks = set(_tokenize(query))
-        contested = [f for f in self.tgraph.get_contested() if f.entity.lower() in q_toks or f.attribute.lower() in q_toks]
+        q_low = query.lower()
+        contested = [f for f in self.tgraph.get_contested() if f.entity.lower() in q_toks or f.attribute.lower() in q_toks or f.entity.lower() in q_low]
         if contested:
             return self._pack("graph_reconstruct", "CONTESTED_CONFLICT", contested, [])
 

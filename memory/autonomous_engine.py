@@ -36,7 +36,7 @@ class AutonomousMemoryEngine:
 
     def format_compact_context(self, bundle: RetrievalBundle) -> str:
         parts = [f"{f.entity}.{f.attribute} = {f.value}" for f in bundle.facts]
-        parts.extend(f"{e.src_entity} --[{e.relation}]--> {e.dst_entity}" for e in bundle.edges)
+        parts.extend(f"Causal link: {e.src_entity} -> {e.dst_entity} ({e.relation})" for e in bundle.edges)
         return "; ".join(parts)
 
     def query_with_reader(
