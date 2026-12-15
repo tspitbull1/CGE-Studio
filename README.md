@@ -1,11 +1,11 @@
-# 🔬 CGE Studio v1.10.3 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.11.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.10.3)
+## Основні гіпотези та результати (v1.3 – v1.11.0)
 - **v1.5.5 – v1.6.1-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
 - **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.10.3 (`MEM-01` – `MEM-06B` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+- **v1.8.0 – v1.11.0 (`MEM-01` – `MEM-06B` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -38,8 +38,9 @@
 - [MEM-05b: Крос-модельна діагностика пам'яті](reports/mem/Stage5b_MEM05b_Diagnostics_And_Transfer.md)
 - [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
 - [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
+- [MEM-08: Observer v2 — вилучення фактів і переходів стану з природної мови (UK/EN)](reports/mem/Stage8_MEM08_ObserverV2_Report.md)
 
-## Threat Model (v1.10.3)
+## Threat Model (v1.11.0)
 - **Недостовірні або підроблені джерела:** авторитетність призначається виключно через `SourceAuthorityRegistry`, а не вхідним параметром повідомлення.
 - **Ненезалежні джерела (циклічне підтвердження):** `MemoryReflector` перевіряє спільні кореневі джерела (`_root_source`) і блокує автопідтвердження гіпотез по ланцюжку походження.
 - **Часові маніпуляції та витік майбутніх конфліктів:** `get_relevant_conflicts(as_of)` ізолює суперечності, що виникли пізніше запитаного моменту часу.
@@ -55,7 +56,19 @@
 
 ---
 
-# 📊 Звіт MEM-07 (v1.10.3): Independent Ablation & Evidence-Preserving Benchmark (`N=150`)
+# 🗣️ Звіт MEM-08 (v1.11.0): Observer v2 Natural-Language Extraction & Quote Grounding
+- **Дата:** 2026-12-15T23:11:39.141010
+- **Корпус (`N=40` UK/EN + `10` fabricated-quote traps):** `10` facts + `10` state-transition updates + `6` hypotheses + `6` equal-rank NL conflicts + `8` noise.
+
+| Екстрактор | Вибірка | Precision / Recall | Epistemic Acc | Quote Grounding | Update Transition | Fabricated Rate (ціль 0%) | Conflict/Uncert. Pres. |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Observer v1 (Structured Regex)** | `N=40` | `0.0% / 0.0%` | `0.0%` | `N/A` | `0.0%` | `100.0%` | `0.0%` |
+| **Observer v2 (Deterministic NL + Quote Guard)** | `N=40` | `100.0% / 100.0%` | `100.0%` | `100.0%` | `100.0%` | `0.0%` | `100.0%` |
+| **Observer v2-LLM (Qwen2.5-0.5B + Quote Guard, sub N=12)** | `N=12` | `66.7% / 22.2%` | `14.3%` | `100.0%` | `0.0%` | `0.0%` | `66.7%` |
+
+---
+
+# 📊 Звіт MEM-07 (v1.11.0): Independent Ablation & Evidence-Preserving Benchmark (`N=150`)
 - **Дата:** 2026-12-15T22:58:35.816993
 - **Методологія:** кожна з 6 конфігурацій будує власне незалежне сховище з однакового потоку подій; перевірка чисел через `Decimal`, рядків — точний збіг; `Future Fact Leakage` вимірюється безпосередньо по `valid_from > as_of` у знайденому контексті.
 
@@ -69,11 +82,11 @@
 | **Full Evidence-Preserving (HYP-MEM-002)** | `150/150 (100.0%)` | `100.0% / 0.0%` | `100.0% / 100.0%` | `0.0%` | `100.0%` | `0.0%` | `100.0% / 100.0%` |
 
 ### MEM-07: Methodological Limitations and Ablation Isolation
-The `MEM-07 (v1.10.3)` benchmark evaluates 6 independently constructed memory configurations (`Flat RAG`, `Without Graph`, `Without Reflector`, `Without Validator`, `Without Reflector & Validator`, and `Full`) on a controlled synthetic suite of `N=150` scenarios. Each configuration is built from the exact same event stream with exact `Decimal`/string matching and direct `Future Fact Leakage` measurement (`valid_from > as_of`). Because facts are ingested via deterministic structured markup (`Observer v1`) and responses are generated by controlled test readers, these results serve as component-level feasibility evidence rather than proof of unconstrained natural-language reliability (`HYP-MEM-002` status: **Promising / Under Verification**).
+The `MEM-07 (v1.11.0)` benchmark evaluates 6 independently constructed memory configurations (`Flat RAG`, `Without Graph`, `Without Reflector`, `Without Validator`, `Without Reflector & Validator`, and `Full`) on a controlled synthetic suite of `N=150` scenarios. Each configuration is built from the exact same event stream with exact `Decimal`/string matching and direct `Future Fact Leakage` measurement (`valid_from > as_of`). Because facts are ingested via deterministic structured markup (`Observer v1`) and responses are generated by controlled test readers, these results serve as component-level feasibility evidence rather than proof of unconstrained natural-language reliability (`HYP-MEM-002` status: **Promising / Under Verification**).
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.10.3: P0 Hardening Regression (`HYP-MEM-002`)
+# 🛡️ Звіт MEM-Integrity v1.11.0: P0 Hardening Regression (`HYP-MEM-002`)
 - **Дата:** 2026-12-15T23:06:41.411759
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
@@ -93,7 +106,7 @@ The `MEM-07 (v1.10.3)` benchmark evaluates 6 independently constructed memory co
 | P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id) | ✅ PASS | `st=CONTESTED_CONFLICT` |
 ---
 
-# 🧪 Звіт MEM-06A / MEM-06B (v1.10.3): Controller Abstention vs Post-Generation Validation
+# 🧪 Звіт MEM-06A / MEM-06B (v1.11.0): Controller Abstention vs Post-Generation Validation
 - **Дата:** 2026-12-15T22:46:03.797889
 - **MEM-06A (`Direct Structured Lookup`):** **`7/7`** | **Pre-Gen Controller Abstain:** **`3/3`** | **Post-Gen EvidenceValidator Catch Rate:** **`3/3`**
 
