@@ -13,6 +13,7 @@ class OptimizationResult:
     alpha: float
     kl_est: float
     kl_actual: float
+    kkt_ok: bool
     direction: torch.Tensor | None
 
 def solve_multitoken_qp(G: np.ndarray, b: np.ndarray, reg: float = 1e-6):
@@ -26,9 +27,16 @@ def solve_multitoken_qp(G: np.ndarray, b: np.ndarray, reg: float = 1e-6):
     )
     lam = res.x
     d = G.T @ lam
-    slack = float(np.min(G @ d - b))
-    kkt = abs(float(lam @ (G @ d - b)))
-    ok = bool(res.success) and (slack >= -1e-3) and (kkt <= 1e-2) and np.isfinite(d).all()
+    q = M @ lam - b
+    primal_viol = float(np.max(np.maximum(0.0, -q)))
+    dual_viol = float(np.max(np.maximum(0.0, -lam)))
+    comp_viol = float(np.max(np.abs(lam * q)))
+    stat_viol = float(np.linalg.norm(q - np.maximum(0.0, q)))
+    ok = (
+        bool(res.success) and np.isfinite(d).all()
+        and (primal_viol <= 1e-4) and (dual_viol <= 1e-7)
+        and (comp_viol <= 1e-4) and (stat_viol <= 1e-4)
+    )
     return d, ok
 
 def make_step1_hook(direction: torch.Tensor, alpha: float):
@@ -61,9 +69,9 @@ def optimize_local_boundary(
     m0 = float(logits0[w1].item() - logits0[c_tid].item())
 
     if blind_gate and gap12 > tau_gap:
-        return OptimizationResult("ABSTAIN_CONFIDENT", "NONE", gap12, m0, 0.0, 0.0, 0.0, None)
+        return OptimizationResult("ABSTAIN_CONFIDENT", "NONE", gap12, m0, 0.0, 0.0, 0.0, True, None)
     if m0 <= -delta:
-        return OptimizationResult("SOLVED", "LOW_RISK", gap12, m0, 0.0, 0.0, 0.0, None)
+        return OptimizationResult("SOLVED", "LOW_RISK", gap12, m0, 0.0, 0.0, 0.0, True, None)
 
     comp_ids = [int(t) for t in torch.topk(logits0, top_k + 1).indices.tolist() if int(t) != c_tid][:top_k]
     grads, margins = [], []
@@ -85,7 +93,7 @@ def optimize_local_boundary(
 
     d_qp, qp_ok = solve_multitoken_qp(np.stack(grads, axis=0), np.maximum(0.0, np.array(margins) + delta))
     if not qp_ok:
-        return OptimizationResult("QP_FAILED", "NONE", gap12, m0, 0.0, 0.0, 0.0, None)
+        return OptimizationResult("QP_FAILED", "NONE", gap12, m0, 0.0, 0.0, 0.0, False, None)
     u_qp = torch.tensor(d_qp, dtype=torch.float32)
     u_qp = u_qp / (u_qp.norm() + 1e-12)
 
@@ -106,14 +114,14 @@ def optimize_local_boundary(
     _, _, klp = eval_step(+0.02)
     _, _, klm = eval_step(-0.02)
     h_kl = (klp + klm) / (0.02 ** 2)
-    kl_est = 0.5 * h_kl * (float(np.linalg.norm(d_qp)) ** 2)
 
     for i in range(1, 61):
         a = round(i * 0.025, 4)
         wm, rk, kv = eval_step(a)
         if wm <= -delta and rk == 1:
+            kl_est = 0.5 * h_kl * (a ** 2)
             tier = "LOW_RISK" if kv <= 0.004 else ("ELEVATED_RISK" if kv <= 0.025 else "HIGH_RISK")
             if kv > max_kl_auto:
-                return OptimizationResult("ABSTAIN_HIGH_RISK", tier, gap12, m0, a, kl_est, kv, u_qp)
-            return OptimizationResult("SOLVED", tier, gap12, m0, a, kl_est, kv, u_qp)
-    return OptimizationResult("NO_FEASIBLE", "HIGH_RISK", gap12, m0, 0.0, kl_est, 0.0, None)
+                return OptimizationResult("ABSTAIN_HIGH_RISK", tier, gap12, m0, a, kl_est, kv, True, u_qp)
+            return OptimizationResult("SOLVED", tier, gap12, m0, a, kl_est, kv, True, u_qp)
+    return OptimizationResult("NO_FEASIBLE", "HIGH_RISK", gap12, m0, 0.0, 0.5 * h_kl * (1.5 ** 2), 0.0, True, None)

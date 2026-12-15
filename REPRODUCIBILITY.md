@@ -10,8 +10,8 @@
 - **Різниця `α*` між GEO-01 та GEO-03:** у `GEO-01` критерієм успіху є обгін лише топ-1 конкурента (`m_1(α) <= -0.05`), тоді як у `GEO-03` обидва методи (`Single-Pair Dir` і `Multi-Token QP`) оцінюються за жорсткішим багатоконкурентним критерієм `Rank = 1` проти всіх `Top-5` конкурентів із запасом `δ = 0.05`.
 
 ## 3. Перелік 18 відтворюваних експериментів
-1. `scripts/run_stage_b4_2a_jac_vs_pooled.py` — Індивідуальний Jacobian vs `u_pooled` (`MorbLM v0.2`, `L3/6`)
-2. `scripts/run_stage_b4_2b_orth_decomp.py` — Ортогональний розклад локальних напрямків (`MorbLM v0.2`, `L3/6`)
+1. `scripts/run_stage_b4_2a_jac_vs_pooled.py` *(archived)* — Індивідуальний Jacobian vs `u_pooled` (`MorbLM v0.2`, `L3/6`)
+2. `scripts/run_stage_b4_2b_orth_decomp.py` *(archived)* — Ортогональний розклад локальних напрямків (`MorbLM v0.2`, `L3/6`)
 3. `scripts/run_stage_b4_3_geometry_map.py` — Local Geometry Mapping (`MorbLM v0.2`, `L3/6`)
 4. `scripts/run_stage_b4_4_smollm_geometry_map.py` — Local Geometry Mapping (`SmolLM2-135M`, `L21/30`)
 5. `scripts/run_stage_c1_gated_steering.py` — Context-Gated Local Steering (`MorbLM v0.2`, `L3/6`)

@@ -33,7 +33,7 @@ def get_aligned_target(tok, prompt: str, expected: str, max_len: int):
         div += 1
     if div >= len(f_ids):
         return None
-    return f_ids[:div][:max_len], int(f_ids[div])
+    return f_ids[:div][-max(8, max_len - 36):], int(f_ids[div])
 
 def solve_qp(G: np.ndarray, b: np.ndarray):
     M = G @ G.T + 1e-6 * np.eye(len(b))
@@ -101,7 +101,9 @@ def eval_split(model, cfg, tok, items: list[dict]):
             grads.append(cap_h[0].grad[0, -1, :].detach().float().numpy())
             margins.append(float(logits0[w_tid].item() - logits0[c_tid].item()))
 
-        d_qp, _ = solve_qp(np.stack(grads, axis=0), np.maximum(0.0, np.array(margins) + DELTA_MARGIN))
+        d_qp, qp_ok = solve_qp(np.stack(grads, axis=0), np.maximum(0.0, np.array(margins) + DELTA_MARGIN))
+        if not qp_ok:
+            continue
         u_qp = torch.tensor(d_qp, dtype=torch.float32)
         u_qp = u_qp / (u_qp.norm() + 1e-12)
 
