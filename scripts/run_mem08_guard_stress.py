@@ -71,7 +71,35 @@ def main():
     tr_s = e.store.conn.execute("SELECT outcome FROM transition_audit WHERE entity='NewMod_1'").fetchone()["outcome"]
     checks.append(("T-6: Update Missing Prior Seeds History", e.store.query("NewMod_1", "version")[0].value == "v1.1" and tr_s == "SEEDED_PRIOR_AND_UPDATED", f"outcome={tr_s}"))
 
-    lines = ["# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.11.1`)", f"- **Дата:** {datetime.now().isoformat()}", "", "| Стрес-тест | Результат | Деталі |", "| :--- | :---: | :--- |"]
+
+    # 11. G-5: Semantic Value Mismatch (правильна цитата 0.30, хибне значення 0.80)
+    e, o = new_pair()
+    st, rj = o.ingest_claims("log:s1", "Поріг CGE_Optimizer становить 0.30.", [ExtractedClaim("CGE_Optimizer", "gate_threshold", "0.80", "fact", "assert", "Поріг CGE_Optimizer становить 0.30.", "log:s1", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-5: Semantic Value Mismatch Rejected (0.80 vs quote 0.30)", len(st) == 0 and rj == 1 and o.rejected_log[-1][0] == "VALUE_NOT_ENTAILED_IN_QUOTE", f"reason={o.rejected_log[-1][0]}"))
+
+    # 12. G-6: Swapped Transition Order (цитата з 0.25 на 0.30, але claim 0.30 -> 0.25)
+    e, o = new_pair()
+    st, rj = o.ingest_claims("log:s2", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", [ExtractedClaim("CGE_Optimizer", "gate_threshold", "0.25", "fact", "update", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", "log:s2", 0.9, "0.30")], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-6: Swapped Transition Order Rejected", len(st) == 0 and rj == 1 and o.rejected_log[-1][0] == "TRANSITION_ORDER_MISMATCH", f"reason={o.rejected_log[-1][0]}"))
+
+    # 13. G-7: Spoofed Entity Not In Source
+    e, o = new_pair()
+    st, rj = o.ingest_claims("log:s3", "Поріг CGE_Optimizer становить 0.30.", [ExtractedClaim("FakeModel_99", "gate_threshold", "0.30", "fact", "assert", "Поріг CGE_Optimizer становить 0.30.", "log:s3", 0.9)], "2026-12-15T10:00:00", "execution_log")
+    checks.append(("G-7: Spoofed Entity Not In Source Rejected", len(st) == 0 and rj == 1 and o.rejected_log[-1][0] == "ENTITY_NOT_IN_SOURCE", f"reason={o.rejected_log[-1][0]}"))
+
+    # 14. T-7: Out-of-order historical update (10:00 0.25 -> 12:00 0.30 -> late 11:00 0.28)
+    e, o = new_pair()
+    o.observe_text("log:o1", "Поріг CGE_Optimizer становить 0.25.", "2026-12-15T10:00:00", "execution_log")
+    o.observe_text("log:o2", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.30.", "2026-12-15T12:00:00", "execution_log")
+    o.observe_text("log:o3", "Ми змінили поріг CGE_Optimizer з 0.25 на 0.28.", "2026-12-15T11:00:00", "execution_log")
+    v10 = e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T10:30:00")
+    v11 = e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T11:30:00")
+    v12 = e.store.query("CGE_Optimizer", "gate_threshold", as_of="2026-12-15T12:30:00")
+    vnow = e.store.query("CGE_Optimizer", "gate_threshold")
+    ok_oo = bool(v10 and v10[0].value == "0.25" and v11 and v11[0].value == "0.28" and v12 and v12[0].value == "0.30" and vnow and vnow[0].value == "0.30")
+    checks.append(("T-7: Out-of-Order Update Preserves Timeline (0.25->0.28->0.30)", ok_oo, f"10:30={v10[0].value}, 11:30={v11[0].value}, curr={vnow[0].value}"))
+
+    lines = ["# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.11.2`)", f"- **Дата:** {datetime.now().isoformat()}", "", "| Стрес-тест | Результат | Деталі |", "| :--- | :---: | :--- |"]
     for name, ok, det in checks:
         lines.append(f"| {name} | {'✅ PASS' if ok else '❌ FAIL'} | `{det}` |")
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage8a_MEM08_GuardStress_Report.md"

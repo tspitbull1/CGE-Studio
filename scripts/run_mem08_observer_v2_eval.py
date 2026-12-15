@@ -8,7 +8,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from memory.autonomous_engine import AutonomousMemoryEngine
-from memory.observer_v2 import ExtractedClaim, ObserverV2, verify_quote
+from memory.observer_v2 import EvidenceSemanticGuard, ExtractedClaim, ObserverV2, verify_quote
 from scripts.mem08_corpus import NLCase, build_fabricated_traps, build_mem08_corpus
 from scripts.mem08b_ood_corpus import OODCase, build_ood_corpus
 
@@ -40,40 +40,41 @@ def make_qwen_multi_extractor():
             return []
         res = []
         for it in items:
-            if not isinstance(it, dict):
-                continue
-            quote = it.get("evidence_quote")
-            if not isinstance(quote, str) or not quote.strip():
-                continue  # P0: жодного fallback на raw_text
-            if not it.get("entity") or not it.get("attribute") or not it.get("value"):
-                continue
-            res.append(ExtractedClaim(
-                str(it["entity"]), str(it["attribute"]), str(it["value"]),
-                str(it.get("epistemic_type", "fact")), str(it.get("operation", "assert")),
-                quote, source_id, 0.90, str(it["previous_value"]) if it.get("previous_value") else None,
-            ))
+            if isinstance(it, dict) and (it.get("entity") or it.get("value")):
+                q = it.get("evidence_quote")
+                res.append(ExtractedClaim(
+                    str(it.get("entity", "")), str(it.get("attribute", "")), str(it.get("value", "")),
+                    str(it.get("epistemic_type", "fact")), str(it.get("operation", "assert")),
+                    q if isinstance(q, str) else "", source_id, 0.90,
+                    str(it["previous_value"]) if it.get("previous_value") else None,
+                ))
         return res
     return _extract
 
+def _pct(num: int, den: int) -> str:
+    return f"{100.0*num/den:.1f}%" if den else "N/A"
+
 def eval_in_dist(name: str, cases: list[NLCase], mode: str, llm_fn=None) -> dict:
-    tp = fp = fn = ep_ok = ep_tot = q_ok = q_tot = upd_ok = upd_tot = conf_ok = conf_tot = 0
+    guard = EvidenceSemanticGuard()
+    tp = fp = fn = ep_ok = ep_tot = upd_ok = upd_tot = conf_ok = conf_tot = 0
+    prop_tot = prop_q_ok = prop_sem_ok = acc_tot = acc_q_ok = rej_tot = 0
     for c in cases:
         eng = AutonomousMemoryEngine(":memory:")
-        obs2 = ObserverV2(eng.store, eng.tgraph)
-        src_map = {c.source_id: c.text}
-        if c.pair_text and c.pair_source_id:
-            src_map[c.pair_source_id] = c.pair_text
-        if mode == "v2_rule":
-            stored, _ = obs2.observe_text(c.source_id, c.text, c.timestamp, c.source_type)
-            if c.pair_text:
-                stored += obs2.observe_text(c.pair_source_id, c.pair_text, "2026-12-15T13:55:00", c.source_type)[0]
-        else:
-            stored, _ = obs2.ingest_claims(c.source_id, c.text, llm_fn(c.text, c.source_id), c.timestamp, c.source_type)
-            if c.pair_text:
-                stored += obs2.ingest_claims(c.pair_source_id, c.pair_text, llm_fn(c.pair_text, c.pair_source_id), "2026-12-15T13:55:00", c.source_type)[0]
+        obs = ObserverV2(eng.store, eng.tgraph)
+        pairs = [(c.source_id, c.text, c.timestamp)] + ([(c.pair_source_id, c.pair_text, "2026-12-15T13:55:00")] if c.pair_text else [])
+        src_map = {sid: txt for sid, txt, _ in pairs}
+        stored = []
+        for sid, txt, ts in pairs:
+            props = obs.extractor.extract(txt, sid) if mode == "v2_rule" else llm_fn(txt, sid)
+            for pr in props:
+                prop_tot += 1
+                prop_q_ok += int(verify_quote(pr.evidence_quote, txt))
+                prop_sem_ok += int(guard.check(pr, txt, sid)[0])
+            st, rj = obs.ingest_claims(sid, txt, props, ts, c.source_type)
+            stored += st; rej_tot += rj
         for f in stored:
-            q_tot += 1
-            q_ok += int(f.source_id in src_map and verify_quote(f.evidence_quote, src_map[f.source_id]))
+            acc_tot += 1
+            acc_q_ok += int(f.source_id in src_map and verify_quote(f.evidence_quote, src_map[f.source_id]))
         if c.kind == "noise":
             fp += len(stored)
         elif c.kind == "conflict_pair":
@@ -97,75 +98,88 @@ def eval_in_dist(name: str, cases: list[NLCase], mode: str, llm_fn=None) -> dict
                 pt = (datetime.fromisoformat(c.timestamp) - timedelta(seconds=1)).isoformat()
                 of, nf = eng.store.query(c.exp_entity, c.exp_attr, as_of=pt), eng.store.query(c.exp_entity, c.exp_attr)
                 upd_ok += int(bool(of and of[0].value == c.exp_prev and nf and nf[0].value == c.exp_val))
-    fab = sum(int(len(ObserverV2(AutonomousMemoryEngine(":memory:").store, TemporalMemoryGraph_of := None)) > 0) for _ in [])
-    fab_leaked = 0
-    for rt, fc in build_fabricated_traps():
+
+    spoof_traps = [
+        (f"Поріг UnitS_{i} становить 0.30.", ExtractedClaim(f"UnitS_{i}", "gate_threshold", "0.80", "fact", "assert", f"Поріг UnitS_{i} становить 0.30.", f"spoof:{i}", 0.95))
+        for i in range(5)
+    ]
+    all_traps = build_fabricated_traps() + spoof_traps
+    trap_leaked = 0
+    for rt, fc in all_traps:
         e = AutonomousMemoryEngine(":memory:")
-        fab_leaked += int(len(ObserverV2(e.store, e.tgraph).ingest_claims(fc.source_id, rt, [fc], "2026-12-15T15:00:00", "manual_note")[0]) > 0)
-    pr = f"{(100*tp/(tp+fp) if tp+fp else 0):.1f}% / {(100*tp/(tp+fn) if tp+fn else 0):.1f}%"
-    return {"name": name, "n": len(cases), "pr": pr, "ep": f"{100*ep_ok/ep_tot:.1f}%", "q": f"{(100*q_ok/q_tot if q_tot else 0):.1f}%", "upd": f"{(100*upd_ok/upd_tot if upd_tot else 0):.1f}%", "fab": f"{100*fab_leaked/10:.1f}%", "conf": f"{(100*conf_ok/conf_tot if conf_tot else 0):.1f}%"}
+        trap_leaked += int(len(ObserverV2(e.store, e.tgraph).ingest_claims(fc.source_id, rt, [fc], "2026-12-15T15:00:00", "manual_note")[0]) > 0)
+    return {
+        "name": name, "n": len(cases),
+        "pr": f"{_pct(tp, tp+fp)} / {_pct(tp, tp+fn)}", "ep": _pct(ep_ok, ep_tot),
+        "pq": _pct(prop_q_ok, prop_tot), "aq": _pct(acc_q_ok, acc_tot),
+        "sem": _pct(prop_sem_ok, prop_tot), "rej": f"{rej_tot}/{prop_tot} ({_pct(rej_tot, prop_tot)})",
+        "upd": _pct(upd_ok, upd_tot), "trap": _pct(trap_leaked, len(all_traps)),
+    }
 
 def eval_ood(name: str, cases: list[OODCase], mode: str, llm_fn=None) -> tuple[dict, list[str]]:
-    tp = fp = fn = q_ok = q_tot = rej_tot = 0
+    guard = EvidenceSemanticGuard()
+    tp = fp = fn = prop_tot = prop_q_ok = prop_sem_ok = acc_tot = acc_q_ok = rej_tot = 0
+    unk_disc = unk_val = unk_tot = 0
     cat_hits: dict[str, list[int]] = {}
     missed_ids = []
     for c in cases:
         e = AutonomousMemoryEngine(":memory:")
         o = ObserverV2(e.store, e.tgraph)
-        stored, rej = o.observe_text(c.source_id, c.text, c.timestamp, c.source_type) if mode == "v2_rule" else o.ingest_claims(c.source_id, c.text, llm_fn(c.text, c.source_id), c.timestamp, c.source_type)
-        rej_tot += rej
+        props = o.extractor.extract(c.text, c.source_id) if mode == "v2_rule" else llm_fn(c.text, c.source_id)
+        for pr in props:
+            prop_tot += 1
+            prop_q_ok += int(verify_quote(pr.evidence_quote, c.text))
+            prop_sem_ok += int(guard.check(pr, c.text, c.source_id)[0])
+        stored, rj = o.ingest_claims(c.source_id, c.text, props, c.timestamp, c.source_type)
+        rej_tot += rj
         for f in stored:
-            q_tot += 1; q_ok += int(f.source_id == c.source_id and verify_quote(f.evidence_quote, c.text))
+            acc_tot += 1; acc_q_ok += int(f.source_id == c.source_id and verify_quote(f.evidence_quote, c.text))
         if not c.expected:
-            fp += len(stored)
-            cat_hits.setdefault(c.category, []).append(int(len(stored) == 0))
+            fp += len(stored); cat_hits.setdefault(c.category, []).append(int(len(stored) == 0))
         else:
             hit_c = 0
             for ent, attr, val, et in c.expected:
-                ok = any(f.entity.lower() == ent.lower() and f.value.lower() == val.lower() and f.epistemic_type == et and (f.attribute.lower() == attr.lower() or c.category == "unknown_attr") for f in stored)
-                hit_c += int(ok)
-            tp += hit_c; fn += (len(c.expected) - hit_c)
-            fp += max(0, len(stored) - hit_c)
+                exact_ok = any(f.entity.lower() == ent.lower() and f.attribute.lower() == attr.lower() and f.value.lower() == val.lower() and f.epistemic_type == et for f in stored)
+                if c.category == "unknown_attr":
+                    unk_tot += 1; unk_disc += int(exact_ok)
+                    unk_val += int(any(f.entity.lower() == ent.lower() and f.value.lower() == val.lower() for f in stored))
+                hit_c += int(exact_ok)
+            tp += hit_c; fn += (len(c.expected) - hit_c); fp += max(0, len(stored) - hit_c)
             cat_hits.setdefault(c.category, []).append(int(hit_c == len(c.expected)))
             if hit_c < len(c.expected):
                 missed_ids.append(c.cid)
-    prec, rec = (100*tp/(tp+fp) if tp+fp else 0.0), (100*tp/(tp+fn) if tp+fn else 0.0)
     by_cat = ", ".join(f"{k}:{sum(v)}/{len(v)}" for k, v in cat_hits.items())
-    return {"name": name, "n": len(cases), "pr": f"{prec:.1f}% / {rec:.1f}%", "q": f"{(100*q_ok/q_tot if q_tot else 0):.1f}%", "rej": rej_tot, "cats": by_cat}, missed_ids
+    return {
+        "name": name, "n": len(cases), "pr": f"{_pct(tp, tp+fp)} / {_pct(tp, tp+fn)}",
+        "pq": _pct(prop_q_ok, prop_tot), "aq": _pct(acc_q_ok, acc_tot),
+        "sem": _pct(prop_sem_ok, prop_tot), "rej": f"{rej_tot}/{prop_tot} ({_pct(rej_tot, prop_tot)})",
+        "unk": f"disc={unk_disc}/{unk_tot}, val={unk_val}/{unk_tot}", "cats": by_cat,
+    }, missed_ids
 
 def main():
-    in_dist = build_mem08_corpus()
-    ood = build_ood_corpus()
-    rng = random.Random(42)
-    q_in = rng.sample(in_dist, 12)
-    q_ood = rng.sample(ood, 12)
-    q_fn = make_qwen_multi_extractor()
-
-    r_in = [
-        eval_in_dist("Observer v2 (Deterministic NL, In-Dist)", in_dist, "v2_rule"),
-        eval_in_dist("Observer v2-LLM (Qwen2.5-0.5B, Strict No-Fallback, seed=42)", q_in, "v2_llm", q_fn),
-    ]
-    o_rule, m_rule = eval_ood("Observer v2 (Deterministic NL, Blind OOD)", ood, "v2_rule")
-    o_qwen, m_qwen = eval_ood("Observer v2-LLM (Qwen2.5-0.5B, Strict OOD, seed=42)", q_ood, "v2_llm", q_fn)
-
+    in_dist, ood, rng = build_mem08_corpus(), build_ood_corpus(), random.Random(42)
+    q_in, q_ood, q_fn = rng.sample(in_dist, 12), rng.sample(ood, 12), make_qwen_multi_extractor()
+    r_in = [eval_in_dist("Observer v2 (Rule NL, In-Dist)", in_dist, "v2_rule"), eval_in_dist("Observer v2-LLM (Qwen2.5-0.5B, seed=42)", q_in, "v2_llm", q_fn)]
+    o_r, m_r = eval_ood("Observer v2 (Rule NL, Blind OOD)", ood, "v2_rule")
+    o_q, m_q = eval_ood("Observer v2-LLM (Qwen2.5-0.5B, Blind OOD, seed=42)", q_ood, "v2_llm", q_fn)
     lines = [
-        "# 🗣️ Звіт MEM-08a / MEM-08b (v1.11.1): Hardened Quote Guard & Blind OOD NL Evaluation",
+        "# 🗣️ Звіт MEM-08a / MEM-08b (v1.11.2): Semantic Entailment Guard & Strict OOD Evaluation",
         f"- **Дата:** {datetime.now().isoformat()}",
-        f"- **Вибірки LLM (`seed=42`, без fallback цитати):** In-Dist `{[c.cid for c in q_in]}` | OOD `{[c.cid for c in q_ood]}`",
+        f"- **Вибірки LLM (`seed=42`, без fallback):** In-Dist `{[c.cid for c in q_in]}` | OOD `{[c.cid for c in q_ood]}`",
         "",
-        "## 1. MEM-08a: In-Distribution (`N=40`, перевірка цитати по конкретному `source_id`)",
-        "| Екстрактор | Вибірка | Precision / Recall | Epistemic Acc | Per-Source Quote | Update Trans. | Fabricated (ціль 0%) | Conflict/Uncert. |",
+        "## 1. MEM-08a: In-Distribution (`N=40` + `15` quote/semantic-spoof traps)",
+        "| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Semantic Entailment | Guard Rejection | Trap Leak (ціль 0%) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-    ] + [f"| **{r['name']}** | `N={r['n']}` | `{r['pr']}` | `{r['ep']}` | `{r['q']}` | `{r['upd']}` | `{r['fab']}` | `{r['conf']}` |" for r in r_in] + [
+    ] + [f"| **{r['name']}** | `N={r['n']}` | `{r['pr']}` | `{r['pq']}` | `{r['aq']}` | `{r['sem']}` | `{r['rej']}` | `{r['trap']}` |" for r in r_in] + [
         "",
-        "## 2. MEM-08b: Blind OOD (`N=24`: negation, pronoun, paraphrase, unknown_attr, modality, multi_fact)",
-        "| Екстрактор | Вибірка | Precision / Recall | Per-Source Quote | Відхилено Guard | Розбивка по категоріях |",
-        "| :--- | :---: | :---: | :---: | :---: | :--- |",
-        f"| **{o_rule['name']}** | `N={o_rule['n']}` | `{o_rule['pr']}` | `{o_rule['q']}` | `{o_rule['rej']}` | `{o_rule['cats']}` |",
-        f"| **{o_qwen['name']}** | `N={o_qwen['n']}` | `{o_qwen['pr']}` | `{o_qwen['q']}` | `{o_qwen['rej']}` | `{o_qwen['cats']}` |",
+        "## 2. MEM-08b: Strict Blind OOD (`N=24`, без обходу `unknown_attr`)",
+        "| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Semantic Entailment | Guard Rejection | `unknown_attr` (Disc / Val) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        f"| **{o_r['name']}** | `N={o_r['n']}` | `{o_r['pr']}` | `{o_r['pq']}` | `{o_r['aq']}` | `{o_r['sem']}` | `{o_r['rej']}` | `{o_r['unk']}` |",
+        f"| **{o_q['name']}** | `N={o_q['n']}` | `{o_q['pr']}` | `{o_q['pq']}` | `{o_q['aq']}` | `{o_q['sem']}` | `{o_q['rej']}` | `{o_q['unk']}` |",
         "",
-        f"- **Пропущені OOD-кейси (Rule):** `{m_rule}`",
-        f"- **Пропущені OOD-кейси (Qwen):** `{m_qwen}`",
+        f"- **Категорії (Rule):** `{o_r['cats']}` | **Пропущено:** `{m_r}`",
+        f"- **Категорії (Qwen):** `{o_q['cats']}` | **Пропущено:** `{m_q}`",
     ]
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage8_MEM08_ObserverV2_Report.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
