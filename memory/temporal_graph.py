@@ -1,5 +1,5 @@
+from collections import deque
 from dataclasses import dataclass
-from datetime import datetime, timezone
 import hashlib
 from memory.atomic_memory import AtomicFact, AtomicMemoryStore
 
@@ -45,30 +45,39 @@ class TemporalMemoryGraph:
         r = self.conn.execute("SELECT * FROM temporal_edges WHERE edge_id=?", (eid,)).fetchone()
         return TemporalEdge(**dict(r))
 
-    def trace_causal_chain(self, start_entity: str, as_of: str, max_hops: int = 5) -> list[TemporalEdge]:
-        chain, visited, curr = [], {start_entity}, start_entity
-        for _ in range(max_hops):
-            r = self.conn.execute(
+    def trace_causal_paths(self, start_entity: str, as_of: str, max_depth: int = 4, max_paths: int = 16) -> list[list[TemporalEdge]]:
+        paths: list[list[TemporalEdge]] = []
+        queue = deque([(start_entity, [], {start_entity})])
+        while queue and len(paths) < max_paths:
+            curr, path, visited = queue.popleft()
+            if len(path) >= max_depth:
+                if path:
+                    paths.append(path)
+                continue
+            rows = self.conn.execute(
                 "SELECT * FROM temporal_edges WHERE src_entity=? AND status='active' "
-                "AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?) ORDER BY valid_from ASC LIMIT 1",
+                "AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?) ORDER BY valid_from ASC",
                 (curr, as_of, as_of),
-            ).fetchone()
-            if not r:
-                break
-            edge = TemporalEdge(**dict(r))
-            chain.append(edge)
-            if edge.dst_entity in visited:
-                break
-            visited.add(edge.dst_entity)
-            curr = edge.dst_entity
-        return chain
+            ).fetchall()
+            next_edges = [TemporalEdge(**dict(r)) for r in rows if r["dst_entity"] not in visited]
+            if not next_edges:
+                if path:
+                    paths.append(path)
+                continue
+            for edge in next_edges:
+                queue.append((edge.dst_entity, path + [edge], visited | {edge.dst_entity}))
+        return paths
+
+    def trace_causal_chain(self, start_entity: str, as_of: str, max_hops: int = 5) -> list[TemporalEdge]:
+        paths = self.trace_causal_paths(start_entity, as_of=as_of, max_depth=max_hops)
+        return paths[0] if paths else []
 
     def record_with_conflict_check(
         self, entity: str, attribute: str, value: str,
         source_id: str, evidence_quote: str, valid_from: str,
         confidence: float = 1.0, supersede_existing: bool = False,
     ) -> tuple[AtomicFact, list[AtomicFact]]:
-        existing = self.store.query(entity, attribute, verified_only=True)
+        existing = self.store.query(entity, attribute, verified_only=True, include_contested=True)
         conflicts = [f for f in existing if f.value != value]
 
         if conflicts and not supersede_existing:

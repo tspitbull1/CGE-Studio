@@ -110,11 +110,12 @@ class ContextReconstructor:
         seed_entities = list(dict.fromkeys([f.entity for f in hits]))
         edges, seen_e, fact_map = [], set(), {f.fact_id: f for f in hits}
         for ent in seed_entities:
-            for e in self.tgraph.trace_causal_chain(ent, as_of=eff_time, max_hops=4):
-                if e.edge_id not in seen_e:
-                    seen_e.add(e.edge_id)
-                    edges.append(e)
-                for vf in valid:
-                    if vf.entity == e.dst_entity and vf.fact_id not in fact_map:
-                        fact_map[vf.fact_id] = vf
+            for path in self.tgraph.trace_causal_paths(ent, as_of=eff_time, max_depth=4):
+                for e in path:
+                    if e.edge_id not in seen_e:
+                        seen_e.add(e.edge_id)
+                        edges.append(e)
+                    for vf in valid:
+                        if vf.entity == e.dst_entity and vf.fact_id not in fact_map:
+                            fact_map[vf.fact_id] = vf
         return self._pack("graph_reconstruct", "OK", list(fact_map.values()), edges)

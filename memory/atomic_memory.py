@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 
 VALID_EPISTEMIC = ("fact", "interpretation", "hypothesis")
-VALID_STATUS = ("active", "superseded", "contested")
+VALID_STATUS = ("active", "superseded", "contested", "retracted")
 
 @dataclass
 class AtomicFact:
@@ -19,7 +19,7 @@ class AtomicFact:
     valid_from: str
     valid_to: str | None
     confidence: float
-    status: str              # active | superseded | contested
+    status: str              # active | superseded | contested | retracted
     created_at: str
 
 class AtomicMemoryStore:
@@ -58,7 +58,7 @@ class AtomicMemoryStore:
         if not source_id.strip() or not evidence_quote.strip():
             raise ValueError("Provenance required: source_id and evidence_quote cannot be empty")
         if epistemic_type == "hypothesis" and confidence > 0.75:
-            confidence = 0.75  # Гіпотеза не може отримати статус підтвердженого факту без верифікації
+            confidence = 0.75
 
         now = datetime.now(timezone.utc).isoformat()
         raw_key = f"{entity}|{attribute}|{value}|{epistemic_type}|{source_id}|{valid_from}"
@@ -83,8 +83,10 @@ class AtomicMemoryStore:
         r = self.conn.execute("SELECT * FROM atomic_facts WHERE fact_id=?", (fact_id,)).fetchone()
         return AtomicFact(**dict(r)) if r else None
 
-    def query(self, entity: str, attribute: str | None = None,
-              as_of: str | None = None, verified_only: bool = True) -> list[AtomicFact]:
+    def query(
+        self, entity: str, attribute: str | None = None,
+        as_of: str | None = None, verified_only: bool = True, include_contested: bool = False,
+    ) -> list[AtomicFact]:
         sql = "SELECT * FROM atomic_facts WHERE entity=?"
         params: list = [entity]
         if attribute:
@@ -93,9 +95,20 @@ class AtomicMemoryStore:
         if verified_only:
             sql += " AND epistemic_type='fact'"
         if as_of:
-            sql += " AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?)"
+            allowed = "('active','superseded','contested')" if include_contested else "('active','superseded')"
+            sql += f" AND status IN {allowed} AND valid_from <= ? AND (valid_to IS NULL OR valid_to > ?)"
             params.extend([as_of, as_of])
         else:
-            sql += " AND status='active'"
+            allowed = "('active','contested')" if include_contested else "('active')"
+            sql += f" AND status IN {allowed}"
+        sql += " ORDER BY valid_from ASC, created_at ASC"
+        return [AtomicFact(**dict(r)) for r in self.conn.execute(sql, params).fetchall()]
+
+    def get_audit_history(self, entity: str, attribute: str | None = None) -> list[AtomicFact]:
+        sql = "SELECT * FROM atomic_facts WHERE entity=?"
+        params: list = [entity]
+        if attribute:
+            sql += " AND attribute=?"
+            params.append(attribute)
         sql += " ORDER BY valid_from ASC, created_at ASC"
         return [AtomicFact(**dict(r)) for r in self.conn.execute(sql, params).fetchall()]
