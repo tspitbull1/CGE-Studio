@@ -43,7 +43,7 @@ class BM25Scorer:
             for qw in q_toks:
                 if qw not in freqs:
                     continue
-                idf = math.log((n_docs - self.df.get(qw, 0) + 0.5) / (self.df.get(qw, 0) + 0.5) + 1.0)
+                idf = max(1.0, math.log((n_docs - self.df.get(qw, 0) + 0.5) / (self.df.get(qw, 0) + 0.5) + 1.0))
                 tf = freqs[qw]
                 score += idf * (tf * (self.k1 + 1.0)) / (tf + self.k1 * (1.0 - self.b + self.b * (dl / self.avgdl)))
             if score > 0.0:
