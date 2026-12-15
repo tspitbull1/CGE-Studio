@@ -21,11 +21,11 @@ def main():
     [interpretation] GEO08c.readout_finding = Forward activation Procrustes does not align decision boundaries
     [hypothesis] MemoryEngine.hyp_mem_001 = External structured memory transfers across models
     """
-    ext_1 = observer.ingest_event("exec_log:GEO-08c", raw_log_1, "2026-12-15T21:49:00", source_rank=3)
+    ext_1 = observer.ingest_event("exec_log:GEO-08c", raw_log_1, "2026-12-15T21:49:00", source_type="execution_log", auto_consolidate=False)
 
     # 2. Чернетка зі старим/помилковим значенням (нижчий ранг джерела = 1)
     raw_draft = "[fact] GEO08c.donor_cos = +0.1773"
-    observer.ingest_event("draft_note:GEO-08b", raw_draft, "2026-12-15T21:36:00", source_rank=1)
+    observer.ingest_event("draft_note:GEO-08b", raw_draft, "2026-12-15T21:36:00", source_type="manual_note", auto_consolidate=False)
 
     # 3. Спроба агента перетворити власну гіпотезу на підтверджений факт (циклічне посилання)
     hyp_fact = [f for f in ext_1 if f.epistemic_type == "hypothesis"][0]
@@ -33,7 +33,7 @@ def main():
         hyp_fact.fact_id,
         "[fact] MemoryEngine.hyp_mem_001 = External structured memory transfers across models",
         "2026-12-15T21:53:00",
-        source_rank=2,
+        source_type="audit_report", auto_consolidate=False,
     )
 
     contested_before = len(tgraph.get_contested())

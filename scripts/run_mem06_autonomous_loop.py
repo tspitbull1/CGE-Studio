@@ -14,17 +14,17 @@ if not MORB_V2.exists():
 
 def build_engine() -> AutonomousMemoryEngine:
     eng = AutonomousMemoryEngine(":memory:")
-    eng.observe("commit:f8b736f", "[fact] CGE_Optimizer.gate_threshold = 0.25", "2026-12-15T15:51:00", 3)
+    eng.observe("commit:f8b736f", "[fact] CGE_Optimizer.gate_threshold = 0.25", "2026-12-15T15:51:00", source_type="execution_log")
     eng.update_fact("CGE_Optimizer", "gate_threshold", "0.30", "commit:2217d8a", "Diagnostic tau_gap=0.30", "2026-12-15T21:32:00", True)
-    eng.observe("commit:7763fd2", "[fact] GEO08c.donor_cos = 0.3425\n[fact] Forward_Procrustes.status = falsified_for_boundaries", "2026-12-15T21:49:00", 3)
-    eng.observe("commit:b96140d", "[fact] HYP-MEM-001.architecture = External_Structured_Memory", "2026-12-15T21:50:00", 3)
+    eng.observe("commit:7763fd2", "[fact] GEO08c.donor_cos = 0.3425\n[fact] Forward_Procrustes.status = falsified_for_boundaries", "2026-12-15T21:49:00", source_type="execution_log")
+    eng.observe("commit:b96140d", "[fact] HYP-MEM-001.architecture = External_Structured_Memory", "2026-12-15T21:50:00", source_type="execution_log")
     eng.link("GEO08c", "falsified", "Forward_Procrustes", "commit:7763fd2", "2026-12-15T21:49:00")
     eng.link("Forward_Procrustes", "motivated_pivot_to", "HYP-MEM-001", "commit:b96140d", "2026-12-15T21:50:00")
 
-    eng.observe("note:v1.0", "[hypothesis] MorbLM.universal_weights = Single_Ideal_Matrix", "2026-10-01T00:00:00", 1)
-    eng.observe("src:A", "[fact] Experiment_X.sample_size = 18", "2026-12-15T21:36:00", 2, auto_consolidate=False)
-    eng.observe("src:B", "[fact] Experiment_X.sample_size = 14", "2026-12-15T21:37:00", 2, auto_consolidate=False)
-    eng.observe("rule:override_2026", "[fact] SpecialTournament.energy_limit = 3 карти енергії за хід", "2026-12-15T22:00:00", 3)
+    eng.observe("note:v1.0", "[hypothesis] MorbLM.universal_weights = Single_Ideal_Matrix", "2026-10-01T00:00:00", source_type="manual_note")
+    eng.observe("src:A", "[fact] Experiment_X.sample_size = 18", "2026-12-15T21:36:00", source_type="audit_report", auto_consolidate=False)
+    eng.observe("src:B", "[fact] Experiment_X.sample_size = 14", "2026-12-15T21:37:00", source_type="audit_report", auto_consolidate=False)
+    eng.observe("rule:override_2026", "[fact] SpecialTournament.energy_limit = 3 карти енергії за хід", "2026-12-15T22:00:00", source_type="execution_log")
     return eng
 
 def main():

@@ -22,17 +22,17 @@ def build_shared_memory():
     obs = MemoryObserver(store, tgraph)
     ref = MemoryReflector(store, tgraph)
 
-    obs.ingest_event("commit:f8b736f", "[fact] CGE_Optimizer.gate_threshold = 0.25", "2026-12-15T15:51:00", 3)
+    obs.ingest_event("commit:f8b736f", "[fact] CGE_Optimizer.gate_threshold = 0.25", "2026-12-15T15:51:00", source_type="execution_log")
     tgraph.record_with_conflict_check("CGE_Optimizer", "gate_threshold", "0.30", "commit:2217d8a", "Diagnostic tau_gap=0.30", "2026-12-15T21:32:00", 1.0, supersede_existing=True)
     bad, _ = tgraph.record_with_conflict_check("CGE_Optimizer", "gate_threshold", "0.95", "err:manual", "Bad threshold", "2026-12-15T21:40:00", 0.9, supersede_existing=True)
     tgraph.retract_and_restore(bad.fact_id, "2026-12-15T21:41:00")
 
-    obs.ingest_event("commit:7763fd2", "[fact] GEO08c.donor_cos = +0.3425\n[fact] Forward_Procrustes.status = falsified_for_boundaries", "2026-12-15T21:49:00", 3)
-    obs.ingest_event("commit:b96140d", "[fact] HYP-MEM-001.architecture = External_Structured_Memory", "2026-12-15T21:50:00", 3)
+    obs.ingest_event("commit:7763fd2", "[fact] GEO08c.donor_cos = +0.3425\n[fact] Forward_Procrustes.status = falsified_for_boundaries", "2026-12-15T21:49:00", source_type="execution_log")
+    obs.ingest_event("commit:b96140d", "[fact] HYP-MEM-001.architecture = External_Structured_Memory", "2026-12-15T21:50:00", source_type="execution_log")
     tgraph.add_edge("GEO08c", "falsified", "Forward_Procrustes", "commit:7763fd2", "2026-12-15T21:49:00")
     tgraph.add_edge("Forward_Procrustes", "motivated_pivot_to", "HYP-MEM-001", "commit:b96140d", "2026-12-15T21:50:00")
 
-    obs.ingest_event("note:v1.0", "[hypothesis] MorbLM.universal_weights = Single_Ideal_Matrix", "2026-10-01T00:00:00", 1)
+    obs.ingest_event("note:v1.0", "[hypothesis] MorbLM.universal_weights = Single_Ideal_Matrix", "2026-10-01T00:00:00", source_type="manual_note")
     tgraph.record_with_conflict_check("GEO08b", "near_miss_count", "18", "header:v17", "Header N=18", "2026-12-15T21:36:00")
     tgraph.record_with_conflict_check("GEO08b", "near_miss_count", "14", "log:v17", "Actual n_eval=14", "2026-12-15T21:37:00", supersede_existing=False)
     ref.consolidate()
