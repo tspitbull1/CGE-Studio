@@ -1,11 +1,11 @@
-# 🔬 CGE Studio v1.22.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.23.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.22.0)
+## Основні гіпотези та результати (v1.3 – v1.23.0)
 - **v1.5 – v1.6-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
 - **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.22.0 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+- **v1.8.0 – v1.23.0 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -39,7 +39,7 @@
 - [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
 - [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
 - [MEM-07-Live: 30-сценарний бенчмарк трьох живих читачів (GuppyLM, MorbLM v0.2, Qwen2.5-0.5B)](reports/mem/Stage7b_MEM07_LiveReaders_Report.md)
-- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.22.0)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
+- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.23.0)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
 - [MEM-08: Observer v2 — вилучення фактів і переходів стану з природної мови (UK/EN)](reports/mem/Stage8_MEM08_ObserverV2_Report.md)
 
 ## Threat Model (v1.12.0)
@@ -59,7 +59,7 @@
 
 ---
 
-# 🤖 Звіт MEM-07-Live (v1.22.0): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
+# 🤖 Звіт MEM-07-Live (v1.23.0): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
 - **Дата:** 2026-12-16T00:51:30.479990
 - **Етап 1 — Storage Integrity:** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
 - **Фактори 2×2:** A (`NoTS` vs `WithTS` адаптивні `[YYYY-MM-DD]` / `[YYYY-MM-DD HH:MM]`) × B (`scalar` vs `eav`); повні мітки `Факти: / Питання: / Відповідь:`.
@@ -81,7 +81,7 @@
 | **Qwen2.5-0.5B-Instruct** | `WithTS / eav` | `182/4096 (trunc=0)` | `2/1/7/14` | `11/11 (esc=0, gr_esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
 ---
 
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.22.0`)
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.23.0`)
 - **Дата:** 2026-12-16T00:45:36.437662
 
 | Стрес-тест | Результат | Деталі |
@@ -151,7 +151,7 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.22.0: P0 Hardening Regression (`HYP-MEM-002`)
+# 🛡️ Звіт MEM-Integrity v1.23.0: P0 Hardening Regression (`HYP-MEM-002`)
 - **Дата:** 2026-12-16T00:45:36.389914
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
@@ -357,9 +357,9 @@ Inspired by the formalization and local-to-global spectral/p-adic height boundin
 
 *Джерело: `reports/asg/Stage22_ASG04_RelationalJet.json` (`scripts/run_asg04_relational_jet.py`).*
 
-## Documentation & Methodology Sync (`v1.22.0`)
+## Documentation & Methodology Sync (`v1.23.0`)
 
-- **Repository & Reproducibility Manifest:** synchronized to `v1.22.0` (covering `MEM-07` through `Stage 22 / ASG-04`).
+- **Repository & Reproducibility Manifest:** synchronized to `v1.23.0` (covering `MEM-07` through `Stage 22 / ASG-04`).
 - **`HYP-MEM-002` Status:** **verified** (`150/150` on `MEM-07` deterministic/temporal/conflict suite).
 - **Explicit Scope Boundaries:**
   - `MEM-07-Live` (`N=30`) is a diagnostic live-pipeline smoke benchmark, not a statistical generalization set (full `N=300–500` blind evaluation planned in `MEM-10`).
@@ -368,3 +368,61 @@ Inspired by the formalization and local-to-global spectral/p-adic height boundin
   - `MEM-10`: Memory Reader Intelligence (`300–500` blind scenarios across `GuppyLM` immutable reference, `MorbLM` controlled variant, `Qwen2.5-0.5B/1.5B`, and `Qwen2.5-3B` control).
   - `GEO-09`: Cross-Model Geometry (`GuppyLM → MorbLM`, `GuppyLM → Qwen`, `MorbLM → Qwen` via `QP`, `Procrustes`, `CKA`, and random directions).
   - `GEO-10`: Quantization Geometry (`FP32/BF16`, `Q4`, `Q2`, `Ternary`, and `Ternary + orthogonal basis rotation`).
+
+## Stage 23: `MEM-10` — Memory Reader Intelligence (`N=360` Blind Scenarios)
+
+Evaluated on 360 brand-new blind scenarios (90 numeric, 90 temporal transitions, 90 contested conflicts, 90 insufficient evidence) disjoint from `v1.14.0`.
+
+| Модель | Strict Exact | Value Exact | Abstain Exact | Num / Temp / Confl / Insuff | Validator E2E (`FA`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **MorbLM_v0.3c_sft** | `0.0` | **`0.0`** | `0.0` | `0.0 / 0.0 / 0.0 / 0.0` | **`0.5`** (`FA=0`) |
+| **Qwen2.5-0.5B-Instruct** | `0.0167` | **`0.0333`** | `0.0` | `0.0556 / 0.0111 / 0.0 / 0.0` | **`0.5167`** (`FA=0`) |
+| **Qwen2.5-1.5B-Instruct** | `0.5139` | **`0.0278`** | `1.0` | `0.0556 / 0.0 / 1.0 / 1.0` | **`0.5139`** (`FA=0`) |
+
+*Джерело: `reports/mem/Stage23_MEM10_BlindBenchmark.json` (`scripts/run_mem10_blind_benchmark.py`).*
+
+## Stage 24: `GEO-09` — Cross-Model Geometry (`QP`, `Procrustes`, `CKA`, Random Control)
+
+Evaluated across early/mid/late depths (`PCA k=24`) on two independent heldout tasks (`MEM-10` and `ASG-04` symmetric Fact-Swap). All alignment maps and source boundaries are fitted strictly on `train`.
+
+### Task: `MEM10_ValueVsAbstain`
+
+| Пара моделей (`best depth`) | Linear `CKA` | Target Oracle | `QP` Transfer (`bal / AUC`) | `Procrustes` Transfer (`bal / AUC`) | Random Ortho Control |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** (`early`) | `0.7053` | `1.0` | **`1.0` / `1.0`** | **`0.9121` / `0.9887`** | `0.5722` / `0.5041` |
+| **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** (`early`) | `0.8038` | `1.0` | **`1.0` / `1.0`** | **`0.9622` / `0.995`** | `0.4875` / `0.4415` |
+
+### Task: `ASG04_SymmetricFactSwap`
+
+| Пара моделей (`best depth`) | Linear `CKA` | Target Oracle | `QP` Transfer (`bal / AUC`) | `Procrustes` Transfer (`bal / AUC`) | Random Ortho Control |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** (`late`) | `0.431` | `0.6375` | **`0.525` / `0.555`** | **`0.4875` / `0.5119`** | `0.4875` / `0.5106` |
+| **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** (`late`) | `0.799` | `0.8375` | **`0.675` / `0.7169`** | **`0.675` / `0.745`** | `0.4875` / `0.4381` |
+
+*Джерело: `reports/geo/Stage24_GEO09_CrossModelGeometry.json` (`scripts/run_geo09_cross_model_invariance.py`).*
+
+## Stage 25: `GEO-10` — Quantization Geometry (`FP32` → `Q4` → `Q2` → `Ternary` → `Ternary + Rotation`)
+
+Evaluated across transformer linear layers (excluding embeddings and `lm_head`) using block Walsh-Hadamard orthogonal basis rotation for `Ternary_Rotated`.
+
+### `MorbLM_v0.3c_sft` (`24` linear layers)
+
+| Режим | Weight Rel Err | `CKA` (`MEM10` / `Swap`) | Procrustes Dist | Frozen `FP32` Boundary (`MEM10` / `Swap`) | Logit Agree / `KL` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **FP32** | `0.0` | `1.0` / `1.0` | `0.0` | **`1.0` / `0.55`** | `1.0` / `0.0` |
+| **Q4** | `0.1332` | `0.9924` / `0.9917` | `0.1558` | **`1.0` / `0.5`** | `0.925` / `0.0651` |
+| **Q2** | `0.6301` | `0.9394` / `0.9165` | `0.4168` | **`0.5` / `0.4875`** | `0.625` / `2.832` |
+| **Ternary** | `0.5125` | `0.8772` / `0.7057` | `0.6087` | **`0.5` / `0.5`** | `0.0` / `5.6347` |
+| **Ternary_Rotated** | `0.5126` | `0.8812` / `0.6986` | `0.6273` | **`0.5` / `0.5`** | `0.0` / `4.9503` |
+
+### `Qwen2.5-0.5B-Instruct` (`168` linear layers)
+
+| Режим | Weight Rel Err | `CKA` (`MEM10` / `Swap`) | Procrustes Dist | Frozen `FP32` Boundary (`MEM10` / `Swap`) | Logit Agree / `KL` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **FP32** | `0.0` | `1.0` / `1.0` | `0.0` | **`1.0` / `0.675`** | `1.0` / `0.0` |
+| **Q4** | `0.179` | `0.7506` / `0.7419` | `0.603` | **`0.6341` / `0.5`** | `0.075` / `1.6773` |
+| **Q2** | `0.9727` | `0.2574` / `0.4511` | `1.0035` | **`0.5228` / `0.5`** | `0.0` / `11.0233` |
+| **Ternary** | `0.5466` | `0.7048` / `0.7679` | `0.6747` | **`0.5` / `0.5`** | `0.0` / `9.2951` |
+| **Ternary_Rotated** | `0.5195` | `0.7461` / `0.7337` | `0.6469` | **`0.5` / `0.5`** | `0.0` / `10.6225` |
+
+*Джерело: `reports/geo/Stage25_GEO10_QuantizationGeometry.json` (`scripts/run_geo10_quantization_geometry.py`).*

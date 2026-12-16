@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_no_stale_v113_in_readme_and_manifests():
+def test_no_stale_versions_in_readme_and_manifests():
     files = [ROOT / "README.md"] + [
         p for p in ROOT.rglob("*manifest*")
         if p.is_file() and ".git" not in p.parts and ".venv" not in p.parts
@@ -15,7 +15,7 @@ def test_no_stale_v113_in_readme_and_manifests():
         txt = f.read_text(encoding="utf-8")
         assert "v1.13.2" not in txt, f"Stale version v1.13.2 found in {f}"
     readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "v1.22.0" in readme_txt
+    assert "v1.23.0" in readme_txt
     assert "150/150" in readme_txt
 
 
@@ -25,4 +25,4 @@ def test_all_reports_have_consistent_repo_version():
     for rp in reports:
         data = json.loads(rp.read_text(encoding="utf-8"))
         if isinstance(data, dict):
-            assert data.get("repo_version") == "v1.22.0", f"Missing/stale repo_version in {rp}"
+            assert data.get("repo_version") == "v1.23.0", f"Missing/stale repo_version in {rp}"
