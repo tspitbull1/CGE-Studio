@@ -206,15 +206,15 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 <!-- CGE_RELEASES_START -->
 ## Актуальний стан та релізи
 
-- **Актуальна гілка та коміт:** `main` (`0c07a6c`)
+- **Актуальна гілка та коміт:** `main` (`0d730e0`)
 - **Заморожений GEO-стек (`v1.7.0..HEAD`):** без змін (заморожено з `v1.7.0`)
 
 | Версія | Що зроблено | Ключова метрика / результат | Звіт / скрипт |
 | :--- | :--- | :--- | :--- |
 | **`v1.13.3`** | Явні `event_id`/`claim_id` у `_log_trans`, єдиний власник транзакції та відкат після збою | Атомарний відкат у `MemoryAuditService` | `memory/audit_service.py` |
 | **`v1.14.0`** | Корпус заземлення 600 прикладів (`361` train / `123` val / `116` heldout, ≤256 токенів) | `600/600` перевірено в ізольованих інстансах | `data/mem_corpus_v1_14_0/` |
-| **`v1.14.1`** | Каркас бенчмарку читачів (`GuppyLM`, `MorbLM-v0.2`, `Qwen`) | Валідаційний звіт на `{n14}` кейсах | `reports/mem/Stage14_MEM141_ReaderBenchmark.json` |
-| **`v1.15.0`** | SFT копії `MorbLM_v0.3_sft.pt` (2 епохи, 182 кроки) | Val loss `{val_before} -> {val_after}`, Heldout loss `{held_before} -> {held_after}` | `reports/mem/Stage15_MEM150_MorbLM_v03_SFT.json` |
-| **`v1.16.0`** | Контрольні baseline: темпоральний граф і лінійний зсув активацій (`alpha=0.05`) | Graph grounded acc: `{g16_val}` | `reports/mem/Stage16_MEM160_Baselines.json` |
-| **`v1.17.0`** | Пакет `GEO-09A..D` з matched-KL та random-direction контролями | Boundary alignment: val `{g17_val_b}`, heldout `{g17_held_b}` | `reports/mem/Stage17_MEM170_GEO09_Suite.json` |
+| **`v1.14.1`** | Каркас бенчмарку читачів (`GuppyLM`, `MorbLM-v0.2`, `Qwen`) | Валідаційний звіт на `123` кейсах | `reports/mem/Stage14_MEM141_ReaderBenchmark.json` |
+| **`v1.15.0`** | SFT копії `MorbLM_v0.3_sft.pt` (2 епохи, 182 кроки) | Val loss `9.040963 -> 2.475012`, Heldout loss `8.333249 -> 3.108489` | `reports/mem/Stage15_MEM150_MorbLM_v03_SFT.json` |
+| **`v1.16.0`** | Контрольні baseline: темпоральний граф і лінійний зсув активацій (`alpha=0.05`) | Graph grounded acc: `1.0` | `reports/mem/Stage16_MEM160_Baselines.json` |
+| **`v1.17.0`** | Пакет `GEO-09A..D` з matched-KL та random-direction контролями | Boundary alignment: val `0.6`, heldout `0.4167` | `reports/mem/Stage17_MEM170_GEO09_Suite.json` |
 <!-- CGE_RELEASES_END -->
