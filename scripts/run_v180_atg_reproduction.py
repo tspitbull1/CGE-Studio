@@ -225,6 +225,7 @@ def main() -> None:
     overall_pass = bool(jet_res["gate_pass"] and padic_res["gate_pass"])
 
     report = {
+        "repo_version": "v1.23.0",
         "version": "v1.18.0-draft",
         "experiment": "ATG180_Synthetic_Reproduction",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
