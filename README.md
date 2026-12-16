@@ -218,3 +218,14 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 | **`v1.16.0`** | Контрольні baseline: темпоральний граф і лінійний зсув активацій (`alpha=0.05`) | Graph grounded acc: `1.0` | `reports/mem/Stage16_MEM160_Baselines.json` |
 | **`v1.17.0`** | Пакет `GEO-09A..D` з matched-KL та random-direction контролями | Boundary alignment: val `0.6`, heldout `0.4167` | `reports/mem/Stage17_MEM170_GEO09_Suite.json` |
 <!-- CGE_RELEASES_END -->
+
+## Audit & Remediation (v1.15.1 – v1.18.0-draft)
+
+- **MEM-07-Live & Stage17 Audit:** Verified that `MorbLM v0.2` / `GuppyLM` `40%` (`12/30`) E2E score came from Validator fallback to `ABSTAIN` (`0/18` on `VALUE` tasks). Identified substring-match inflation (`exp_ans in pred_txt`) in `v1.15.0`/`v1.17.0` and mode collapse (`'0.20.20...'`) in `MorbLM v0.3` caused by unshuffled block-grouped `train.jsonl` + `lr=1e-4`.
+- **SFT Fix (`scripts/train_morblm_v03b_sft.py`, strict exact match, per-epoch shuffle, warmup+cosine):**
+  - `MorbLM v0.3b` (3 ep, `lr=3e-5`): mode collapse resolved; `val loss 9.04 -> 1.71` (`strict_exact=0.0732`), `heldout loss 8.33 -> 2.15` (`strict_exact=0.0`).
+  - `MorbLM v0.3c` (10 ep, `lr=5e-5`): overfits `val loss 0.731` while `heldout loss` rises to `2.237` (`strict_exact=0.0`), confirming limited in-context copying capacity.
+- **Qwen2.5-0.5B Baseline (`scripts/eval_qwen_v140_corpus.py`, `N=60`):** `strict_exact=0.0` on val/heldout (`abstain_prefix=0.1667 / 0.1429`) due to verbose Ukrainian explanations rather than strict `ABSTAIN` / scalar formatting.
+- **v1.18 ATG & Second-Order Jet Sanity Check (`scripts/run_v180_atg_reproduction.py`):**
+  - `JET` heldout $R^2$: 1st-order `0.0103` / random `0.0103` vs 2nd-order cross-term `0.9982` (`PASS`).
+  - `PADIC` heldout acc: naive float `0.32` / lossy int8 quant `0.34` vs exact $p$-adic `1.0` (`PASS`).
