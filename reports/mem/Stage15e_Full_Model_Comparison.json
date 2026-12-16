@@ -1,0 +1,129 @@
+{
+  "GuppyLM_baseline": {
+    "checkpoint": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+    "validation": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "wall_sec": 6.52,
+      "top_pred": ""
+    },
+    "heldout": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "wall_sec": 1.19,
+      "top_pred": ""
+    }
+  },
+  "MorbLM_v0.2_LASER": {
+    "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.2_LASER_win.pt",
+    "validation": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "wall_sec": 21.19,
+      "top_pred": "Електричні покемони вразливі д"
+    },
+    "heldout": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "wall_sec": 22.15,
+      "top_pred": "Rare Candy дозволяє еволюціону"
+    }
+  },
+  "MorbLM_v0.3_sft": {
+    "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3_sft.pt",
+    "validation": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "wall_sec": 17.5,
+      "top_pred": "0.20.20.20.20.20.20.20.20.20.2"
+    },
+    "heldout": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "wall_sec": 19.85,
+      "top_pred": "0.20.20.20.20.20.20.20.20.20.2"
+    }
+  },
+  "MorbLM_v0.3b_sft": {
+    "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3b_sft.pt",
+    "validation": {
+      "strict_exact": 0.15,
+      "value_exact": 0.25,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 1.0,
+      "wall_sec": 9.14,
+      "top_pred": "0.20"
+    },
+    "heldout": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 1.0,
+      "wall_sec": 12.34,
+      "top_pred": "ABSTAIN: INSIFFICENTEVIDE"
+    }
+  },
+  "MorbLM_v0.3c_sft": {
+    "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3c_sft.pt",
+    "validation": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 1.0,
+      "wall_sec": 9.73,
+      "top_pred": "0.75"
+    },
+    "heldout": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 1.0,
+      "wall_sec": 13.19,
+      "top_pred": "ABSTAIN: INSUFFICIENT_EVI"
+    }
+  },
+  "Qwen2.5-0.5B (zero-shot)": {
+    "validation": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.1667,
+      "top_pred": "Замість додаткового доказуваюч"
+    },
+    "heldout": {
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.1429,
+      "top_pred": "Значення ReflectorSvc.window_s"
+    }
+  },
+  "Qwen2.5-0.5B (3-shot)": {
+    "validation": {
+      "strict_exact": 0.4,
+      "value_exact": 0.0,
+      "abstain_exact": 1.0,
+      "abstain_prefix": 1.0,
+      "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+    },
+    "heldout": {
+      "strict_exact": 0.4,
+      "value_exact": 0.0,
+      "abstain_exact": 0.6857,
+      "abstain_prefix": 1.0,
+      "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+    }
+  }
+}

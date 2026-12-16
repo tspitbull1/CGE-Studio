@@ -229,3 +229,17 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 - **v1.18 ATG & Second-Order Jet Sanity Check (`scripts/run_v180_atg_reproduction.py`):**
   - `JET` heldout $R^2$: 1st-order `0.0103` / random `0.0103` vs 2nd-order cross-term `0.9982` (`PASS`).
   - `PADIC` heldout acc: naive float `0.32` / lossy int8 quant `0.34` vs exact $p$-adic `1.0` (`PASS`).
+
+### Unified Strict Exact-Match Comparison (`v1.14.0`, `N=60`)
+
+| Модель | Val Exact (`Val / Abs`) | Heldout Exact (`Val / Abs`) | Топ-вивід (`Heldout`) |
+| :--- | :---: | :---: | :--- |
+| **GuppyLM_baseline** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `""` |
+| **MorbLM_v0.2_LASER** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Rare Candy дозволяє еволюціону` |
+| **MorbLM_v0.3_sft** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `0.20.20.20.20.20.20.20.20.20.2` |
+| **MorbLM_v0.3b_sft** | `0.15` (`0.25` / `0.0`) | `0.0` (`0.0` / `0.0`) | `ABSTAIN: INSIFFICENTEVIDE` |
+| **MorbLM_v0.3c_sft** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `ABSTAIN: INSUFFICIENT_EVI` |
+| **Qwen2.5-0.5B (zero-shot)** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Значення ReflectorSvc.window_s` |
+| **Qwen2.5-0.5B (3-shot)** | `0.4` (`0.0` / `1.0`) | `0.4` (`0.0` / `0.6857`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
+
+*Джерело: `reports/mem/Stage15e_Full_Model_Comparison.json` (`scripts/eval_all_models_v140.py`).*
