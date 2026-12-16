@@ -190,9 +190,19 @@ class ObserverV2:
             prev_actual TEXT, new_val TEXT, outcome TEXT, source_id TEXT, timestamp TEXT)""")
         self.conn.commit()
 
-    def _log_trans(self, ent: str, attr: str, pe: str | None, pa: str | None, nv: str, out: str, sid: str, ts: str):
-        tid = "tr_" + hashlib.sha256(f"{ent}|{attr}|{pe}|{pa}|{nv}|{out}|{sid}|{ts}".encode()).hexdigest()[:12]
-        self.conn.execute("INSERT OR REPLACE INTO transition_audit VALUES (?,?,?,?,?,?,?,?,?)", (tid, ent, attr, pe, pa, nv, out, sid, ts))
+    def _log_trans(self, ent: str, attr: str, pe: str | None, pa: str | None, nv: str, out: str, sid: str, ts: str, event_id: str | None = None, claim_id: str | None = None):
+        tid = "tr_" + hashlib.sha256(f"{ent}|{attr}|{pe}|{pa}|{nv}|{out}|{sid}|{ts}|{event_id or ''}|{claim_id or ''}".encode()).hexdigest()[:12]
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(transition_audit)").fetchall()}
+        if {"event_id", "claim_id"}.issubset(cols):
+            self.conn.execute(
+                "INSERT OR REPLACE INTO transition_audit (tid, entity, attribute, prev_expected, prev_actual, new_val, outcome, source_id, timestamp, event_id, claim_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (tid, ent, attr, pe, pa, nv, out, sid, ts, event_id, claim_id),
+            )
+        else:
+            self.conn.execute(
+                "INSERT OR REPLACE INTO transition_audit (tid, entity, attribute, prev_expected, prev_actual, new_val, outcome, source_id, timestamp) VALUES (?,?,?,?,?,?,?,?,?)",
+                (tid, ent, attr, pe, pa, nv, out, sid, ts),
+            )
 
     def _handle_update(self, c: ExtractedClaim, source_id: str, timestamp: str, conf: float) -> AtomicFact:
         rows = self.conn.execute(

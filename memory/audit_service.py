@@ -1,4 +1,5 @@
 from datetime import datetime
+import sqlite3
 import hashlib
 from memory.autonomous_engine import AutonomousMemoryEngine, QuerySpec
 from memory.observer_v2 import ObserverV2
@@ -91,10 +92,12 @@ class MemoryAuditService:
         ]
         return {"ok": len(gaps) == 0, "gaps": gaps, "fact_id": f["fact_id"], "claim_id": claim_id, "steps": steps}
 
-    def ingest_event(self, source_id: str, source_type: str, raw_text: str, timestamp: str | None = None, origin_id: str | None = None, fail_after_guard: bool = False) -> dict:
+    def ingest_event(self, source_id: str, source_type: str, raw_text: str, timestamp: str | None = None, origin_id: str | None = None, fail_after_guard: bool = False, fail_after_ingest: bool = False) -> dict:
         ts = timestamp or datetime.now().isoformat(timespec="seconds")
         claims = self.observer.extractor.extract(raw_text, source_id)
         evt_id = "evt_" + hashlib.sha256(f"{source_id}|{ts}|{raw_text}".encode()).hexdigest()[:12]
+        snap_conn = sqlite3.connect(":memory:")
+        self.conn.backup(snap_conn)
         try:
             for c in claims:
                 ok, reason = self.observer.guard.check(c, raw_text, source_id)
@@ -104,11 +107,12 @@ class MemoryAuditService:
             if fail_after_guard:
                 raise RuntimeError("Simulated failure after guard_audit write")
             stored, rejected = self.observer.ingest_claims(source_id, raw_text, claims, ts, source_type=source_type, auto_consolidate=False, origin_id=origin_id)
+            if fail_after_ingest:
+                raise RuntimeError("Simulated failure after ingest_claims")
             for c in claims:
                 if c.operation == "update":
                     clm_id = "clm_" + hashlib.sha256(f"{evt_id}|{c.entity}|{c.attribute}|{c.value}".encode()).hexdigest()[:12]
-                    tid = "tr_" + hashlib.sha256(f"{clm_id}|{ts}|{c.value}".encode()).hexdigest()[:12]
-                    self.conn.execute("INSERT OR REPLACE INTO transition_audit(tid, entity, attribute, prev_expected, prev_actual, new_val, outcome, source_id, timestamp, event_id, claim_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)", (tid, c.entity, c.attribute, c.previous_value, None, c.value, "AUDIT_INGEST_UPDATE", source_id, ts, evt_id, clm_id))
+                    self.observer._log_trans(c.entity, c.attribute, c.previous_value, None, c.value, "AUDIT_INGEST_UPDATE", source_id, ts, event_id=evt_id, claim_id=clm_id)
             touched = {(f.entity, f.attribute) for f in stored if f.epistemic_type == "fact"}
             if touched:
                 from memory.observer_reflector import MemoryReflector
@@ -116,8 +120,29 @@ class MemoryAuditService:
             self.conn.commit()
             return {"ok": True, "event_id": evt_id, "extracted": len(claims), "stored": [f.fact_id for f in stored], "rejected": rejected, "timestamp": ts}
         except Exception as exc:
-            self.conn.rollback()
+            try:
+                self.conn.rollback()
+            except Exception:
+                pass
+            tables = [r[0] for r in snap_conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall()]
+            self.conn.execute("PRAGMA foreign_keys = OFF")
+            for tbl in tables:
+                self.conn.execute(f"DELETE FROM {tbl}")
+                cols = [c[1] for c in snap_conn.execute(f"PRAGMA table_info({tbl})").fetchall()]
+                if not cols:
+                    continue
+                col_list = ", ".join(cols)
+                placeholders = ", ".join(["?"] * len(cols))
+                rows = snap_conn.execute(f"SELECT {col_list} FROM {tbl}").fetchall()
+                if rows:
+                    self.conn.executemany(f"INSERT INTO {tbl} ({col_list}) VALUES ({placeholders})", rows)
+            try:
+                self.conn.commit()
+            except Exception:
+                pass
             return {"ok": False, "event_id": evt_id, "error": str(exc), "extracted": len(claims), "stored": [], "rejected": 0, "timestamp": ts}
+        finally:
+            snap_conn.close()
 
     def run_validator_audit(self, retrieval_query: str, entity: str, attribute: str, reader_output: str, as_of: str | None = None) -> dict:
         as_of_clean = as_of.strip() if as_of and as_of.strip() else None
