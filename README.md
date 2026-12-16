@@ -1,11 +1,11 @@
-# 🔬 CGE Studio v1.23.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.24.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.23.0)
+## Основні гіпотези та результати (v1.3 – v1.24.0)
 - **v1.5 – v1.6-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
 - **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.23.0 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+- **v1.8.0 – v1.24.0 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -39,7 +39,7 @@
 - [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
 - [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
 - [MEM-07-Live: 30-сценарний бенчмарк трьох живих читачів (GuppyLM, MorbLM v0.2, Qwen2.5-0.5B)](reports/mem/Stage7b_MEM07_LiveReaders_Report.md)
-- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.23.0)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
+- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.24.0)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
 - [MEM-08: Observer v2 — вилучення фактів і переходів стану з природної мови (UK/EN)](reports/mem/Stage8_MEM08_ObserverV2_Report.md)
 
 ## Threat Model (v1.12.0)
@@ -59,7 +59,7 @@
 
 ---
 
-# 🤖 Звіт MEM-07-Live (v1.23.0): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
+# 🤖 Звіт MEM-07-Live (v1.24.0): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
 - **Дата:** 2026-12-16T00:51:30.479990
 - **Етап 1 — Storage Integrity:** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
 - **Фактори 2×2:** A (`NoTS` vs `WithTS` адаптивні `[YYYY-MM-DD]` / `[YYYY-MM-DD HH:MM]`) × B (`scalar` vs `eav`); повні мітки `Факти: / Питання: / Відповідь:`.
@@ -81,7 +81,7 @@
 | **Qwen2.5-0.5B-Instruct** | `WithTS / eav` | `182/4096 (trunc=0)` | `2/1/7/14` | `11/11 (esc=0, gr_esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
 ---
 
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.23.0`)
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.24.0`)
 - **Дата:** 2026-12-16T00:45:36.437662
 
 | Стрес-тест | Результат | Деталі |
@@ -151,7 +151,7 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.23.0: P0 Hardening Regression (`HYP-MEM-002`)
+# 🛡️ Звіт MEM-Integrity v1.24.0: P0 Hardening Regression (`HYP-MEM-002`)
 - **Дата:** 2026-12-16T00:45:36.389914
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
@@ -357,9 +357,9 @@ Inspired by the formalization and local-to-global spectral/p-adic height boundin
 
 *Джерело: `reports/asg/Stage22_ASG04_RelationalJet.json` (`scripts/run_asg04_relational_jet.py`).*
 
-## Documentation & Methodology Sync (`v1.23.0`)
+## Documentation & Methodology Sync (`v1.24.0`)
 
-- **Repository & Reproducibility Manifest:** synchronized to `v1.23.0` (covering `MEM-07` through `Stage 22 / ASG-04`).
+- **Repository & Reproducibility Manifest:** synchronized to `v1.24.0` (covering `MEM-07` through `Stage 22 / ASG-04`).
 - **`HYP-MEM-002` Status:** **verified** (`150/150` on `MEM-07` deterministic/temporal/conflict suite).
 - **Explicit Scope Boundaries:**
   - `MEM-07-Live` (`N=30`) is a diagnostic live-pipeline smoke benchmark, not a statistical generalization set (full `N=300–500` blind evaluation planned in `MEM-10`).
@@ -432,3 +432,28 @@ Evaluated across transformer linear layers (excluding embeddings and `lm_head`) 
 - **Statement:** Distinct neural architectures may share measurable geometric invariants that (a) predict unseen global model behavior from local layer geometry (`ASG-05`) and (b) induce directionally consistent, matched-KL causal behavioral shifts when transferred across architectures (`GEO-11`).
 - **Experimental Roles:** `GuppyLM` (immutable reference), `MorbLM_v0.3c_sft` (controlled local modification), `Qwen2.5-0.5B/1.5B` (independent architecture checks).
 - **Falsification Protocol:** All hyperparameters are locked prior to `HeldOut` evaluation across 3 seeds (`42, 137, 2026`). Positive claims must beat `random_ortho`, `permutation`, `token_length`, and `shuffled_alignment` controls under identical KL budgets; negative outcomes are archived verbatim.
+
+## Stage 26: `ASG-05` + `GEO-11` — Pre-Registered Test of `HYP-GEO-UNIVERSAL-001` (`v1.24.0`)
+
+Evaluated across 3 locked seeds (`42, 137, 2026`) with `GuppyLM_baseline.pt` (immutable reference), `MorbLM_v0.3c_sft.pt` (controlled modification), and `Qwen2.5-0.5B/1.5B-Instruct` (independent architecture checks). All controls and falsification verdicts are archived verbatim.
+
+### 1) `ASG-05` Local-to-Global Geometry Predictor (Unobserved Logit Margin `R²` / `AUROC`)
+
+| Модель | Verdict | Local Spectral (`R² / AUC`) | Isolated Bilinear (`R² / AUC`) | Combined ASG-05 (`R² / AUC`) | Marginal Quad Ctrl (`R² / AUC`) | Controls (`Len R² / Rand AUC / Perm AUC`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GuppyLM_baseline** | `FALSIFIED_OR_INCONCLUSIVE` | `0.2562` / `0.7436` | `-50.5831` / `0.5536` | **`-53.1862` / `0.5503`** | `-17.776` / `0.5491` | `0.0391` / `0.4786` / `0.5106` |
+| **MorbLM_v0.3c_sft** | `FALSIFIED_OR_INCONCLUSIVE` | `0.8373` / `0.9481` | `-0.1963` / `0.676` | **`0.2894` / `0.7848`** | `0.7354` / `0.9189` | `0.7963` / `0.4713` / `0.6291` |
+| **Qwen2.5-0.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `0.657` / `0.9621` | `-4.4187` / `0.6919` | **`-4.5633` / `0.6945`** | `-0.4755` / `0.6634` | `0.1506` / `0.4265` / `0.5242` |
+| **Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `0.529` / `0.8826` | `-6.3272` / `0.4546` | **`-6.0821` / `0.4727`** | `0.6956` / `0.9052` | `-0.0324` / `0.436` / `0.3804` |
+
+### 2) `GEO-11` Matched-KL Causal Invariant Transfer (`KL = 0.1 nats`, `Δm` & Sign Consistency)
+
+| Пара моделей (`Donor → Recipient`) | Verdict | Target Oracle (`Δm / sign`) | Procrustes Transfer (`Δm / sign`) | QP Transfer (`Δm / sign`) | Random Ortho (`Δm`) | Shuffled Align (`Δm`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GuppyLM_baseline -> MorbLM_v0.3c_sft** | `FALSIFIED_OR_INCONCLUSIVE` | `+1.597` (`0.8334`) | **`+1.798`** (`0.9305`) | **`+1.200`** (`0.5833`) | `-0.413` | `+0.363` |
+| **GuppyLM_baseline -> Qwen2.5-0.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `+1.541` (`1.0`) | **`+2.220`** (`1.0`) | **`+1.766`** (`1.0`) | `-0.771` | `+0.586` |
+| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** | `SUPPORTED` | `+1.541` (`1.0`) | **`+2.599`** (`1.0`) | **`+1.795`** (`1.0`) | `-0.771` | `-0.125` |
+| **GuppyLM_baseline -> Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `-0.007` (`0.4583`) | **`+1.433`** (`0.9861`) | **`+0.398`** (`0.625`) | `+0.826` | `+0.913` |
+| **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `-0.007` (`0.4583`) | **`+1.939`** (`1.0`) | **`+1.173`** (`0.9861`) | `+0.826` | `+1.997` |
+
+*Джерело: `reports/asg/Stage26_ASG05_GEO11_UniversalInvariants.json` (`scripts/run_stage26_asg05_geo11.py`).*

@@ -279,7 +279,7 @@ def main() -> None:
         models_out[mlabel] = eval_model_quantization(mlabel, mtype, ref, tasks)
 
     report = {
-        "repo_version": "v1.23.0",
+        "repo_version": "v1.24.0",
         "version": "geo-10.0",
         "regimes": ["FP32", "Q4", "Q2", "Ternary", "Ternary_Rotated"],
         "models": models_out,
