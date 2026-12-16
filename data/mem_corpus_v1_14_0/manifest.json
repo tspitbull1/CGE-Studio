@@ -1,0 +1,14 @@
+{
+  "version": "v1.14.0",
+  "total_examples": 600,
+  "splits": {
+    "train": 361,
+    "validation": 123,
+    "heldout": 116
+  },
+  "max_token_budget": 256,
+  "max_observed_est_tokens": 49,
+  "abstain_examples": 267,
+  "answer_examples": 333,
+  "leakage_free_by_group_key": true
+}
