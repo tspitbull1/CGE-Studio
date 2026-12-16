@@ -269,3 +269,16 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 | **constrained_candidate** | `0.325` (`0.2083` / `0.5`) | `0.65` (`0.0` / `1.0`) | — |
 
 - **Counterfactual Demo-Swap (`VALUE` cases):** Val flip rate `0.5417` (`leakA=0.0`, `leakB=0.0`), Heldout flip rate `0.3571` (`leakA=0.0`, `leakB=0.0`).
+
+## v1.20 — Real Hidden-State JET (`h_q ⊗ h_f` Bilinear Probe)
+
+Evaluated on real layer hidden states (`train=240`, `val=100`, `heldout=100`, rank `r=32`), comparing 1st-order linear `W[h_q, h_f]`, low-rank 2nd-order bilinear cross-term `(U^T h_q) ⊙ (V^T h_f)`, parameter-matched marginal quadratic control `(U^T h_q)^2 + (V^T h_f)^2`, random features, and label/pair permutation.
+
+| Модель | Задача (найкращий шар) | 1st-Order Linear | 2nd-Order Bilinear (`h_q ⊗ h_f`) | Marginal Quad (без cross) | Random Control | Perm Control |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Qwen2.5-0.5B-Instruct** | Decision `L0` (`bal_acc` / `AUROC`) | `1.0` / `1.0` | **`1.0` / `1.0`** | `1.0` / `1.0` | `0.5276` / `0.5246` | `0.3453` / `0.3597` |
+| **Qwen2.5-0.5B-Instruct** | Slot `L2` (`shared_attribute_id (5 classes)`) | `0.4809` | **`0.3809`** | `0.3725` | `0.3061` | `0.1167` |
+| **MorbLM_v0.3c_sft** | Decision `L2` (`bal_acc` / `AUROC`) | `1.0` / `1.0` | **`1.0` / `1.0`** | `1.0` / `1.0` | `0.6002` / `0.611` | `0.5652` / `0.4122` |
+| **MorbLM_v0.3c_sft** | Slot `L0` (`shared_attribute_id (5 classes)`) | `0.4627` | **`0.0`** | `0.0625` | `0.1562` | `0.0694` |
+
+*Джерело: `reports/jet/Stage20_JET200_RealHiddenStates.json` (`scripts/run_v200_real_hidden_jet.py`).*
