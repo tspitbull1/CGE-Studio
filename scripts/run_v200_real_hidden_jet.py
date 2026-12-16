@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-v1.20 — Real Hidden-State JET Probe:
+v1.20 — Real Hidden-State JET Probe (Batched Extraction):
 Compares 1st-order linear vs low-rank 2nd-order bilinear cross-term (h_q ⊗ h_f),
 parameter-matched marginal quadratic control, random-feature control, and permutation control
-across real transformer layers of Qwen2.5-0.5B-Instruct and MorbLM v0.3c.
+across real transformer layers of Qwen2.5 and MorbLM.
 """
 
 import argparse
@@ -33,12 +33,6 @@ def load_jsonl(path: Path) -> list[dict]:
 
 
 def parse_labels(rows: list[dict]) -> tuple[list[int], list[str], list[int]]:
-    """
-    Returns:
-      y_decision: 1 if VALUE else 0 (ABSTAIN)
-      attr_keys: queried attribute suffix (e.g. 'max_tokens', 'ttl_sec')
-      y_slot_present: 1 if queried attribute literally appears in facts block else 0
-    """
     y_dec, attr_keys, y_present = [], [], []
     for r in rows:
         u_msg = r["messages"][1]["content"]
@@ -94,16 +88,21 @@ def multiclass_balanced_acc(y_true: torch.Tensor, y_pred: torch.Tensor, num_clas
     return sum(recalls) / max(1, len(recalls))
 
 
-def extract_qwen_states(model_name: str, splits: dict[str, list[dict]]) -> dict[str, tuple[torch.Tensor, torch.Tensor]]:
-    """Returns {split: (Hq [L, N, D], Hf [L, N, D])}."""
+def extract_qwen_states(
+    model_name: str,
+    splits: dict[str, list[dict]],
+    batch_size: int = 16,
+) -> dict[str, tuple[torch.Tensor, torch.Tensor]]:
+    """Batched right-padded extraction returning {split: (Hq [L, N, D], Hf [L, N, D])}."""
     tok = AutoTokenizer.from_pretrained(model_name)
     mdl = AutoModelForCausalLM.from_pretrained(model_name, dtype=torch.float32)
     mdl.eval()
+    pad_id = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id or 0)
 
     out_splits = {}
     with torch.no_grad():
         for sname, rows in splits.items():
-            hq_list, hf_list = [], []
+            encoded_items = []
             for r in rows:
                 sys_msg = r["messages"][0]["content"]
                 u_msg = r["messages"][1]["content"]
@@ -126,34 +125,44 @@ def extract_qwen_states(model_name: str, splits: dict[str, list[dict]]) -> dict[
                 q_tok_len = max(1, len(tok.encode(query_txt, add_special_tokens=False)))
                 f_tok_len = max(1, len(tok.encode(facts_txt, add_special_tokens=False)))
 
-                # Locate user content region before assistant header
                 user_end = max(sys_len + 2, len(full_ids) - 3)
                 q_start = max(sys_len + 1, user_end - q_tok_len)
                 f_start = max(sys_len, q_start - f_tok_len)
+                encoded_items.append((full_ids, f_start, q_start, user_end))
 
-                inp = torch.tensor([full_ids], dtype=torch.long)
-                hs = mdl(inp, output_hidden_states=True).hidden_states  # tuple of (1, T, D)
+            hq_list, hf_list = [], []
+            for i in range(0, len(encoded_items), batch_size):
+                chunk = encoded_items[i : i + batch_size]
+                max_len = max(len(x[0]) for x in chunk)
+                batch_ids = torch.tensor(
+                    [x[0] + [pad_id] * (max_len - len(x[0])) for x in chunk],
+                    dtype=torch.long,
+                )
+                attn_mask = torch.tensor(
+                    [[1] * len(x[0]) + [0] * (max_len - len(x[0])) for x in chunk],
+                    dtype=torch.long,
+                )
+                hs = mdl(input_ids=batch_ids, attention_mask=attn_mask, output_hidden_states=True).hidden_states
 
-                layer_hq, layer_hf = [], []
-                for h in hs:
-                    h0 = h[0]  # (T, D)
-                    hf_vec = h0[f_start:q_start].mean(dim=0) if q_start > f_start else h0[max(0, q_start - 1)]
-                    hq_vec = h0[q_start:user_end].mean(dim=0) if user_end > q_start else h0[user_end - 1]
-                    layer_hf.append(hf_vec)
-                    layer_hq.append(hq_vec)
-                hq_list.append(torch.stack(layer_hq, dim=0))  # (L, D)
-                hf_list.append(torch.stack(layer_hf, dim=0))  # (L, D)
+                for b_idx, (_, f_start, q_start, user_end) in enumerate(chunk):
+                    layer_hq, layer_hf = [], []
+                    for h in hs:
+                        h0 = h[b_idx]
+                        hf_vec = h0[f_start:q_start].mean(dim=0) if q_start > f_start else h0[max(0, q_start - 1)]
+                        hq_vec = h0[q_start:user_end].mean(dim=0) if user_end > q_start else h0[user_end - 1]
+                        layer_hf.append(hf_vec)
+                        layer_hq.append(hq_vec)
+                    hq_list.append(torch.stack(layer_hq, dim=0))
+                    hf_list.append(torch.stack(layer_hf, dim=0))
 
             out_splits[sname] = (torch.stack(hq_list, dim=1), torch.stack(hf_list, dim=1))
     return out_splits
 
 
 def extract_morblm_states(ckpt_path: Path, splits: dict[str, list[dict]]) -> dict[str, tuple[torch.Tensor, torch.Tensor]]:
-    """Extracts per-layer hidden states from MorbLM / GuppyLM via ModuleList hooks."""
     mdl, cfg, tok, _ = load_guppy(ckpt_path)
     mdl.eval()
 
-    # Find the main transformer block ModuleList
     block_list = None
     best_len = 0
     for _, mod in mdl.named_modules():
@@ -168,7 +177,7 @@ def extract_morblm_states(ckpt_path: Path, splits: dict[str, list[dict]]) -> dic
     def make_hook():
         def hook(_mod, _inp, out):
             t = out[0] if isinstance(out, tuple) else out
-            captured.append(t[0].detach())  # (T, D)
+            captured.append(t[0].detach())
         return hook
 
     for blk in block_list:
@@ -228,10 +237,8 @@ class JetProbe(nn.Module):
         u = self.u_proj(hq)
         v = self.v_proj(hf)
         if self.mode == "marginal_quadratic_control":
-            # Same parameter budget as bilinear, zero q-f cross-term
             quad = (u * u) + (v * v)
             return base + self.inter_head(quad)
-        # Cross-term interaction: sum_k w_k * (u_k^T hq) * (v_k^T hf)
         cross = u * v
         return base + self.inter_head(cross)
 
@@ -279,13 +286,11 @@ def fit_and_eval_probe(
     best_val_score = -1.0
     best_ho_metrics = {}
 
-    # Tune weight decay on validation
     for wd in (1e-2, 1e-1, 5e-1):
         set_seed(seed)
         probe = JetProbe(d_in=d_in, num_classes=num_classes, mode=mode, rank=rank)
         opt = torch.optim.AdamW(probe.parameters(), lr=3e-3, weight_decay=wd)
 
-        # Class weights for balanced optimization
         counts = torch.bincount(y_tr, minlength=num_classes).float().clamp_min(1.0)
         weights = (counts.sum() / (num_classes * counts))
         criterion = nn.CrossEntropyLoss(weight=weights)
@@ -351,7 +356,6 @@ def analyze_model(
     ydec_va, attr_va, ypres_va = labels["validation"]
     ydec_ho, attr_ho, ypres_ho = labels["heldout"]
 
-    # Determine slot target: shared attribute suffixes if >=4 overlap across all splits, else in-context slot presence
     shared_attrs = sorted(set(attr_tr) & set(attr_va) & set(attr_ho))
     if len(shared_attrs) >= 4:
         slot_task_name = f"shared_attribute_id ({len(shared_attrs)} classes)"
@@ -381,7 +385,6 @@ def analyze_model(
         "permutation_control",
     ]
 
-    # Evaluate every 2nd layer + final layer to keep runtime crisp while covering full depth
     layer_indices = sorted(set(list(range(0, num_layers, 2)) + [num_layers - 1]))
     per_layer = []
 
@@ -409,7 +412,6 @@ def analyze_model(
             "slot_binding": slot_res,
         })
 
-    # Select best layer by validation balanced accuracy on 2nd_order_bilinear
     best_dec_layer = max(per_layer, key=lambda x: x["decision_value_vs_abstain"]["2nd_order_bilinear"]["val_bal_acc"])
     best_slot_layer = max(per_layer, key=lambda x: x["slot_binding"]["2nd_order_bilinear"]["val_bal_acc"])
 
@@ -434,6 +436,7 @@ def main() -> None:
     parser.add_argument("--morblm-ckpt", default="/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3c_sft.pt")
     parser.add_argument("--max-train", type=int, default=240)
     parser.add_argument("--max-eval", type=int, default=100)
+    parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--rank", type=int, default=32)
     parser.add_argument("--out", default="reports/jet/Stage20_JET200_RealHiddenStates.json")
     args = parser.parse_args()
@@ -447,6 +450,7 @@ def main() -> None:
     }
     labels = {k: parse_labels(v) for k, v in splits.items()}
 
+    qwen_short = args.qwen_model.split("/")[-1]
     report = {
         "version": "v1.20.0",
         "corpus": str(cdir),
@@ -455,17 +459,18 @@ def main() -> None:
         "models": {},
     }
 
-    print(f"Extracting hidden states for {args.qwen_model}...")
-    q_states = extract_qwen_states(args.qwen_model, splits)
-    print(f"Probing {args.qwen_model} layers...")
-    report["models"]["Qwen2.5-0.5B-Instruct"] = analyze_model("Qwen2.5-0.5B-Instruct", q_states, labels, rank=args.rank)
+    print(f"Extracting hidden states for {args.qwen_model} (batch_size={args.batch_size})...")
+    q_states = extract_qwen_states(args.qwen_model, splits, batch_size=args.batch_size)
+    print(f"Probing {qwen_short} layers...")
+    report["models"][qwen_short] = analyze_model(qwen_short, q_states, labels, rank=args.rank)
 
-    m_ckpt = Path(args.morblm_ckpt)
-    if m_ckpt.exists():
-        print(f"Extracting hidden states for {m_ckpt.name}...")
-        m_states = extract_morblm_states(m_ckpt, splits)
-        print(f"Probing {m_ckpt.name} layers...")
-        report["models"]["MorbLM_v0.3c_sft"] = analyze_model("MorbLM_v0.3c_sft", m_states, labels, rank=args.rank)
+    if args.morblm_ckpt.strip():
+        m_ckpt = Path(args.morblm_ckpt.strip())
+        if m_ckpt.is_file():
+            print(f"Extracting hidden states for {m_ckpt.name}...")
+            m_states = extract_morblm_states(m_ckpt, splits)
+            print(f"Probing {m_ckpt.name} layers...")
+            report["models"]["MorbLM_v0.3c_sft"] = analyze_model("MorbLM_v0.3c_sft", m_states, labels, rank=args.rank)
 
     report["wall_sec"] = round(time.time() - t0, 2)
     out_p = Path(args.out)

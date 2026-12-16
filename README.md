@@ -282,3 +282,26 @@ Evaluated on real layer hidden states (`train=240`, `val=100`, `heldout=100`, ra
 | **MorbLM_v0.3c_sft** | Slot `L0` (`shared_attribute_id (5 classes)`) | `0.4627` | **`0.0`** | `0.0625` | `0.1562` | `0.0694` |
 
 *Джерело: `reports/jet/Stage20_JET200_RealHiddenStates.json` (`scripts/run_v200_real_hidden_jet.py`).*
+
+### Scale Step: `Qwen2.5-1.5B-Instruct` (`v1.19` + `v1.20`)
+
+#### 1) `v1.19` Prompt Audit: `Qwen2.5-0.5B` vs `Qwen2.5-1.5B` (`N=40`)
+
+| Режим (`sys_msg` збережено) | `0.5B` Val (`Val/Abs`) | `0.5B` HO (`Val/Abs`) | `1.5B` Val (`Val/Abs`) | `1.5B` HO (`Val/Abs`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **zero_shot_sys** | `0.625` (`0.7083` / `0.5`) | `0.425` (`0.5714` / `0.3462`) | **`0.2`** (`0.0` / `0.5`) | **`0.65`** (`0.0` / `1.0`) |
+| **disjoint_3shot** | `0.4` (`0.3333` / `0.5`) | `0.725` (`0.2143` / `1.0`) | **`0.575`** (`0.5417` / `0.625`) | **`0.325`** (`0.0` / `0.5`) |
+| **permuted_3shot** | `0.275` (`0.125` / `0.5`) | `0.7` (`0.1429` / `1.0`) | **`0.5`** (`0.2917` / `0.8125`) | **`0.4`** (`0.0` / `0.6154`) |
+| **non_numeric_3shot** | `0.2` (`0.0` / `0.5`) | `0.65` (`0.0` / `1.0`) | **`0.4`** (`0.0` / `1.0`) | **`0.65`** (`0.0` / `1.0`) |
+| **constrained_candidate** | `0.325` (`0.2083` / `0.5`) | `0.65` (`0.0` / `1.0`) | **`0.65`** (`0.4583` / `0.9375`) | **`0.65`** (`0.0` / `1.0`) |
+
+- **`Qwen2.5-1.5B` Counterfactual Demo-Swap (`VALUE` cases):** Val flip `0.5417` (`leakA=0.0`, `leakB=0.125`), Heldout flip `0.0` (`leakA=0.0`, `leakB=0.0`).
+
+#### 2) `v1.20` Real Hidden-State JET (`Qwen2.5-1.5B-Instruct`, `hidden_dim=1536`)
+
+| Задача (найкращий шар) | 1st-Order Linear | 2nd-Order Bilinear (`h_q ⊗ h_f`) | Marginal Quad (без cross) | Random Control | Perm Control |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Decision `L2` (`bal_acc` / `AUROC`) | `1.0` / `1.0` | **`1.0` / `1.0`** | `0.9184` / `0.9712` | `0.5312` / `0.5234` | `0.6343` / `0.7211` |
+| Slot `L24` (`shared_attribute_id (5 classes)`) | `0.3059` | **`0.2725`** | `0.3725` | `0.1493` | `0.2358` |
+
+*Джерела: `reports/mem/Stage19b_Qwen25_15B_ReaderAudit.json`, `reports/jet/Stage20b_Qwen25_15B_RealHiddenStates.json`.*
