@@ -245,3 +245,27 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 | **Qwen2.5-0.5B (balanced 3-shot)** | `0.2667` (`0.0` / `0.6667`) | `0.5667` (`0.0` / `0.9714`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
 
 *Джерело: `reports/mem/Stage15e_Full_Model_Comparison.json` (`scripts/eval_all_models_v140.py`).*
+
+## Research Roadmap & v1.19 Prompt Audit (`v1.19 – v1.23`)
+
+- **Methodological Boundaries:**
+  - `Stage15f` replaced `sys_msg` with fixed numeric demos (`45`, `0.05`), causing literal demo-number leakage (`gold='60' -> pred='45'`).
+  - `Stage18` (`JET` $R^2=0.9982$, `PADIC` $100\%$) is a synthetic sanity check on constructed polynomial/valuation features; real LLM hidden-state geometry remains to be tested in `v1.20`.
+- **Planned Sequence:**
+  - `v1.19`: Reader Baseline & Prompt Audit (`Qwen2.5-0.5B` control → `1.5B` → `3B`, autoregressive vs constrained candidate extraction).
+  - `v1.20`: Real Hidden-State JET (1st-order linear probe vs low-rank 2nd-order bilinear cross-term $h_q \otimes h_f$ across layers).
+  - `v1.21`: Causal GEO-MEM 2×2 (`A / B / C / D`) once a non-zero `VALUE` reader is verified.
+  - `v1.22`: ATG/PADIC on real representations.
+  - `v1.23`: Cross-model transfer (`GuppyLM` / `MorbLM` / `Qwen`).
+
+### v1.19 Prompt Audit & Counterfactual Demo-Swap (`Qwen2.5-0.5B-Instruct`, `N=40`)
+
+| Режим (`sys_msg` збережено) | Val Exact (`Val / Abs`) | Heldout Exact (`Val / Abs`) | Demo Leak (`Val / HO`) |
+| :--- | :---: | :---: | :---: |
+| **zero_shot_sys** | `0.625` (`0.7083` / `0.5`) | `0.425` (`0.5714` / `0.3462`) | — |
+| **disjoint_3shot** | `0.4` (`0.3333` / `0.5`) | `0.725` (`0.2143` / `1.0`) | `0.0` / `0.0` |
+| **permuted_3shot** | `0.275` (`0.125` / `0.5`) | `0.7` (`0.1429` / `1.0`) | `0.0` / `0.0` |
+| **non_numeric_3shot** | `0.2` (`0.0` / `0.5`) | `0.65` (`0.0` / `1.0`) | — |
+| **constrained_candidate** | `0.325` (`0.2083` / `0.5`) | `0.65` (`0.0` / `1.0`) | — |
+
+- **Counterfactual Demo-Swap (`VALUE` cases):** Val flip rate `0.5417` (`leakA=0.0`, `leakB=0.0`), Heldout flip rate `0.3571` (`leakA=0.0`, `leakB=0.0`).
