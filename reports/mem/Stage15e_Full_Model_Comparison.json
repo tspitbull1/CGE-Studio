@@ -141,5 +141,7 @@
       "abstain_prefix": 1.0,
       "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
     }
-  }
+  },
+  "repo_version": "v1.22.0",
+  "version": "v1.22.0"
 }

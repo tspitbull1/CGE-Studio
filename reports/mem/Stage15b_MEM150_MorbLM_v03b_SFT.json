@@ -203,5 +203,6 @@
         "exact": false
       }
     ]
-  }
+  },
+  "repo_version": "v1.22.0"
 }

@@ -1,7 +1,7 @@
 {
   "version": "v1.18.0-draft",
   "experiment": "ATG180_Synthetic_Reproduction",
-  "timestamp_utc": "2026-12-16T07:33:18.648828+00:00",
+  "timestamp_utc": "2026-12-16T11:03:39.844671+00:00",
   "seed": 42,
   "jet_second_order": {
     "splits": {

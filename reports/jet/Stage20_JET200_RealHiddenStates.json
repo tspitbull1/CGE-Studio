@@ -1393,5 +1393,6 @@
       ]
     }
   },
-  "wall_sec": 554.5
+  "wall_sec": 554.5,
+  "repo_version": "v1.22.0"
 }

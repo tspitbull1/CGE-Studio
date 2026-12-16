@@ -122,5 +122,7 @@
         "exact": true
       }
     ]
-  }
+  },
+  "repo_version": "v1.22.0",
+  "version": "v1.22.0"
 }

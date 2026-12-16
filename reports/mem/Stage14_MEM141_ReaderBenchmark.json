@@ -20,5 +20,7 @@
       "false_abstention_ref": 0.0,
       "eval_wall_sec": 0.0
     }
-  }
+  },
+  "repo_version": "v1.22.0",
+  "version": "v1.22.0"
 }

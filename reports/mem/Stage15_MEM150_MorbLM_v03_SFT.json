@@ -25,5 +25,6 @@
     "eval_loss": 3.108489,
     "greedy_match_rate": 0.069,
     "evaluated_examples": 116
-  }
+  },
+  "repo_version": "v1.22.0"
 }
