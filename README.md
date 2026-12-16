@@ -225,7 +225,7 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 - **SFT Fix (`scripts/train_morblm_v03b_sft.py`, strict exact match, per-epoch shuffle, warmup+cosine):**
   - `MorbLM v0.3b` (3 ep, `lr=3e-5`): mode collapse resolved; `val loss 9.04 -> 1.71` (`strict_exact=0.0732`), `heldout loss 8.33 -> 2.15` (`strict_exact=0.0`).
   - `MorbLM v0.3c` (10 ep, `lr=5e-5`): overfits `val loss 0.731` while `heldout loss` rises to `2.237` (`strict_exact=0.0`), confirming limited in-context copying capacity.
-- **Qwen2.5-0.5B Baseline (`scripts/eval_qwen_v140_corpus.py`, `N=60`):** `strict_exact=0.0` on val/heldout (`abstain_prefix=0.1667 / 0.1429`) due to verbose Ukrainian explanations rather than strict `ABSTAIN` / scalar formatting.
+- **Qwen2.5-0.5B Baseline (`scripts/eval_qwen_v140_corpus.py`, `N=60`):** zero-shot gives `strict_exact=0.0` (`abstain_prefix=0.1667 / 0.1429`, verbose prose); 3-shot (`Stage15d_Qwen25_05B_FewShot.json`) gives `strict_exact=0.40 / 0.40`, but collapses into `ABSTAIN: INSUFFICIENT_EVIDENCE` (`value_exact=0.0`, `abstain_prefix=1.0`).
 - **v1.18 ATG & Second-Order Jet Sanity Check (`scripts/run_v180_atg_reproduction.py`):**
   - `JET` heldout $R^2$: 1st-order `0.0103` / random `0.0103` vs 2nd-order cross-term `0.9982` (`PASS`).
   - `PADIC` heldout acc: naive float `0.32` / lossy int8 quant `0.34` vs exact $p$-adic `1.0` (`PASS`).
