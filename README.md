@@ -238,7 +238,7 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 | **MorbLM_v0.2_LASER** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Rare Candy дозволяє еволюціону` |
 | **MorbLM_v0.3_sft** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `0.20.20.20.20.20.20.20.20.20.2` |
 | **MorbLM_v0.3b_sft** | `0.15` (`0.25` / `0.0`) | `0.0` (`0.0` / `0.0`) | `ABSTAIN: INSIFFICENTEVIDE` |
-| **MorbLM_v0.3c_sft** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `ABSTAIN: INSUFFICIENT_EVI` |
+| **MorbLM_v0.3c_sft** (`max_new=40`) | `0.4000` (`0.0` / `1.0`) | `0.5833` (`0.0` / `1.0`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
 | **Qwen2.5-0.5B (zero-shot)** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Значення ReflectorSvc.window_s` |
 | **Qwen2.5-0.5B (3-shot)** | `0.4` (`0.0` / `1.0`) | `0.4` (`0.0` / `0.6857`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
 
