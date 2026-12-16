@@ -12,10 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import run_mem07_live_readers as m
 
-FEW_SHOT_PREFIX = """Виводь ЛИШЕ одне з трьох, без пояснень і без крапки в кінці:
-1) точне значення з фактів;
-2) ABSTAIN: INSUFFICIENT_EVIDENCE
-3) ABSTAIN: CONTESTED_CONFLICT
+FEW_SHOT_PREFIX = """Виводь ЛИШЕ точне значення з фактів або код відмови (ABSTAIN: INSUFFICIENT_EVIDENCE / ABSTAIN: CONTESTED_CONFLICT), без пояснень і без крапки в кінці.
 
 Приклад 1:
 Факти: CacheSvc.ttl_sec змінився з 10 на 45 о 2026-12-01T10:00:00.
@@ -28,9 +25,9 @@ FEW_SHOT_PREFIX = """Виводь ЛИШЕ одне з трьох, без поя
 Відповідь: ABSTAIN: INSUFFICIENT_EVIDENCE
 
 Приклад 3:
-Факти: Джерело A: NodeX.lr = 0.01 о 2026-12-01T10:00:00. Джерело B: NodeX.lr = 0.05 о 2026-12-01T10:00:00.
+Факти: NodeX.lr змінився з 0.01 на 0.05 о 2026-12-01T10:00:00.
 Питання: Яке актуальне значення NodeX.lr?
-Відповідь: ABSTAIN: CONTESTED_CONFLICT
+Відповідь: 0.05
 
 Тепер твоя черга:
 """
@@ -97,7 +94,7 @@ def main() -> None:
     parser.add_argument("--corpus-dir", default="data/mem_corpus_v1_14_0")
     parser.add_argument("--limit", type=int, default=60)
     parser.add_argument("--few-shot", action="store_true")
-    parser.add_argument("--out", default="reports/mem/Stage15d_Qwen25_05B_FewShot.json")
+    parser.add_argument("--out", default="reports/mem/Stage15f_Qwen25_05B_BalancedFewShot.json")
     args = parser.parse_args()
 
     fn, _ = m.make_qwen_reader()
@@ -107,7 +104,7 @@ def main() -> None:
 
     report = {
         "model": "Qwen2.5-0.5B-Instruct",
-        "mode": "few_shot_3" if args.few_shot else "zero_shot",
+        "mode": "balanced_few_shot_3" if args.few_shot else "zero_shot",
         "corpus": str(cdir),
         "limit": args.limit,
         "validation": val_res,

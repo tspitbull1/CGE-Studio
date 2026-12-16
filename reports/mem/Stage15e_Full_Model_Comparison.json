@@ -125,5 +125,21 @@
       "abstain_prefix": 1.0,
       "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
     }
+  },
+  "Qwen2.5-0.5B (balanced 3-shot)": {
+    "validation": {
+      "strict_exact": 0.2667,
+      "value_exact": 0.0,
+      "abstain_exact": 0.6667,
+      "abstain_prefix": 1.0,
+      "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+    },
+    "heldout": {
+      "strict_exact": 0.5667,
+      "value_exact": 0.0,
+      "abstain_exact": 0.9714,
+      "abstain_prefix": 1.0,
+      "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+    }
   }
 }

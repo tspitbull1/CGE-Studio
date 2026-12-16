@@ -225,7 +225,8 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 - **SFT Fix (`scripts/train_morblm_v03b_sft.py`, strict exact match, per-epoch shuffle, warmup+cosine):**
   - `MorbLM v0.3b` (3 ep, `lr=3e-5`): mode collapse resolved; `val loss 9.04 -> 1.71` (`strict_exact=0.0732`), `heldout loss 8.33 -> 2.15` (`strict_exact=0.0`).
   - `MorbLM v0.3c` (10 ep, `lr=5e-5`): overfits `val loss 0.731` while `heldout loss` rises to `2.237` (`strict_exact=0.0`), confirming limited in-context copying capacity.
-- **Qwen2.5-0.5B Baseline (`scripts/eval_qwen_v140_corpus.py`, `N=60`):** zero-shot gives `strict_exact=0.0` (`abstain_prefix=0.1667 / 0.1429`, verbose prose); 3-shot (`Stage15d_Qwen25_05B_FewShot.json`) gives `strict_exact=0.40 / 0.40`, but collapses into `ABSTAIN: INSUFFICIENT_EVIDENCE` (`value_exact=0.0`, `abstain_prefix=1.0`).
+- **Qwen2.5-0.5B Baseline (`scripts/eval_qwen_v140_corpus.py`, `N=60`):** zero-shot gives `strict_exact=0.0` (`abstain_prefix=0.1667 / 0.1429`, verbose prose); 3-shot (`Stage15d_Qwen25_05B_FewShot.json`) gives `strict_exact=0.40 / 0.40`, but collapses into `ABSTAIN: INSUFFICIENT_EVIDENCE` (`value_exact=0.0`, `abstain_prefix=1.0`). Balanced 3-shot (`Stage15f_Qwen25_05B_BalancedFewShot.json`) gives `strict_exact=0.2667 / 0.5667` (`value_exact=0.0 / 0.0`, `abstain_exact=0.6667 / 0.9714`).
+- **MEM-07-Live `MorbLM v0.3c` (`max_new=40`, `mem07_live_traces_morblm_v03c_max40.json`):** clean format and `EOS` stop without repetition collapse, but `0/18` on `VALUE` (`12/30 = 40.0%` E2E across all 2×2 cells via Validator `ABSTAIN`, `esc=0`), confirming memorized domain values rather than in-context copying.
 - **v1.18 ATG & Second-Order Jet Sanity Check (`scripts/run_v180_atg_reproduction.py`):**
   - `JET` heldout $R^2$: 1st-order `0.0103` / random `0.0103` vs 2nd-order cross-term `0.9982` (`PASS`).
   - `PADIC` heldout acc: naive float `0.32` / lossy int8 quant `0.34` vs exact $p$-adic `1.0` (`PASS`).
@@ -241,5 +242,6 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 | **MorbLM_v0.3c_sft** (`max_new=40`) | `0.4000` (`0.0` / `1.0`) | `0.5833` (`0.0` / `1.0`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
 | **Qwen2.5-0.5B (zero-shot)** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Значення ReflectorSvc.window_s` |
 | **Qwen2.5-0.5B (3-shot)** | `0.4` (`0.0` / `1.0`) | `0.4` (`0.0` / `0.6857`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
+| **Qwen2.5-0.5B (balanced 3-shot)** | `0.2667` (`0.0` / `0.6667`) | `0.5667` (`0.0` / `0.9714`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
 
 *Джерело: `reports/mem/Stage15e_Full_Model_Comparison.json` (`scripts/eval_all_models_v140.py`).*
