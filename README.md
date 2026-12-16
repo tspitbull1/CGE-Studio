@@ -336,3 +336,23 @@ Inspired by the formalization and local-to-global spectral/p-adic height boundin
 | **MorbLM_v0.3c_sft** (`L4`) | **`1.0`** | `0.2613` | `0.0` |
 
 *Джерело: `reports/asg/Stage21_ASG01_03_Benchmark.json` (`scripts/run_asg01_03_benchmark.py`).*
+
+### Stage 22: `ASG-03b` Strict Operand-Split & `ASG-04` (`v1.20b`) Symmetric Fact-Swap JET
+
+#### 1) `ASG-03b` Strict Operand-Split Bridge (`W1` = Operand $A$, `W2` = Operand $B$)
+
+| Режим вимірювань | Val Balanced Acc | Heldout Balanced Acc | Heldout AUROC |
+| :--- | :---: | :---: | :---: |
+| **1. Independent (операнди A та B розділені)** | `0.5024` | **`0.4967`** | **`0.512`** |
+| **2. Shared-input coupled (зв'язування на мості {5, 7})** | `0.683` | **`0.6769`** | **`0.7316`** |
+| **3. Shared-input shuffled (порушені пари A–B)** | `0.4722` | **`0.5039`** | **`0.4762`** |
+
+#### 2) `ASG-04` (`v1.20b`) Symmetric Equal-Length Fact-Swap on Real Hidden States (`N_train=240`, `N_val=80`, `N_ho=100`)
+
+| Модель | `L0` Blindness (`1st / 2nd`) | Best Layer `1st` vs `2nd Bilinear` (`h_q ⊗ h_f`) | Best `Last-Token` Linear Readout |
+| :--- | :---: | :---: | :---: |
+| **Qwen2.5-0.5B-Instruct** | `0.5` / `0.5` | `L10`: `0.67` vs **`1.0`** (`quad=0.94`) | `L19`: **`0.89`** (`AUC=0.9788`) |
+| **Qwen2.5-1.5B-Instruct** | `0.5` / `0.5` | `L11`: `0.75` vs **`0.96`** (`quad=0.98`) | `L22`: **`0.99`** (`AUC=1.0`) |
+| **MorbLM_v0.3c_sft** | `0.5` / `0.5` | `L5`: `0.42` vs **`0.42`** (`quad=0.4`) | `L0`: **`0.5`** (`AUC=0.5`) |
+
+*Джерело: `reports/asg/Stage22_ASG04_RelationalJet.json` (`scripts/run_asg04_relational_jet.py`).*
