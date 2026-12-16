@@ -305,3 +305,34 @@ Evaluated on real layer hidden states (`train=240`, `val=100`, `heldout=100`, ra
 | Slot `L24` (`shared_attribute_id (5 classes)`) | `0.3059` | **`0.2725`** | `0.3725` | `0.1493` | `0.2358` |
 
 *Джерела: `reports/mem/Stage19b_Qwen25_15B_ReaderAudit.json`, `reports/jet/Stage20b_Qwen25_15B_RealHiddenStates.json`.*
+
+## ASG — Arithmetic–Spectral Geometry (`ASG-01` – `ASG-06`)
+
+Inspired by the formalization and local-to-global spectral/p-adic height bounding strategy in *Beal’s conjecture and primes of order three* (Dec 14, 2026; Lean-verified), **ASG** investigates whether arithmetic multiplicity ($v_p(n)$, order-3 critical regimes) and overlapping local spectral windows predict global constraints in structured tasks and real LLM representations.
+
+- **Planned Track:**
+  - `ASG-01`: $p$-adic valuation & evidence multiplicity in real representations.
+  - `ASG-02`: Reproducible local frequency-window spectral signatures.
+  - `ASG-03`: Shared-input overlap (Independent vs Shared-Input Coupled vs Shared-Input Shuffled).
+  - `ASG-04`: First/Second-order JET separation on coupled real states (`v1.20b`).
+  - `ASG-05`: Local-to-global causal prediction (`v1.21`).
+  - `ASG-06`: Cross-model transfer (`GuppyLM`, `MorbLM`, `Qwen`).
+
+### Stage 21: `ASG-01..03` Benchmark Results
+
+#### 1) `ASG-03` Three-Regime Shared-Input Overlap (Unobserved Global Bound)
+
+| Режим вимірювань | Val Balanced Acc | Heldout Balanced Acc | Heldout AUROC |
+| :--- | :---: | :---: | :---: |
+| **1. Independent measurements (без спільного зв'язування)** | `0.8005` | **`0.8038`** | **`0.8827`** |
+| **2. Shared-input coupled (перекривні вікна зі спільним входом)** | `0.8098` | **`0.8037`** | **`0.8824`** |
+| **3. Shared-input shuffled (порушена залежність між вікнами)** | `0.7749` | **`0.7323`** | **`0.8127`** |
+
+#### 2) `ASG-01b` Real Hidden-State Spectral Multiplicity (3-Class Evidence Order)
+
+| Модель (найкращий шар) | Spectral Probe (`heldout`) | Random Control | Permutation Control |
+| :--- | :---: | :---: | :---: |
+| **Qwen2.5-0.5B-Instruct** (`L1`) | **`1.0`** | `0.412` | `0.24` |
+| **MorbLM_v0.3c_sft** (`L4`) | **`1.0`** | `0.2613` | `0.0` |
+
+*Джерело: `reports/asg/Stage21_ASG01_03_Benchmark.json` (`scripts/run_asg01_03_benchmark.py`).*
