@@ -426,3 +426,9 @@ Evaluated across transformer linear layers (excluding embeddings and `lm_head`) 
 | **Ternary_Rotated** | `0.5195` | `0.7461` / `0.7337` | `0.6469` | **`0.5` / `0.5`** | `0.0` / `10.6225` |
 
 *Джерело: `reports/geo/Stage25_GEO10_QuantizationGeometry.json` (`scripts/run_geo10_quantization_geometry.py`).*
+
+## Registered Hypothesis: `HYP-GEO-UNIVERSAL-001` (Pre-Registered Cycle `v1.24`)
+
+- **Statement:** Distinct neural architectures may share measurable geometric invariants that (a) predict unseen global model behavior from local layer geometry (`ASG-05`) and (b) induce directionally consistent, matched-KL causal behavioral shifts when transferred across architectures (`GEO-11`).
+- **Experimental Roles:** `GuppyLM` (immutable reference), `MorbLM_v0.3c_sft` (controlled local modification), `Qwen2.5-0.5B/1.5B` (independent architecture checks).
+- **Falsification Protocol:** All hyperparameters are locked prior to `HeldOut` evaluation across 3 seeds (`42, 137, 2026`). Positive claims must beat `random_ortho`, `permutation`, `token_length`, and `shuffled_alignment` controls under identical KL budgets; negative outcomes are archived verbatim.
