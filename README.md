@@ -457,3 +457,37 @@ Evaluated across 3 locked seeds (`42, 137, 2026`) with `GuppyLM_baseline.pt` (im
 | **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `-0.007` (`0.4583`) | **`+1.939`** (`1.0`) | **`+1.173`** (`0.9861`) | `+0.826` | `+1.997` |
 
 *Джерело: `reports/asg/Stage26_ASG05_GEO11_UniversalInvariants.json` (`scripts/run_stage26_asg05_geo11.py`).*
+
+## Stage 27A: `GEO-11b` — Bidirectional Causal Transfer (`Exp A + B + C`)
+
+Tested on brand-new seeds (`314, 2718, 9001`) and a disjoint blind vocabulary without modifying any model weights (`GuppyLM_baseline` immutable). Requires simultaneous $\Delta m(+v) > 0.05$ and $\Delta m(-v) < -0.05$ under identical `KL = 0.1 nats` budgets.
+
+### 1) Exp A + B: Bidirectional Matched-KL Causal Transfer (`+v` vs `-v`)
+
+| Пара (`Donor → Recipient`) | Verdict | Oracle (`+v / -v`) | Procrustes (`+v / -v`, `gap`) | `VALUE` Rate (`base → + / -`) | Controls Gap (`Rand / Shuf`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **GuppyLM_baseline -> MorbLM_v0.3c_sft** | `FALSIFIED_OR_INCONCLUSIVE` | `+0.584` / `-1.006` | **`+1.132` / `-1.067`** (`gap=+2.199`) | `0.5278` → `+:0.5695` / `-:0.4722` | `-0.021` / `+0.601` |
+| **Qwen2.5-0.5B-Instruct -> MorbLM_v0.3c_sft** | `BIDIRECTIONAL_SUPPORTED` | `+0.584` / `-1.006` | **`+1.484` / `-1.322`** (`gap=+2.806`) | `0.5278` → `+:0.5972` / `-:0.4167` | `-0.021` / `+0.253` |
+| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** | `BIDIRECTIONAL_SUPPORTED` | `+1.831` / `-2.087` | **`+2.724` / `-2.709`** (`gap=+5.434`) | `1.0` → `+:1.0` / `-:0.9583` | `+1.109` / `+1.370` |
+| **GuppyLM_baseline -> Qwen2.5-0.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `+1.831` / `-2.087` | **`+2.474` / `-2.470`** (`gap=+4.944`) | `1.0` → `+:1.0` / `-:0.9583` | `+1.109` / `+0.065` |
+
+### 2) Exp C: Geometric Robustness Sweep (`MorbLM_v0.3c_sft → Qwen2.5-0.5B-Instruct`)
+
+| Sweep | Config | `+v` (`Δm`, sign) | `-v` (`Δm`, sign) | Bidir Gap | True Bidir |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `pca_rank_sweep` | `k=12` | `+2.445` (`sign=1.0`) | `-2.543` (`sign=1.0`) | **`+4.989`** | `True` |
+| `pca_rank_sweep` | `k=24` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
+| `pca_rank_sweep` | `k=36` | `+2.394` (`sign=1.0`) | `-2.612` (`sign=1.0`) | **`+5.006`** | `True` |
+| `depth_sweep` | `d25` | `-0.185` (`sign=0.3333`) | `-1.131` (`sign=0.9583`) | **`+0.946`** | `False` |
+| `depth_sweep` | `d50` | `+1.459` (`sign=1.0`) | `-1.963` (`sign=1.0`) | **`+3.422`** | `True` |
+| `depth_sweep` | `d75` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
+| `depth_sweep` | `d90` | `+2.881` (`sign=1.0`) | `-2.301` (`sign=1.0`) | **`+5.181`** | `True` |
+| `kl_budget_sweep` | `kl=0.05` | `+1.885` (`sign=1.0`) | `-1.932` (`sign=1.0`) | **`+3.817`** | `True` |
+| `kl_budget_sweep` | `kl=0.1` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
+| `kl_budget_sweep` | `kl=0.2` | `+3.513` (`sign=1.0`) | `-3.678` (`sign=1.0`) | **`+7.190`** | `True` |
+| `donor_noise_sweep` | `sigma=0.0` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
+| `donor_noise_sweep` | `sigma=0.3` | `+2.505` (`sign=1.0`) | `-2.547` (`sign=1.0`) | **`+5.052`** | `True` |
+| `donor_noise_sweep` | `sigma=0.6` | `+2.170` (`sign=1.0`) | `-2.212` (`sign=1.0`) | **`+4.382`** | `True` |
+| `donor_noise_sweep` | `sigma=1.0` | `+3.339` (`sign=1.0`) | `-3.054` (`sign=1.0`) | **`+6.393`** | `True` |
+
+*Note: Automated `pytest` checks verify software/schema reproducibility and do not constitute scientific proof of the hypothesis. Джерело: `reports/geo/Stage27A_GEO11b_BidirectionalTransfer.json`.*
