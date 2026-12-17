@@ -512,3 +512,13 @@ Separately evaluates **Hypothesis 1 (Memory Architecture: Store → Retriever �
 | **Qwen2.5-0.5B-Instruct** | `0.1` | **`0.5`** | `0.2` / `1.0` | **`+0.4000`** |
 
 *Джерело: `reports/mem/Stage27B_MEM11_EvidenceConditionedReader.json` (`scripts/run_stage27b_mem11_evidence_reader.py`).*
+
+## Stage 28 Pre-Registration (`v1.26.0-prereg`) & Long-Term Track
+
+- **Frozen Manifest:** `docs/STAGE28_PREREGISTRATION.json` (locks base commit SHA, SHA-256 weight hashes of `GuppyLM_baseline.pt` and `MorbLM_v0.3c_sft.pt`, seeds, Holm–Bonferroni confirmatory criteria, and `scripts/stage28_protocol.py` prior to running `28A → 28B → 28C`).
+- **Frozen Weights Policy:** `GuppyLM_baseline.pt` remains immutable; `MorbLM_v0.3c_sft.pt` remains frozen without SFT until `28A`, `28B`, and `28C` complete independently.
+- **Stage 28 Independent Sub-Protocols:**
+  - `28A (GEO-11c)`: Exact angular specificity (`0°–180°`, 3 seeds × 20 draws), separated **Variant A (`pc1_orthogonal`)** and **Variant B (`pc1_projection_matched`)** controls + `out_of_subspace`, explicit `CALIBRATION_FAILED` logging, Holm–Bonferroni FWER, and generation integrity checks.
+  - `28B (MEM-11c)`: 240 NL/adversarial cases + Slot-Locked Verbalizer with strictly separated `SystemAccuracy` vs `VerbalizerAccuracy`, `slot_integrity`, `validator_safety`, `fallback_rate`, and semantic substitution detection.
+  - `28C (PSR-01)`: `PSR-A` (intra-model $H^{(0)} \to H^{(3)}$ across 3 generalization tiers) and `PSR-B` (cross-model transfer only after separate calibration-split basis alignment vs unaligned & aligned-no-PSR baselines).
+- **Long-Term Research Track — `Universal Geometric Knowledge Access`:** Unifies Plato's Key, Platonic Self-Refinement, Angular Steering, and GEO cross-model transfer (future basis-aligned $\operatorname{Similarity}(R_{\text{GEO}}, R_{\text{PSR}})$ is explicitly non-gating for `v1.26.0`).
