@@ -581,7 +581,7 @@ def main() -> None:
         gc.collect()
 
     report = {
-        "repo_version": "v1.24.0",
+        "repo_version": "v1.25.0",
         "version": "stage27a-geo11b",
         "hypothesis": "HYP-GEO-UNIVERSAL-001 (Bidirectional Causal Transfer)",
         "seeds": NEW_SEEDS,
