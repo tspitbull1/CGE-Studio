@@ -42,7 +42,7 @@ def test_stage27a_and_27b_reports_schema():
     assert R27B.exists(), f"Missing {R27B}"
 
     d27a = json.loads(R27A.read_text(encoding="utf-8"))
-    assert d27a["repo_version"] == "v1.25.0"
+    assert d27a["repo_version"] == "v1.26.0"
     assert d27a["weights_modified"] is False
     assert d27a["seeds"] == [314, 2718, 9001]
     assert "MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct" in d27a["exp_ab_bidirectional_transfer"]
@@ -50,7 +50,7 @@ def test_stage27a_and_27b_reports_schema():
         assert sw in d27a["exp_c_geometric_robustness"]
 
     d27b = json.loads(R27B.read_text(encoding="utf-8"))
-    assert d27b["repo_version"] == "v1.25.0"
+    assert d27b["repo_version"] == "v1.26.0"
     assert d27b["weights_modified"] is False
     assert d27b["hypothesis_1_architecture_only"]["mem10_blind_360"]["n"] == 360
     assert d27b["hypothesis_1_architecture_only"]["mem11_hard_120"]["n"] == 120

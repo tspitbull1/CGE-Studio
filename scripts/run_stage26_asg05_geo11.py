@@ -767,8 +767,8 @@ def main() -> None:
         gc.collect()
 
     report = {
-        "repo_version": "v1.25.0",
-        "version": "stage26-v1.25.0",
+        "repo_version": "v1.26.0",
+        "version": "stage26-v1.26.0",
         "hypothesis": "HYP-GEO-UNIVERSAL-001",
         "seeds": SEEDS,
         "kl_target_nats": KL_TARGET_NATS,

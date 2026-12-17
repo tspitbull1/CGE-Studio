@@ -1,4 +1,4 @@
-"""Invariant tests for v1.25.0 release: MEM-10, GEO-09, and GEO-10 quantization geometry."""
+"""Invariant tests for v1.26.0 release: MEM-10, GEO-09, and GEO-10 quantization geometry."""
 
 import json
 import sys
@@ -37,4 +37,4 @@ def test_stage23_24_25_reports_exist_and_valid():
         p = ROOT / rel
         assert p.exists(), f"Missing report: {rel}"
         data = json.loads(p.read_text(encoding="utf-8"))
-        assert data.get("repo_version") == "v1.25.0"
+        assert data.get("repo_version") == "v1.26.0"

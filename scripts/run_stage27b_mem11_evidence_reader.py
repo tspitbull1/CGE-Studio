@@ -352,7 +352,7 @@ def main() -> None:
         verb_results[lbl] = eval_verbalizer_faithfulness(lbl, mt, ref, verb_subset, pipe)
 
     report = {
-        "repo_version": "v1.25.0",
+        "repo_version": "v1.26.0",
         "version": "stage27b-mem11",
         "hypothesis_1_architecture_only": {
             "mem10_blind_360": arch_mem10,
