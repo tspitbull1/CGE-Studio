@@ -1,0 +1,104 @@
+{
+  "experiment": "Stage 12 — GOR-02/03 Portable Geometric Organ",
+  "training_passport": {
+    "donor_ckpt": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+    "donor_sha256": "ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432",
+    "target_ckpt": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
+    "target_sha256": "1b8b77b965bd68381094b5f5d7d361b3bdb316178d46eba61e100ffa07c488ce",
+    "organ_ckpt": "/home/bromidze/CGE_DATA/validated_models/GOR02_binary_L5_r48.pt",
+    "organ_sha256": "d7d2ef087ed04ef1f59eae61c85f834fd6daf7d41ce216babac4acd6b20bf243",
+    "base_weights_modified_pct": 0.0,
+    "layer": 5,
+    "rank": 48,
+    "trainable_params": 41569,
+    "organ_size_kb_fp32": 162.38,
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "epochs": 6,
+    "batch_size": 8,
+    "seed": 42,
+    "train_losses": [
+      5.874751,
+      2.494836,
+      0.971314,
+      0.698012,
+      0.643028,
+      0.617027
+    ],
+    "wall_sec": 454.09
+  },
+  "metrics_blind": {
+    "donor_baseline": {
+      "loss": 9.23018,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "donor_with_organ": {
+      "loss": 0.634452,
+      "strict_exact": 0.58,
+      "value_exact": 0.58,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "donor_val_with_organ": {
+      "loss": 0.630067,
+      "strict_exact": 0.59,
+      "value_exact": 0.59,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "target_baseline": {
+      "loss": 16.025309,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "target_frozen_transfer": {
+      "loss": 7.463644,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "target_random_control": {
+      "loss": 10.473727,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "target_permuted_control": {
+      "loss": 11.081603,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 100
+    },
+    "target_socket_aligned": {
+      "loss": 0.25288,
+      "strict_exact": 0.48,
+      "value_exact": 0.48,
+      "abstain_exact": 0.0,
+      "n": 100
+    }
+  },
+  "loss_transfer_summary": {
+    "delta_donor_loss": 8.5957,
+    "delta_target_frozen_loss": 8.5617,
+    "delta_target_socket_loss": 15.7724,
+    "delta_target_random_loss": 5.5516,
+    "delta_target_permuted_loss": 4.9437,
+    "TPR_loss_frozen": 0.996,
+    "TPR_loss_socket": 1.8349
+  },
+  "transfer_summary": {
+    "delta_donor_strict": 0.58,
+    "delta_target_strict": 0.0,
+    "TPR_frozen": 0.0,
+    "delta_target_aligned": 0.48,
+    "TPR_after_socket": 0.8276
+  }
+}

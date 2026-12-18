@@ -19,6 +19,7 @@
 | **Stage 4 — SFT v0.4** | ✅ Done | `stage2_v1` Blind: `strict_exact=0.6797`, `value_exact=0.3594`, `abstain=1.0000` | [`reports/stage4_sft_v04.md`](reports/stage4_sft_v04.md) |
 | **Stage 4b — SFT v0.4b + MEM-10** | ✅ Done | `stage2_v1` Blind: `0.9453` (`value=0.8906`); MEM-10 Blind: `strict=0.2278` (`insuff=0.9111`, 39.4s) | [`reports/stage4b_sft_v04b.md`](reports/stage4b_sft_v04b.md) |
 | **Stage 12 — Portable Geometric Organ (`GOR-02..04` pilot)** | ✅ Done | Organ `41,569` params (162.38 KB), 0% base change; Donor loss `7.20→5.01` (`Δstrict=0.0`), Target `0.9750→0.9625` (ceiling on `stage2_v1`, `TPR=null`) | [`reports/stage12_gor02_03_passport.json`](reports/stage12_gor02_03_passport.json) |
+| **Stage 12 — `GOR-02..04` Binary (`layer_5`)** | ✅ Done | Donor `Δstrict=+0.58`, Frozen `TPR=0.0`, Socket `Δstrict=+0.48` (`TPR=0.8276`, `TPR_loss=1.8349`); формат перенесено, точність близька до chance (0.50) | [`reports/stage12_gor_binary_L5_passport.json`](reports/stage12_gor_binary_L5_passport.json) |
 | **Stage 5–11** | ⏳ Planned | Verified Reasoning → Alignment → GEO-16 → Architecture → Memory → Quantization | — |
 
 ## Обов’язковий стандарт Training Passport (з Stage 12+)

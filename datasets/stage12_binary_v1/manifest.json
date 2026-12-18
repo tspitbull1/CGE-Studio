@@ -1,0 +1,14 @@
+{
+  "version": "stage12_binary_v1",
+  "splits": {
+    "train": {
+      "count": 1200
+    },
+    "validation": {
+      "count": 200
+    },
+    "blind": {
+      "count": 200
+    }
+  }
+}

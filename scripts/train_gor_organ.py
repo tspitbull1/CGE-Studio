@@ -233,6 +233,9 @@ def main() -> None:
     h_tr.remove()
 
     rand_organ = GeometricOrgan(d_model=cfg.d_model, rank=args.rank).to(device)
+    with torch.no_grad():
+        rand_organ.scale.copy_(organ.scale)
+        nn.init.normal_(rand_organ.socket_out.weight, mean=0.0, std=float(organ.socket_out.weight.std().item()) or 0.02)
     h_rnd = attach_organ(target, rand_organ, args.layer)
     target_random = evaluate(target, blind_rows, tok, cfg, device, args.max_eval)
     h_rnd.remove()
@@ -304,6 +307,15 @@ def main() -> None:
             "target_random_control": target_random,
             "target_permuted_control": target_permuted,
             "target_socket_aligned": target_socket_aligned,
+        },
+        "loss_transfer_summary": {
+            "delta_donor_loss": round(donor_base["loss"] - donor_with_organ["loss"], 4),
+            "delta_target_frozen_loss": round(target_base["loss"] - target_transfer["loss"], 4),
+            "delta_target_socket_loss": round(target_base["loss"] - target_socket_aligned["loss"], 4),
+            "delta_target_random_loss": round(target_base["loss"] - target_random["loss"], 4),
+            "delta_target_permuted_loss": round(target_base["loss"] - target_permuted["loss"], 4),
+            "TPR_loss_frozen": round((target_base["loss"] - target_transfer["loss"]) / (donor_base["loss"] - donor_with_organ["loss"]), 4) if abs(donor_base["loss"] - donor_with_organ["loss"]) > 1e-6 else None,
+            "TPR_loss_socket": round((target_base["loss"] - target_socket_aligned["loss"]) / (donor_base["loss"] - donor_with_organ["loss"]), 4) if abs(donor_base["loss"] - donor_with_organ["loss"]) > 1e-6 else None,
         },
         "transfer_summary": {
             "delta_donor_strict": round(d_donor, 4),
