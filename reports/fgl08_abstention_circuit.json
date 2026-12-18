@@ -1,0 +1,84 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Feature Geometry Lab — FGL-08 Abstention & Hallucination Circuit (MEM-10, GuppyLM L5)",
+  "layer": 5,
+  "top5_abstain_features": [
+    {
+      "feature_id": 1459,
+      "selectivity": 0.218
+    },
+    {
+      "feature_id": 67,
+      "selectivity": 0.2089
+    },
+    {
+      "feature_id": 256,
+      "selectivity": 0.206
+    },
+    {
+      "feature_id": 974,
+      "selectivity": 0.1994
+    },
+    {
+      "feature_id": 1510,
+      "selectivity": 0.1914
+    }
+  ],
+  "top5_answerable_features": [
+    {
+      "feature_id": 1431,
+      "selectivity": 0.4182
+    },
+    {
+      "feature_id": 681,
+      "selectivity": 0.3942
+    },
+    {
+      "feature_id": 685,
+      "selectivity": 0.3815
+    },
+    {
+      "feature_id": 1487,
+      "selectivity": 0.3467
+    },
+    {
+      "feature_id": 478,
+      "selectivity": 0.2104
+    }
+  ],
+  "abstention_detector_blind": {
+    "top5_abstain_6_params": {
+      "params": 6,
+      "blind_accuracy": 0.7583
+    },
+    "top10_circuit_11_params": {
+      "params": 11,
+      "blind_accuracy": 0.9417
+    },
+    "random5_control_6_params": {
+      "params": 6,
+      "blind_accuracy": 0.6917
+    }
+  },
+  "causal_abstain_prompts": {
+    "ablation_0x_top5": {
+      "kl_div": 0.028921,
+      "top1_flip_rate": 0.025
+    },
+    "ablation_0x_ctrl5": {
+      "kl_div": 0.001006,
+      "top1_flip_rate": 0.0
+    },
+    "amplify_3x_top5": {
+      "kl_div": 0.085898,
+      "top1_flip_rate": 0.6
+    },
+    "amplify_3x_ctrl5": {
+      "kl_div": 0.004141,
+      "top1_flip_rate": 0.025
+    },
+    "causal_ratio_ablation_kl": 28.75,
+    "causal_ratio_amplify_kl": 20.74
+  },
+  "wall_sec": 9.67
+}
