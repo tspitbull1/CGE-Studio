@@ -41,5 +41,20 @@
 | **IWS-07** Full Text Bottleneck + `add_sub` | ✅ Done | 32 params (128 B): 3 органи відновлено з текстових специфікацій, **100% SHA-256 match** (In-Dist & 10× OOD), `add_sub` **100.0%** vs `2.94%` SFT | [`reports/stage13_iws07_text_bottleneck.json`](reports/stage13_iws07_text_bottleneck.json) |
 | **IWS-08** Hybrid `MEM-10` Solver | ✅ Done | Нейро-символічний гібрид (парсер + 26 params `IWS-01/02`): `MEM-10 Blind (N=360)` **`100.0%`** (`FA=0`, `0.056s`) vs `22.78%` `v0.4b` | [`reports/stage13_iws08_mem10_hybrid.json`](reports/stage13_iws08_mem10_hybrid.json) |
 
+
+## Feature Geometry Lab (`FGL-01`–`FGL-10`, базовий контроль: незмінний `GuppyLM_baseline`)
+| Етап | Статус | Ключовий результат | Артефакти |
+|---|---|---|---|
+| **FGL-01** Sparse Autoencoder (`L5`, 4×) | ✅ Done | `cosine=0.9960`, `MSE=0.003457`, `L0=188.66` (12.28%), `dead=62.11%` (9.11s CPU) | [`reports/fgl01_sae_guppy.json`](reports/fgl01_sae_guppy.json) |
+| **FGL-02** Feature Atlas | 🔄 Next | Пошук доменних фіч (`stage2_v1` vs `binary` vs `reasoning`) | — |
+| **FGL-03** Causal Steering / Ablation | ⏳ Planned | Причинний вплив топ-фіч на логіти `GuppyLM` | — |
+| **FGL-04** Multi-Layer SAE (`L2–L5`) | ⏳ Planned | Порівняння моносемантичності по шарах | — |
+| **FGL-05** TopK SAE / Dead-Feature Fix | ⏳ Planned | Зниження `dead_features_pct` (<15%) без втрати `cosine` | — |
+| **FGL-06** Cross-Model Feature Alignment | ⏳ Planned | Зіставлення фіч `GuppyLM_baseline` vs `MorbLM_v0.4b_sft` | — |
+| **FGL-07** Feature-Guided Organ Placement | ⏳ Planned | Вибір шару/підпростору для `GOR` та роутера за картою фіч | — |
+| **FGL-08** Abstention & Hallucination Circuit | ⏳ Planned | Фічі відмови (`ABSTAIN`) і галюцинацій на `MEM-10` | — |
+| **FGL-09** Sparse Steering vs SFT | ⏳ Planned | Точкове керування 5–10 фічами проти SFT (0% забування) | — |
+| **FGL-10** Blind Causal Validation | ⏳ Planned | Фінальна сліпа перевірка з Passport v2 | — |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
