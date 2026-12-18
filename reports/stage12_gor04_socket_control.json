@@ -1,0 +1,54 @@
+{
+  "experiment": "Stage 12 — GOR-04 Socket-only Control (Passport v2)",
+  "training_passport_v2": {
+    "target_ckpt": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
+    "target_sha256": "1b8b77b965bd68381094b5f5d7d361b3bdb316178d46eba61e100ffa07c488ce",
+    "organ_ckpt": "/home/bromidze/CGE_DATA/validated_models/GOR02_binary_L5_r48.pt",
+    "organ_sha256": "d7d2ef087ed04ef1f59eae61c85f834fd6daf7d41ce216babac4acd6b20bf243",
+    "layer": 5,
+    "base_weights_modified_pct": 0.0,
+    "trainable_params": 36865,
+    "control_trainable_params": 36865,
+    "blind_seen_during_socket_training": false,
+    "base_output_hash": "1c68a85ec49b77e5",
+    "organ_output_hash": "326d89fbaea71a4a",
+    "control_output_hash": "239e7abd6347b7b2",
+    "wall_sec": 88.3
+  },
+  "metrics_blind": {
+    "target_baseline": {
+      "strict_exact": 0.0,
+      "confidence_interval_95": 0.0,
+      "per_class_accuracy": {
+        "НІ": 0.0,
+        "ТАК": 0.0
+      },
+      "output_hash": "1c68a85ec49b77e5",
+      "n": 100
+    },
+    "donor_core_plus_socket": {
+      "strict_exact": 0.57,
+      "confidence_interval_95": 0.097,
+      "per_class_accuracy": {
+        "НІ": 0.32,
+        "ТАК": 0.82
+      },
+      "output_hash": "326d89fbaea71a4a",
+      "n": 100
+    },
+    "random_core_socket_only_control": {
+      "strict_exact": 0.0,
+      "confidence_interval_95": 0.0,
+      "per_class_accuracy": {
+        "НІ": 0.0,
+        "ТАК": 0.0
+      },
+      "output_hash": "239e7abd6347b7b2",
+      "n": 100
+    }
+  },
+  "verdict": {
+    "delta_donor_vs_socket_only": 0.57,
+    "donor_geometry_advantage": true
+  }
+}

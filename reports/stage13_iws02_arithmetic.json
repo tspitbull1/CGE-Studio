@@ -1,0 +1,107 @@
+{
+  "experiment": "Stage 13 — IWS-02 Arithmetic iWSP + Text Bottleneck",
+  "text_bottleneck_words": 57,
+  "text_bottleneck_spec": "2-layer ReLU network taking [a, b] and outputting [max(a, b), b - a]. Layer 1 has 3 hidden units: h0 = ReLU(a), h1 = ReLU(b - a), h2 = ReLU(a - b). For non-negative inputs a, b >= 0: max(a, b) = h0 + h1, and b - a = h1 - h2. All biases are 0.",
+  "trainable_params": 17,
+  "control_trainable_params": 17,
+  "blind_seen_during_training": false,
+  "results": {
+    "iwsp_programmed_0_backprop": {
+      "blind_in_dist": {
+        "exact_both": 1.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 1.0,
+          "delta_b_minus_a": 1.0
+        },
+        "mae": 0.0,
+        "output_hash": "f8fb0d1b685f2576",
+        "n": 1000
+      },
+      "blind_ood_10x": {
+        "exact_both": 1.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 1.0,
+          "delta_b_minus_a": 1.0
+        },
+        "mae": 0.0,
+        "output_hash": "bffcf325e31db47e",
+        "n": 1000
+      }
+    },
+    "iwsp_reconstructed_from_text": {
+      "blind_in_dist": {
+        "exact_both": 1.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 1.0,
+          "delta_b_minus_a": 1.0
+        },
+        "mae": 0.0,
+        "output_hash": "f8fb0d1b685f2576",
+        "n": 1000
+      },
+      "blind_ood_10x": {
+        "exact_both": 1.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 1.0,
+          "delta_b_minus_a": 1.0
+        },
+        "mae": 0.0,
+        "output_hash": "bffcf325e31db47e",
+        "n": 1000
+      }
+    },
+    "gradient_trained_adamw": {
+      "blind_in_dist": {
+        "exact_both": 0.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 0.015,
+          "delta_b_minus_a": 0.014
+        },
+        "mae": 22.1905,
+        "output_hash": "1031a0002b3c055b",
+        "n": 1000
+      },
+      "blind_ood_10x": {
+        "exact_both": 0.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 0.0,
+          "delta_b_minus_a": 0.003
+        },
+        "mae": 229.9358,
+        "output_hash": "a2c53296fb79a1cc",
+        "n": 1000
+      }
+    },
+    "random_control": {
+      "blind_in_dist": {
+        "exact_both": 0.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 0.0,
+          "delta_b_minus_a": 0.001
+        },
+        "mae": 278.5308,
+        "output_hash": "ab87f46b3249d91e",
+        "n": 1000
+      },
+      "blind_ood_10x": {
+        "exact_both": 0.0,
+        "ci_95": 0.0,
+        "per_task_exact": {
+          "max_ab": 0.0,
+          "delta_b_minus_a": 0.0
+        },
+        "mae": 2819.533,
+        "output_hash": "afdbf1b39838680f",
+        "n": 1000
+      }
+    }
+  },
+  "wall_sec": 0.68
+}
