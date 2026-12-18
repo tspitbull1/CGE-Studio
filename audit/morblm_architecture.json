@@ -1,0 +1,22 @@
+{
+  "file": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3_sft.pt",
+  "sha256": "45e77ee164f75b3c8d46e8529976fa1af496ceb470d9d5317c6fbc77b1aa9c37",
+  "total_params": 10348032,
+  "dtypes": [
+    "torch.float32"
+  ],
+  "num_tensors": 77,
+  "by_prefix": {
+    "tok_emb.weight": 1572864,
+    "pos_emb.weight": 98304,
+    "blocks.0": 1183872,
+    "blocks.1": 1183872,
+    "blocks.2": 1183872,
+    "blocks.3": 1183872,
+    "blocks.4": 1183872,
+    "blocks.5": 1183872,
+    "norm.weight": 384,
+    "norm.bias": 384,
+    "lm_head.weight": 1572864
+  }
+}
