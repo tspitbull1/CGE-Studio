@@ -1,3 +1,5 @@
+> 🧬 **Активний напрям:** [MorbLM Evolution Lab — прогрес, паспорт моделі та результати тестів](MORBLM_EVOLUTION.md)
+
 # 🔬 CGE Studio v1.26.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
