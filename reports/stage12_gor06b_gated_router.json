@@ -1,4 +1,5 @@
 {
+  "repo_version": "v1.26.0",
   "experiment": "Stage 12 — GOR-06b Gated Router on RMSNorm Bus",
   "router_layer": 3,
   "router_params": 1155,
