@@ -53,8 +53,8 @@
 | **FGL-06** Cross-Model Feature Alignment | ✅ Done | SFT повернув базис (`raw_cos=-0.012`, zero-shot SAE `cos=0.084`, `10.67%` фіч `>0.50`): пояснює `GOR-03=0%` і необхідність `HostSocket` | [`reports/fgl06_cross_model_alignment.json`](reports/fgl06_cross_model_alignment.json) |
 | **FGL-07** Feature-Guided Organ Placement | ✅ Done | Роутер на 15 SAE-фічах (`48` params, **24.06×** менше за raw `L5`): **`96.67%`** vs `88.0%` random control | [`reports/fgl07_feature_guided_placement.json`](reports/fgl07_feature_guided_placement.json) |
 | **FGL-08** Abstention & Hallucination Circuit | ✅ Done | 11-param контур (`Top-5 ABSTAIN: [1459,67,256,974,1510]`): **`94.17%`** blind `MEM-10`; причинний KL **28.75×** (Abl) / **20.74×** (Amp3×, `60%` flip) | [`reports/fgl08_abstention_circuit.json`](reports/fgl08_abstention_circuit.json) |
-| **FGL-09** Sparse Steering vs SFT | 🔄 Next | Точкове керування 5–10 фічами проти SFT (0% забування) | — |
-| **FGL-10** Blind Causal Validation | ⏳ Planned | Фінальна сліпа перевірка з Passport v2 | — |
+| **FGL-09** Sparse Steering vs SFT | ✅ Done | 10 фіч (`0%` base): always-on дає `60%` target flip, але `47.5%` collateral (`1.55×`); **router-gated = `0.0%` forgetting** vs `90%` Full SFT | [`reports/fgl09_sparse_steering_vs_sft.json`](reports/fgl09_sparse_steering_vs_sft.json) |
+| **FGL-10** Blind Causal Validation | 🔄 Next | Фінальна сліпа перевірка з Passport v2 | — |
 
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
