@@ -1,0 +1,54 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Feature Geometry Lab — FGL-01 Sparse Autoencoder (GuppyLM_baseline)",
+  "model": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+  "layer": 5,
+  "d_model": 384,
+  "d_sae": 1536,
+  "l1_coeff": 0.03,
+  "train_tokens": 4096,
+  "val_tokens": 1536,
+  "metrics_val": {
+    "reconstruction_mse": 0.003457,
+    "reconstruction_cosine": 0.996,
+    "l0_mean_active_features": 188.66,
+    "l0_pct_of_d_sae": 12.28,
+    "dead_features_pct": 62.11
+  },
+  "top_features_by_freq": [
+    {
+      "feature_id": 685,
+      "freq": 0.9232
+    },
+    {
+      "feature_id": 718,
+      "freq": 0.9232
+    },
+    {
+      "feature_id": 388,
+      "freq": 0.9134
+    },
+    {
+      "feature_id": 1318,
+      "freq": 0.9108
+    },
+    {
+      "feature_id": 549,
+      "freq": 0.9095
+    },
+    {
+      "feature_id": 360,
+      "freq": 0.9095
+    },
+    {
+      "feature_id": 762,
+      "freq": 0.8991
+    },
+    {
+      "feature_id": 1413,
+      "freq": 0.8965
+    }
+  ],
+  "sae_checkpoint": "/home/bromidze/CGE_DATA/validated_models/FGL01_sae_guppy_L5_4x.pt",
+  "wall_sec": 9.11
+}
