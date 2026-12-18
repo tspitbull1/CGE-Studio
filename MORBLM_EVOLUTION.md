@@ -28,14 +28,14 @@
 | **GOR-05** INT8 Quantization | ✅ Done | `162.38 KB → 40.89 KB` (`3.97×`), `Δstrict_exact = 0.0000`, `Δloss = -0.00035` | [`reports/stage12_gor05_quant.json`](reports/stage12_gor05_quant.json) |
 | **GOR-06** Organ Composition | ❌ Negative | Без роутера: деструктивна інтерференція (`s2: 1.000 → 0.000`) | [`reports/stage12_gor06_composition.json`](reports/stage12_gor06_composition.json) |
 | **GOR-06b** Gated Router | ✅ Done | Роутер `1,155` params (`4.51 KB`): routing `96.7–100%`, `s2` відновлено `0.000 → 0.900` (`L=0.0024`) | [`reports/stage12_gor06b_gated_router.json`](reports/stage12_gor06b_gated_router.json) |
-| **GOR-07** Blind Generalization | ⏳ Planned | Перевірка на нових формулюваннях і `MEM-10 Blind` | — |
+| **GOR-07** Blind Generalization | ✅ Done | Зовнішній `MEM-10 Blind` (N=360): `strict=0.0` (`Δ=-0.2278` vs `v0.4b`) | [`reports/stage12_gor07_mem10.json`](reports/stage12_gor07_mem10.json) |
 
 ## Stage 13 — Interpretable Weight-Space Programming (`iWSP`, статус: 🔄 Active)
 | Етап | Статус | Мета | Артефакти |
 |---|---|---|---|
 | **IWS-01** Programmed Weights | ✅ Done | 9-param ReLU (`a == b`): iWSP **100.0%** (In-Dist & 10× OOD, `N=1000`) vs AdamW **49.8%** vs Random **50.0%** | [`reports/stage13_iws01_pilot.json`](reports/stage13_iws01_pilot.json) |
 | **IWS-02** Arithmetic + Text Bottleneck | ✅ Done | 17-param ReLU (`max`, `delta`): iWSP & 57-word Text Bottleneck **100.0%** (In-Dist & 10× OOD, `MAE=0.0`) vs AdamW **0.0%** | [`reports/stage13_iws02_arithmetic.json`](reports/stage13_iws02_arithmetic.json) |
-| **IWS-04..07** Transfer & Text Bottleneck | ⏳ Planned | Порівняння з `GOR`, інтеграція в `MorbLM` і відновлення мережі з текстового опису | — |
+| **IWS-05** Hybrid MorbLM + iWSP | ✅ Done | 26 params (104 B) у гібриді з `MorbLM_v0.4b`: **100.0%** на Binary & Delta/Max vs `0.0–57%` у `GOR-04` (0.01s) | [`reports/stage13_iws05_hybrid_morblm.json`](reports/stage13_iws05_hybrid_morblm.json), [`reports/stage12_13_synthesis.md`](reports/stage12_13_synthesis.md) |
 
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.

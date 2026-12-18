@@ -1,0 +1,19 @@
+{
+  "experiment": "Stage 13 — IWS-05 Hybrid MorbLM + iWSP Computational Organs",
+  "base_model": "MorbLM_v0.4b_sft (0% base weights modified)",
+  "iwsp_total_params": 26,
+  "iwsp_size_bytes_fp32": 104,
+  "comparison_blind": {
+    "stage12_binary_v1_n100": {
+      "morblm_v04b_standalone": 0.0,
+      "morblm_plus_gor04_41k_params": 0.57,
+      "morblm_plus_iwsp_9_params": 1.0
+    },
+    "stage5_reasoning_delta_max_n100": {
+      "morblm_v04b_standalone": 0.0,
+      "morblm_plus_gor04_41k_params": 0.0,
+      "morblm_plus_iwsp_17_params": 1.0
+    }
+  },
+  "wall_sec": 0.01
+}
