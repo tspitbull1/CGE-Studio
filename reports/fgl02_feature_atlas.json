@@ -1,0 +1,231 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Feature Geometry Lab — FGL-02 Domain Feature Atlas (GuppyLM L5)",
+  "model": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+  "sae_checkpoint": "/home/bromidze/CGE_DATA/validated_models/FGL01_sae_guppy_L5_4x.pt",
+  "layer": 5,
+  "domains": [
+    "stage2_facts",
+    "stage12_binary",
+    "stage5_reasoning"
+  ],
+  "top_selective_features": {
+    "stage2_facts": [
+      {
+        "feature_id": 973,
+        "selectivity": 0.2294,
+        "mean_in_domain": 0.508,
+        "max_other_domain": 0.2786,
+        "fire_rate_in_domain": 0.7637
+      },
+      {
+        "feature_id": 117,
+        "selectivity": 0.1573,
+        "mean_in_domain": 0.485,
+        "max_other_domain": 0.3277,
+        "fire_rate_in_domain": 0.8079
+      },
+      {
+        "feature_id": 1361,
+        "selectivity": 0.1506,
+        "mean_in_domain": 0.5665,
+        "max_other_domain": 0.4159,
+        "fire_rate_in_domain": 0.8197
+      },
+      {
+        "feature_id": 974,
+        "selectivity": 0.1398,
+        "mean_in_domain": 0.445,
+        "max_other_domain": 0.3052,
+        "fire_rate_in_domain": 0.7988
+      },
+      {
+        "feature_id": 435,
+        "selectivity": 0.1388,
+        "mean_in_domain": 0.3064,
+        "max_other_domain": 0.1676,
+        "fire_rate_in_domain": 0.7396
+      },
+      {
+        "feature_id": 615,
+        "selectivity": 0.1356,
+        "mean_in_domain": 0.4876,
+        "max_other_domain": 0.352,
+        "fire_rate_in_domain": 0.8678
+      },
+      {
+        "feature_id": 45,
+        "selectivity": 0.1299,
+        "mean_in_domain": 0.3403,
+        "max_other_domain": 0.2104,
+        "fire_rate_in_domain": 0.8529
+      },
+      {
+        "feature_id": 537,
+        "selectivity": 0.1284,
+        "mean_in_domain": 0.5639,
+        "max_other_domain": 0.4355,
+        "fire_rate_in_domain": 0.8711
+      },
+      {
+        "feature_id": 795,
+        "selectivity": 0.1242,
+        "mean_in_domain": 0.317,
+        "max_other_domain": 0.1928,
+        "fire_rate_in_domain": 0.8014
+      },
+      {
+        "feature_id": 1413,
+        "selectivity": 0.12,
+        "mean_in_domain": 0.6012,
+        "max_other_domain": 0.4812,
+        "fire_rate_in_domain": 0.8965
+      }
+    ],
+    "stage12_binary": [
+      {
+        "feature_id": 982,
+        "selectivity": 0.2125,
+        "mean_in_domain": 0.6744,
+        "max_other_domain": 0.4618,
+        "fire_rate_in_domain": 0.8887
+      },
+      {
+        "feature_id": 501,
+        "selectivity": 0.1853,
+        "mean_in_domain": 0.4078,
+        "max_other_domain": 0.2225,
+        "fire_rate_in_domain": 0.8184
+      },
+      {
+        "feature_id": 1465,
+        "selectivity": 0.1785,
+        "mean_in_domain": 0.6227,
+        "max_other_domain": 0.4442,
+        "fire_rate_in_domain": 0.8659
+      },
+      {
+        "feature_id": 159,
+        "selectivity": 0.1465,
+        "mean_in_domain": 0.3393,
+        "max_other_domain": 0.1929,
+        "fire_rate_in_domain": 0.7995
+      },
+      {
+        "feature_id": 1325,
+        "selectivity": 0.141,
+        "mean_in_domain": 0.6529,
+        "max_other_domain": 0.5119,
+        "fire_rate_in_domain": 0.8594
+      },
+      {
+        "feature_id": 310,
+        "selectivity": 0.1162,
+        "mean_in_domain": 0.2766,
+        "max_other_domain": 0.1604,
+        "fire_rate_in_domain": 0.8177
+      },
+      {
+        "feature_id": 605,
+        "selectivity": 0.1152,
+        "mean_in_domain": 0.3147,
+        "max_other_domain": 0.1995,
+        "fire_rate_in_domain": 0.834
+      },
+      {
+        "feature_id": 1189,
+        "selectivity": 0.1136,
+        "mean_in_domain": 0.7065,
+        "max_other_domain": 0.5929,
+        "fire_rate_in_domain": 0.7956
+      },
+      {
+        "feature_id": 452,
+        "selectivity": 0.1108,
+        "mean_in_domain": 0.3779,
+        "max_other_domain": 0.2671,
+        "fire_rate_in_domain": 0.6589
+      },
+      {
+        "feature_id": 1215,
+        "selectivity": 0.1069,
+        "mean_in_domain": 0.4028,
+        "max_other_domain": 0.2958,
+        "fire_rate_in_domain": 0.7858
+      }
+    ],
+    "stage5_reasoning": [
+      {
+        "feature_id": 265,
+        "selectivity": 0.3711,
+        "mean_in_domain": 0.5809,
+        "max_other_domain": 0.2099,
+        "fire_rate_in_domain": 0.7123
+      },
+      {
+        "feature_id": 643,
+        "selectivity": 0.3432,
+        "mean_in_domain": 0.8109,
+        "max_other_domain": 0.4677,
+        "fire_rate_in_domain": 0.8941
+      },
+      {
+        "feature_id": 1452,
+        "selectivity": 0.314,
+        "mean_in_domain": 0.7839,
+        "max_other_domain": 0.4699,
+        "fire_rate_in_domain": 0.836
+      },
+      {
+        "feature_id": 1318,
+        "selectivity": 0.3042,
+        "mean_in_domain": 0.7889,
+        "max_other_domain": 0.4847,
+        "fire_rate_in_domain": 0.9541
+      },
+      {
+        "feature_id": 549,
+        "selectivity": 0.2982,
+        "mean_in_domain": 0.7585,
+        "max_other_domain": 0.4603,
+        "fire_rate_in_domain": 0.9231
+      },
+      {
+        "feature_id": 1221,
+        "selectivity": 0.2886,
+        "mean_in_domain": 0.8625,
+        "max_other_domain": 0.5739,
+        "fire_rate_in_domain": 0.8875
+      },
+      {
+        "feature_id": 1534,
+        "selectivity": 0.2877,
+        "mean_in_domain": 0.7725,
+        "max_other_domain": 0.4848,
+        "fire_rate_in_domain": 0.911
+      },
+      {
+        "feature_id": 0,
+        "selectivity": 0.2692,
+        "mean_in_domain": 0.649,
+        "max_other_domain": 0.3797,
+        "fire_rate_in_domain": 0.8041
+      },
+      {
+        "feature_id": 1434,
+        "selectivity": 0.2667,
+        "mean_in_domain": 0.6312,
+        "max_other_domain": 0.3645,
+        "fire_rate_in_domain": 0.716
+      },
+      {
+        "feature_id": 311,
+        "selectivity": 0.2514,
+        "mean_in_domain": 0.6366,
+        "max_other_domain": 0.3853,
+        "fire_rate_in_domain": 0.8791
+      }
+    ]
+  },
+  "wall_sec": 0.79
+}
