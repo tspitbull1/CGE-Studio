@@ -1,0 +1,24 @@
+{
+  "version": "stage2_v2_multitemplate",
+  "max_tokens_budget": 200,
+  "splits": {
+    "train": {
+      "count": 4000,
+      "unique_answers": 628,
+      "tokens_max": 200,
+      "tokens_avg": 160.5
+    },
+    "validation": {
+      "count": 300,
+      "unique_answers": 135,
+      "tokens_max": 200,
+      "tokens_avg": 159.5
+    },
+    "blind": {
+      "count": 300,
+      "unique_answers": 132,
+      "tokens_max": 199,
+      "tokens_avg": 160.0
+    }
+  }
+}

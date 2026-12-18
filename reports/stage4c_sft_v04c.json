@@ -1,0 +1,207 @@
+{
+  "version": "v1.15.1-v03b",
+  "source_checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
+  "output_checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4c_sft.pt",
+  "sha256": "729610d57d29c549651b19cd6389c45400070572edc5d7619e8e97a5ab079bb6",
+  "epochs": 4,
+  "lr": 5e-05,
+  "shuffle": true,
+  "train_steps": 2000,
+  "mean_train_loss": 0.09899,
+  "validation_before": {
+    "eval_loss": 0.934449,
+    "strict_exact_match": 0.3672,
+    "abstain_exact_match": 0.6406,
+    "value_exact_match": 0.0938,
+    "evaluated_examples": 128,
+    "samples": [
+      {
+        "gold": "421",
+        "pred": "421",
+        "exact": true
+      },
+      {
+        "gold": "436",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "285",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      },
+      {
+        "gold": "5.50",
+        "pred": "6.90",
+        "exact": false
+      },
+      {
+        "gold": "0.61",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "181",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      }
+    ]
+  },
+  "validation_after": {
+    "eval_loss": 0.033734,
+    "strict_exact_match": 0.9062,
+    "abstain_exact_match": 1.0,
+    "value_exact_match": 0.8125,
+    "evaluated_examples": 128,
+    "samples": [
+      {
+        "gold": "421",
+        "pred": "421",
+        "exact": true
+      },
+      {
+        "gold": "436",
+        "pred": "436",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "ABSTAIN: CONTESTED_CONFLICT",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      },
+      {
+        "gold": "5.50",
+        "pred": "5.50",
+        "exact": true
+      },
+      {
+        "gold": "0.61",
+        "pred": "0.61",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "ABSTAIN: CONTESTED_CONFLICT",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      }
+    ]
+  },
+  "heldout_before": {
+    "eval_loss": 0.884071,
+    "strict_exact_match": 0.4062,
+    "abstain_exact_match": 0.6094,
+    "value_exact_match": 0.2031,
+    "evaluated_examples": 128,
+    "samples": [
+      {
+        "gold": "3.29",
+        "pred": "129",
+        "exact": false
+      },
+      {
+        "gold": "176",
+        "pred": "176",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "215",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      },
+      {
+        "gold": "362",
+        "pred": "1.68",
+        "exact": false
+      },
+      {
+        "gold": "539",
+        "pred": "84",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "0.23",
+        "exact": false
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      }
+    ]
+  },
+  "heldout_after": {
+    "eval_loss": 0.02126,
+    "strict_exact_match": 0.9375,
+    "abstain_exact_match": 1.0,
+    "value_exact_match": 0.875,
+    "evaluated_examples": 128,
+    "samples": [
+      {
+        "gold": "3.29",
+        "pred": "3.29",
+        "exact": true
+      },
+      {
+        "gold": "176",
+        "pred": "176",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "ABSTAIN: CONTESTED_CONFLICT",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      },
+      {
+        "gold": "362",
+        "pred": "362",
+        "exact": true
+      },
+      {
+        "gold": "539",
+        "pred": "539",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: CONTESTED_CONFLICT",
+        "pred": "ABSTAIN: CONTESTED_CONFLICT",
+        "exact": true
+      },
+      {
+        "gold": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "pred": "ABSTAIN: INSUFFICIENT_EVIDENCE",
+        "exact": true
+      }
+    ]
+  }
+}
