@@ -1,22 +1,30 @@
-# Stage 0 Audit Report — GuppyLM vs MorbLM
+# MorbLM Evolution Lab — Stage 0: Audit & Baseline Passport
 
-| Metric | GuppyLM_baseline | MorbLM_v0.3_sft |
-|---|---:|---:|
-| Total params | 10,348,032 | 10,348,032 |
-| Dtypes | torch.float32 | torch.float32 |
-| SHA-256 | `ea3ad7c424572279...` | `45e77ee164f75b3c...` |
+**Статус:** Stage 0 завершено. Ваги моделей ще **не змінювались** і нове навчання **не запускалось** — зафіксовано лише вихідний стан обладнання та моделей.
 
-- Changed tensors (Guppy vs MorbLM_v0.3_sft): **77**
-- Changed tensors (Guppy vs MorbLM_v0.2_LASER_win): **77**
+## 1. Обладнання (Fasolka)
+- **Середовище:** Ubuntu Linux, CPU-first (PyTorch FP32)
+- **Короткий CPU benchmark:** `50x matmul (512x1024 @ 1024x4096)` = **0.769 s**
 
-## Top 10 diffs (Guppy vs MorbLM_v0.3_sft)
-- `lm_head.weight`: l2=105.60260009765625
-- `tok_emb.weight`: l2=105.60260009765625
-- `blocks.5.attn.qkv.weight`: l2=11.257487297058105
-- `blocks.5.ffn.down.weight`: l2=10.541255950927734
-- `blocks.4.attn.qkv.weight`: l2=10.152253150939941
-- `blocks.2.ffn.down.weight`: l2=9.694029808044434
-- `blocks.1.ffn.down.weight`: l2=9.476240158081055
-- `blocks.0.attn.qkv.weight`: l2=9.017171859741211
-- `blocks.3.attn.qkv.weight`: l2=8.98204517364502
-- `blocks.4.ffn.down.weight`: l2=8.948336601257324
+## 2. Паспорт моделі (`GuppyLM_baseline.pt` / `MorbLM_v0.3_sft.pt`)
+| Параметр | Значення |
+|---|---|
+| Architecture | Власна GPT-подібна (`custom_gpt`) |
+| Total parameters | **10,348,032** (~41.4 MB у FP32) |
+| Layers | **6** (`blocks.0` – `blocks.5`) |
+| Hidden size | **384** |
+| Attention | MHA, fused `qkv` (`[1152, 384]`) + `out` (`[384, 384]`) з bias |
+| FFN | 2-шаровий MLP, 2× (`up: [768, 384]`, `down: [384, 768]`) з bias |
+| Vocabulary | **4,096** (`tok_emb` + `lm_head` weight tying) |
+| Context length | **256 токенів** (`pos_emb.weight: [256, 384]`) |
+| Normalization | LayerNorm (`weight` + `bias`) |
+| Positional encoding | Learned |
+| Precision | `torch.float32` |
+
+## 3. Перевірка родоводу ваг (Lineage Diffs)
+- `MorbLM_v0.2.pt` vs `MorbLM_v0.2_LASER_win.pt`: **0** змінених тензорів (файли ідентичні).
+- `MorbLM_v0.2_LASER_win.pt` vs `MorbLM_v0.3_sft.pt`: **77** змінених тензорів (повний SFT).
+- `GuppyLM_baseline.pt` збережено як незмінний науковий контроль.
+
+## 4. Наступний крок
+- **Stage 1 (Behavioral Baseline):** фіксація базових метрик на розділених наборах Train / Validation / Blind до будь-яких нових експериментів.
