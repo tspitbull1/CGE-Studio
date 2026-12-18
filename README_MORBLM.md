@@ -1,0 +1,21 @@
+# 🧬 MorbLM Evolution Lab
+
+Локальна дослідницька платформа для аудиту, навчання, геометричної та модульної модернізації власної 10.3M-параметрової мовної моделі **MorbLM** на CPU-only обладнанні (**Fasolka**: Ubuntu Linux, Intel Core 5 1200, 32 GB RAM, 1 TB SSD, FP32).
+
+> **Зв'язок із CGE Studio:** `MorbLM Evolution Lab` використовує дослідницьку інфраструктуру [`CGE Studio`](README.md) (`v1.26.x`), але ваги моделі **MorbLM** (`v0.2`–`v0.4b+`) версіонуються незалежно.
+> **Науковий контроль:** `GuppyLM_baseline.pt` (10,348,032 params, ~41.4 MB FP32) залишається незмінним; усі перевірки йдуть через `Train / Validation / Blind` та стандарт **Training Passport v2**.
+
+## Ключові результати
+- **SFT (`MorbLM_v0.4b_sft`):** `stage2_v1` Blind **`94.53%`** (`value_exact = 89.06%`, `abstain = 100%`); зовнішній `MEM-10 Blind` (`N=360`): `22.78%` (`insuff = 91.11%`, `value = 0.0%` — зафіксовано зсув шаблону).
+- **Stage 12 — Portable Geometric Organs (`GOR-01`–`GOR-06b`):**
+  - `GOR-01` (CKA): пік узгодження `GuppyLM` vs `MorbLM_v0.4b` на `layer_5` (**`0.6400`**).
+  - `GOR-04` (Socket-only Control): заморожене донорське ядро + `HostSocket` (**`0.57 ± 0.097`**) проти випадкового ядра + `Socket-only` (**`0.00`**) за ідентичних `36,865` параметрів (`0%` змін базових ваг).
+  - `GOR-05` (INT8): стиснення органа `162.38 KB → 40.89 KB` (`3.97×`) без втрати точності (`Δ = 0.0000`).
+  - `GOR-06b` (Gated Router): лінійний роутер (`1,155` params, `4.51 KB`) усунув інтерференцію композиції (`s2` відновлено `0.000 → 0.900`, routing `96.7–100%`).
+- **Stage 13 — Interpretable Weight-Space Programming (`iWSP`):**
+  - `IWS-01` (`a == b`, 9 params) та `IWS-02` (`max(a,b)` & `b-a`, 17 params + 57-word Text Bottleneck): **`100.0%`** на In-Dist та 10× OOD Blind (`N=1000`) проти `0.0–49.8%` у градієнтного `AdamW`.
+
+## Навігація
+- Повний журнал етапів і таблиця результатів: [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md)
+- Відтворюваність і контрольні суми CGE Studio: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
+- Загальна документація CGE Studio: [`README.md`](README.md)

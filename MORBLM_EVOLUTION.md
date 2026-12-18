@@ -24,7 +24,7 @@
 | **GOR-01** Representation Mapping | ✅ Done | Пошаровий CKA `GuppyLM` vs `MorbLM_v0.4b`: `0.500 → 0.640` (пік на `layer_5`) | [`reports/stage12_gor01_cka.json`](reports/stage12_gor01_cka.json) |
 | **GOR-02** Organ Extraction | ✅ Done | Орган `41,569` params (`162.38 KB`) на замороженому `GuppyLM`: `0.00 → 0.58` (Binary `L5`) | [`reports/stage12_gor_binary_L5_passport.json`](reports/stage12_gor_binary_L5_passport.json) |
 | **GOR-03** Frozen Transfer | ❌ Negative | Перенесення без адаптації на `MorbLM`: `0.00` (`TPR_frozen = 0.0`) | [`reports/stage12_gor_binary_L5_passport.json`](reports/stage12_gor_binary_L5_passport.json) |
-| **GOR-04** Socket Alignment | ⚠️ Partial | Після адаптації сокета: `0.48` (`TPR = 0.8276`); потребує перевірки проти **Socket-only** контролю | [`scripts/train_gor_organ.py`](scripts/train_gor_organ.py) |
+| **GOR-04** Socket Alignment | ✅ Verified | Donor Core + Socket **`0.57 ± 0.097`** (`ТАК=0.82`, `НІ=0.32`) vs Socket-only control **`0.00`** (`36,865` params, `Δ=+0.57`) | [`reports/stage12_gor04_socket_control.json`](reports/stage12_gor04_socket_control.json) |
 | **GOR-05** INT8 Quantization | ✅ Done | `162.38 KB → 40.89 KB` (`3.97×`), `Δstrict_exact = 0.0000`, `Δloss = -0.00035` | [`reports/stage12_gor05_quant.json`](reports/stage12_gor05_quant.json) |
 | **GOR-06** Organ Composition | ❌ Negative | Без роутера: деструктивна інтерференція (`s2: 1.000 → 0.000`) | [`reports/stage12_gor06_composition.json`](reports/stage12_gor06_composition.json) |
 | **GOR-06b** Gated Router | ✅ Done | Роутер `1,155` params (`4.51 KB`): routing `96.7–100%`, `s2` відновлено `0.000 → 0.900` (`L=0.0024`) | [`reports/stage12_gor06b_gated_router.json`](reports/stage12_gor06b_gated_router.json) |
@@ -34,7 +34,7 @@
 | Етап | Статус | Мета | Артефакти |
 |---|---|---|---|
 | **IWS-01** Programmed Weights | ✅ Done | 9-param ReLU (`a == b`): iWSP **100.0%** (In-Dist & 10× OOD, `N=1000`) vs AdamW **49.8%** vs Random **50.0%** | [`reports/stage13_iws01_pilot.json`](reports/stage13_iws01_pilot.json) |
-| **IWS-02..03** Arithmetic & OOD | ⏳ Planned | Перевірка точного узагальнення на нових діапазонах чисел | — |
+| **IWS-02** Arithmetic + Text Bottleneck | ✅ Done | 17-param ReLU (`max`, `delta`): iWSP & 57-word Text Bottleneck **100.0%** (In-Dist & 10× OOD, `MAE=0.0`) vs AdamW **0.0%** | [`reports/stage13_iws02_arithmetic.json`](reports/stage13_iws02_arithmetic.json) |
 | **IWS-04..07** Transfer & Text Bottleneck | ⏳ Planned | Порівняння з `GOR`, інтеграція в `MorbLM` і відновлення мережі з текстового опису | — |
 
 ## Стандарт Training Passport (v2)
