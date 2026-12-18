@@ -54,7 +54,7 @@
 | **FGL-07** Feature-Guided Organ Placement | ✅ Done | Роутер на 15 SAE-фічах (`48` params, **24.06×** менше за raw `L5`): **`96.67%`** vs `88.0%` random control | [`reports/fgl07_feature_guided_placement.json`](reports/fgl07_feature_guided_placement.json) |
 | **FGL-08** Abstention & Hallucination Circuit | ✅ Done | 11-param контур (`Top-5 ABSTAIN: [1459,67,256,974,1510]`): **`94.17%`** blind `MEM-10`; причинний KL **28.75×** (Abl) / **20.74×** (Amp3×, `60%` flip) | [`reports/fgl08_abstention_circuit.json`](reports/fgl08_abstention_circuit.json) |
 | **FGL-09** Sparse Steering vs SFT | ✅ Done | 10 фіч (`0%` base): always-on дає `60%` target flip, але `47.5%` collateral (`1.55×`); **router-gated = `0.0%` forgetting** vs `90%` Full SFT | [`reports/fgl09_sparse_steering_vs_sft.json`](reports/fgl09_sparse_steering_vs_sft.json) |
-| **FGL-10** Blind Causal Validation | 🔄 Next | Фінальна сліпа перевірка з Passport v2 | — |
+| **FGL-10** Blind Causal Validation | ✅ Done (Near-Miss) | Новий `seed=202699`: `acc=88.33%` (<90%), Abl `6.16×` (PASS), Amp `4.45×` (<5×), `0%` base change (Passport v2) | [`reports/fgl10_blind_causal_validation.json`](reports/fgl10_blind_causal_validation.json), [`reports/fgl_final_synthesis.md`](reports/fgl_final_synthesis.md) |
 
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
