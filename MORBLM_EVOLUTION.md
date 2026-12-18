@@ -20,6 +20,8 @@
 | **Stage 4b — SFT v0.4b + MEM-10** | ✅ Done | `stage2_v1` Blind: `0.9453` (`value=0.8906`); MEM-10 Blind: `strict=0.2278` (`insuff=0.9111`, 39.4s) | [`reports/stage4b_sft_v04b.md`](reports/stage4b_sft_v04b.md) |
 | **Stage 12 — Portable Geometric Organ (`GOR-02..04` pilot)** | ✅ Done | Organ `41,569` params (162.38 KB), 0% base change; Donor loss `7.20→5.01` (`Δstrict=0.0`), Target `0.9750→0.9625` (ceiling on `stage2_v1`, `TPR=null`) | [`reports/stage12_gor02_03_passport.json`](reports/stage12_gor02_03_passport.json) |
 | **Stage 12 — `GOR-02..04` Binary (`layer_5`)** | ✅ Done | Donor `Δstrict=+0.58`, Frozen `TPR=0.0`, Socket `Δstrict=+0.48` (`TPR=0.8276`, `TPR_loss=1.8349`); формат перенесено, точність близька до chance (0.50) | [`reports/stage12_gor_binary_L5_passport.json`](reports/stage12_gor_binary_L5_passport.json) |
+| **Stage 12 — `GOR-06` Multi-Organ Composition** | ✅ Done | Деструктивна інтерференція без роутера: `s2` `1.000→0.233` (L4) / `0.100` (L5) / `0.000` (L4+L5, `L=5.12`) | [`reports/stage12_gor06_composition.json`](reports/stage12_gor06_composition.json) |
+| **Stage 12 — `GOR-05` INT8 Organ Quantization** | ✅ Done | `162.38 KB → 40.89 KB` (`3.97×`), `Δstrict_exact=0.0000`, `Δloss=-0.00035` (без деградації) | [`reports/stage12_gor05_quant.json`](reports/stage12_gor05_quant.json) |
 | **Stage 5–11** | ⏳ Planned | Verified Reasoning → Alignment → GEO-16 → Architecture → Memory → Quantization | — |
 
 ## Обов’язковий стандарт Training Passport (з Stage 12+)
