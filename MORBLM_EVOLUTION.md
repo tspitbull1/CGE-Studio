@@ -50,8 +50,8 @@
 | **FGL-03** Causal Steering / Ablation | ✅ Done | Причинний KL vs контроль: `facts 4.29×`, `binary 18.87×`, `reasoning 24.25×` (Ablation) / `4.19–19.62×` (Amp3×) | [`reports/fgl03_causal_steering.json`](reports/fgl03_causal_steering.json) |
 | **FGL-04** Multi-Layer SAE (`L2–L5`) | ✅ Done | Селективність росте `L2 (0.152) → L5 (0.210)`, пік на `L5` (`cos=0.977`, збіг із CKA `GOR-01`) | [`reports/fgl04_multilayer_sae.json`](reports/fgl04_multilayer_sae.json) |
 | **FGL-05** TopK SAE / Dead-Feature Fix | ✅ Done (Partial) | `K=32`: `L0=31.97` (5.9× розрідженіше), `cos=0.9871`, але `dead=85.03%` (конкуренція TopK потребує AuxK) | [`reports/fgl05_topk_sae.json`](reports/fgl05_topk_sae.json) |
-| **FGL-06** Cross-Model Feature Alignment | 🔄 Next | Зіставлення фіч `GuppyLM_baseline` vs `MorbLM_v0.4b_sft` | — |
-| **FGL-07** Feature-Guided Organ Placement | ⏳ Planned | Вибір шару/підпростору для `GOR` та роутера за картою фіч | — |
+| **FGL-06** Cross-Model Feature Alignment | ✅ Done | SFT повернув базис (`raw_cos=-0.012`, zero-shot SAE `cos=0.084`, `10.67%` фіч `>0.50`): пояснює `GOR-03=0%` і необхідність `HostSocket` | [`reports/fgl06_cross_model_alignment.json`](reports/fgl06_cross_model_alignment.json) |
+| **FGL-07** Feature-Guided Organ Placement | 🔄 Next | Вибір шару/підпростору для `GOR` та роутера за картою фіч | — |
 | **FGL-08** Abstention & Hallucination Circuit | ⏳ Planned | Фічі відмови (`ABSTAIN`) і галюцинацій на `MEM-10` | — |
 | **FGL-09** Sparse Steering vs SFT | ⏳ Planned | Точкове керування 5–10 фічами проти SFT (0% забування) | — |
 | **FGL-10** Blind Causal Validation | ⏳ Planned | Фінальна сліпа перевірка з Passport v2 | — |
