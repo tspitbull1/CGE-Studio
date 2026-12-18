@@ -17,6 +17,8 @@
 
 - **Stage 13 `IWS-06` (Unified Controller) vs Stage 5 Full SFT:** лінійний Gated Router + iWSP (`1,181` params / `4.61 KB`, `0%` змін базових ваг) дали **`100% / 100% / 98.33%`** E2E на 3 сліпих наборах, тоді як Full SFT (`v0.5`) дав лише `13%` на арифметиці й обвалив `stage2_v1` до `10%`.
 
+- **Stage 13 `IWS-07` & `IWS-08`:** усі 3 iWSP-органи (`32` params / `128 B`) пройшли перевірку **Text Bottleneck** зі 100% збігом SHA-256, а нейро-символічний гібрид `IWS-08` дав **`100.0%`** (`FA=0`, `0.056s`) на зовнішньому `MEM-10 Blind (N=360)`.
+
 ## Навігація
 - Повний журнал етапів і таблиця результатів: [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md)
 - Відтворюваність і контрольні суми CGE Studio: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
