@@ -1,0 +1,67 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Feature Geometry Lab — FGL-04 Multi-Layer SAE (L2-L5, GuppyLM_baseline)",
+  "model": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+  "layers_evaluated": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "best_selectivity_layer": 5,
+  "per_layer": [
+    {
+      "layer": 2,
+      "reconstruction_mse": 0.009036,
+      "reconstruction_cosine": 0.9727,
+      "l0_mean": 162.28,
+      "dead_features_pct": 60.22,
+      "top5_mean_selectivity": {
+        "stage2_facts": 0.0872,
+        "stage12_binary": 0.1324,
+        "stage5_reasoning": 0.2377
+      },
+      "overall_mean_selectivity": 0.1524
+    },
+    {
+      "layer": 3,
+      "reconstruction_mse": 0.012892,
+      "reconstruction_cosine": 0.9696,
+      "l0_mean": 167.93,
+      "dead_features_pct": 49.74,
+      "top5_mean_selectivity": {
+        "stage2_facts": 0.1244,
+        "stage12_binary": 0.1457,
+        "stage5_reasoning": 0.2541
+      },
+      "overall_mean_selectivity": 0.1747
+    },
+    {
+      "layer": 4,
+      "reconstruction_mse": 0.017187,
+      "reconstruction_cosine": 0.9702,
+      "l0_mean": 183.23,
+      "dead_features_pct": 43.49,
+      "top5_mean_selectivity": {
+        "stage2_facts": 0.096,
+        "stage12_binary": 0.1678,
+        "stage5_reasoning": 0.2765
+      },
+      "overall_mean_selectivity": 0.1801
+    },
+    {
+      "layer": 5,
+      "reconstruction_mse": 0.024958,
+      "reconstruction_cosine": 0.977,
+      "l0_mean": 181.92,
+      "dead_features_pct": 55.21,
+      "top5_mean_selectivity": {
+        "stage2_facts": 0.1731,
+        "stage12_binary": 0.1651,
+        "stage5_reasoning": 0.2903
+      },
+      "overall_mean_selectivity": 0.2095
+    }
+  ],
+  "wall_sec": 17.25
+}
