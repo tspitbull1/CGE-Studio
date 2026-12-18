@@ -22,3 +22,7 @@ data/
 models/
 checkpoints/
 cache/
+
+# MorbLM local training logs & generated JSONL corpora (manifests stay tracked)
+reports/*.log
+datasets/*/*.jsonl
