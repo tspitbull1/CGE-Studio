@@ -46,8 +46,8 @@
 | Етап | Статус | Ключовий результат | Артефакти |
 |---|---|---|---|
 | **FGL-01** Sparse Autoencoder (`L5`, 4×) | ✅ Done | `cosine=0.9960`, `MSE=0.003457`, `L0=188.66` (12.28%), `dead=62.11%` (9.11s CPU) | [`reports/fgl01_sae_guppy.json`](reports/fgl01_sae_guppy.json) |
-| **FGL-02** Feature Atlas | 🔄 Next | Пошук доменних фіч (`stage2_v1` vs `binary` vs `reasoning`) | — |
-| **FGL-03** Causal Steering / Ablation | ⏳ Planned | Причинний вплив топ-фіч на логіти `GuppyLM` | — |
+| **FGL-02** Feature Atlas | ✅ Done | Чіткі доменні фічі (`L5`): `facts=F973(0.229)`, `binary=F982(0.213)`, `reasoning=F265(0.371)` (0.79s) | [`reports/fgl02_feature_atlas.json`](reports/fgl02_feature_atlas.json) |
+| **FGL-03** Causal Steering / Ablation | 🔄 Next | Причинний вплив топ-фіч на логіти `GuppyLM` | — |
 | **FGL-04** Multi-Layer SAE (`L2–L5`) | ⏳ Planned | Порівняння моносемантичності по шарах | — |
 | **FGL-05** TopK SAE / Dead-Feature Fix | ⏳ Planned | Зниження `dead_features_pct` (<15%) без втрати `cosine` | — |
 | **FGL-06** Cross-Model Feature Alignment | ⏳ Planned | Зіставлення фіч `GuppyLM_baseline` vs `MorbLM_v0.4b_sft` | — |
