@@ -1,0 +1,92 @@
+{
+  "experiment": "Stage 12 — GOR-02/03 Portable Geometric Organ",
+  "training_passport": {
+    "donor_ckpt": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+    "donor_sha256": "ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432",
+    "target_ckpt": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
+    "target_sha256": "1b8b77b965bd68381094b5f5d7d361b3bdb316178d46eba61e100ffa07c488ce",
+    "organ_ckpt": "/home/bromidze/CGE_DATA/validated_models/GOR02_organ_L4_r48.pt",
+    "organ_sha256": "91ee45bc8b096591b51ebd0aeb675052e970adcafbd9e135ddd933a2d37073a5",
+    "base_weights_modified_pct": 0.0,
+    "layer": 4,
+    "rank": 48,
+    "trainable_params": 41569,
+    "organ_size_kb_fp32": 162.38,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "epochs": 3,
+    "batch_size": 8,
+    "seed": 42,
+    "train_losses": [
+      7.203915,
+      6.045003,
+      5.007651
+    ],
+    "wall_sec": 363.92
+  },
+  "metrics_blind": {
+    "donor_baseline": {
+      "loss": 8.287695,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 80
+    },
+    "donor_with_organ": {
+      "loss": 4.458135,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 80
+    },
+    "donor_val_with_organ": {
+      "loss": 4.463658,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "n": 80
+    },
+    "target_baseline": {
+      "loss": 0.005254,
+      "strict_exact": 0.975,
+      "value_exact": 0.95,
+      "abstain_exact": 1.0,
+      "n": 80
+    },
+    "target_frozen_transfer": {
+      "loss": 0.004755,
+      "strict_exact": 0.975,
+      "value_exact": 0.95,
+      "abstain_exact": 1.0,
+      "n": 80
+    },
+    "target_random_control": {
+      "loss": 0.005254,
+      "strict_exact": 0.975,
+      "value_exact": 0.95,
+      "abstain_exact": 1.0,
+      "n": 80
+    },
+    "target_permuted_control": {
+      "loss": 0.005624,
+      "strict_exact": 0.9625,
+      "value_exact": 0.925,
+      "abstain_exact": 1.0,
+      "n": 80
+    },
+    "target_socket_aligned": {
+      "loss": 0.009707,
+      "strict_exact": 0.9625,
+      "value_exact": 0.925,
+      "abstain_exact": 1.0,
+      "n": 80
+    }
+  },
+  "transfer_summary": {
+    "delta_donor_strict": 0.0,
+    "delta_target_strict": 0.0,
+    "TPR_frozen": null,
+    "delta_target_aligned": -0.0125,
+    "TPR_after_socket": null
+  }
+}
