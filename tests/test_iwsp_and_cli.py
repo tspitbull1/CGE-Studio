@@ -1,0 +1,48 @@
+"""Smoke tests for Stage 13 iWSP organs (IWS-01/02/03/07/08) and MorbLMUnified routing."""
+
+import torch
+from scripts.run_iws01_pilot import build_iwsp_net
+from scripts.run_iws02_arithmetic import build_iwsp_arith
+from scripts.run_iws07_text_bottleneck import SPECS, build_iwsp_addsub, reconstruct_from_spec
+from scripts.run_iws08_mem10_hybrid import solve_mem10_item
+
+
+def test_iws01_equality():
+    net = build_iwsp_net()
+    with torch.no_grad():
+        assert net(torch.tensor([[42.0, 42.0]])).item() > 0.0
+        assert net(torch.tensor([[42.0, 43.0]])).item() < 0.0
+
+
+def test_iws02_max_delta():
+    net = build_iwsp_arith()
+    with torch.no_grad():
+        out = net(torch.tensor([[250.0, 180.0]]))[0]
+        assert round(out[0].item()) == 250
+        assert round(out[1].item()) == -70
+
+
+def test_iws03_add_sub():
+    net = build_iwsp_addsub()
+    with torch.no_grad():
+        out = net(torch.tensor([[347.0, 589.0]]))[0]
+        assert round(out[0].item()) == 936
+        assert round(out[1].item()) == -242
+
+
+def test_iws07_text_bottleneck_reconstruction():
+    rec = reconstruct_from_spec("iws03_add_sub", SPECS["iws03_add_sub"])
+    with torch.no_grad():
+        out = rec(torch.tensor([[100.0, 25.0]]))[0]
+        assert round(out[0].item()) == 125
+        assert round(out[1].item()) == 75
+
+
+def test_iws08_mem10_solver():
+    eq_net, arith_net = build_iwsp_net(), build_iwsp_arith()
+    msg = (
+        "Факти: ZephyrRT.drift_tol = 0.18 о 2027-01-22T10:00:00; "
+        "ZephyrRT.drift_tol змінився з 0.18 на 512 о 2027-01-22T17:00:00.\n"
+        "Питання: Яке актуальне значення ZephyrRT.drift_tol?"
+    )
+    assert solve_mem10_item(msg, eq_net, arith_net) == "512"

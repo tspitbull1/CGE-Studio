@@ -26,3 +26,4 @@ cache/
 # MorbLM local training logs & generated JSONL corpora (manifests stay tracked)
 reports/*.log
 datasets/*/*.jsonl
+bootstrap_cge.py
