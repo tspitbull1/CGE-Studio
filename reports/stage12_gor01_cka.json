@@ -1,0 +1,16 @@
+{
+  "experiment": "GOR-01 — Layer-wise Linear CKA",
+  "donor": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+  "target": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
+  "n_prompts": 64,
+  "cka_by_layer": {
+    "layer_0": 0.500014,
+    "layer_1": 0.497646,
+    "layer_2": 0.530024,
+    "layer_3": 0.534707,
+    "layer_4": 0.602838,
+    "layer_5": 0.639962
+  },
+  "best_aligned_layer": "layer_5",
+  "wall_sec": 0.8
+}
