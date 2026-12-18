@@ -38,6 +38,8 @@
 | **IWS-02** Arithmetic + Text Bottleneck | ✅ Done | 17-param ReLU (`max`, `delta`): iWSP & 57-word Text Bottleneck **100.0%** (In-Dist & 10× OOD, `MAE=0.0`) vs AdamW **0.0%** | [`reports/stage13_iws02_arithmetic.json`](reports/stage13_iws02_arithmetic.json) |
 | **IWS-05** Hybrid MorbLM + iWSP | ✅ Done | 26 params (104 B) у гібриді з `MorbLM_v0.4b`: **100.0%** на Binary & Delta/Max vs `0.0–57%` у `GOR-04` (0.01s) | [`reports/stage13_iws05_hybrid_morblm.json`](reports/stage13_iws05_hybrid_morblm.json), [`reports/stage12_13_synthesis.md`](reports/stage12_13_synthesis.md) |
 | **IWS-06** Unified Controller (`Router + iWSP`) | ✅ Done | 1,181 extra params (`4.61 KB`, 0% base change): E2E **`100.0%`** (`stage2_v1`), **`100.0%`** (`delta/max`), **`98.33%`** (`binary`) | [`reports/stage13_iws06_unified_controller.json`](reports/stage13_iws06_unified_controller.json) |
+| **IWS-07** Full Text Bottleneck + `add_sub` | ✅ Done | 32 params (128 B): 3 органи відновлено з текстових специфікацій, **100% SHA-256 match** (In-Dist & 10× OOD), `add_sub` **100.0%** vs `2.94%` SFT | [`reports/stage13_iws07_text_bottleneck.json`](reports/stage13_iws07_text_bottleneck.json) |
+| **IWS-08** Hybrid `MEM-10` Solver | ✅ Done | Нейро-символічний гібрид (парсер + 26 params `IWS-01/02`): `MEM-10 Blind (N=360)` **`100.0%`** (`FA=0`, `0.056s`) vs `22.78%` `v0.4b` | [`reports/stage13_iws08_mem10_hybrid.json`](reports/stage13_iws08_mem10_hybrid.json) |
 
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
