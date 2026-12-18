@@ -1,4 +1,41 @@
 {
-  "found_files": [],
-  "vocab_checks": []
+  "tokenizer": {
+    "path": "/home/bromidze/guppylm/data/tokenizer.json",
+    "sha256": "8b4433cbc2ade1947832e822cce4de981b3014c27d4bc25f2fb135d07ba79e2d",
+    "type": "BPE",
+    "vocab_size": 3866,
+    "matches_4096": false
+  },
+  "config": {
+    "path": "/home/bromidze/guppylm/checkpoints_v3_backup/config.json",
+    "content": {
+      "model": {
+        "vocab_size": 4096,
+        "max_seq_len": 256,
+        "d_model": 384,
+        "n_layers": 6,
+        "n_heads": 6,
+        "ffn_hidden": 768,
+        "dropout": 0.1,
+        "pad_id": 0,
+        "bos_id": 1,
+        "eos_id": 2
+      },
+      "train": {
+        "batch_size": 16,
+        "learning_rate": 0.0003,
+        "min_lr": 3e-05,
+        "weight_decay": 0.1,
+        "warmup_steps": 100,
+        "max_steps": 2000,
+        "eval_interval": 200,
+        "save_interval": 500,
+        "grad_clip": 1.0,
+        "device": "auto",
+        "seed": 42,
+        "data_dir": "data",
+        "output_dir": "checkpoints"
+      }
+    }
+  }
 }
