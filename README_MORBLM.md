@@ -19,3 +19,4 @@
 - Повний журнал етапів і таблиця результатів: [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md)
 - Відтворюваність і контрольні суми CGE Studio: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
 - Загальна документація CGE Studio: [`README.md`](README.md)
+- Порівняльний звіт **Full SFT vs GOR vs iWSP**: [`reports/stage12_13_synthesis.md`](reports/stage12_13_synthesis.md)

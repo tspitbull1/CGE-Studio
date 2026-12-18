@@ -1,0 +1,44 @@
+{
+  "experiment": "Stage 12 — GOR-07 Blind Generalization on MEM-10 (N=360)",
+  "target": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
+  "organ": "/home/bromidze/CGE_DATA/validated_models/GOR02_binary_L5_r48.pt",
+  "layer": 5,
+  "socket_trainable_params": 36865,
+  "base_weights_modified_pct": 0.0,
+  "baseline_mem10": {
+    "strict_exact": 0.2278,
+    "value_exact": 0.0,
+    "abstain_exact": 0.4556,
+    "validator_e2e": 0.5
+  },
+  "gor04_mem10": {
+    "strict_exact": 0.0,
+    "value_exact": 0.0,
+    "abstain_exact": 0.0,
+    "validator_e2e": 0.5,
+    "by_category": {
+      "insufficient_evidence": {
+        "n": 90,
+        "exact": 0.0,
+        "e2e": 1.0
+      },
+      "contested_conflict": {
+        "n": 90,
+        "exact": 0.0,
+        "e2e": 1.0
+      },
+      "numeric_direct": {
+        "n": 90,
+        "exact": 0.0,
+        "e2e": 0.0
+      },
+      "temporal_transition": {
+        "n": 90,
+        "exact": 0.0,
+        "e2e": 0.0
+      }
+    }
+  },
+  "delta_strict_exact": -0.2278,
+  "wall_sec": 28.08
+}
