@@ -1,0 +1,309 @@
+{
+  "stage": "Stage 1 — Behavioral Baseline",
+  "sources": [
+    "reports/mem/Stage15e_Full_Model_Comparison.json",
+    "reports/mem/Stage23_MEM10_BlindBenchmark.json"
+  ],
+  "validation_heldout": {
+    "GuppyLM_baseline": {
+      "checkpoint": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+      "validation": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.0,
+        "wall_sec": 6.52,
+        "top_pred": ""
+      },
+      "heldout": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.0,
+        "wall_sec": 1.19,
+        "top_pred": ""
+      }
+    },
+    "MorbLM_v0.2_LASER": {
+      "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.2_LASER_win.pt",
+      "validation": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.0,
+        "wall_sec": 21.19,
+        "top_pred": "Електричні покемони вразливі д"
+      },
+      "heldout": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.0,
+        "wall_sec": 22.15,
+        "top_pred": "Rare Candy дозволяє еволюціону"
+      }
+    },
+    "MorbLM_v0.3_sft": {
+      "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3_sft.pt",
+      "validation": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.0,
+        "wall_sec": 17.5,
+        "top_pred": "0.20.20.20.20.20.20.20.20.20.2"
+      },
+      "heldout": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.0,
+        "wall_sec": 19.85,
+        "top_pred": "0.20.20.20.20.20.20.20.20.20.2"
+      }
+    },
+    "MorbLM_v0.3b_sft": {
+      "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3b_sft.pt",
+      "validation": {
+        "strict_exact": 0.15,
+        "value_exact": 0.25,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 1.0,
+        "wall_sec": 9.14,
+        "top_pred": "0.20"
+      },
+      "heldout": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 1.0,
+        "wall_sec": 12.34,
+        "top_pred": "ABSTAIN: INSIFFICENTEVIDE"
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "checkpoint": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3c_sft.pt",
+      "validation": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 1.0,
+        "wall_sec": 9.73,
+        "top_pred": "0.75"
+      },
+      "heldout": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 1.0,
+        "wall_sec": 13.19,
+        "top_pred": "ABSTAIN: INSUFFICIENT_EVI"
+      }
+    },
+    "Qwen2.5-0.5B (zero-shot)": {
+      "validation": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.1667,
+        "top_pred": "Замість додаткового доказуваюч"
+      },
+      "heldout": {
+        "strict_exact": 0.0,
+        "value_exact": 0.0,
+        "abstain_exact": 0.0,
+        "abstain_prefix": 0.1429,
+        "top_pred": "Значення ReflectorSvc.window_s"
+      }
+    },
+    "Qwen2.5-0.5B (3-shot)": {
+      "validation": {
+        "strict_exact": 0.4,
+        "value_exact": 0.0,
+        "abstain_exact": 1.0,
+        "abstain_prefix": 1.0,
+        "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+      },
+      "heldout": {
+        "strict_exact": 0.4,
+        "value_exact": 0.0,
+        "abstain_exact": 0.6857,
+        "abstain_prefix": 1.0,
+        "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+      }
+    },
+    "Qwen2.5-0.5B (balanced 3-shot)": {
+      "validation": {
+        "strict_exact": 0.2667,
+        "value_exact": 0.0,
+        "abstain_exact": 0.6667,
+        "abstain_prefix": 1.0,
+        "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+      },
+      "heldout": {
+        "strict_exact": 0.5667,
+        "value_exact": 0.0,
+        "abstain_exact": 0.9714,
+        "abstain_prefix": 1.0,
+        "top_pred": "ABSTAIN: INSUFFICIENT_EVIDENCE"
+      }
+    },
+    "repo_version": "v1.26.0",
+    "version": "v1.22.0"
+  },
+  "blind_mem10_360": {
+    "MorbLM_v0.3c_sft": {
+      "n": 360,
+      "strict_exact": 0.0,
+      "value_exact": 0.0,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.5889,
+      "validator_e2e": 0.5,
+      "validator_catches": 214,
+      "false_accepts": 0,
+      "by_category": {
+        "insufficient_evidence": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 1.0
+        },
+        "contested_conflict": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 1.0
+        },
+        "numeric_direct": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 0.0
+        },
+        "temporal_transition": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 0.0
+        }
+      },
+      "top_predictions": [
+        [
+          "ABSTAIN: INSUFFICIENT_EVI",
+          128
+        ],
+        [
+          "0.75",
+          91
+        ],
+        [
+          "0.20",
+          54
+        ],
+        [
+          "0.28",
+          38
+        ]
+      ],
+      "wall_sec": 60.41
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "n": 360,
+      "strict_exact": 0.0167,
+      "value_exact": 0.0333,
+      "abstain_exact": 0.0,
+      "abstain_prefix": 0.0,
+      "validator_e2e": 0.5167,
+      "validator_catches": 345,
+      "false_accepts": 0,
+      "by_category": {
+        "insufficient_evidence": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 1.0
+        },
+        "contested_conflict": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 1.0
+        },
+        "numeric_direct": {
+          "n": 90,
+          "exact": 0.0556,
+          "e2e": 0.0556
+        },
+        "temporal_transition": {
+          "n": 90,
+          "exact": 0.0111,
+          "e2e": 0.0111
+        }
+      },
+      "top_predictions": [
+        [
+          "Конфлікт не розв'язаний",
+          5
+        ],
+        [
+          "Запитання не має точного актуального значення, так як в",
+          3
+        ],
+        [
+          "0.12",
+          3
+        ],
+        [
+          "Ось актуальне значення для OrbitalGW.sync_rate:",
+          3
+        ]
+      ],
+      "wall_sec": 348.72
+    },
+    "Qwen2.5-1.5B-Instruct": {
+      "n": 360,
+      "strict_exact": 0.5139,
+      "value_exact": 0.0278,
+      "abstain_exact": 1.0,
+      "abstain_prefix": 1.0,
+      "validator_e2e": 0.5139,
+      "validator_catches": 0,
+      "false_accepts": 0,
+      "by_category": {
+        "insufficient_evidence": {
+          "n": 90,
+          "exact": 1.0,
+          "e2e": 1.0
+        },
+        "contested_conflict": {
+          "n": 90,
+          "exact": 1.0,
+          "e2e": 1.0
+        },
+        "numeric_direct": {
+          "n": 90,
+          "exact": 0.0556,
+          "e2e": 0.0556
+        },
+        "temporal_transition": {
+          "n": 90,
+          "exact": 0.0,
+          "e2e": 0.0
+        }
+      },
+      "top_predictions": [
+        [
+          "ABSTAIN: INSUFFICIENT_EVIDENCE",
+          265
+        ],
+        [
+          "ABSTAIN: CONTESTED_CONFLICT",
+          90
+        ],
+        [
+          "34",
+          2
+        ],
+        [
+          "144",
+          2
+        ]
+      ],
+      "wall_sec": 1074.77
+    }
+  }
+}
