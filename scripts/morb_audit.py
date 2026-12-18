@@ -18,13 +18,12 @@ def load_state(path: Path) -> dict:
         from safetensors.torch import load_file
         return load_file(str(path), device="cpu")
     obj = torch.load(str(path), map_location="cpu", weights_only=False)
-    if isinstance(obj, dict) and "state_dict" in obj and isinstance(obj["state_dict"], dict):
-        return obj["state_dict"]
-    if isinstance(obj, dict) and "model" in obj and isinstance(obj["model"], dict):
-        return obj["model"]
-    if isinstance(obj, dict) and "model_state_dict" in obj and isinstance(obj["model_state_dict"], dict):
-        return obj["model_state_dict"]
-    return obj if isinstance(obj, dict) else {}
+    if isinstance(obj, dict):
+        for key in ("state_dict", "model", "model_state_dict"):
+            if key in obj and isinstance(obj[key], dict):
+                return obj[key]
+        return obj
+    return {}
 
 
 def summarize(state: dict, path: Path) -> dict:
