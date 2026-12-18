@@ -1,3 +1,21 @@
+# MorbLM Evolution Lab (CGE Studio)
+
+> **A CPU-first laboratory for discovering, extracting, programming, and transferring functional neural structures without modifying base model weights.**
+
+Три дослідницькі напрями:
+- **Neural Geometry** — структура представлень, CKA, SAE, причинні контури (`FGL-01`–`FGL-10`).
+- **Functional Programs** — компактні запрограмовані органи та нейро-символічні гібриди (`Stage 13: IWS-01`–`IWS-08`).
+- **Cross-Model Transfer** — геометричні органи та адаптивні інтерфейси (`Stage 12: GOR-01`–`GOR-07`, `Stage 14: PPI`).
+
+**Пояснення нумерації етапів:**
+- `Stage 0–5` — еволюція базової 10.3M моделі (`MorbLM v0.2–v0.5`), фабрики датасетів та негативний контроль Full SFT.
+- `Stage 6–11` — зарезервовані / перенесені у гілку зовнішньої пам'яті (`MEM-07`–`MEM-11`) та геометричних тестів (`GEO-08`–`GEO-11`).
+- `Stage 12–13` — Geometric Organs (`GOR`) та Interpretable Weight-Space Programming (`iWSP`, де `IWS-03/04` об'єднано в `IWS-07` Add/Sub + Text Bottleneck).
+- `FGL-01`–`FGL-10` — Feature Geometry Lab на незмінному `GuppyLM_baseline`.
+- `Stage 14–15` — [Portable Program Induction & Predictive Representation Geometry](docs/STAGE14_15_RESEARCH_PLAN.md).
+
+---
+
 > 🧬 **Активний напрям:** [MorbLM Evolution Lab — прогрес, паспорт моделі та результати тестів](MORBLM_EVOLUTION.md)
 
 # 🔬 CGE Studio v1.26.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
