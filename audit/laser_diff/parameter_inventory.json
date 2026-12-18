@@ -1,0 +1,528 @@
+{
+  "guppylm": {
+    "total_params": 10348032,
+    "shapes": {
+      "tok_emb.weight": [
+        4096,
+        384
+      ],
+      "pos_emb.weight": [
+        256,
+        384
+      ],
+      "blocks.0.norm1.weight": [
+        384
+      ],
+      "blocks.0.norm1.bias": [
+        384
+      ],
+      "blocks.0.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.0.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.0.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.0.attn.out.bias": [
+        384
+      ],
+      "blocks.0.norm2.weight": [
+        384
+      ],
+      "blocks.0.norm2.bias": [
+        384
+      ],
+      "blocks.0.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.0.ffn.up.bias": [
+        768
+      ],
+      "blocks.0.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.0.ffn.down.bias": [
+        384
+      ],
+      "blocks.1.norm1.weight": [
+        384
+      ],
+      "blocks.1.norm1.bias": [
+        384
+      ],
+      "blocks.1.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.1.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.1.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.1.attn.out.bias": [
+        384
+      ],
+      "blocks.1.norm2.weight": [
+        384
+      ],
+      "blocks.1.norm2.bias": [
+        384
+      ],
+      "blocks.1.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.1.ffn.up.bias": [
+        768
+      ],
+      "blocks.1.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.1.ffn.down.bias": [
+        384
+      ],
+      "blocks.2.norm1.weight": [
+        384
+      ],
+      "blocks.2.norm1.bias": [
+        384
+      ],
+      "blocks.2.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.2.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.2.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.2.attn.out.bias": [
+        384
+      ],
+      "blocks.2.norm2.weight": [
+        384
+      ],
+      "blocks.2.norm2.bias": [
+        384
+      ],
+      "blocks.2.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.2.ffn.up.bias": [
+        768
+      ],
+      "blocks.2.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.2.ffn.down.bias": [
+        384
+      ],
+      "blocks.3.norm1.weight": [
+        384
+      ],
+      "blocks.3.norm1.bias": [
+        384
+      ],
+      "blocks.3.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.3.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.3.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.3.attn.out.bias": [
+        384
+      ],
+      "blocks.3.norm2.weight": [
+        384
+      ],
+      "blocks.3.norm2.bias": [
+        384
+      ],
+      "blocks.3.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.3.ffn.up.bias": [
+        768
+      ],
+      "blocks.3.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.3.ffn.down.bias": [
+        384
+      ],
+      "blocks.4.norm1.weight": [
+        384
+      ],
+      "blocks.4.norm1.bias": [
+        384
+      ],
+      "blocks.4.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.4.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.4.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.4.attn.out.bias": [
+        384
+      ],
+      "blocks.4.norm2.weight": [
+        384
+      ],
+      "blocks.4.norm2.bias": [
+        384
+      ],
+      "blocks.4.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.4.ffn.up.bias": [
+        768
+      ],
+      "blocks.4.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.4.ffn.down.bias": [
+        384
+      ],
+      "blocks.5.norm1.weight": [
+        384
+      ],
+      "blocks.5.norm1.bias": [
+        384
+      ],
+      "blocks.5.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.5.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.5.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.5.attn.out.bias": [
+        384
+      ],
+      "blocks.5.norm2.weight": [
+        384
+      ],
+      "blocks.5.norm2.bias": [
+        384
+      ],
+      "blocks.5.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.5.ffn.up.bias": [
+        768
+      ],
+      "blocks.5.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.5.ffn.down.bias": [
+        384
+      ],
+      "norm.weight": [
+        384
+      ],
+      "norm.bias": [
+        384
+      ],
+      "lm_head.weight": [
+        4096,
+        384
+      ]
+    }
+  },
+  "morblm": {
+    "total_params": 10348032,
+    "shapes": {
+      "tok_emb.weight": [
+        4096,
+        384
+      ],
+      "pos_emb.weight": [
+        256,
+        384
+      ],
+      "blocks.0.norm1.weight": [
+        384
+      ],
+      "blocks.0.norm1.bias": [
+        384
+      ],
+      "blocks.0.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.0.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.0.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.0.attn.out.bias": [
+        384
+      ],
+      "blocks.0.norm2.weight": [
+        384
+      ],
+      "blocks.0.norm2.bias": [
+        384
+      ],
+      "blocks.0.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.0.ffn.up.bias": [
+        768
+      ],
+      "blocks.0.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.0.ffn.down.bias": [
+        384
+      ],
+      "blocks.1.norm1.weight": [
+        384
+      ],
+      "blocks.1.norm1.bias": [
+        384
+      ],
+      "blocks.1.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.1.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.1.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.1.attn.out.bias": [
+        384
+      ],
+      "blocks.1.norm2.weight": [
+        384
+      ],
+      "blocks.1.norm2.bias": [
+        384
+      ],
+      "blocks.1.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.1.ffn.up.bias": [
+        768
+      ],
+      "blocks.1.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.1.ffn.down.bias": [
+        384
+      ],
+      "blocks.2.norm1.weight": [
+        384
+      ],
+      "blocks.2.norm1.bias": [
+        384
+      ],
+      "blocks.2.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.2.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.2.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.2.attn.out.bias": [
+        384
+      ],
+      "blocks.2.norm2.weight": [
+        384
+      ],
+      "blocks.2.norm2.bias": [
+        384
+      ],
+      "blocks.2.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.2.ffn.up.bias": [
+        768
+      ],
+      "blocks.2.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.2.ffn.down.bias": [
+        384
+      ],
+      "blocks.3.norm1.weight": [
+        384
+      ],
+      "blocks.3.norm1.bias": [
+        384
+      ],
+      "blocks.3.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.3.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.3.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.3.attn.out.bias": [
+        384
+      ],
+      "blocks.3.norm2.weight": [
+        384
+      ],
+      "blocks.3.norm2.bias": [
+        384
+      ],
+      "blocks.3.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.3.ffn.up.bias": [
+        768
+      ],
+      "blocks.3.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.3.ffn.down.bias": [
+        384
+      ],
+      "blocks.4.norm1.weight": [
+        384
+      ],
+      "blocks.4.norm1.bias": [
+        384
+      ],
+      "blocks.4.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.4.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.4.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.4.attn.out.bias": [
+        384
+      ],
+      "blocks.4.norm2.weight": [
+        384
+      ],
+      "blocks.4.norm2.bias": [
+        384
+      ],
+      "blocks.4.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.4.ffn.up.bias": [
+        768
+      ],
+      "blocks.4.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.4.ffn.down.bias": [
+        384
+      ],
+      "blocks.5.norm1.weight": [
+        384
+      ],
+      "blocks.5.norm1.bias": [
+        384
+      ],
+      "blocks.5.attn.qkv.weight": [
+        1152,
+        384
+      ],
+      "blocks.5.attn.qkv.bias": [
+        1152
+      ],
+      "blocks.5.attn.out.weight": [
+        384,
+        384
+      ],
+      "blocks.5.attn.out.bias": [
+        384
+      ],
+      "blocks.5.norm2.weight": [
+        384
+      ],
+      "blocks.5.norm2.bias": [
+        384
+      ],
+      "blocks.5.ffn.up.weight": [
+        768,
+        384
+      ],
+      "blocks.5.ffn.up.bias": [
+        768
+      ],
+      "blocks.5.ffn.down.weight": [
+        384,
+        768
+      ],
+      "blocks.5.ffn.down.bias": [
+        384
+      ],
+      "norm.weight": [
+        384
+      ],
+      "norm.bias": [
+        384
+      ],
+      "lm_head.weight": [
+        4096,
+        384
+      ]
+    }
+  }
+}
