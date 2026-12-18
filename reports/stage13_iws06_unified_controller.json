@@ -1,0 +1,24 @@
+{
+  "experiment": "Stage 13 — IWS-06 Unified Controller (MorbLM + Gated Router + iWSP)",
+  "base_weights_modified_pct": 0.0,
+  "extra_params_total": 1181,
+  "extra_size_kb_fp32": 4.61,
+  "results": {
+    "stage2_v1_blind": {
+      "n": 60,
+      "routing_accuracy": 1.0,
+      "e2e_exact": 1.0
+    },
+    "stage5_reasoning_delta_max_blind": {
+      "n": 60,
+      "routing_accuracy": 1.0,
+      "e2e_exact": 1.0
+    },
+    "stage12_binary_blind": {
+      "n": 60,
+      "routing_accuracy": 0.9833,
+      "e2e_exact": 0.9833
+    }
+  },
+  "wall_sec": 17.57
+}

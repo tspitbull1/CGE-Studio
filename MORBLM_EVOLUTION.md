@@ -17,6 +17,7 @@
 | **Stage 2 — Dataset Factory** | ✅ Done | `datasets/stage2_v1`: 3,600 ChatML прикладів, 569 унікальних відповідей, ≤200 BPE токенів | [`datasets/stage2_v1/manifest.json`](datasets/stage2_v1/manifest.json) |
 | **Stage 4 — SFT v0.4** | ✅ Done | `stage2_v1` Blind: `strict=0.6797`, `value=0.3594`, `abstain=1.0000` | [`reports/stage4_sft_v04.md`](reports/stage4_sft_v04.md) |
 | **Stage 4b — SFT v0.4b + MEM-10** | ✅ Done | `stage2_v1` Blind: `0.9453` (`value=0.8906`); MEM-10 Blind: `strict=0.2278` (`value=0.0`, `insuff=0.9111`) | [`reports/stage4b_sft_v04b.md`](reports/stage4b_sft_v04b.md) |
+| **Stage 5 — Verified Reasoning SFT (`v0.5`)** | ✅ Done (Negative) | `format_valid=100%`, але `verifier_exact=13.0%` (`delta=0%`, `add_sub=2.9%`, `max=36.4%`) + катастрофічне забування `stage2_v1` (`100% → 10%`) | [`reports/stage5_reasoning_verifier.json`](reports/stage5_reasoning_verifier.json) |
 
 ## Stage 12 — Portable Geometric Organ (`GOR-01`–`GOR-07`, статус: 🔄 Partial / Active)
 | Етап | Статус | Чесний результат | Артефакти |
@@ -36,6 +37,7 @@
 | **IWS-01** Programmed Weights | ✅ Done | 9-param ReLU (`a == b`): iWSP **100.0%** (In-Dist & 10× OOD, `N=1000`) vs AdamW **49.8%** vs Random **50.0%** | [`reports/stage13_iws01_pilot.json`](reports/stage13_iws01_pilot.json) |
 | **IWS-02** Arithmetic + Text Bottleneck | ✅ Done | 17-param ReLU (`max`, `delta`): iWSP & 57-word Text Bottleneck **100.0%** (In-Dist & 10× OOD, `MAE=0.0`) vs AdamW **0.0%** | [`reports/stage13_iws02_arithmetic.json`](reports/stage13_iws02_arithmetic.json) |
 | **IWS-05** Hybrid MorbLM + iWSP | ✅ Done | 26 params (104 B) у гібриді з `MorbLM_v0.4b`: **100.0%** на Binary & Delta/Max vs `0.0–57%` у `GOR-04` (0.01s) | [`reports/stage13_iws05_hybrid_morblm.json`](reports/stage13_iws05_hybrid_morblm.json), [`reports/stage12_13_synthesis.md`](reports/stage12_13_synthesis.md) |
+| **IWS-06** Unified Controller (`Router + iWSP`) | ✅ Done | 1,181 extra params (`4.61 KB`, 0% base change): E2E **`100.0%`** (`stage2_v1`), **`100.0%`** (`delta/max`), **`98.33%`** (`binary`) | [`reports/stage13_iws06_unified_controller.json`](reports/stage13_iws06_unified_controller.json) |
 
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.

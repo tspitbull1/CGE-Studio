@@ -19,3 +19,9 @@
 3. **Interpretable Weight-Space Programming (Stage 13):**
    - Запрограмовані 9–17 параметрів (`0%` backprop) досягають **100.0%** точності на In-Dist і 10× OOD за **0.01 с** та повністю відновлюються з 57-слівного текстового опису (*Text Bottleneck*).
    - Гібридна схема **MorbLM Core + Gated Router + iWSP Organs** дає найкраще поєднання: базова модель відповідає за мову, а мікро-органи — за точні алгоритмічні операції без зміни базових ваг.
+
+## 3. Пряме зіткнення: Stage 5 Full SFT vs Stage 13 `IWS-06` Unified Controller
+| Архітектура | Змінені ваги | `stage2_v1` (регресія) | `stage5_reasoning` (delta/max) | `stage12_binary` |
+|---|---:|---:|---:|---:|
+| **Full SFT (`MorbLM_v0.5_reasoning`)** | 10.3M (100%) | **10.0%** *(забування)* | 0.0% / 36.4% (`verifier=13.0%`) | 0.0% |
+| **Unified Controller (`IWS-06`)** | **1,181 (4.61 KB, 0% base)** | **100.0%** | **100.0%** | **98.33%** |

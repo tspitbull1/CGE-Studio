@@ -15,6 +15,8 @@
 - **Stage 13 — Interpretable Weight-Space Programming (`iWSP`):**
   - `IWS-01` (`a == b`, 9 params) та `IWS-02` (`max(a,b)` & `b-a`, 17 params + 57-word Text Bottleneck): **`100.0%`** на In-Dist та 10× OOD Blind (`N=1000`) проти `0.0–49.8%` у градієнтного `AdamW`.
 
+- **Stage 13 `IWS-06` (Unified Controller) vs Stage 5 Full SFT:** лінійний Gated Router + iWSP (`1,181` params / `4.61 KB`, `0%` змін базових ваг) дали **`100% / 100% / 98.33%`** E2E на 3 сліпих наборах, тоді як Full SFT (`v0.5`) дав лише `13%` на арифметиці й обвалив `stage2_v1` до `10%`.
+
 ## Навігація
 - Повний журнал етапів і таблиця результатів: [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md)
 - Відтворюваність і контрольні суми CGE Studio: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
