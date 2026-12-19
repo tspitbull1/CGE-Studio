@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{\textbf{MorbLM Runtime v1.0: Modular Neural-Symbolic Organs, Cross-Model Socket Transfer, and 32-Byte Latent Protocols over a Frozen 8.78M Backbone}}
+\author{CGE Studio Research (\texttt{tspitbull1/CGE-Studio}, \texttt{v1.29.1})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Full supervised fine-tuning (SFT) of compact language models ($\sim$10M parameters) on exact arithmetic and structured memory tasks induces severe catastrophic forgetting---degrading base capabilities by up to 90\% in \texttt{MorbLM\_v0.5} while achieving only 13\% arithmetic accuracy. We present \textbf{MorbLM Runtime v1.0}, a modular neural-symbolic runtime layered atop a completely frozen \texttt{MorbLM\_v0.4b\_sft} backbone (8.78M unique parameters, 10.35M with weight tying in \texttt{FP32}, \texttt{max\_seq\_len=256}, 33.50~MiB compressed; 0\% base weights modified; +694.41~KB or +2.02\% bundle overhead).
+
+The runtime integrates four mechanisms: (1) \textbf{Interpretable Weight-Space Programming (iWSP)} micro-organs (32 exact parameters plus \texttt{IWS-08}); (2) \textbf{10-neuron Sparse Autoencoder (SAE) organs} transferred across architectures via an unsupervised linear \texttt{Socket}; (3) \textbf{hybrid semantic verification} combining \texttt{IWS-01} numeric equality checking with a zero-leakage \texttt{AdversarialPairAdapter} (23.1K parameters); and (4) a \textbf{single-pass 32-byte latent vector protocol} (40~bytes total wire payload including two scalar flags) for inter-organ validation. Across 1,056 queries and 3 independent seeds (Stage~17.2), the runtime achieves 100\% accuracy on $10\times$ OOD arithmetic ($p_{99}=0.0234$~ms) and structured \texttt{MEM-10} retrieval ($p_{99}=0.3727$~ms) within 324.5~MB peak RSS---yielding $130\text{--}589\times$ lower latency than autoregressive fallback on measured structured tasks, with 0\% false-positive/false-negative routing and 100\% paired output equivalence against raw \texttt{v0.4b} on 300 open-ended and structured queries (Stage~17.9).
+\end{abstract}
+
+\section{Methodology}
+\paragraph{Frozen Backbone \& External Cryptographic Manifest (Stages 16.1, 17.1, v1.29.1).}
+All modular components reside in a versioned bundle (\texttt{MorbLM\_v1\_0\_bundle.pt}, 694.41~KB). Expected \texttt{SHA-256} digests for the frozen backbone, bundle, pinned \texttt{ONNX INT8} L5 graph, and Stage~17.3 adapter are stored in an external repository-tracked \texttt{artifacts\_manifest.json} and verified \emph{prior} to loading model weights.
+
+\paragraph{Interpretable Weight-Space Programming --- iWSP (Stages 13, 14.1).}
+Deterministic micro-networks are reconstructed from compact text specifications: \texttt{IWS-01} (9~params, numeric equality), \texttt{IWS-02} (17~params, $\max/\Delta$), \texttt{IWS-03} (6~params, scale-invariant add/sub), and \texttt{IWS-08} (structured \texttt{MEM-10} solver guarded by \texttt{Entity.attr = value} schema validation).
+
+\paragraph{SAE Organ Compilation \& Cross-Model Socket Transfer (Stages 14.2--14.4, 16.3).}
+A Sparse Autoencoder is trained on layer \texttt{L5} activations of \texttt{GuppyLM\_baseline}, compiling 10-neuron functional organs (\texttt{mem10\_abstain}, \texttt{reasoning\_vs\_facts}, \texttt{negation\_detect}). Frozen organs transfer to \texttt{MorbLM\_v0.4b\_sft} and \texttt{Qwen2.5-0.5B-Instruct} solely via an unsupervised linear \texttt{Socket}.
+
+\paragraph{Hybrid Semantic Verification \& Fault Isolation (Stages 16.5b, 17.3, 17.4).}
+To eliminate lexical overfitting observed in Stage~16.5 (45.83\%), Stage~17.3 pairs \texttt{IWS-01} (catching silent numeric mutations) with a zero-leakage \texttt{AdversarialPairAdapter} (23,153~params). In multi-organ chains (\texttt{MEM-10} $\to$ \texttt{IWS-03}), an intermediate \texttt{Validator Gate} blocks \texttt{ABSTAIN}, \texttt{CONFLICT}, malformed, and overflow ($|x|>10^7$) outputs.
+
+\section{Experimental Results}
+
+\begin{table}[h]
+\centering
+\caption{Structured Task Performance, Latency, and Open-Ended Audit (CPU-only, Intel Core 5, 32~GB RAM).}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Benchmark / Stage} & \textbf{N} & \textbf{Accuracy} & \textbf{Runtime Latency} & \textbf{Notes} \\
+\midrule
+Stage 16.2 Arithmetic (paired) & 20 & 100.0\% (vs 0\% gen) & 0.093~ms (mean) & $588.6\times$ vs gen (54.74~ms) \\
+Stage 16.2 MEM-10 (paired) & 20 & 100.0\% (vs 0\% gen) & 0.750~ms (mean) & $130.2\times$ vs gen (97.65~ms) \\
+Stage 17.2 Arith $10\times$ OOD & 300 & 100.0\% & 0.0234~ms ($p_{99}$) & Cold lazy: 1.05~ms \\
+Stage 17.2 MEM-10 Blind & 456 & 100.0\% & 0.3727~ms ($p_{99}$) & Full+SHA256: 121.8~ms; 324.5~MB RSS \\
+Stage 17.4 Error Propagation & 100 & 100.0\% valid & 0.0\% silent errors & 3 fault injection classes \\
+Stage 17.9 Open-Ended Reg. & 300 & FP=0\%, FN=0\% & 100\% paired match & Raw \texttt{v0.4b} vs Runtime \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Cross-Model Transfer (Stage 16.3) and Hybrid Adversarial Generalization (Stage 17.3).}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Stage 16.3 Organ} & \textbf{Donor GuppyLM} & \textbf{Target MorbLM} & \textbf{Target Qwen2.5-0.5B} \\
+\midrule
+\texttt{mem10\_abstain} & 92.50\% & 95.00\% (+44.2~pp) & 84.17\% (+25.0~pp) \\
+\texttt{reasoning\_vs\_facts} & 100.00\% & 98.89\% (+54.5~pp) & 98.89\% (+50.0~pp) \\
+\texttt{negation\_detect} & 100.00\% & 100.00\% (+50.0~pp) & 96.67\% (+48.9~pp) \\
+\midrule
+\textbf{Stage 17.3 Hybrid ($N=24$)} & \multicolumn{3}{l}{87.50\% overall (100\% on all 5 UK categories; 25\% on EN paraphrase)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Latent Protocol Bandwidth Ablation (Stage 17.6, 3 blind seeds; +8~bytes for 2 scalar flags).}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{Latent / Wire Bytes} & \textbf{Accuracy (Mean $\pm$ Std)} & \textbf{vs Random 32B} \\
+\midrule
+Random 32B Control & 32~B / 40~B & $82.22\% \pm 2.55\%$ & Baseline \\
+Learned 16B (4 floats) & 16~B / 24~B & $82.78\% \pm 0.96\%$ & $+0.56$~pp \\
+\textbf{Learned 32B (8 floats)} & \textbf{32~B / 40~B} & $\mathbf{94.44\% \pm 1.92\%}$ & $\mathbf{+12.22}$~\textbf{pp} \\
+Learned 64B / 128B & 64~B / 128~B & $95.00\%$ / $95.00\%$ & Plateau ($+0.56$~pp vs 32B) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+\begin{enumerate}
+    \item \textbf{Open-Ended Ceiling:} Modular organs do not expand the fluency or world knowledge of the frozen 8.78M backbone; in desktop deployment (\texttt{MorbLMCompanionAdapter}), open-ended queries escalate to larger local LLMs.
+    \item \textbf{Schema Dependence:} Sub-millisecond 100\% \texttt{MEM-10} accuracy requires structured \texttt{Entity.attr = value} inputs rather than unstructured prose.
+    \item \textbf{Cross-Lingual Gap:} \texttt{english\_paraphrase} remains at 25\% in Stage~17.3 due to the primarily Ukrainian tokenizer and corpus.
+    \item \textbf{Supervised Bottleneck Collapse (Stage~18.1):} Narrow supervised 32-byte encoders discard variance orthogonal to training tasks, yielding 50\% zero-shot transfer for unseen organs; geometry-preserving spaces are investigated in Stage~18.2.
+\end{enumerate}
+
+\end{document}
