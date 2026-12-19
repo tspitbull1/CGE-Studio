@@ -101,3 +101,13 @@ def test_morblm_companion_adapter_fast_and_escalate():
     ad = MorbLMCompanionAdapter(escalate_open_ended=True, lazy_backbone=True)
     assert ad.handle_message("347 + 589")["answer"] == "936"
     assert ad.handle_message("Привіт, розкажи про Пікачу!")["handled"] is False
+
+
+def test_morblm_companion_adapter_stage17_3_numeric_conflict():
+    from integrations.morblm_companion_adapter import MorbLMCompanionAdapter
+
+    ad = MorbLMCompanionAdapter(escalate_open_ended=True, lazy_backbone=True)
+    res = ad.handle_message("Параметр Core.ttl = 300.", memory_fact="Факт: Core.ttl = 120.")
+    assert res["handled"] is True
+    assert res["route"] == "stage17_3_iws01_numeric"
+    assert res["emotion"] == "alert"

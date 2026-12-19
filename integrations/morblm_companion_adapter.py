@@ -3,18 +3,20 @@
 MorbLM Runtime v1.0 Adapter for GuppyLM Desktop Companion (pokemon_companion_app.py).
 Acts as a thread-safe Tier-0 fast router before heavy local LLMs (Qwen / Lapa):
   - iWSP Fast Path (0.1–0.8 ms): exact arithmetic, comparisons, structured MEM-10
-  - Stage 14.4 ABSTAIN & Stage 15b View Check: fast L5 audit without generation
+  - Stage 17.3 Hybrid Fact Conflict Check: IWS-01 numeric gate (<0.2 ms) + AdversarialPairAdapter
   - Escalation: returns handled=False for open-ended chat so Qwen/Lapa takes over
 """
 
 from __future__ import annotations
 
 import os
+import re
 import sys
 import threading
 import time
 from pathlib import Path
 from typing import Any
+import torch
 
 
 def _ensure_cge_path(cge_studio_dir: str | Path | None = None) -> Path:
@@ -27,6 +29,8 @@ def _ensure_cge_path(cge_studio_dir: str | Path | None = None) -> Path:
 class MorbLMCompanionAdapter:
     """Drop-in Tier-0 adapter connecting MorbLMv1Runtime to pokemon_companion_app.py."""
 
+    _NUM_RE = re.compile(r"(?<![A-Za-z0-9_])-?\d+(?:\.\d+)?(?![A-Za-z0-9_])")
+
     def __init__(
         self,
         cge_studio_dir: str | Path | None = None,
@@ -38,10 +42,79 @@ class MorbLMCompanionAdapter:
         self.escalate_open_ended = escalate_open_ended
         self.abstain_threshold = abstain_threshold
         self._lock = threading.Lock()
+        self._adv_adapter = None
+        self._adv_checked = False
 
         from morblm_unified_cli import MorbLMv1Runtime
 
         self.rt = MorbLMv1Runtime(lazy_backbone=lazy_backbone, verify_integrity=True)
+
+    def _get_adv_adapter(self):
+        if not self._adv_checked:
+            self._adv_checked = True
+            data_dir = Path(os.environ.get("CGE_DATA_DIR", str(Path.home() / "CGE_DATA")))
+            adv_p = data_dir / "validated_models/MorbLM_stage17_3_adv_adapter.pt"
+            if adv_p.exists():
+                try:
+                    from scripts.run_stage16_5b_adversarial_fix import AdversarialPairAdapter
+                    ckpt = torch.load(str(adv_p), map_location="cpu", weights_only=False)
+                    model = AdversarialPairAdapter(d_in=ckpt.get("d_in", 384), d_hid=ckpt.get("d_hid", 48))
+                    model.load_state_dict(ckpt["state_dict"])
+                    model.eval()
+                    self._adv_adapter = model
+                except Exception:
+                    self._adv_adapter = None
+        return self._adv_adapter
+
+    def _iws01_numeric_consistent(self, text_a: str, text_b: str) -> tuple[bool, tuple[float, float] | None]:
+        """Fast <0.2 ms numeric consistency check via 9-param IWS-01 equality organ."""
+        nums_a = self._NUM_RE.findall(text_a)
+        nums_b = self._NUM_RE.findall(text_b)
+        if len(nums_a) == 1 and len(nums_b) == 1:
+            va, vb = float(nums_a[0]), float(nums_b[0])
+            with torch.no_grad():
+                eq_logit = self.rt.eq_net(torch.tensor([[va, vb]], dtype=torch.float32)).item()
+            return (eq_logit > 0.0), (va, vb)
+        return True, None
+
+    def check_fact_conflict(self, fact_a: str, fact_b: str) -> dict[str, Any]:
+        """Stage 17.3 hybrid conflict check: IWS-01 numeric gate + AdversarialPairAdapter (or Stage 15b fallback)."""
+        with self._lock:
+            return self._check_fact_conflict_unlocked(fact_a, fact_b)
+
+    def _check_fact_conflict_unlocked(self, fact_a: str, fact_b: str) -> dict[str, Any]:
+        num_ok, nums = self._iws01_numeric_consistent(fact_a, fact_b)
+        if not num_ok:
+            return {
+                "consistent": False,
+                "method": "stage17_3_iws01_numeric",
+                "score": 0.0,
+                "numbers": nums,
+                "verdict": "CONFLICT (Numeric Mismatch via IWS-01)",
+            }
+
+        adv = self._get_adv_adapter()
+        if adv is not None:
+            ha = self.rt._extract_l5(fact_a)
+            hb = self.rt._extract_l5(fact_b)
+            with torch.no_grad():
+                prob = float(torch.sigmoid(adv(ha, hb)).item())
+            return {
+                "consistent": prob >= 0.5,
+                "method": "stage17_3_hybrid_iws01_adversarial",
+                "score": round(prob, 4),
+                "verdict": "CONSISTENT" if prob >= 0.5 else "CONFLICT (Adversarial Semantic Mismatch)",
+            }
+
+        # Graceful fallback to Stage 15b view adapter if adversarial weights are absent
+        cmp = self.rt.compare_views(fact_a, fact_b)
+        score = cmp.get("stage15b_adapter_cosine", 1.0)
+        return {
+            "consistent": score >= 0.5,
+            "method": "stage15b_fallback",
+            "score": score,
+            "verdict": cmp.get("verdict", "UNKNOWN"),
+        }
 
     def handle_message(
         self,
@@ -49,18 +122,6 @@ class MorbLMCompanionAdapter:
         memory_fact: str | None = None,
         audit_before_escalate: bool = False,
     ) -> dict[str, Any]:
-        """
-        Main entry point for pokemon_companion_app.py.
-        Returns:
-            {
-              "handled": bool,       # True -> show 'answer' directly; False -> pass to Qwen/Lapa
-              "route": str,          # iws03_add_sub | iws01_02_cmp | iws08_mem10 | view_conflict | escalate_to_llm | ...
-              "answer": str | None,
-              "emotion": str,        # suggested sprite state: happy | neutral | confused | alert | thinking
-              "latency_ms": float,
-              "meta": dict,
-            }
-        """
         t0 = time.perf_counter()
         q = (user_text or "").strip()
         if not q:
@@ -68,7 +129,7 @@ class MorbLMCompanionAdapter:
 
         with self._lock:
             # 1. Fast iWSP paths (0% backbone overhead, <1 ms)
-            if "Факти:" in q and "Питання:" in q:
+            if self.rt.is_valid_mem10_schema(q):
                 res = self.rt.route_and_answer(q, with_abstain_audit=False)
                 emo = "confused" if res["answer"] == "ABSTAIN" else "happy"
                 return self._pack(True, res["route"], res["answer"], emo, t0, meta=res)
@@ -77,17 +138,17 @@ class MorbLMCompanionAdapter:
                 res = self.rt.route_and_answer(q, with_abstain_audit=False)
                 return self._pack(True, res["route"], res["answer"], "happy", t0, meta=res)
 
-            # 2. Optional semantic conflict check against a pinned memory fact (Stage 15b)
+            # 2. Stage 17.3 Hybrid conflict check against a pinned memory fact
             if memory_fact:
-                cmp = self.rt.compare_views(memory_fact, q)
-                if cmp["stage15b_adapter_cosine"] < 0.5:
+                chk = self._check_fact_conflict_unlocked(memory_fact, q)
+                if not chk["consistent"]:
                     return self._pack(
                         True,
-                        "stage15b_view_conflict",
+                        chk["method"],
                         f"Увага: це суперечить збереженому факту ({memory_fact}).",
                         "alert",
                         t0,
-                        meta=cmp,
+                        meta=chk,
                     )
 
             # 3. Open-ended Ukrainian query -> escalate to Qwen / Lapa LLM
@@ -107,18 +168,12 @@ class MorbLMCompanionAdapter:
                         )
                 return self._pack(False, "escalate_to_llm", None, "thinking", t0, meta=meta)
 
-            # 4. Offline micro-mode fallback (MorbLM_v0.4b_sft greedy generation)
+            # 4. Offline micro-mode fallback
             res = self.rt.route_and_answer(q, with_abstain_audit=True, max_new_tokens=24)
             emo = "confused" if res["route"] == "stage14_4_abstain_gate" else "neutral"
             return self._pack(True, res["route"], res["answer"], emo, t0, meta=res)
 
-    def check_fact_conflict(self, fact_a: str, fact_b: str) -> dict[str, Any]:
-        """Direct access to Stage 15b negation-aware view comparison."""
-        with self._lock:
-            return self.rt.compare_views(fact_a, fact_b)
-
     def status(self) -> dict[str, Any]:
-        """Returns runtime passport for companion status/debug panel."""
         with self._lock:
             return self.rt.info()
 
@@ -147,12 +202,9 @@ if __name__ == "__main__":
     adapter = MorbLMCompanionAdapter(escalate_open_ended=True, lazy_backbone=True)
     tests = [
         ("347 + 589", None),
-        ("max(250, 180)", None),
+        ("Параметр ZephyrRT.ttl_sec дорівнює 300.", "Факт: ZephyrRT.ttl_sec = 120."),
+        ("Система А керує системою Б.", "Система Б керує системою А."),
         ("Привіт, розкажи щось про Пікачу!", None),
-        (
-            "Параметр ZephyrRT.ttl_sec НЕ дорівнює 120, його значення змінено на 300.",
-            "Факт: ZephyrRT.ttl_sec = 120.",
-        ),
     ]
     for msg, mem in tests:
         out = adapter.handle_message(msg, memory_fact=mem)
