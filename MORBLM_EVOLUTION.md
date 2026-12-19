@@ -63,7 +63,7 @@
 | **Stage 14.0** Reproducibility Audit | ✅ PASS | `leakage=0`, `IWS-08=1.000`, `FGL-08=0.9306 ± 0.0127`, `SHA-256` зафіксовано | [`reports/stage14_0_audit.json`](reports/stage14_0_audit.json) |
 | **Stage 14.1** iWSP Generalization | ✅ PASS | 4 нові операції (`32p`): **100%** на 10× OOD vs `0.0–0.4%` `AdamW` (`min/abs_diff/clamp`) | [`reports/stage14_1_iwsp_generalization.json`](reports/stage14_1_iwsp_generalization.json) |
 | **Stage 14.2** Auto Feature-to-Organ | ✅ PASS | Авто-орган із SAE (`91.39%`) vs matched random (`76.94%`): **`+14.45 п.п.`** | [`reports/stage14_2_feature_to_organ.json`](reports/stage14_2_feature_to_organ.json) |
-| **Stage 14.3** Cross-Model Transfer | 🔄 Next | `GuppyLM → MorbLM → Qwen2.5-0.5B` (Procrustes + Socket vs Socket-only) | — |
+| **Stage 14.3** Cross-Model Transfer | ✅ PASS | Заморожений 10-нейронний орган `GuppyLM` → `MorbLM` (**`91.67%`** vs `38.33%`, `+53.34 п.п.`; Procrustes `80.55%`) → **`Qwen2.5-0.5B`** (**`81.11%`** vs `56.11%`, **`+25.0 п.п.`**) | [`reports/stage14_3_cross_model_transfer.json`](reports/stage14_3_cross_model_transfer.json) |
 | **Stage 15** Predictive Geometry (`PRH-001`) | ❌ FAIL (Diagnostic) | Семантичний колапс заперечення на `L5`: `GuppyLM margin=-0.012`, `MorbLM=-0.198`; Procrustes `0.7373` | [`reports/stage15_predictive_geometry.json`](reports/stage15_predictive_geometry.json) |
 
 ## Стандарт Training Passport (v2)
