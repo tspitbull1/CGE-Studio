@@ -71,5 +71,10 @@
 | **Stage 16.1** Runtime Integrity | ✅ PASS | Реальний generative fallback, суворий роутер, портативні шляхи, `SHA-256` manifest (`+694.4 KB`, `+2.02%`) | [`morblm_unified_cli.py`](morblm_unified_cli.py) |
 | **Stage 16.2** Paired Benchmark | ✅ PASS | Однакові запити (`N=20`): арифметика `0.093 ms` (**588.6×**, `100%` vs `0%`), `MEM-10` `0.750 ms` (**130.2×**, `100%` vs `0%`) | [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json) |
 
+| **Stage 16.3** Multifunction Transfer | ✅ PASS | 3 функції (`Guppy→Morb→Qwen`): `abstain` (95.0% / 84.2%), `reasoning` (98.9% / 98.9%), `negation` (100.0% / 96.7%) | [`reports/stage16_3_multifunction_transfer.json`](reports/stage16_3_multifunction_transfer.json) |
+| **Stage 16.4** Compositional Reasoning | ✅ PASS | Ланцюжок 3 органів: **`94.44%`** vs `33.33%` `iWSP-only` | [`reports/stage16_4_compositional_reasoning.json`](reports/stage16_4_compositional_reasoning.json) |
+| **Stage 16.5** Adversarial Semantics | ❌ FAIL (Overfit) | Out-of-template стрес-тест (`45.83%`): адаптер Stage 15b перенавчився на шаблон `"НЕ"` (`subject_swap / number_change / causal = 0%`) | [`reports/stage16_5_adversarial_semantics.json`](reports/stage16_5_adversarial_semantics.json) |
+| **Stage 16.6** Organ-to-Organ Protocol | ✅ PASS | 32-байтне латентне повідомлення (1 прохід `L5`): **`95.56%`**, `9.099 ms` (**1.55×** vs 2-pass) | [`reports/stage16_6_organ_communication.json`](reports/stage16_6_organ_communication.json) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
