@@ -85,5 +85,8 @@
 | **Stage 17.3** Semantic Generalization | ✅ PASS | Гібрид `IWS-01 + AdversarialPairAdapter`: **`87.50%`** (`+8.33 п.п.` vs Stage 16.5b) | [`reports/stage17_3_semantic_generalization.json`](reports/stage17_3_semantic_generalization.json) |
 | **Stage 17.4** Error Propagation | ✅ PASS | Ін'єкція 3 типів збоїв (`N=100`): `error_propagation_rate = 0.0`, `valid_chain = 100%` | [`reports/stage17_4_compositional_error_propagation.json`](reports/stage17_4_compositional_error_propagation.json), [`reports/stage17_final_synthesis.md`](reports/stage17_final_synthesis.md) |
 
+| **Stage 17.9** Open-Ended Regression | ✅ PASS | `300` запитів (240 UA/EN/Mixed + 60 structured): `FP=0.0`, `FN=0.0`, `paired raw vs runtime = 100%` | [`reports/stage17_9_open_ended_regression.json`](reports/stage17_9_open_ended_regression.json) |
+| **Stage 18.1** Shared 32B Latent Space | ⚠️ PARTIAL | Заморожений 32B encoder (`abstain`+`reasoning`) → zero-shot новий орган `negation_detect`: `Guppy=75.0%`, **`MorbLM zero-shot=50.0%`** vs `Random=42.5%` | [`reports/stage18_1_shared_latent_space.json`](reports/stage18_1_shared_latent_space.json) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
