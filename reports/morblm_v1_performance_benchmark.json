@@ -1,0 +1,58 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "MorbLM v1.0 Performance Comparison Benchmark (CPU-only)",
+  "benchmarks": {
+    "1_iws03_arithmetic_fast_path": {
+      "n": 200,
+      "mean_ms": 0.012,
+      "p50_ms": 0.01,
+      "p95_ms": 0.017,
+      "qps": 86858.4,
+      "accuracy": 1.0,
+      "footprint_kb": 0.024
+    },
+    "2_iws08_mem10_hybrid": {
+      "n": 120,
+      "mean_ms": 0.24,
+      "p50_ms": 0.26,
+      "p95_ms": 0.411,
+      "qps": 4160.4,
+      "accuracy": 1.0,
+      "footprint_kb": 0.104
+    },
+    "3_stage14_4_abstain_organ": {
+      "n": 60,
+      "mean_ms": 22.768,
+      "p50_ms": 20.674,
+      "p95_ms": 41.734,
+      "qps": 43.9,
+      "accuracy": 0.9,
+      "footprint_kb": 693.8
+    },
+    "4_stage15b_view_adapter": {
+      "n": 30,
+      "mean_ms": 18.954,
+      "p50_ms": 18.71,
+      "p95_ms": 29.639,
+      "qps": 52.8,
+      "accuracy": 1.0,
+      "footprint_kb": 693.8
+    },
+    "5_baseline_greedy_gen_8tok": {
+      "n": 15,
+      "mean_ms": 122.12,
+      "p50_ms": 121.065,
+      "p95_ms": 162.168,
+      "qps": 8.2,
+      "accuracy": 0.2278,
+      "footprint_kb": 40422.0
+    }
+  },
+  "speedups_vs_8tok_generation": {
+    "iws03_vs_greedy_gen_x": 10176.7,
+    "iws08_mem10_vs_greedy_gen_x": 508.8,
+    "stage14_4_abstain_vs_greedy_gen_x": 5.4,
+    "stage15b_view_vs_greedy_gen_x": 6.4
+  },
+  "wall_sec": 3.91
+}
