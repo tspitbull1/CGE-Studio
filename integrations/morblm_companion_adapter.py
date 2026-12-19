@@ -66,14 +66,20 @@ class MorbLMCompanionAdapter:
                     self._adv_adapter = None
         return self._adv_adapter
 
+    @staticmethod
+    def _normalize_asr_text(text: str) -> str:
+        # Strip Whisper trailing punctuation artifacts around numbers (e.g. "0.50," -> "0.50")
+        return re.sub(r"(\d)[,;.:!?]+(?=\s|$)", r"\1", (text or "").strip())
+
     def _iws01_numeric_consistent(self, text_a: str, text_b: str) -> tuple[bool, tuple[float, float] | None]:
-        """Fast <0.2 ms numeric consistency check via 9-param IWS-01 equality organ."""
-        nums_a = self._NUM_RE.findall(text_a)
-        nums_b = self._NUM_RE.findall(text_b)
+        """Fast <0.2 ms numeric consistency check via 9-param IWS-01 equality organ (float-scaled)."""
+        nums_a = self._NUM_RE.findall(self._normalize_asr_text(text_a))
+        nums_b = self._NUM_RE.findall(self._normalize_asr_text(text_b))
         if len(nums_a) == 1 and len(nums_b) == 1:
             va, vb = float(nums_a[0]), float(nums_b[0])
+            scale = 1000.0 if (not va.is_integer() or not vb.is_integer()) else 1.0
             with torch.no_grad():
-                eq_logit = self.rt.eq_net(torch.tensor([[va, vb]], dtype=torch.float32)).item()
+                eq_logit = self.rt.eq_net(torch.tensor([[va * scale, vb * scale]], dtype=torch.float32)).item()
             return (eq_logit > 0.0), (va, vb)
         return True, None
 

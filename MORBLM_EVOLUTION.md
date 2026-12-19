@@ -88,5 +88,8 @@
 | **Stage 17.9** Open-Ended Regression | ✅ PASS | `300` запитів (240 UA/EN/Mixed + 60 structured): `FP=0.0`, `FN=0.0`, `paired raw vs runtime = 100%` | [`reports/stage17_9_open_ended_regression.json`](reports/stage17_9_open_ended_regression.json) |
 | **Stage 18.1** Shared 32B Latent Space | ⚠️ PARTIAL | Заморожений 32B encoder (`abstain`+`reasoning`) → zero-shot новий орган `negation_detect`: `Guppy=75.0%`, **`MorbLM zero-shot=50.0%`** vs `Random=42.5%` | [`reports/stage18_1_shared_latent_space.json`](reports/stage18_1_shared_latent_space.json) |
 
+| **Stage 18.2** Recon & Procrustes Space | ⚠️ PARTIAL | `64d/128d` AE + `Procrustes` на 72 прикладах: `Guppy=100%`, `MorbLM zero-shot=50%` (рангове обмеження 72×384) | [`reports/stage18_2_reconstruction_shared_space.json`](reports/stage18_2_reconstruction_shared_space.json) |
+| **Stage 18.3** Whisper ASR Robustness | ✅ PASS | `16` ASR-сценаріїв: **`100.0%`** (`numeric=100%`, `semantic=100%`, `no_hijack=100%`) | [`reports/stage18_3_asr_whisper_robustness.json`](reports/stage18_3_asr_whisper_robustness.json) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
