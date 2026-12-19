@@ -41,3 +41,4 @@
 | **`MEM-10` Blind (`IWS-08` vs 12 tok)** | `0.750 ms` (`100.0%`) | `97.653 ms` (`0.0%`) | **130.2×** |
 
 - Повний звіт: [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json)
+- Фінальний звіт **Stage 16 (Modular Runtime & Organ Protocol)**: [`reports/stage16_final_synthesis.md`](reports/stage16_final_synthesis.md)

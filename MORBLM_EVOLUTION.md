@@ -76,5 +76,7 @@
 | **Stage 16.5** Adversarial Semantics | ❌ FAIL (Overfit) | Out-of-template стрес-тест (`45.83%`): адаптер Stage 15b перенавчився на шаблон `"НЕ"` (`subject_swap / number_change / causal = 0%`) | [`reports/stage16_5_adversarial_semantics.json`](reports/stage16_5_adversarial_semantics.json) |
 | **Stage 16.6** Organ-to-Organ Protocol | ✅ PASS | 32-байтне латентне повідомлення (1 прохід `L5`): **`95.56%`**, `9.099 ms` (**1.55×** vs 2-pass) | [`reports/stage16_6_organ_communication.json`](reports/stage16_6_organ_communication.json) |
 
+| **Stage 16.5b** Adversarial Fix | ⚠️ PARTIAL | Pair-adapter (`23153`p, zero-leakage, `0%` base): `45.83%` → **`79.17%`** (`+33.34 п.п.`) | [`reports/stage16_5b_adversarial_fix.json`](reports/stage16_5b_adversarial_fix.json), [`reports/stage16_final_synthesis.md`](reports/stage16_final_synthesis.md) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
