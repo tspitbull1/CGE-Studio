@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "experiment": "Stage 16.3 — Cross-Model Multifunction Transfer (GuppyLM -> MorbLM -> Qwen2.5-0.5B)",
   "tasks": {
     "mem10_abstain": {

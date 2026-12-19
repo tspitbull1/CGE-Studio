@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MorbLM Runtime v1.0 Unified CLI (CGE Studio v1.28.1, CPU-first)
+MorbLM Runtime v1.0 Unified CLI (CGE Studio, CPU-first; version read from VERSION)
 - Frozen Backbone: MorbLM_v0.4b_sft (10.3M, 0% base weights modified, SHA-256 verified)
 - Stage 13 iWSP Organs: IWS-01 (eq), IWS-02 (max/delta), IWS-03 (add/sub), IWS-08 (MEM-10)
 - Stage 14.4 Compiled Organ: 10-neuron ABSTAIN detector + Unsupervised Socket (SHA-256 verified)
@@ -100,15 +100,19 @@ class MorbLMv1Runtime:
 
     @classmethod
     def is_valid_mem10_schema(cls, text: str) -> bool:
-        """Strict structural check for MEM-10 schema: 'Факти:' + at least one '- k = v' line + 'Питання:'."""
-        if "Факти:" not in text or "Питання:" not in text:
+        q = (text or "").strip()
+        if "Факти:" not in q or "Питання:" not in q:
             return False
-        idx_f = text.find("Факти:")
-        idx_q = text.find("Питання:")
-        if idx_q <= idx_f:
+        after_facts = q.split("Факти:", 1)[1]
+        if "Питання:" not in after_facts:
             return False
-        facts_block = text[idx_f:idx_q]
-        return cls._STRICT_MEM10_FACT_LINE_RE.search(facts_block) is not None
+        facts_block, q_block = after_facts.split("Питання:", 1)
+        clauses = [c.strip().lstrip("-").strip() for c in re.split(r"[;\n]+", facts_block) if c.strip()]
+        if not clauses:
+            return False
+        if not all(cls._STRICT_MEM10_FACT_LINE_RE.search(c) for c in clauses):
+            return False
+        return bool(re.search(r"[A-Za-zА-Яа-яІіЇїЄє0-9_]+\.[A-Za-zА-Яа-яІіЇїЄє0-9_]+", q_block.strip()))
 
     def _verify_bundle(self, b: dict) -> None:
         m = b.get("manifest")
@@ -150,18 +154,41 @@ class MorbLMv1Runtime:
 
     def _verify_external_manifest(self) -> None:
         ext_p = ROOT / "artifacts_manifest.json"
+        sig_p = ROOT / "artifacts_manifest.json.sig"
+        pub_p = ROOT / "artifacts_manifest.pub"
         if not ext_p.exists():
-            return
-        ext = json.loads(ext_p.read_text(encoding="utf-8")).get("artifacts_sha256", {})
-        if ext.get("backbone") and self.model_path.exists():
-            got = _file_sha256(self.model_path)
-            if got != ext["backbone"]:
-                raise ValueError(f"External manifest backbone SHA-256 mismatch: {got} != {ext['backbone']}")
-            self.backbone_verified = True
-        if ext.get("bundle") and self.bundle_path.exists():
-            got = _file_sha256(self.bundle_path)
-            if got != ext["bundle"]:
-                raise ValueError(f"External manifest bundle SHA-256 mismatch: {got} != {ext['bundle']}")
+            raise FileNotFoundError(f"Fail-closed: external manifest missing: {ext_p}")
+        raw_bytes = ext_p.read_bytes()
+        if sig_p.exists() and pub_p.exists():
+            import base64
+            from cryptography.hazmat.primitives import serialization
+            pub = serialization.load_pem_public_key(pub_p.read_bytes())
+            pub.verify(base64.b64decode(sig_p.read_text(encoding="utf-8").strip()), raw_bytes)
+        else:
+            raise FileNotFoundError("Fail-closed: Ed25519 signature or public key missing for artifacts_manifest.json")
+
+        ext = json.loads(raw_bytes.decode("utf-8")).get("artifacts_sha256", {})
+        checks = [
+            ("backbone", self.model_path, True),
+            ("bundle", self.bundle_path, True),
+            ("onnx_l5", self.data_dir / "validated_models/MorbLM_v0.4b_L5_int8.onnx", False),
+            ("stage17_3_adv_adapter", self.data_dir / "validated_models/MorbLM_stage17_3_adv_adapter.pt", False),
+        ]
+        for key, fpath, required in checks:
+            expected = ext.get(key)
+            if not expected:
+                continue
+            if not fpath.exists():
+                if required:
+                    raise FileNotFoundError(f"Fail-closed: required artifact missing: {fpath}")
+                continue
+            got = _file_sha256(fpath)
+            if got != expected:
+                raise ValueError(f"External manifest {key} SHA-256 mismatch: {got} != {expected}")
+            if key == "backbone":
+                self.backbone_verified = True
+            elif key == "bundle":
+                self.bundle_verified = True
 
     def _ensure_backbone(self) -> None:
         if self._backbone_loaded:
@@ -272,7 +299,7 @@ class MorbLMv1Runtime:
             za = F.normalize(self.view_adapter(ha), dim=-1)
             zb = F.normalize(self.view_adapter(hb), dim=-1)
             jepa_cos = float((za * zb).sum(dim=-1).item())
-        verdict = "EQUIVALENT (Good-view)" if jepa_cos >= 0.5 else "LOW_SIMILARITY (Contradictory or Different)"
+        verdict = "EQUIVALENT (Good-view)" if jepa_cos >= 0.5 else "DIFFERENT_OR_UNRELATED (Use Stage 17.3 hybrid check for contradiction)"
         return {
             "raw_l5_cosine": round(raw_cos, 4),
             "stage15b_adapter_cosine": round(jepa_cos, 4),

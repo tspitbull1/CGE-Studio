@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "backbone_passport": {
     "name": "MorbLM_v0.4b_sft",
     "max_seq_len": 256,

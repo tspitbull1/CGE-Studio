@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "experiment": "Stage 18.1 — Frozen 32B Shared Latent Space & Zero-Shot New Organ Transfer",
   "latent_payload_bytes": 32,
   "encoder_trained_on": [
