@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "experiment": "Feature Geometry Lab — FGL-06 Cross-Model Feature Alignment (GuppyLM vs MorbLM_v0.4b)",
   "layer": 5,
   "live_guppy_features_checked": 506,

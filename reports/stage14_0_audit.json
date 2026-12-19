@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "experiment": "Stage 14.0 — Reproducibility, Leakage & Multi-Seed Audit (Passport v2)",
   "seeds": [
     202612,

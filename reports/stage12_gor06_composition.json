@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "experiment": "Stage 12 — GOR-06 Multi-Organ Composition (RMSNorm Bus)",
   "target": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
   "organ_A": {

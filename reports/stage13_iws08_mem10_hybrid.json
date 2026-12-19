@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "experiment": "Stage 13 — IWS-08 Hybrid iWSP Solver on External MEM-10 Blind (N=360)",
   "iwsp_params_used": 26,
   "iwsp_bytes_fp32": 104,

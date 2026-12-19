@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "experiment": "Stage 16.4 — Compositional Organ Reasoning (3-Organ Chain vs iWSP-Only, 3 seeds)",
   "seeds": [
     202612,
