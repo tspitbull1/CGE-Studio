@@ -1,0 +1,21 @@
+{
+  "repo_version": "v1.29.1",
+  "experiment": "Stage 18.2b — Cross-Architecture PCA-32 + Procrustes (180 anchors -> unseen negation_detect)",
+  "n_anchors": 180,
+  "pca_dim": 32,
+  "results": {
+    "morblm_pca32_procrustes": {
+      "guppy_acc": 1.0,
+      "morblm_zeroshot_acc": 0.5,
+      "random_control_acc": 0.575
+    },
+    "qwen25_05b_pca32_procrustes": {
+      "guppy_acc": 1.0,
+      "morblm_zeroshot_acc": 0.5,
+      "random_control_acc": 0.575
+    }
+  },
+  "best_zeroshot_acc": 0.5,
+  "overall_verdict": "PARTIAL",
+  "wall_sec": 42.44
+}

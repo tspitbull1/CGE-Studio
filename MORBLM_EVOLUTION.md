@@ -91,5 +91,7 @@
 | **Stage 18.2** Recon & Procrustes Space | ⚠️ PARTIAL | `64d/128d` AE + `Procrustes` на 72 прикладах: `Guppy=100%`, `MorbLM zero-shot=50%` (рангове обмеження 72×384) | [`reports/stage18_2_reconstruction_shared_space.json`](reports/stage18_2_reconstruction_shared_space.json) |
 | **Stage 18.3** Whisper ASR Robustness | ✅ PASS | `16` ASR-сценаріїв: **`100.0%`** (`numeric=100%`, `semantic=100%`, `no_hijack=100%`) | [`reports/stage18_3_asr_whisper_robustness.json`](reports/stage18_3_asr_whisper_robustness.json) |
 
+| **Stage 18.2b** Qwen+Morb PCA-32 Procrustes | ⚠️ PARTIAL | `180` стверджувальних якорів → `negation_detect`: `Guppy=100%`, `MorbLM=50%`, `Qwen2.5-0.5B=50%` (доведено Support Coverage Requirement) | [`reports/stage18_2b_qwen_procrustes.json`](reports/stage18_2b_qwen_procrustes.json) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
