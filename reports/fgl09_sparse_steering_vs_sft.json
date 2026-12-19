@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.28.1",
+  "repo_version": "v1.29.0",
   "experiment": "Feature Geometry Lab — FGL-09 Sparse Steering (10 SAE features) vs Full SFT",
   "layer": 5,
   "steered_features_count": 10,

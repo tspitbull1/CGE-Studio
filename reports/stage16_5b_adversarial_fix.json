@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.28.1",
+  "repo_version": "v1.29.0",
   "experiment": "Stage 16.5b — Adversarial Contrastive Training (Zero-Leakage Fix)",
   "adapter_params": 23153,
   "base_weights_modified_pct": 0.0,

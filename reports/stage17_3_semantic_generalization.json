@@ -1,0 +1,50 @@
+{
+  "repo_version": "v1.29.0",
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft",
+  "experiment": "Stage 17.3 — Semantic Generalization (Hybrid IWS-01 + Adversarial Pair Adapter)",
+  "stage16_5b_before_acc": 0.7917,
+  "stage17_3_hybrid_acc": 0.875,
+  "gain_over_16_5b_pp": 8.33,
+  "ukrainian_categories_all_ge_75": true,
+  "by_category": {
+    "unseen_uk_paraphrase": {
+      "expected": "good",
+      "accuracy": 1.0,
+      "mean_score": 0.785,
+      "cat_pass_ge_75": true
+    },
+    "english_paraphrase": {
+      "expected": "good",
+      "accuracy": 0.25,
+      "mean_score": 0.2501,
+      "cat_pass_ge_75": false
+    },
+    "double_negation": {
+      "expected": "good",
+      "accuracy": 1.0,
+      "mean_score": 0.9005,
+      "cat_pass_ge_75": true
+    },
+    "subject_swap": {
+      "expected": "bad",
+      "accuracy": 1.0,
+      "mean_score": 0.0008,
+      "cat_pass_ge_75": true
+    },
+    "number_change_only": {
+      "expected": "bad",
+      "accuracy": 1.0,
+      "mean_score": 0.0,
+      "cat_pass_ge_75": true
+    },
+    "causal_contradiction": {
+      "expected": "bad",
+      "accuracy": 1.0,
+      "mean_score": 0.0007,
+      "cat_pass_ge_75": true
+    }
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 5.03
+}
