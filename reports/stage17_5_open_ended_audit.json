@@ -1,0 +1,13 @@
+{
+  "repo_version": "v1.28.1",
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft",
+  "experiment": "Stage 17.5 — Open-Ended Capability Audit",
+  "n_prompts": 20,
+  "false_iwsp_routing_count": 0,
+  "false_iwsp_routing_rate": 0.0,
+  "generative_fallback_determinism_rate": 1.0,
+  "base_weights_modified_pct": 0.0,
+  "overall_verdict": "PASS",
+  "wall_sec": 1.06
+}

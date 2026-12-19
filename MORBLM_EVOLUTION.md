@@ -78,5 +78,9 @@
 
 | **Stage 16.5b** Adversarial Fix | ⚠️ PARTIAL | Pair-adapter (`23153`p, zero-leakage, `0%` base): `45.83%` → **`79.17%`** (`+33.34 п.п.`) | [`reports/stage16_5b_adversarial_fix.json`](reports/stage16_5b_adversarial_fix.json), [`reports/stage16_final_synthesis.md`](reports/stage16_final_synthesis.md) |
 
+| **Stage 17.2** Benchmark v2 | ✅ PASS | `1056` запитів (3 seeds): `arith OOD p99=0.0234 ms` (`100%`), `MEM-10 p99=0.3727 ms` (`100.0%`), RAM `324.5 MB`, cold `121.8 ms` | [`reports/stage17_2_benchmark_v2.json`](reports/stage17_2_benchmark_v2.json) |
+| **Stage 17.5** Open-Ended Audit | ✅ PASS | `20` діалогових запитів: `false_iwsp_routing = 0.0`, fallback determinism `100%` (`0%` регресії) | [`reports/stage17_5_open_ended_audit.json`](reports/stage17_5_open_ended_audit.json) |
+| **Stage 17.6** Protocol Ablation | ⚠️ +12.22 п.п. | `16B=82.78%` → **`32B=94.44%`** → `64B=95.00%` → `128B=95.00%` vs `Random 32B=82.22%` | [`reports/stage17_6_protocol_ablation.json`](reports/stage17_6_protocol_ablation.json) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.
