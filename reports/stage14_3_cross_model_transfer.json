@@ -1,0 +1,25 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 14.3 (PPI-03) — Cross-Model Socket Transfer (GuppyLM -> MorbLM -> Qwen2.5-0.5B)",
+  "blind_seeds": [
+    202612,
+    202677,
+    202699
+  ],
+  "donor_organ_source": "GuppyLM_baseline L5 (Stage 14.2 frozen 10-neuron organ)",
+  "morb_transfer": {
+    "zero_shot": 0.2945,
+    "procrustes": 0.8055,
+    "socket_donor": 0.9167,
+    "socket_random_organ": 0.3833,
+    "transfer_gain_pp": 53.34
+  },
+  "qwen_transfer": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "socket_donor_mean": 0.8111,
+    "socket_random_organ_mean": 0.5611,
+    "transfer_gain_pp": 25.0
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 183.25
+}
