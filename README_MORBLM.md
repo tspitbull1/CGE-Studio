@@ -25,3 +25,4 @@
 - Загальна документація CGE Studio: [`README.md`](README.md)
 - Порівняльний звіт **Full SFT vs GOR vs iWSP**: [`reports/stage12_13_synthesis.md`](reports/stage12_13_synthesis.md)
 - Фінальний звіт **Feature Geometry Lab (`FGL-01`–`FGL-10`)**: [`reports/fgl_final_synthesis.md`](reports/fgl_final_synthesis.md)
+- Фінальний звіт **Stage 14–15 (Portable Program Induction & JEPA)**: [`reports/stage14_15_synthesis.md`](reports/stage14_15_synthesis.md)

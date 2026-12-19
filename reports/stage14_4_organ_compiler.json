@@ -1,0 +1,68 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 14.4 (PPI-04) — Autonomous Organ Compiler (End-to-End, 2 Functions)",
+  "tasks": {
+    "mem10_abstain": {
+      "discovered_feature_ids": [
+        1510,
+        1024,
+        1459,
+        537,
+        256,
+        1431,
+        681,
+        685,
+        1487,
+        728
+      ],
+      "causal_ablation_kl_ratio": 11.73,
+      "spec_bytes": 217,
+      "sha256_match": true,
+      "guppy_blind_mean": 0.8667,
+      "morb_socket_transfer_mean": 0.9167,
+      "guppy_per_split": {
+        "202612": 0.95,
+        "202677": 0.8,
+        "202699": 0.85
+      },
+      "morb_per_split": {
+        "202612": 0.9,
+        "202677": 0.9667,
+        "202699": 0.8833
+      },
+      "verdict": "PASS"
+    },
+    "reasoning_vs_facts": {
+      "discovered_feature_ids": [
+        1221,
+        163,
+        1434,
+        1452,
+        130,
+        1365,
+        1413,
+        22,
+        1189,
+        369
+      ],
+      "causal_ablation_kl_ratio": 11.75,
+      "spec_bytes": 221,
+      "sha256_match": true,
+      "guppy_blind_mean": 1.0,
+      "morb_socket_transfer_mean": 0.9917,
+      "guppy_per_split": {
+        "chunk0": 1.0,
+        "chunk1": 1.0,
+        "chunk2": 1.0
+      },
+      "morb_per_split": {
+        "chunk0": 1.0,
+        "chunk1": 1.0,
+        "chunk2": 0.975
+      },
+      "verdict": "PASS"
+    }
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 14.73
+}

@@ -46,3 +46,20 @@ def test_iws08_mem10_solver():
         "Питання: Яке актуальне значення ZephyrRT.drift_tol?"
     )
     assert solve_mem10_item(msg, eq_net, arith_net) == "512"
+
+
+def test_stage14_4_organ_compiler_sha256_roundtrip():
+    from scripts.run_fgl01_sae import SparseAutoencoder
+    from scripts.run_stage14_2_feature_to_organ import ExtractedFeatureOrgan
+    from scripts.run_stage14_4_organ_compiler import compile_spec, organ_sha256, reconstruct_organ_from_spec
+
+    torch.manual_seed(0)
+    sae = SparseAutoencoder(d_model=16, expansion=2)
+    fids = [1, 4, 7, 12]
+    organ = ExtractedFeatureOrgan(sae.b_dec.data, sae.encoder.weight.data[fids], sae.encoder.bias.data[fids])
+    with torch.no_grad():
+        organ.head.weight.copy_(torch.tensor([[0.25, -0.5, 0.75, -0.125]]))
+        organ.head.bias.copy_(torch.tensor([0.1]))
+    spec = compile_spec("smoke_task", fids, organ)
+    rec = reconstruct_organ_from_spec(spec, sae)
+    assert organ_sha256(organ) == organ_sha256(rec)
