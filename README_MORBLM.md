@@ -43,3 +43,5 @@
 - Повний звіт: [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json)
 - Фінальний звіт **Stage 16 (Modular Runtime & Organ Protocol)**: [`reports/stage16_final_synthesis.md`](reports/stage16_final_synthesis.md)
 - Фінальний звіт **Stage 17 (Reliability, Benchmark v2 & Protocol Ablation)**: [`reports/stage17_final_synthesis.md`](reports/stage17_final_synthesis.md)
+- Технічний препринт **v1.29.0** (UA / EN): [`docs/PREPRINT_v1_29_0.md`](docs/PREPRINT_v1_29_0.md) · [`docs/PREPRINT_v1_29_0_EN.md`](docs/PREPRINT_v1_29_0_EN.md)
+- Release Notes **v1.29.0**: [`docs/RELEASE_NOTES_v1_29_0.md`](docs/RELEASE_NOTES_v1_29_0.md)
