@@ -1,0 +1,32 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 15b — Contrastive View Adapter (PRH-001 Fix, 0% Base Weights Changed)",
+  "blind_seeds": [
+    202612,
+    202677,
+    202699
+  ],
+  "layer": 5,
+  "results": {
+    "GuppyLM_baseline": {
+      "adapter_params": 24640,
+      "margin_before_mean": -0.012,
+      "margin_after_mean": 1.3209,
+      "margin_after_std": 0.0673,
+      "cos_good_after_mean": 0.9998,
+      "cos_bad_after_mean": -0.3211,
+      "pass_margin_ge_0_15": true
+    },
+    "MorbLM_v0.4b_sft": {
+      "adapter_params": 24640,
+      "margin_before_mean": -0.198,
+      "margin_after_mean": 1.5727,
+      "margin_after_std": 0.0621,
+      "cos_good_after_mean": 0.986,
+      "cos_bad_after_mean": -0.5867,
+      "pass_margin_ge_0_15": true
+    }
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 10.41
+}
