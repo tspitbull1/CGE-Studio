@@ -32,7 +32,7 @@
 **Розділення версій:**
 - **Backbone weights:** `MorbLM v0.4b_sft` (`34,301.8 KB`, заморожені, `0%` змін)
 - **Unified Runtime:** `MorbLM Runtime v1.0` (`+694.4 KB` бандл, `+2.02%`, `SHA-256` перевірено)
-- **CGE Studio:** `v1.27.0`
+- **CGE Studio:** `v1.28.1`
 
 **Чесний парний бенчмарк (однакові запити та `N=20`):**
 | Задача (`N=20`) | `MorbLM Runtime v1.0` | `Baseline Gen` (`v0.4b`) | Прискорення |

@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.26.0",
+  "repo_version": "v1.28.1",
   "experiment": "Stage 16.4 — Compositional Organ Reasoning (3-Organ Chain vs iWSP-Only, 3 seeds)",
   "seeds": [
     202612,
@@ -16,5 +16,7 @@
     "missing_abstain": 0.9333
   },
   "overall_verdict": "PASS",
-  "wall_sec": 2.56
+  "wall_sec": 2.56,
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft"
 }
