@@ -171,8 +171,8 @@ class MorbLMv1Runtime:
         checks = [
             ("backbone", self.model_path, True),
             ("bundle", self.bundle_path, True),
-            ("onnx_l5", self.data_dir / "validated_models/MorbLM_v0.4b_L5_int8.onnx", False),
-            ("stage17_3_adv_adapter", self.data_dir / "validated_models/MorbLM_stage17_3_adv_adapter.pt", False),
+            ("onnx_l5", getattr(self, "data_dir", self.model_path.parent.parent) / "validated_models/MorbLM_v0.4b_L5_int8.onnx", False),
+            ("stage17_3_adv_adapter", getattr(self, "data_dir", self.model_path.parent.parent) / "validated_models/MorbLM_stage17_3_adv_adapter.pt", False),
         ]
         for key, fpath, required in checks:
             expected = ext.get(key)
