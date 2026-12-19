@@ -1,0 +1,49 @@
+{
+  "repo_version": "v1.28.1",
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft",
+  "experiment": "Stage 17.2 — Benchmark v2 (1,050+ queries, 3 seeds, p99, CI, RAM)",
+  "seeds": [
+    202612,
+    202677,
+    202699
+  ],
+  "total_queries": 1056,
+  "cold_start_ms": {
+    "lazy_init": 1.05,
+    "full_backbone_and_sha256": 121.8
+  },
+  "peak_rss_mb": 324.5,
+  "arithmetic_indist": {
+    "n": 300,
+    "mean_ms": 0.0145,
+    "ci95_ms": 0.0005,
+    "p50_ms": 0.0128,
+    "p95_ms": 0.0187,
+    "p99_ms": 0.0412,
+    "qps": 68775.9,
+    "acc_mean": 1.0
+  },
+  "arithmetic_ood_10x": {
+    "n": 300,
+    "mean_ms": 0.0146,
+    "ci95_ms": 0.0003,
+    "p50_ms": 0.0129,
+    "p95_ms": 0.0196,
+    "p99_ms": 0.0234,
+    "qps": 68678.8,
+    "acc_mean": 1.0
+  },
+  "mem10_blind": {
+    "n": 456,
+    "mean_ms": 0.1526,
+    "ci95_ms": 0.0113,
+    "p50_ms": 0.0908,
+    "p95_ms": 0.3348,
+    "p99_ms": 0.3727,
+    "qps": 6554.7,
+    "acc_mean": 1.0
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 0.21
+}

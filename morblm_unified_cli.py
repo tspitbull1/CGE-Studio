@@ -56,7 +56,7 @@ class MorbLMv1Runtime:
     _STRICT_CMP_RE = re.compile(
         r"^\s*(?:max|delta|порівняй)\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*$", re.I
     )
-    _STRICT_MEM10_FACT_LINE_RE = re.compile(r"^\s*-\s*[^=\n]+?=\s*[^\n]+$", re.M)
+    _STRICT_MEM10_FACT_LINE_RE = re.compile(r"[A-Za-zА-Яа-яІіЇїЄє0-9_]+\.[A-Za-zА-Яа-яІіЇїЄє0-9_]+\s*=\s*[^\s;\n]+")
 
     def __init__(
         self,
