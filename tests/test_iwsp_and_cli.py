@@ -78,3 +78,26 @@ def test_morblm_v1_strict_router_ignores_prose():
 
     assert MorbLMv1Runtime._STRICT_ARITH_RE.match("347 + 589") is not None
     assert MorbLMv1Runtime._STRICT_ARITH_RE.match("Дата 2026-12-19 та версія 1+2") is None
+
+
+def test_morblm_v1_strict_mem10_schema():
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    assert MorbLMv1Runtime.is_valid_mem10_schema("Факти:\n- A.x = 10\nПитання: Яке A.x?") is True
+    assert MorbLMv1Runtime.is_valid_mem10_schema("Сьогодні є Факти: і Питання: без структури") is False
+
+
+def test_morblm_v1_missing_bundle_compare_views_safe():
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    rt = MorbLMv1Runtime(bundle_path="/nonexistent_bundle.pt", lazy_backbone=True, verify_integrity=False)
+    res = rt.compare_views("a", "b")
+    assert res["error"] == "view_adapter_unavailable"
+
+
+def test_morblm_companion_adapter_fast_and_escalate():
+    from integrations.morblm_companion_adapter import MorbLMCompanionAdapter
+
+    ad = MorbLMCompanionAdapter(escalate_open_ended=True, lazy_backbone=True)
+    assert ad.handle_message("347 + 589")["answer"] == "936"
+    assert ad.handle_message("Привіт, розкажи про Пікачу!")["handled"] is False

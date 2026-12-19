@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.26.0",
+  "repo_version": "v1.28.1",
   "experiment": "Stage 16.5 — Adversarial Semantic Geometry (Out-of-Template Stress Test)",
   "total_cases": 24,
   "overall_accuracy": 0.4583,
@@ -36,5 +36,7 @@
     }
   },
   "overall_verdict": "FAIL (Template Overfit Detected)",
-  "wall_sec": 0.52
+  "wall_sec": 0.52,
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft"
 }

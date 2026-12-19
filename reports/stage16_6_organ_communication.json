@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.26.0",
+  "repo_version": "v1.28.1",
   "experiment": "Stage 16.6 — Organ-to-Organ Communication (32-Byte Latent Message Protocol, 3 seeds)",
   "seeds": [
     202612,
@@ -14,5 +14,7 @@
   "two_pass_independent_mean_ms": 14.079,
   "latency_speedup_x": 1.55,
   "overall_verdict": "PASS",
-  "wall_sec": 5.78
+  "wall_sec": 5.78,
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft"
 }

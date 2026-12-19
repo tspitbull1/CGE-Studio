@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-MorbLM Runtime v1.0 Unified CLI (CPU-first)
-- Frozen Backbone: MorbLM_v0.4b_sft (10.3M, 0% base weights modified)
+MorbLM Runtime v1.0 Unified CLI (CGE Studio v1.28.1, CPU-first)
+- Frozen Backbone: MorbLM_v0.4b_sft (10.3M, 0% base weights modified, SHA-256 verified)
 - Stage 13 iWSP Organs: IWS-01 (eq), IWS-02 (max/delta), IWS-03 (add/sub), IWS-08 (MEM-10)
 - Stage 14.4 Compiled Organ: 10-neuron ABSTAIN detector + Unsupervised Socket (SHA-256 verified)
 - Stage 15b JEPA-inspired Contrastive View Adapter (384->64, SHA-256 verified)
@@ -33,6 +33,14 @@ def _default_data_dir() -> Path:
     return Path(os.environ.get("CGE_DATA_DIR", str(Path.home() / "CGE_DATA")))
 
 
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def _tensors_sha256(state_dict: dict) -> str:
     h = hashlib.sha256()
     for k in sorted(state_dict.keys()):
@@ -42,13 +50,13 @@ def _tensors_sha256(state_dict: dict) -> str:
 
 
 class MorbLMv1Runtime:
-    """Unified CPU-first runtime for MorbLM Runtime v1.0 with integrity verification & real fallback."""
+    """Unified CPU-first runtime for MorbLM Runtime v1.0 with full SHA-256 integrity verification."""
 
-    # Strict anchored math regexes (avoid catching dates or prose numbers)
     _STRICT_ARITH_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*([+\-])\s*(-?\d+(?:\.\d+)?)\s*=?\s*$")
     _STRICT_CMP_RE = re.compile(
         r"^\s*(?:max|delta|порівняй)\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*$", re.I
     )
+    _STRICT_MEM10_FACT_LINE_RE = re.compile(r"^\s*-\s*[^=\n]+?=\s*[^\n]+$", re.M)
 
     def __init__(
         self,
@@ -79,14 +87,39 @@ class MorbLMv1Runtime:
         self.view_adapter = None
         self.ort_session = None
         self.bundle_verified = False
+        self.backbone_verified = False
+        self.onnx_verified = False
 
         if not lazy_backbone:
             self._ensure_backbone()
+
+    @classmethod
+    def is_valid_mem10_schema(cls, text: str) -> bool:
+        """Strict structural check for MEM-10 schema: 'Факти:' + at least one '- k = v' line + 'Питання:'."""
+        if "Факти:" not in text or "Питання:" not in text:
+            return False
+        idx_f = text.find("Факти:")
+        idx_q = text.find("Питання:")
+        if idx_q <= idx_f:
+            return False
+        facts_block = text[idx_f:idx_q]
+        return cls._STRICT_MEM10_FACT_LINE_RE.search(facts_block) is not None
 
     def _verify_bundle(self, b: dict) -> None:
         m = b.get("manifest")
         if not m:
             raise ValueError("Runtime bundle is missing SHA-256 manifest (rebuild via build_morblm_v1_bundle.py)")
+
+        # 1. Verify frozen backbone file SHA-256 against manifest
+        if not self.model_path.exists():
+            raise FileNotFoundError(f"Backbone file not found: {self.model_path}")
+        got_backbone = _file_sha256(self.model_path)
+        exp_backbone = m.get("backbone_sha256")
+        if not exp_backbone or got_backbone != exp_backbone:
+            raise ValueError(f"Backbone SHA-256 mismatch: {got_backbone} != {exp_backbone}")
+        self.backbone_verified = True
+
+        # 2. Verify all bundle tensor & spec hashes
         sae_slice = {"b_dec": b["sae_b_dec"], "w_rows": b["sae_w_rows"], "b_rows": b["sae_b_rows"]}
         checks = [
             ("sae_slice", _tensors_sha256(sae_slice), m["sae_slice_sha256"]),
@@ -99,6 +132,17 @@ class MorbLMv1Runtime:
                 raise ValueError(f"Bundle integrity check failed for {name}: {got} != {expected}")
         self.bundle_verified = True
 
+    def verify_integrity_only(self) -> dict:
+        """Runs SHA-256 verification of backbone + bundle without loading full model weights."""
+        if not self.bundle_path.exists():
+            return {"ok": False, "error": f"bundle_not_found: {self.bundle_path}"}
+        try:
+            b = torch.load(str(self.bundle_path), map_location="cpu", weights_only=False)
+            self._verify_bundle(b)
+            return {"ok": True, "backbone_verified_sha256": self.backbone_verified, "bundle_verified_sha256": self.bundle_verified}
+        except Exception as e:
+            return {"ok": False, "error": str(e)}
+
     def _ensure_backbone(self) -> None:
         if self._backbone_loaded:
             return
@@ -107,8 +151,10 @@ class MorbLMv1Runtime:
             p.requires_grad_(False)
         self.model.eval()
 
+        manifest = {}
         if self.bundle_path.exists():
             b = torch.load(str(self.bundle_path), map_location="cpu", weights_only=False)
+            manifest = b.get("manifest", {})
             if self.verify_integrity:
                 self._verify_bundle(b)
             self.layer_idx = int(b["layer"])
@@ -131,7 +177,9 @@ class MorbLMv1Runtime:
             va.eval()
             self.view_adapter = va
 
-        if self.onnx_l5_path.exists():
+        # Only load ONNX L5 if its SHA-256 is explicitly pinned & verified in manifest
+        exp_onnx = manifest.get("onnx_l5_sha256")
+        if self.onnx_l5_path.exists() and exp_onnx and _file_sha256(self.onnx_l5_path) == exp_onnx:
             try:
                 import onnxruntime as ort
                 opts = ort.SessionOptions()
@@ -140,6 +188,7 @@ class MorbLMv1Runtime:
                 self.ort_session = ort.InferenceSession(
                     str(self.onnx_l5_path), sess_options=opts, providers=["CPUExecutionProvider"]
                 )
+                self.onnx_verified = True
             except Exception:
                 self.ort_session = None
 
@@ -191,6 +240,9 @@ class MorbLMv1Runtime:
             return round(float(torch.sigmoid(logit).item()), 4)
 
     def compare_views(self, text_a: str, text_b: str) -> dict:
+        self._ensure_backbone()
+        if self.view_adapter is None:
+            return {"error": "view_adapter_unavailable", "verdict": "UNAVAILABLE"}
         ha = self._extract_l5(text_a)
         hb = self._extract_l5(text_b)
         raw_cos = float(F.cosine_similarity(ha, hb, dim=-1).item())
@@ -198,7 +250,7 @@ class MorbLMv1Runtime:
             za = F.normalize(self.view_adapter(ha), dim=-1)
             zb = F.normalize(self.view_adapter(hb), dim=-1)
             jepa_cos = float((za * zb).sum(dim=-1).item())
-        verdict = "EQUIVALENT (Good-view)" if jepa_cos >= 0.5 else "CONTRADICTORY / DIFFERENT (Bad-view)"
+        verdict = "EQUIVALENT (Good-view)" if jepa_cos >= 0.5 else "LOW_SIMILARITY (Contradictory or Different)"
         return {
             "raw_l5_cosine": round(raw_cos, 4),
             "stage15b_adapter_cosine": round(jepa_cos, 4),
@@ -209,8 +261,8 @@ class MorbLMv1Runtime:
         t0 = time.perf_counter()
         q = query.strip()
 
-        # 1. Structured MEM-10 facts -> IWS-08 solver
-        if "Факти:" in q and "Питання:" in q:
+        # 1. Strict structured MEM-10 facts -> IWS-08 solver
+        if self.is_valid_mem10_schema(q):
             ans = solve_mem10_item(q, self.eq_net, self.arith_net)
             res = {"route": "iws08_mem10", "answer": ans}
             if with_abstain_audit:
@@ -263,13 +315,16 @@ class MorbLMv1Runtime:
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
 
-    def info(self) -> dict:
+    def info(self, run_verify: bool = True) -> dict:
+        if run_verify and self.verify_integrity and not self.bundle_verified:
+            self.verify_integrity_only()
         eq_p = sum(p.numel() for p in self.eq_net.parameters())
         ar_p = sum(p.numel() for p in self.arith_net.parameters())
         as_p = sum(p.numel() for p in self.addsub_net.parameters())
         bundle_kb = round(self.bundle_path.stat().st_size / 1024.0, 2) if self.bundle_path.exists() else 0.0
         model_kb = round(self.model_path.stat().st_size / 1024.0, 2) if self.model_path.exists() else 0.0
         return {
+            "repo_version": "v1.28.1",
             "runtime_version": "MorbLM Runtime v1.0",
             "backbone_version": "MorbLM v0.4b_sft (frozen, 0% modified)",
             "backbone_size_kb": model_kb,
@@ -282,21 +337,17 @@ class MorbLMv1Runtime:
                 "total_iwsp_params": eq_p + ar_p + as_p,
             },
             "bundle_loaded": self.bundle_path.exists(),
+            "backbone_verified_sha256": self.backbone_verified,
             "bundle_verified_sha256": self.bundle_verified,
-            "onnx_int8_l5_available": self.onnx_l5_path.exists(),
-            "components": [
-                "Stage 14.4 Compiled ABSTAIN Organ + Socket",
-                "Stage 15b JEPA-inspired Contrastive View Adapter (384->64)",
-                "Real Autoregressive Generative Fallback (MorbLM v0.4b_sft)",
-            ],
+            "onnx_int8_l5_verified": self.onnx_verified,
         }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MorbLM Runtime v1.0 Unified CLI")
+    parser = argparse.ArgumentParser(description="MorbLM Runtime v1.0 Unified CLI (v1.28.1)")
     parser.add_argument("--model", type=str, default=None, help="Path to frozen MorbLM backbone .pt")
     parser.add_argument("--bundle", type=str, default=None, help="Path to MorbLM v1.0 bundle .pt")
-    parser.add_argument("--info", action="store_true", help="Show MorbLM Runtime v1.0 passport")
+    parser.add_argument("--info", action="store_true", help="Show MorbLM Runtime v1.0 passport & verify SHA-256")
     parser.add_argument("--query", type=str, help="Run a single query through MorbLM Runtime v1.0")
     parser.add_argument("--abstain-audit", action="store_true", help="Attach Stage 14.4 ABSTAIN probability")
     parser.add_argument("--compare-views", nargs=2, metavar=("TEXT_A", "TEXT_B"), help="Compare two texts via Stage 15b adapter")
@@ -304,7 +355,7 @@ def main() -> None:
 
     rt = MorbLMv1Runtime(model_path=args.model, bundle_path=args.bundle, lazy_backbone=True)
     if args.info:
-        print(json.dumps(rt.info(), indent=2, ensure_ascii=False))
+        print(json.dumps(rt.info(run_verify=True), indent=2, ensure_ascii=False))
         return
     if args.compare_views:
         print(json.dumps(rt.compare_views(args.compare_views[0], args.compare_views[1]), indent=2, ensure_ascii=False))

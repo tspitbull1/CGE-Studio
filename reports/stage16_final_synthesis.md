@@ -1,4 +1,4 @@
-# 🧬 Stage 16 Synthesis — Autonomous Modular Runtime & Generalization (`v1.28.0`)
+# 🧬 Stage 16 Synthesis — Autonomous Modular Runtime & Generalization (`v1.28.1`)
 
 Підсумок інженерної та наукової верифікації **MorbLM Runtime v1.0** на замороженому `MorbLM_v0.4b_sft` (`0%` змін базових ваг, CPU **Fasolka**).
 
