@@ -2,7 +2,7 @@
 
 Локальна дослідницька платформа для аудиту, навчання, геометричної та модульної модернізації власної 10.3M-параметрової мовної моделі **MorbLM** на CPU-only обладнанні (**Fasolka**: Ubuntu Linux, Intel Core 5 1200, 32 GB RAM, 1 TB SSD, FP32).
 
-> **Зв'язок із CGE Studio:** `MorbLM Evolution Lab` використовує дослідницьку інфраструктуру [`CGE Studio`](README.md) (`v1.26.x`), але ваги моделі **MorbLM** (`v0.2`–`v0.4b+`) версіонуються незалежно.
+> **Зв'язок із CGE Studio:** `MorbLM Evolution Lab` використовує дослідницьку інфраструктуру [`CGE Studio`](README.md) (`v1.29.1`), але ваги моделі **MorbLM** (`v0.2`–`v0.4b+`) версіонуються незалежно.
 > **Науковий контроль:** `GuppyLM_baseline.pt` (10,348,032 params, ~41.4 MB FP32) залишається незмінним; усі перевірки йдуть через `Train / Validation / Blind` та стандарт **Training Passport v2**.
 
 ## Ключові результати
@@ -32,7 +32,7 @@
 **Розділення версій:**
 - **Backbone weights:** `MorbLM v0.4b_sft` (`34,301.8 KB`, заморожені, `0%` змін)
 - **Unified Runtime:** `MorbLM Runtime v1.0` (`+694.4 KB` бандл, `+2.02%`, `SHA-256` перевірено)
-- **CGE Studio:** `v1.29.0`
+- **CGE Studio:** `v1.29.1`
 
 **Чесний парний бенчмарк (однакові запити та `N=20`):**
 | Задача (`N=20`) | `MorbLM Runtime v1.0` | `Baseline Gen` (`v0.4b`) | Прискорення |
@@ -43,5 +43,5 @@
 - Повний звіт: [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json)
 - Фінальний звіт **Stage 16 (Modular Runtime & Organ Protocol)**: [`reports/stage16_final_synthesis.md`](reports/stage16_final_synthesis.md)
 - Фінальний звіт **Stage 17 (Reliability, Benchmark v2 & Protocol Ablation)**: [`reports/stage17_final_synthesis.md`](reports/stage17_final_synthesis.md)
-- Технічний препринт **v1.29.0** (UA / EN): [`docs/PREPRINT_v1_29_0.md`](docs/PREPRINT_v1_29_0.md) · [`docs/PREPRINT_v1_29_0_EN.md`](docs/PREPRINT_v1_29_0_EN.md)
-- Release Notes **v1.29.0**: [`docs/RELEASE_NOTES_v1_29_0.md`](docs/RELEASE_NOTES_v1_29_0.md)
+- Технічний препринт **v1.29.1** (UA / EN): [`docs/PREPRINT_v1_29_0.md`](docs/PREPRINT_v1_29_0.md) · [`docs/PREPRINT_v1_29_0_EN.md`](docs/PREPRINT_v1_29_0_EN.md)
+- Release Notes **v1.29.1**: [`docs/RELEASE_NOTES_v1_29_0.md`](docs/RELEASE_NOTES_v1_29_0.md)

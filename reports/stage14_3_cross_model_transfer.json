@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "experiment": "Stage 14.3 (PPI-03) — Cross-Model Socket Transfer (GuppyLM -> MorbLM -> Qwen2.5-0.5B)",
   "blind_seeds": [
     202612,

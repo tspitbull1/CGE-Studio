@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.0",
+  "repo_version": "v1.29.1",
   "runtime_version": "MorbLM_Runtime_v1.0",
   "backbone_version": "MorbLM_v0.4b_sft",
   "experiment": "Stage 17.2 — Benchmark v2 (1,050+ queries, 3 seeds, p99, CI, RAM)",

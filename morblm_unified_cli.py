@@ -29,6 +29,11 @@ from scripts.run_iws08_mem10_hybrid import solve_mem10_item
 from scripts.run_stage14_2_feature_to_organ import ExtractedFeatureOrgan
 
 
+def _repo_version() -> str:
+    vf = ROOT / "VERSION"
+    return vf.read_text(encoding="utf-8").strip() if vf.exists() else "unknown"
+
+
 def _default_data_dir() -> Path:
     return Path(os.environ.get("CGE_DATA_DIR", str(Path.home() / "CGE_DATA")))
 
@@ -143,9 +148,26 @@ class MorbLMv1Runtime:
         except Exception as e:
             return {"ok": False, "error": str(e)}
 
+    def _verify_external_manifest(self) -> None:
+        ext_p = ROOT / "artifacts_manifest.json"
+        if not ext_p.exists():
+            return
+        ext = json.loads(ext_p.read_text(encoding="utf-8")).get("artifacts_sha256", {})
+        if ext.get("backbone") and self.model_path.exists():
+            got = _file_sha256(self.model_path)
+            if got != ext["backbone"]:
+                raise ValueError(f"External manifest backbone SHA-256 mismatch: {got} != {ext['backbone']}")
+            self.backbone_verified = True
+        if ext.get("bundle") and self.bundle_path.exists():
+            got = _file_sha256(self.bundle_path)
+            if got != ext["bundle"]:
+                raise ValueError(f"External manifest bundle SHA-256 mismatch: {got} != {ext['bundle']}")
+
     def _ensure_backbone(self) -> None:
         if self._backbone_loaded:
             return
+        if self.verify_integrity:
+            self._verify_external_manifest()
         self.model, self.cfg, self.tok, *_ = load_guppy(str(self.model_path))
         for p in self.model.parameters():
             p.requires_grad_(False)
@@ -324,7 +346,7 @@ class MorbLMv1Runtime:
         bundle_kb = round(self.bundle_path.stat().st_size / 1024.0, 2) if self.bundle_path.exists() else 0.0
         model_kb = round(self.model_path.stat().st_size / 1024.0, 2) if self.model_path.exists() else 0.0
         return {
-            "repo_version": "v1.28.1",
+            "repo_version": _repo_version(),
             "runtime_version": "MorbLM Runtime v1.0",
             "backbone_version": "MorbLM v0.4b_sft (frozen, 0% modified)",
             "backbone_size_kb": model_kb,
@@ -344,7 +366,7 @@ class MorbLMv1Runtime:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MorbLM Runtime v1.0 Unified CLI (v1.28.1)")
+    parser = argparse.ArgumentParser(description=f"MorbLM Runtime v1.0 Unified CLI ({_repo_version()})")
     parser.add_argument("--model", type=str, default=None, help="Path to frozen MorbLM backbone .pt")
     parser.add_argument("--bundle", type=str, default=None, help="Path to MorbLM v1.0 bundle .pt")
     parser.add_argument("--info", action="store_true", help="Show MorbLM Runtime v1.0 passport & verify SHA-256")

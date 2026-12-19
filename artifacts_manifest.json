@@ -1,0 +1,22 @@
+{
+  "repo_version": "v1.29.1",
+  "backbone_passport": {
+    "name": "MorbLM_v0.4b_sft",
+    "max_seq_len": 256,
+    "d_model": 384,
+    "n_layers": 6,
+    "n_heads": 6,
+    "vocab_size": 4096,
+    "unique_params": 8775168,
+    "state_dict_params_with_tying": 10348032,
+    "dtype": "torch.float32",
+    "uncompressed_mib": 39.47,
+    "disk_zip_compressed_mib": 33.5
+  },
+  "artifacts_sha256": {
+    "backbone": "1b8b77b965bd68381094b5f5d7d361b3bdb316178d46eba61e100ffa07c488ce",
+    "bundle": "34c6b26ce1568d327c21016b1e7d36e913d3a746315fa21dbc866eae983a8622",
+    "onnx_l5": "d0d590848ea50bb199dd75a776237e290859eb9e33638d96648c498baf2481b1",
+    "stage17_3_adv_adapter": "66868c052f887ae865909b317af84d5111d41a527830f9e772fb082b34a26691"
+  }
+}
