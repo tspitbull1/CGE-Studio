@@ -1,0 +1,43 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 16.5b — Adversarial Contrastive Training (Zero-Leakage Fix)",
+  "adapter_params": 23153,
+  "base_weights_modified_pct": 0.0,
+  "stage16_5_before_acc": 0.4583,
+  "stage16_5b_after_acc": 0.7917,
+  "gain_pp": 33.34,
+  "by_category": {
+    "unseen_uk_paraphrase": {
+      "expected": "good",
+      "accuracy": 1.0,
+      "mean_prob": 0.8363
+    },
+    "english_paraphrase": {
+      "expected": "good",
+      "accuracy": 0.25,
+      "mean_prob": 0.2502
+    },
+    "double_negation": {
+      "expected": "good",
+      "accuracy": 1.0,
+      "mean_prob": 0.9103
+    },
+    "subject_swap": {
+      "expected": "bad",
+      "accuracy": 1.0,
+      "mean_prob": 0.0011
+    },
+    "number_change_only": {
+      "expected": "bad",
+      "accuracy": 0.5,
+      "mean_prob": 0.5121
+    },
+    "causal_contradiction": {
+      "expected": "bad",
+      "accuracy": 1.0,
+      "mean_prob": 0.0006
+    }
+  },
+  "overall_verdict": "PARTIAL",
+  "wall_sec": 2.83
+}
