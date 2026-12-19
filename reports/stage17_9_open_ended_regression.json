@@ -1,0 +1,14 @@
+{
+  "repo_version": "v1.29.1",
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft",
+  "experiment": "Stage 17.9 — Open-Ended Regression Benchmark (300 queries: 240 open + 60 structured)",
+  "n_open_ended": 240,
+  "n_structured": 60,
+  "false_positive_iwsp_rate": 0.0,
+  "false_negative_iwsp_rate": 0.0,
+  "paired_raw_vs_runtime_exact_match_rate": 1.0,
+  "paired_sample_size": 30,
+  "overall_verdict": "PASS",
+  "wall_sec": 6.75
+}
