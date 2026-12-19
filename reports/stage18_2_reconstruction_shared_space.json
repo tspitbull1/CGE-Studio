@@ -1,0 +1,25 @@
+{
+  "repo_version": "v1.29.1",
+  "experiment": "Stage 18.2 — Reconstruction-Preserving Shared Space (64d/128d) & Orthogonal Procrustes",
+  "stage18_1_supervised_8d_zeroshot_acc": 0.5,
+  "results": {
+    "recon_ae_64d": {
+      "guppy_acc": 1.0,
+      "morblm_zeroshot_acc": 0.5,
+      "random_control_acc": 0.575
+    },
+    "recon_ae_128d": {
+      "guppy_acc": 1.0,
+      "morblm_zeroshot_acc": 0.5,
+      "random_control_acc": 0.55
+    },
+    "orthogonal_procrustes_384d": {
+      "guppy_acc": 1.0,
+      "morblm_zeroshot_acc": 0.5,
+      "random_control_acc": 0.475
+    }
+  },
+  "best_morblm_zeroshot_acc": 0.5,
+  "overall_verdict": "PARTIAL",
+  "wall_sec": 4.69
+}
