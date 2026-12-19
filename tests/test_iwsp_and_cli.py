@@ -1,3 +1,4 @@
+import pytest
 """Smoke tests for Stage 13 iWSP organs (IWS-01/02/03/07/08) and MorbLMUnified routing."""
 
 import torch
@@ -111,3 +112,83 @@ def test_morblm_companion_adapter_stage17_3_numeric_conflict():
     assert res["handled"] is True
     assert res["route"] == "stage17_3_iws01_numeric"
     assert res["emotion"] == "alert"
+
+
+def test_morblm_v1_ed25519_manifest_tamper_fails_closed(tmp_path, monkeypatch):
+    import json
+    import morblm_unified_cli as cli
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    real_root = cli.ROOT
+    manifest_src = real_root / "artifacts_manifest.json"
+    sig_src = real_root / "artifacts_manifest.json.sig"
+    pub_src = real_root / "artifacts_manifest.pub"
+    if not (manifest_src.exists() and sig_src.exists() and pub_src.exists()):
+        pytest.skip("Ed25519 manifest files not present in repo root")
+
+    fake_root = tmp_path / "repo"
+    fake_root.mkdir()
+    data = json.loads(manifest_src.read_text(encoding="utf-8"))
+    data["artifacts_sha256"]["backbone"] = "0" * 64
+    (fake_root / "artifacts_manifest.json").write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    (fake_root / "artifacts_manifest.json.sig").write_text(
+        sig_src.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    (fake_root / "artifacts_manifest.pub").write_text(
+        pub_src.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(cli, "ROOT", fake_root)
+    rt = MorbLMv1Runtime.__new__(MorbLMv1Runtime)
+    rt.model_path = tmp_path / "missing_backbone.pt"
+    rt.bundle_path = tmp_path / "missing_bundle.pt"
+    rt.data_dir = tmp_path
+    rt.backbone_verified = False
+    rt.bundle_verified = False
+
+    with pytest.raises(Exception):
+        rt._verify_external_manifest()
+
+
+def test_morblm_v1_mem10_rejects_malformed_lines():
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    assert MorbLMv1Runtime.is_valid_mem10_schema(
+        "Факти: Core.ttl = 120; Core.mode = fast.\nПитання: Яке Core.ttl?"
+    ) is True
+    # Mixed valid + broken line in Факти:
+    assert MorbLMv1Runtime.is_valid_mem10_schema(
+        "Факти: Core.ttl = 120; broken_line_without_equals\nПитання: Яке Core.ttl?"
+    ) is False
+    # Empty value
+    assert MorbLMv1Runtime.is_valid_mem10_schema(
+        "Факти: Core.ttl = \nПитання: Яке Core.ttl?"
+    ) is False
+    # Missing Entity.attr in Питання:
+    assert MorbLMv1Runtime.is_valid_mem10_schema(
+        "Факти: Core.ttl = 120.\nПитання: Що там взагалі?"
+    ) is False
+
+
+def test_morblm_v1_missing_manifest_fails_closed(tmp_path, monkeypatch):
+    import morblm_unified_cli as cli
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    empty_root = tmp_path / "empty_repo"
+    empty_root.mkdir()
+    monkeypatch.setattr(cli, "ROOT", empty_root)
+
+    rt = MorbLMv1Runtime.__new__(MorbLMv1Runtime)
+    rt.model_path = tmp_path / "missing_backbone.pt"
+    rt.bundle_path = tmp_path / "missing_bundle.pt"
+    rt.data_dir = tmp_path
+    rt.backbone_verified = False
+    rt.bundle_verified = False
+
+    with pytest.raises(FileNotFoundError):
+        rt._verify_external_manifest()
