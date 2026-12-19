@@ -11,7 +11,7 @@ def test_stage26_report_schema_and_pre_registration():
     assert REPORT.exists(), f"Missing Stage 26 report: {REPORT}"
     data = json.loads(REPORT.read_text(encoding="utf-8"))
 
-    assert data["repo_version"] == "v1.26.0"
+    assert data["repo_version"] == (Path(__file__).resolve().parent.parent / "VERSION").read_text(encoding="utf-8").strip()
     assert data["hypothesis"] == "HYP-GEO-UNIVERSAL-001"
     assert data["seeds"] == [42, 137, 2026]
 

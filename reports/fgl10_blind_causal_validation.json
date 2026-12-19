@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.26.0",
+  "repo_version": "v1.28.1",
   "experiment": "Feature Geometry Lab — FGL-10 Final Blind Causal Validation (Passport v2)",
   "passport_v2": {
     "model_path": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",

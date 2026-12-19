@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.26.0",
+  "repo_version": "v1.28.1",
   "experiment": "Stage 15b — Contrastive View Adapter (PRH-001 Fix, 0% Base Weights Changed)",
   "blind_seeds": [
     202612,

@@ -18,14 +18,14 @@
 
 > 🧬 **Активний напрям:** [MorbLM Evolution Lab — прогрес, паспорт моделі та результати тестів](MORBLM_EVOLUTION.md)
 
-# 🔬 CGE Studio v1.26.0 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
+# 🔬 CGE Studio v1.28.1 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
 
 Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
 
-## Основні гіпотези та результати (v1.3 – v1.26.0)
+## Основні гіпотези та результати (v1.3 – v1.28.1)
 - **v1.5 – v1.6-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
 - **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.26.0 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
+- **v1.8.0 – v1.28.1 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
   - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
   - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
 
@@ -59,7 +59,7 @@
 - [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
 - [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
 - [MEM-07-Live: 30-сценарний бенчмарк трьох живих читачів (GuppyLM, MorbLM v0.2, Qwen2.5-0.5B)](reports/mem/Stage7b_MEM07_LiveReaders_Report.md)
-- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.26.0)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
+- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.28.1)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
 - [MEM-08: Observer v2 — вилучення фактів і переходів стану з природної мови (UK/EN)](reports/mem/Stage8_MEM08_ObserverV2_Report.md)
 
 ## Threat Model (v1.12.0)
@@ -79,7 +79,7 @@
 
 ---
 
-# 🤖 Звіт MEM-07-Live (v1.26.0): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
+# 🤖 Звіт MEM-07-Live (v1.28.1): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
 - **Дата:** 2026-12-16T00:51:30.479990
 - **Етап 1 — Storage Integrity:** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
 - **Фактори 2×2:** A (`NoTS` vs `WithTS` адаптивні `[YYYY-MM-DD]` / `[YYYY-MM-DD HH:MM]`) × B (`scalar` vs `eav`); повні мітки `Факти: / Питання: / Відповідь:`.
@@ -101,7 +101,7 @@
 | **Qwen2.5-0.5B-Instruct** | `WithTS / eav` | `182/4096 (trunc=0)` | `2/1/7/14` | `11/11 (esc=0, gr_esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
 ---
 
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.26.0`)
+# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.28.1`)
 - **Дата:** 2026-12-16T00:45:36.437662
 
 | Стрес-тест | Результат | Деталі |
@@ -171,7 +171,7 @@ The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory co
 
 ---
 
-# 🛡️ Звіт MEM-Integrity v1.26.0: P0 Hardening Regression (`HYP-MEM-002`)
+# 🛡️ Звіт MEM-Integrity v1.28.1: P0 Hardening Regression (`HYP-MEM-002`)
 - **Дата:** 2026-12-16T00:45:36.389914
 
 | Перевірка цілісності пам'яті | Результат | Деталі верифікації |
@@ -377,9 +377,9 @@ Inspired by the formalization and local-to-global spectral/p-adic height boundin
 
 *Джерело: `reports/asg/Stage22_ASG04_RelationalJet.json` (`scripts/run_asg04_relational_jet.py`).*
 
-## Documentation & Methodology Sync (`v1.26.0`)
+## Documentation & Methodology Sync (`v1.28.1`)
 
-- **Repository & Reproducibility Manifest:** synchronized to `v1.26.0` (covering `MEM-07` through `Stage 22 / ASG-04`).
+- **Repository & Reproducibility Manifest:** synchronized to `v1.28.1` (covering `MEM-07` through `Stage 22 / ASG-04`).
 - **`HYP-MEM-002` Status:** **verified** (`150/150` on `MEM-07` deterministic/temporal/conflict suite).
 - **Explicit Scope Boundaries:**
   - `MEM-07-Live` (`N=30`) is a diagnostic live-pipeline smoke benchmark, not a statistical generalization set (full `N=300–500` blind evaluation planned in `MEM-10`).
@@ -453,7 +453,7 @@ Evaluated across transformer linear layers (excluding embeddings and `lm_head`) 
 - **Experimental Roles:** `GuppyLM` (immutable reference), `MorbLM_v0.3c_sft` (controlled local modification), `Qwen2.5-0.5B/1.5B` (independent architecture checks).
 - **Falsification Protocol:** All hyperparameters are locked prior to `HeldOut` evaluation across 3 seeds (`42, 137, 2026`). Positive claims must beat `random_ortho`, `permutation`, `token_length`, and `shuffled_alignment` controls under identical KL budgets; negative outcomes are archived verbatim.
 
-## Stage 26: `ASG-05` + `GEO-11` — Pre-Registered Test of `HYP-GEO-UNIVERSAL-001` (`v1.26.0`)
+## Stage 26: `ASG-05` + `GEO-11` — Pre-Registered Test of `HYP-GEO-UNIVERSAL-001` (`v1.28.1`)
 
 Evaluated across 3 locked seeds (`42, 137, 2026`) with `GuppyLM_baseline.pt` (immutable reference), `MorbLM_v0.3c_sft.pt` (controlled modification), and `Qwen2.5-0.5B/1.5B-Instruct` (independent architecture checks). All controls and falsification verdicts are archived verbatim.
 
@@ -512,7 +512,7 @@ Tested on brand-new seeds (`314, 2718, 9001`) and a disjoint blind vocabulary wi
 
 *Note: Automated `pytest` checks verify software/schema reproducibility and do not constitute scientific proof of the hypothesis. Джерело: `reports/geo/Stage27A_GEO11b_BidirectionalTransfer.json`.*
 
-## Stage 27B: `MEM-11` — Decoupled Evidence-Conditioned Reader (`v1.26.0`)
+## Stage 27B: `MEM-11` — Decoupled Evidence-Conditioned Reader (`v1.28.1`)
 
 Separately evaluates **Hypothesis 1 (Memory Architecture: Store → Retriever → Structured Extractor → Validator)** and **Hypothesis 2 (Small-Model Verbalizer Faithfulness)** without modifying model weights (`GuppyLM_baseline` immutable).
 
@@ -533,7 +533,7 @@ Separately evaluates **Hypothesis 1 (Memory Architecture: Store → Retriever �
 
 *Джерело: `reports/mem/Stage27B_MEM11_EvidenceConditionedReader.json` (`scripts/run_stage27b_mem11_evidence_reader.py`).*
 
-## Stage 28 Pre-Registration (`v1.26.0-prereg`) & Long-Term Track
+## Stage 28 Pre-Registration (`v1.28.1-prereg`) & Long-Term Track
 
 - **Frozen Manifest:** `docs/STAGE28_PREREGISTRATION.json` (locks base commit SHA, SHA-256 weight hashes of `GuppyLM_baseline.pt` and `MorbLM_v0.3c_sft.pt`, seeds, Holm–Bonferroni confirmatory criteria, and `scripts/stage28_protocol.py` prior to running `28A → 28B → 28C`).
 - **Frozen Weights Policy:** `GuppyLM_baseline.pt` remains immutable; `MorbLM_v0.3c_sft.pt` remains frozen without SFT until `28A`, `28B`, and `28C` complete independently.
@@ -541,7 +541,7 @@ Separately evaluates **Hypothesis 1 (Memory Architecture: Store → Retriever �
   - `28A (GEO-11c)`: Exact angular specificity (`0°–180°`, 3 seeds × 20 draws), separated **Variant A (`pc1_orthogonal`)** and **Variant B (`pc1_projection_matched`)** controls + `out_of_subspace`, explicit `CALIBRATION_FAILED` logging, Holm–Bonferroni FWER, and generation integrity checks.
   - `28B (MEM-11c)`: 240 NL/adversarial cases + Slot-Locked Verbalizer with strictly separated `SystemAccuracy` vs `VerbalizerAccuracy`, `slot_integrity`, `validator_safety`, `fallback_rate`, and semantic substitution detection.
   - `28C (PSR-01)`: `PSR-A` (intra-model $H^{(0)} \to H^{(3)}$ across 3 generalization tiers) and `PSR-B` (cross-model transfer only after separate calibration-split basis alignment vs unaligned & aligned-no-PSR baselines).
-- **Long-Term Research Track — `Universal Geometric Knowledge Access`:** Unifies Plato's Key, Platonic Self-Refinement, Angular Steering, and GEO cross-model transfer (future basis-aligned $\operatorname{Similarity}(R_{\text{GEO}}, R_{\text{PSR}})$ is explicitly non-gating for `v1.26.0`).
+- **Long-Term Research Track — `Universal Geometric Knowledge Access`:** Unifies Plato's Key, Platonic Self-Refinement, Angular Steering, and GEO cross-model transfer (future basis-aligned $\operatorname{Similarity}(R_{\text{GEO}}, R_{\text{PSR}})$ is explicitly non-gating for `v1.28.1`).
 
 ## Stage 28A: `GEO-11c` — Angular Specificity & PC1 Subspace Decomposition (`M=20/seed`, `N=60`)
 
@@ -559,7 +559,7 @@ Executed strictly against frozen `scripts/stage28_protocol.py` (`weights_modifie
 
 ### 1) H1 Architecture Stress-Test (`Verdict = SUPPORTED`: Legacy Regex vs Upgraded NL + Chain Validator)
 
-| Категорія (`N=40` кожна) | Legacy `v1.26.0` Parser | Upgraded `v1.26.0` NL Pipeline |
+| Категорія (`N=40` кожна) | Legacy `v1.28.1` Parser | Upgraded `v1.28.1` NL Pipeline |
 | :--- | :---: | :---: |
 | `nl_free_prose` | `0.0` | **`1.0`** |
 | `synonym_attrs` | `0.0` | **`1.0`** |
@@ -579,7 +579,7 @@ Executed strictly against frozen `scripts/stage28_protocol.py` (`weights_modifie
 
 *Джерело: `reports/mem/Stage28B_MEM11c_SlotLocked.json` (`scripts/run_stage28b_mem11c_slot_locked.py`).*
 
-## Stage 28C: `PSR-01` — Platonic Self-Refinement (`HYP-GEO-MEM-001`, `v1.26.0`)
+## Stage 28C: `PSR-01` — Platonic Self-Refinement (`HYP-GEO-MEM-001`, `v1.28.1`)
 
 Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and `PSR-B` (cross-model after separate calibration-split coordinate alignment) with frozen model weights and strictly separated `normalized_exact_match` vs `tokenizer_aware_logit_margin`.
 

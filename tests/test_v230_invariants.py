@@ -37,4 +37,4 @@ def test_stage23_24_25_reports_exist_and_valid():
         p = ROOT / rel
         assert p.exists(), f"Missing report: {rel}"
         data = json.loads(p.read_text(encoding="utf-8"))
-        assert data.get("repo_version") == "v1.26.0"
+        assert data.get("repo_version") == (Path(__file__).resolve().parent.parent / "VERSION").read_text(encoding="utf-8").strip()
