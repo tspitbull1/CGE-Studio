@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "runtime_version": "MorbLM_Runtime_v1.0",
   "backbone_version": "MorbLM_v0.4b_sft",
   "experiment": "Stage 17.4 — Compositional Runtime Error Propagation Audit",

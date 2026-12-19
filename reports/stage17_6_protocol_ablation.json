@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "runtime_version": "MorbLM_Runtime_v1.0",
   "backbone_version": "MorbLM_v0.4b_sft",
   "experiment": "Stage 17.6 — Latent Message Protocol Ablation (16B/32B/64B/128B vs Random 32B)",

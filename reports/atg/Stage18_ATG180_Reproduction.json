@@ -1,8 +1,8 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "version": "v1.18.0-draft",
   "experiment": "ATG180_Synthetic_Reproduction",
-  "timestamp_utc": "2026-12-19T01:08:53.197613+00:00",
+  "timestamp_utc": "2026-12-19T01:24:19.975208+00:00",
   "seed": 42,
   "jet_second_order": {
     "splits": {

@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "experiment": "Stage 18.2b — Cross-Architecture PCA-32 + Procrustes (180 anchors -> unseen negation_detect)",
   "n_anchors": 180,
   "pca_dim": 32,

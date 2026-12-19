@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.29.1",
+  "repo_version": "v1.29.2",
   "experiment": "Stage 18.2 — Reconstruction-Preserving Shared Space (64d/128d) & Orthogonal Procrustes",
   "stage18_1_supervised_8d_zeroshot_acc": 0.5,
   "results": {
