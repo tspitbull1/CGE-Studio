@@ -1,0 +1,18 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 16.6 — Organ-to-Organ Communication (32-Byte Latent Message Protocol, 3 seeds)",
+  "seeds": [
+    202612,
+    202677,
+    202699
+  ],
+  "message_dim_floats": 8,
+  "message_size_bytes": 32,
+  "single_pass_protocol_acc_mean": 0.9556,
+  "single_pass_protocol_acc_std": 0.0192,
+  "single_pass_mean_ms": 9.099,
+  "two_pass_independent_mean_ms": 14.079,
+  "latency_speedup_x": 1.55,
+  "overall_verdict": "PASS",
+  "wall_sec": 5.78
+}

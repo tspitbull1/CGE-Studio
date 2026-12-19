@@ -1,0 +1,20 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 16.4 — Compositional Organ Reasoning (3-Organ Chain vs iWSP-Only, 3 seeds)",
+  "seeds": [
+    202612,
+    202677,
+    202699
+  ],
+  "compositional_chain_mean": 0.9444,
+  "compositional_chain_std": 0.0192,
+  "iwsp_only_baseline_mean": 0.3333,
+  "gain_over_iwsp_only_pp": 61.11,
+  "per_type_accuracy": {
+    "consistent_compute": 1.0,
+    "contradictory_block": 0.9,
+    "missing_abstain": 0.9333
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 2.56
+}
