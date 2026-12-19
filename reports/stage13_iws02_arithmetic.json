@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.28.1",
+  "repo_version": "v1.29.0",
   "experiment": "Stage 13 — IWS-02 Arithmetic iWSP + Text Bottleneck",
   "text_bottleneck_words": 57,
   "text_bottleneck_spec": "2-layer ReLU network taking [a, b] and outputting [max(a, b), b - a]. Layer 1 has 3 hidden units: h0 = ReLU(a), h1 = ReLU(b - a), h2 = ReLU(a - b). For non-negative inputs a, b >= 0: max(a, b) = h0 + h1, and b - a = h1 - h2. All biases are 0.",

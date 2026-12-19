@@ -82,5 +82,8 @@
 | **Stage 17.5** Open-Ended Audit | ✅ PASS | `20` діалогових запитів: `false_iwsp_routing = 0.0`, fallback determinism `100%` (`0%` регресії) | [`reports/stage17_5_open_ended_audit.json`](reports/stage17_5_open_ended_audit.json) |
 | **Stage 17.6** Protocol Ablation | ⚠️ +12.22 п.п. | `16B=82.78%` → **`32B=94.44%`** → `64B=95.00%` → `128B=95.00%` vs `Random 32B=82.22%` | [`reports/stage17_6_protocol_ablation.json`](reports/stage17_6_protocol_ablation.json) |
 
+| **Stage 17.3** Semantic Generalization | ✅ PASS | Гібрид `IWS-01 + AdversarialPairAdapter`: **`87.50%`** (`+8.33 п.п.` vs Stage 16.5b) | [`reports/stage17_3_semantic_generalization.json`](reports/stage17_3_semantic_generalization.json) |
+| **Stage 17.4** Error Propagation | ✅ PASS | Ін'єкція 3 типів збоїв (`N=100`): `error_propagation_rate = 0.0`, `valid_chain = 100%` | [`reports/stage17_4_compositional_error_propagation.json`](reports/stage17_4_compositional_error_propagation.json), [`reports/stage17_final_synthesis.md`](reports/stage17_final_synthesis.md) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.

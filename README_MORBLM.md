@@ -32,7 +32,7 @@
 **Розділення версій:**
 - **Backbone weights:** `MorbLM v0.4b_sft` (`34,301.8 KB`, заморожені, `0%` змін)
 - **Unified Runtime:** `MorbLM Runtime v1.0` (`+694.4 KB` бандл, `+2.02%`, `SHA-256` перевірено)
-- **CGE Studio:** `v1.28.1`
+- **CGE Studio:** `v1.29.0`
 
 **Чесний парний бенчмарк (однакові запити та `N=20`):**
 | Задача (`N=20`) | `MorbLM Runtime v1.0` | `Baseline Gen` (`v0.4b`) | Прискорення |
@@ -42,3 +42,4 @@
 
 - Повний звіт: [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json)
 - Фінальний звіт **Stage 16 (Modular Runtime & Organ Protocol)**: [`reports/stage16_final_synthesis.md`](reports/stage16_final_synthesis.md)
+- Фінальний звіт **Stage 17 (Reliability, Benchmark v2 & Protocol Ablation)**: [`reports/stage17_final_synthesis.md`](reports/stage17_final_synthesis.md)

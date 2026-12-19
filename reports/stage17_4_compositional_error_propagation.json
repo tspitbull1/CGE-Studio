@@ -1,0 +1,17 @@
+{
+  "repo_version": "v1.29.0",
+  "runtime_version": "MorbLM_Runtime_v1.0",
+  "backbone_version": "MorbLM_v0.4b_sft",
+  "experiment": "Stage 17.4 — Compositional Runtime Error Propagation Audit",
+  "total_cases": 100,
+  "silent_error_propagations": 0,
+  "error_propagation_rate": 0.0,
+  "per_category_accuracy": {
+    "valid_chain": 1.0,
+    "missing_fact_fault": 1.0,
+    "malformed_intermediate_fault": 1.0,
+    "overflow_intermediate_fault": 1.0
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 0.0
+}

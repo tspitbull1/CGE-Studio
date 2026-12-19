@@ -1,5 +1,5 @@
 {
-  "repo_version": "v1.28.1",
+  "repo_version": "v1.29.0",
   "experiment": "Stage 16.5 — Adversarial Semantic Geometry (Out-of-Template Stress Test)",
   "total_cases": 24,
   "overall_accuracy": 0.4583,
