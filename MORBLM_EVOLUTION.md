@@ -61,12 +61,15 @@
 | Етап | Статус | Ключовий результат (3 seeds, CPU) | Артефакти |
 |---|---|---|---|
 | **Stage 14.0** Reproducibility Audit | ✅ PASS | `leakage=0`, `IWS-08=1.000`, `FGL-08=0.9306 ± 0.0127`, `SHA-256` зафіксовано | [`reports/stage14_0_audit.json`](reports/stage14_0_audit.json) |
-| **Stage 14.1** iWSP Generalization | ✅ PASS | 4 нові операції (`32p`): **100%** на 10× OOD vs `0.0–0.4%` `AdamW` (`min/abs_diff/clamp`) | [`reports/stage14_1_iwsp_generalization.json`](reports/stage14_1_iwsp_generalization.json) |
+| **Stage 14.1** iWSP Generalization | ✅ PASS | 4 нові операції (`32p`): **100%** на 10× OOD vs `AdamW` (`min=0.2%`, `abs_diff=0.0%`, `clamp=0.4%`, `threshold_ge=99.67%`) | [`reports/stage14_1_iwsp_generalization.json`](reports/stage14_1_iwsp_generalization.json) |
 | **Stage 14.2** Auto Feature-to-Organ | ✅ PASS | Авто-орган із SAE (`91.39%`) vs matched random (`76.94%`): **`+14.45 п.п.`** | [`reports/stage14_2_feature_to_organ.json`](reports/stage14_2_feature_to_organ.json) |
 | **Stage 14.3** Cross-Model Transfer | ✅ PASS | Заморожений 10-нейронний орган `GuppyLM` → `MorbLM` (**`91.67%`** vs `38.33%`, `+53.34 п.п.`; Procrustes `80.55%`) → **`Qwen2.5-0.5B`** (**`81.11%`** vs `56.11%`, **`+25.0 п.п.`**) | [`reports/stage14_3_cross_model_transfer.json`](reports/stage14_3_cross_model_transfer.json) |
 | **Stage 15** Predictive Geometry (`PRH-001`) | ❌ FAIL (Diagnostic) | Семантичний колапс заперечення на `L5`: `GuppyLM margin=-0.012`, `MorbLM=-0.198`; Procrustes `0.7373` | [`reports/stage15_predictive_geometry.json`](reports/stage15_predictive_geometry.json) |
 | **Stage 14.4** Autonomous Organ Compiler | ✅ PASS | End-to-end цикл для 2 функцій (`SHA-256=True`, causal `11.7×`): `mem10_abstain` (`91.67%` MorbLM), `reasoning_vs_facts` (`99.17%` MorbLM) | [`reports/stage14_4_organ_compiler.json`](reports/stage14_4_organ_compiler.json) |
-| **Stage 15b** Contrastive View Adapter | ✅ PASS | 1-шаровий JEPA-адаптер (`24.6K`p, `0%` base) вилікував колапс: `GuppyLM +1.3209`, `MorbLM +1.5727` | [`reports/stage15b_contrastive_view_adapter.json`](reports/stage15b_contrastive_view_adapter.json), [`reports/stage14_15_synthesis.md`](reports/stage14_15_synthesis.md) |
+| **Stage 15b** Contrastive View Adapter | ✅ PASS | 1-шаровий JEPA-inspired contrastive adapter (`24.6K`p, `0%` base, синтетичні шаблони) вилікував колапс: `GuppyLM +1.3209`, `MorbLM +1.5727` | [`reports/stage15b_contrastive_view_adapter.json`](reports/stage15b_contrastive_view_adapter.json), [`reports/stage14_15_synthesis.md`](reports/stage14_15_synthesis.md) |
+
+| **Stage 16.1** Runtime Integrity | ✅ PASS | Реальний generative fallback, суворий роутер, портативні шляхи, `SHA-256` manifest (`+694.4 KB`, `+2.02%`) | [`morblm_unified_cli.py`](morblm_unified_cli.py) |
+| **Stage 16.2** Paired Benchmark | ✅ PASS | Однакові запити (`N=20`): арифметика `0.093 ms` (**588.6×**, `100%` vs `0%`), `MEM-10` `0.750 ms` (**130.2×**, `100%` vs `0%`) | [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json) |
 
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.

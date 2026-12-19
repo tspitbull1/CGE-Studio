@@ -27,16 +27,17 @@
 - Фінальний звіт **Feature Geometry Lab (`FGL-01`–`FGL-10`)**: [`reports/fgl_final_synthesis.md`](reports/fgl_final_synthesis.md)
 - Фінальний звіт **Stage 14–15 (Portable Program Induction & JEPA)**: [`reports/stage14_15_synthesis.md`](reports/stage14_15_synthesis.md)
 
-## ⚡ Продуктивність MorbLM v1.0 (CPU Fasolka + ONNX INT8 L5)
-- **ONNX INT8 `L5` екстрактор** (`9.06 MB`, `lm_head` обрізано): **`8.886 ms`** проти `543.398 ms` PyTorch FP32 (**61.15×** прискорення, `cos = 0.99957`).
+## ⚡ Продуктивність MorbLM Runtime v1.0 (Stage 16.1–16.2, CPU Fasolka)
 
-| Режим | Mean (ms) | QPS | Точність | Прискорення vs Gen (8 tok) |
-|---|---:|---:|---:|---:|
-| **iWSP `IWS-03` (арифметика)** | `0.037` | `27,090.4` | `100.0%` | **3969.1×** |
-| **iWSP `IWS-08` (`MEM-10`)** | `0.388` | `2,580.6` | `100.0%` | **378.5×** |
-| **Stage 14.4 `ABSTAIN` (ONNX INT8)** | `13.366` | `74.8` | `90.0%` | **11.0×** |
-| **Stage 15b View Adapter (ONNX INT8)** | `14.122` | `70.8` | `100.0%` | **10.4×** |
-| **Baseline `v0.4b` Gen (8 tok)** | `146.858` | `6.8` | `22.8%` | `1.0×` |
+**Розділення версій:**
+- **Backbone weights:** `MorbLM v0.4b_sft` (`34,301.8 KB`, заморожені, `0%` змін)
+- **Unified Runtime:** `MorbLM Runtime v1.0` (`+694.4 KB` бандл, `+2.02%`, `SHA-256` перевірено)
+- **CGE Studio:** `v1.27.0`
 
-- Звіт продуктивності: [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json)
-- Звіт ONNX INT8 `L5`: [`reports/morblm_l5_onnx_int8_benchmark.json`](reports/morblm_l5_onnx_int8_benchmark.json)
+**Чесний парний бенчмарк (однакові запити та `N=20`):**
+| Задача (`N=20`) | `MorbLM Runtime v1.0` | `Baseline Gen` (`v0.4b`) | Прискорення |
+|---|---:|---:|---:|
+| **Арифметика (`IWS-03` vs 8 tok)** | `0.093 ms` (`100.0%`) | `54.741 ms` (`0.0%`) | **588.6×** |
+| **`MEM-10` Blind (`IWS-08` vs 12 tok)** | `0.750 ms` (`100.0%`) | `97.653 ms` (`0.0%`) | **130.2×** |
+
+- Повний звіт: [`reports/morblm_v1_performance_benchmark.json`](reports/morblm_v1_performance_benchmark.json)

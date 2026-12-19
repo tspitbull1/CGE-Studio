@@ -1,58 +1,49 @@
 {
   "repo_version": "v1.26.0",
-  "experiment": "MorbLM v1.0 Performance Comparison Benchmark (CPU-only)",
-  "benchmarks": {
-    "1_iws03_arithmetic_fast_path": {
-      "n": 200,
-      "mean_ms": 0.037,
-      "p50_ms": 0.036,
-      "p95_ms": 0.041,
-      "qps": 27090.4,
-      "accuracy": 1.0,
-      "footprint_kb": 0.024
-    },
-    "2_iws08_mem10_hybrid": {
-      "n": 120,
-      "mean_ms": 0.388,
-      "p50_ms": 0.395,
-      "p95_ms": 0.591,
-      "qps": 2580.6,
-      "accuracy": 1.0,
-      "footprint_kb": 0.104
-    },
-    "3_stage14_4_abstain_organ": {
-      "n": 60,
-      "mean_ms": 13.366,
-      "p50_ms": 14.01,
-      "p95_ms": 19.978,
-      "qps": 74.8,
-      "accuracy": 0.9,
-      "footprint_kb": 693.8
-    },
-    "4_stage15b_view_adapter": {
-      "n": 30,
-      "mean_ms": 14.122,
-      "p50_ms": 13.068,
-      "p95_ms": 18.931,
-      "qps": 70.8,
-      "accuracy": 1.0,
-      "footprint_kb": 693.8
-    },
-    "5_baseline_greedy_gen_8tok": {
-      "n": 15,
-      "mean_ms": 146.858,
-      "p50_ms": 141.194,
-      "p95_ms": 334.49,
-      "qps": 6.8,
-      "accuracy": 0.2278,
-      "footprint_kb": 40422.0
-    }
+  "experiment": "Stage 16.2 — Paired Apples-to-Apples Benchmark (Identical Prompts & N)",
+  "footprint_measured_kb": {
+    "backbone_pt_kb": 34301.78,
+    "bundle_pt_kb": 694.41,
+    "overhead_pct": 2.02,
+    "bundle_verified_sha256": true
   },
-  "speedups_vs_8tok_generation": {
-    "iws03_vs_greedy_gen_x": 3969.1,
-    "iws08_mem10_vs_greedy_gen_x": 378.5,
-    "stage14_4_abstain_vs_greedy_gen_x": 11.0,
-    "stage15b_view_vs_greedy_gen_x": 10.4
+  "paired_arithmetic_n20": {
+    "iws03_runtime": {
+      "n": 20,
+      "mean_ms": 0.093,
+      "p50_ms": 0.087,
+      "p95_ms": 0.159,
+      "qps": 10805.6,
+      "accuracy": 1.0
+    },
+    "baseline_gen_8tok": {
+      "n": 20,
+      "mean_ms": 54.741,
+      "p50_ms": 54.213,
+      "p95_ms": 74.089,
+      "qps": 18.3,
+      "accuracy": 0.0
+    },
+    "speedup_x": 588.6
   },
-  "wall_sec": 3.64
+  "paired_mem10_blind_n20": {
+    "iws08_runtime": {
+      "n": 20,
+      "mean_ms": 0.75,
+      "p50_ms": 0.81,
+      "p95_ms": 1.115,
+      "qps": 1333.0,
+      "accuracy": 1.0
+    },
+    "baseline_gen_12tok": {
+      "n": 20,
+      "mean_ms": 97.653,
+      "p50_ms": 86.582,
+      "p95_ms": 174.061,
+      "qps": 10.2,
+      "accuracy": 0.0
+    },
+    "speedup_x": 130.2
+  },
+  "wall_sec": 3.75
 }
