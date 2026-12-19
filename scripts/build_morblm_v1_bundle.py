@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Builds and saves the lightweight MorbLM v1.0 runtime bundle (Stage 14.4 organ + Socket + Stage 15b View Adapter)."""
+"""Builds MorbLM v1.0 runtime bundle with portable paths and full SHA-256 integrity manifest."""
 
+import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -19,12 +21,29 @@ from scripts.run_stage14_4_organ_compiler import compile_spec, extract_texts_act
 from scripts.run_stage15_predictive_geometry import build_view_triplets, extract_reps
 
 
+def file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def tensors_sha256(state_dict: dict) -> str:
+    h = hashlib.sha256()
+    for k in sorted(state_dict.keys()):
+        h.update(k.encode("utf-8"))
+        h.update(state_dict[k].detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
 def main() -> None:
     t0 = time.time()
-    guppy_p = Path("/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt")
-    morb_p = Path("/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt")
-    sae_p = Path("/home/bromidze/CGE_DATA/validated_models/FGL01_sae_guppy_L5_4x.pt")
-    out_p = Path("/home/bromidze/CGE_DATA/validated_models/MorbLM_v1_0_bundle.pt")
+    data_dir = Path(os.environ.get("CGE_DATA_DIR", str(Path.home() / "CGE_DATA")))
+    guppy_p = data_dir / "models/GuppyLM/GuppyLM_baseline.pt"
+    morb_p = data_dir / "validated_models/MorbLM_v0.4b_sft.pt"
+    sae_p = data_dir / "validated_models/FGL01_sae_guppy_L5_4x.pt"
+    out_p = data_dir / "validated_models/MorbLM_v1_0_bundle.pt"
 
     guppy, cfg, tok, *_ = load_guppy(str(guppy_p))
     morb, _, _, *_ = load_guppy(str(morb_p))
@@ -58,7 +77,7 @@ def main() -> None:
     spec_str = compile_spec("mem10_abstain", fids, organ)
     sock_morb = fit_socket(xm_tr, xg_tr, seed=42)
 
-    # 2. Stage 15b Contrastive View Adapter (384 -> 64) on frozen MorbLM_v0.4b L5
+    # 2. Stage 15b JEPA-inspired Contrastive View Adapter (384 -> 64)
     trips = build_view_triplets(n=80, seed=202601)
     ra = extract_reps(morb, [t["anchor"] for t in trips], tok, cfg, layer_idx)
     rg = extract_reps(morb, [t["good"] for t in trips], tok, cfg, layer_idx)
@@ -69,26 +88,47 @@ def main() -> None:
     opt = torch.optim.AdamW(view_adapter.parameters(), lr=1e-2, weight_decay=1e-3)
     for _ in range(200):
         opt.zero_grad()
-        za, zg, zb = F.normalize(view_adapter(ra), dim=-1), F.normalize(view_adapter(rg), dim=-1), F.normalize(view_adapter(rb), dim=-1)
+        za = F.normalize(view_adapter(ra), dim=-1)
+        zg = F.normalize(view_adapter(rg), dim=-1)
+        zb = F.normalize(view_adapter(rb), dim=-1)
         cos_g, cos_b = (za * zg).sum(dim=-1), (za * zb).sum(dim=-1)
         ((1.0 - cos_g).mean() + F.relu(cos_b - cos_g + 0.4).mean()).backward()
         opt.step()
     view_adapter.eval()
 
+    sock_state = {k: v.detach().cpu() for k, v in sock_morb.state_dict().items()}
+    va_state = {k: v.detach().cpu() for k, v in view_adapter.state_dict().items()}
+    sae_slice = {
+        "b_dec": sae.b_dec.detach().cpu(),
+        "w_rows": sae.encoder.weight.detach().cpu()[fids],
+        "b_rows": sae.encoder.bias.detach().cpu()[fids],
+    }
+
+    manifest = {
+        "runtime_version": "MorbLM_Runtime_v1.0",
+        "backbone_version": "MorbLM_v0.4b_sft",
+        "backbone_sha256": file_sha256(morb_p),
+        "sae_source_sha256": file_sha256(sae_p),
+        "sae_slice_sha256": tensors_sha256(sae_slice),
+        "socket_sha256": tensors_sha256(sock_state),
+        "view_adapter_sha256": tensors_sha256(va_state),
+        "stage14_4_spec_sha256": hashlib.sha256(spec_str.encode("utf-8")).hexdigest(),
+    }
+
     bundle = {
-        "version": "MorbLM_v1.0",
+        "manifest": manifest,
         "layer": layer_idx,
         "d_model": cfg.d_model,
         "stage14_4_spec": spec_str,
-        "sae_b_dec": sae.b_dec.detach().cpu(),
-        "sae_w_rows": sae.encoder.weight.detach().cpu()[fids],
-        "sae_b_rows": sae.encoder.bias.detach().cpu()[fids],
-        "socket_morb_state": sock_morb.state_dict(),
-        "view_adapter_state": view_adapter.state_dict(),
+        "sae_b_dec": sae_slice["b_dec"],
+        "sae_w_rows": sae_slice["w_rows"],
+        "sae_b_rows": sae_slice["b_rows"],
+        "socket_morb_state": sock_state,
+        "view_adapter_state": va_state,
     }
     torch.save(bundle, out_p)
     kb = out_p.stat().st_size / 1024.0
-    print(f"Saved {out_p} ({kb:.1f} KB) in {time.time() - t0:.2f}s")
+    print(f"Saved {out_p} ({kb:.1f} KB) with SHA-256 manifest in {time.time() - t0:.2f}s")
 
 
 if __name__ == "__main__":

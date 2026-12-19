@@ -71,3 +71,10 @@ def test_morblm_v1_runtime_routing():
     rt = MorbLMv1Runtime(lazy_backbone=True)
     assert rt.route_and_answer("347 + 589")["answer"] == "936"
     assert rt.route_and_answer("max(250, 180)")["route"] == "iws01_02_cmp"
+
+
+def test_morblm_v1_strict_router_ignores_prose():
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    assert MorbLMv1Runtime._STRICT_ARITH_RE.match("347 + 589") is not None
+    assert MorbLMv1Runtime._STRICT_ARITH_RE.match("Дата 2026-12-19 та версія 1+2") is None
