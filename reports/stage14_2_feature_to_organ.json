@@ -1,0 +1,39 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 14.2 (PPI-02) — Automatic Feature-to-Organ Extraction (3 seeds)",
+  "auto_discovered_feature_ids": [
+    1459,
+    67,
+    256,
+    974,
+    1510,
+    1431,
+    681,
+    685,
+    1487,
+    478
+  ],
+  "trainable_head_params": 11,
+  "total_standalone_organ_floats": 4245,
+  "auto_organ_3seed": {
+    "per_seed": {
+      "202612": 0.9417,
+      "202677": 0.9167,
+      "202699": 0.8833
+    },
+    "mean": 0.9139,
+    "std": 0.0293
+  },
+  "matched_random_control_3seed": {
+    "per_seed": {
+      "202612": 0.7333,
+      "202677": 0.775,
+      "202699": 0.8
+    },
+    "mean": 0.7694,
+    "std": 0.0337
+  },
+  "gain_over_matched_control_pp": 14.45,
+  "overall_verdict": "PASS",
+  "wall_sec": 10.69
+}

@@ -56,5 +56,15 @@
 | **FGL-09** Sparse Steering vs SFT | ✅ Done | 10 фіч (`0%` base): always-on дає `60%` target flip, але `47.5%` collateral (`1.55×`); **router-gated = `0.0%` forgetting** vs `90%` Full SFT | [`reports/fgl09_sparse_steering_vs_sft.json`](reports/fgl09_sparse_steering_vs_sft.json) |
 | **FGL-10** Blind Causal Validation | ❌ Failed (Near-Miss) | Новий `seed=202699`: `acc=88.33%` (<90%), Abl `6.16×` (PASS), Amp `4.45×` (<5×), `0%` base change (Passport v2) | [`reports/fgl10_blind_causal_validation.json`](reports/fgl10_blind_causal_validation.json), [`reports/fgl_final_synthesis.md`](reports/fgl_final_synthesis.md) |
 
+
+## Stage 14–15 — Portable Program Induction & Predictive Representation Geometry
+| Етап | Статус | Ключовий результат (3 seeds, CPU) | Артефакти |
+|---|---|---|---|
+| **Stage 14.0** Reproducibility Audit | ✅ PASS | `leakage=0`, `IWS-08=1.000`, `FGL-08=0.9306 ± 0.0127`, `SHA-256` зафіксовано | [`reports/stage14_0_audit.json`](reports/stage14_0_audit.json) |
+| **Stage 14.1** iWSP Generalization | ✅ PASS | 4 нові операції (`32p`): **100%** на 10× OOD vs `0.0–0.4%` `AdamW` (`min/abs_diff/clamp`) | [`reports/stage14_1_iwsp_generalization.json`](reports/stage14_1_iwsp_generalization.json) |
+| **Stage 14.2** Auto Feature-to-Organ | ✅ PASS | Авто-орган із SAE (`91.39%`) vs matched random (`76.94%`): **`+14.45 п.п.`** | [`reports/stage14_2_feature_to_organ.json`](reports/stage14_2_feature_to_organ.json) |
+| **Stage 14.3** Cross-Model Transfer | 🔄 Next | `GuppyLM → MorbLM → Qwen2.5-0.5B` (Procrustes + Socket vs Socket-only) | — |
+| **Stage 15** Predictive Geometry (`PRH-001`) | ❌ FAIL (Diagnostic) | Семантичний колапс заперечення на `L5`: `GuppyLM margin=-0.012`, `MorbLM=-0.198`; Procrustes `0.7373` | [`reports/stage15_predictive_geometry.json`](reports/stage15_predictive_geometry.json) |
+
 ## Стандарт Training Passport (v2)
 Кожен запуск зберігає: `donor_sha256`, `target_sha256`, `organ_sha256`, `trainable_params`, `control_trainable_params`, `base_output_hash`, `organ_output_hash`, `per_class_accuracy`, `confidence_interval_95`, `blind_seen_during_socket_training: false`, `TPR`, `TPR_loss`.

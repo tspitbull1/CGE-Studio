@@ -1,0 +1,77 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 15 — Predictive Representation Geometry (PRH-001, 3 seeds, L5)",
+  "seeds": [
+    202612,
+    202677,
+    202699
+  ],
+  "layer": 5,
+  "summary": {
+    "GuppyLM_baseline": {
+      "cos_good_mean": 0.8985,
+      "cos_bad_mean": 0.9105,
+      "discriminability_margin_mean": -0.012,
+      "cos_next_mean": 0.9116
+    },
+    "MorbLM_v0.4b_sft": {
+      "cos_good_mean": 0.703,
+      "cos_bad_mean": 0.901,
+      "discriminability_margin_mean": -0.198,
+      "cos_next_mean": 0.8035
+    }
+  },
+  "cross_model_anchor_alignment": {
+    "linear_cka_mean": 0.4034,
+    "procrustes_aligned_cosine_mean": 0.7373
+  },
+  "per_seed": {
+    "GuppyLM_baseline": [
+      {
+        "seed": 202612,
+        "cos_good": 0.8971,
+        "cos_bad": 0.9078,
+        "margin": -0.0108,
+        "cos_next": 0.9092
+      },
+      {
+        "seed": 202677,
+        "cos_good": 0.8988,
+        "cos_bad": 0.9106,
+        "margin": -0.0117,
+        "cos_next": 0.9106
+      },
+      {
+        "seed": 202699,
+        "cos_good": 0.8995,
+        "cos_bad": 0.913,
+        "margin": -0.0135,
+        "cos_next": 0.9151
+      }
+    ],
+    "MorbLM_v0.4b_sft": [
+      {
+        "seed": 202612,
+        "cos_good": 0.6991,
+        "cos_bad": 0.9132,
+        "margin": -0.2141,
+        "cos_next": 0.8094
+      },
+      {
+        "seed": 202677,
+        "cos_good": 0.6939,
+        "cos_bad": 0.8958,
+        "margin": -0.2019,
+        "cos_next": 0.7909
+      },
+      {
+        "seed": 202699,
+        "cos_good": 0.7159,
+        "cos_bad": 0.8939,
+        "margin": -0.1779,
+        "cos_next": 0.8103
+      }
+    ]
+  },
+  "wall_sec": 7.74
+}

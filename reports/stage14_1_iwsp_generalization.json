@@ -1,0 +1,50 @@
+{
+  "repo_version": "v1.26.0",
+  "experiment": "Stage 14.1 (PPI-01) — iWSP Generalization on 4 Unseen Operations (3 seeds)",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "total_params_all_4_ops": 32,
+  "results": {
+    "min": {
+      "params": 13,
+      "iwsp_programmed_in": 1.0,
+      "iwsp_programmed_ood10x": 1.0,
+      "adamw_matched_in": 0.0343,
+      "adamw_matched_ood10x": 0.002,
+      "random_init_ood10x": 0.0,
+      "symbolic_oracle_ood10x": 1.0
+    },
+    "abs_diff": {
+      "params": 9,
+      "iwsp_programmed_in": 1.0,
+      "iwsp_programmed_ood10x": 1.0,
+      "adamw_matched_in": 0.0043,
+      "adamw_matched_ood10x": 0.0,
+      "random_init_ood10x": 0.0,
+      "symbolic_oracle_ood10x": 1.0
+    },
+    "clamp_0_100": {
+      "params": 7,
+      "iwsp_programmed_in": 1.0,
+      "iwsp_programmed_ood10x": 1.0,
+      "adamw_matched_in": 0.0357,
+      "adamw_matched_ood10x": 0.0043,
+      "random_init_ood10x": 0.0,
+      "symbolic_oracle_ood10x": 1.0
+    },
+    "threshold_ge": {
+      "params": 3,
+      "iwsp_programmed_in": 1.0,
+      "iwsp_programmed_ood10x": 1.0,
+      "adamw_matched_in": 0.999,
+      "adamw_matched_ood10x": 0.9967,
+      "random_init_ood10x": 0.5013,
+      "symbolic_oracle_ood10x": 1.0
+    }
+  },
+  "overall_verdict": "PASS",
+  "wall_sec": 3.16
+}
