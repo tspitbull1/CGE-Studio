@@ -63,3 +63,11 @@ def test_stage14_4_organ_compiler_sha256_roundtrip():
     spec = compile_spec("smoke_task", fids, organ)
     rec = reconstruct_organ_from_spec(spec, sae)
     assert organ_sha256(organ) == organ_sha256(rec)
+
+
+def test_morblm_v1_runtime_routing():
+    from morblm_unified_cli import MorbLMv1Runtime
+
+    rt = MorbLMv1Runtime(lazy_backbone=True)
+    assert rt.route_and_answer("347 + 589")["answer"] == "936"
+    assert rt.route_and_answer("max(250, 180)")["route"] == "iws01_02_cmp"
