@@ -34,10 +34,13 @@ class MorbLMv1Runtime:
         self,
         model_path: str = "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_sft.pt",
         bundle_path: str = "/home/bromidze/CGE_DATA/validated_models/MorbLM_v1_0_bundle.pt",
+        onnx_l5_path: str = "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.4b_L5_int8.onnx",
         lazy_backbone: bool = True,
     ):
         self.model_path = Path(model_path)
         self.bundle_path = Path(bundle_path)
+        self.onnx_l5_path = Path(onnx_l5_path)
+        self.ort_session = None
 
         # Stage 13 iWSP organs (reconstructed deterministically from text specs)
         self.eq_net = reconstruct_from_spec("iws01_equality", SPECS["iws01_equality"])
@@ -87,10 +90,27 @@ class MorbLMv1Runtime:
             va.eval()
             self.view_adapter = va
 
+        if self.onnx_l5_path.exists():
+            try:
+                import onnxruntime as ort
+                opts = ort.SessionOptions()
+                opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                opts.intra_op_num_threads = 4
+                self.ort_session = ort.InferenceSession(
+                    str(self.onnx_l5_path), sess_options=opts, providers=["CPUExecutionProvider"]
+                )
+            except Exception:
+                self.ort_session = None
+
         self._backbone_loaded = True
 
     def _extract_l5(self, text: str) -> torch.Tensor:
         self._ensure_backbone()
+        ids = self.tok.encode(format_chatml(text)).ids[-self.cfg.max_seq_len:]
+        if self.ort_session is not None:
+            import numpy as np
+            out = self.ort_session.run(None, {"input_ids": np.array([ids], dtype=np.int64)})[0]
+            return torch.from_numpy(out)
         rep = []
 
         def hook(_m, _inp, out):
