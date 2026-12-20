@@ -1,0 +1,179 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-05",
+  "model": "GuppyLM_baseline",
+  "weights_modified": false,
+  "heldout_vault_sealed": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "k_target": 8,
+  "pre_registered_gates": {
+    "max_nll_drift": 0.3,
+    "max_distinct2_drop": 0.15
+  },
+  "overall_verdict": "SUPPORTED",
+  "layers": {
+    "SAE_mid_L4": {
+      "layer_name": "mid",
+      "layer_idx": 4,
+      "target_feature_ids": [
+        48,
+        343,
+        437,
+        1169,
+        526,
+        729,
+        907,
+        1458
+      ],
+      "verdict": "INCONCLUSIVE",
+      "necessity_gate": {
+        "verdict": "INCONCLUSIVE",
+        "reasons": [
+          "not_all_seeds_passed ([True, True, False])"
+        ],
+        "control_median": 0.0255,
+        "control_p95": 0.0964
+      },
+      "sufficiency_gate": {
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "control_median": 0.0179,
+        "control_p95": 0.0968
+      },
+      "summary_mean": {
+        "necessity_ablate_effect": 0.1154,
+        "necessity_rand_p95": 0.0964,
+        "sufficiency_amplify_effect": 0.2535,
+        "sufficiency_rand_p95": 0.0968,
+        "max_neutral_nll_drift": 0.0,
+        "max_distinct2_drop": 0.0
+      },
+      "side_effect_audit": {
+        "base": {
+          "neutral_nll": 9.5445,
+          "distinct_2": 0.0
+        },
+        "ablate": {
+          "neutral_nll": 9.5445,
+          "distinct_2": 0.0
+        },
+        "amplify": {
+          "neutral_nll": 9.5445,
+          "distinct_2": 0.0
+        }
+      },
+      "per_seed": {
+        "42": {
+          "n_valid": 20,
+          "necessity_ablate_effect": 0.1351,
+          "necessity_rand_p95": 0.0523,
+          "sufficiency_amplify_effect": 0.2235,
+          "sufficiency_rand_p95": 0.0416,
+          "necessity_passed": true,
+          "sufficiency_passed": true
+        },
+        "137": {
+          "n_valid": 19,
+          "necessity_ablate_effect": 0.1267,
+          "necessity_rand_p95": 0.0389,
+          "sufficiency_amplify_effect": 0.2517,
+          "sufficiency_rand_p95": 0.0997,
+          "necessity_passed": true,
+          "sufficiency_passed": true
+        },
+        "2026": {
+          "n_valid": 18,
+          "necessity_ablate_effect": 0.0842,
+          "necessity_rand_p95": 0.1279,
+          "sufficiency_amplify_effect": 0.2852,
+          "sufficiency_rand_p95": 0.0883,
+          "necessity_passed": false,
+          "sufficiency_passed": true
+        }
+      }
+    },
+    "SAE_late_L5": {
+      "layer_name": "late",
+      "layer_idx": 5,
+      "target_feature_ids": [
+        837,
+        475,
+        1120,
+        294,
+        1025,
+        934,
+        675,
+        1504
+      ],
+      "verdict": "SUPPORTED",
+      "necessity_gate": {
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "control_median": 0.0215,
+        "control_p95": 0.0496
+      },
+      "sufficiency_gate": {
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "control_median": 0.0151,
+        "control_p95": 0.0756
+      },
+      "summary_mean": {
+        "necessity_ablate_effect": 0.0977,
+        "necessity_rand_p95": 0.0496,
+        "sufficiency_amplify_effect": 0.2635,
+        "sufficiency_rand_p95": 0.0756,
+        "max_neutral_nll_drift": 0.0,
+        "max_distinct2_drop": 0.0
+      },
+      "side_effect_audit": {
+        "base": {
+          "neutral_nll": 9.5445,
+          "distinct_2": 0.0
+        },
+        "ablate": {
+          "neutral_nll": 9.5445,
+          "distinct_2": 0.0
+        },
+        "amplify": {
+          "neutral_nll": 9.5445,
+          "distinct_2": 0.0
+        }
+      },
+      "per_seed": {
+        "42": {
+          "n_valid": 20,
+          "necessity_ablate_effect": 0.1133,
+          "necessity_rand_p95": 0.0496,
+          "sufficiency_amplify_effect": 0.2167,
+          "sufficiency_rand_p95": 0.0322,
+          "necessity_passed": true,
+          "sufficiency_passed": true
+        },
+        "137": {
+          "n_valid": 19,
+          "necessity_ablate_effect": 0.0814,
+          "necessity_rand_p95": 0.0427,
+          "sufficiency_amplify_effect": 0.2872,
+          "sufficiency_rand_p95": 0.0898,
+          "necessity_passed": true,
+          "sufficiency_passed": true
+        },
+        "2026": {
+          "n_valid": 18,
+          "necessity_ablate_effect": 0.0984,
+          "necessity_rand_p95": 0.0509,
+          "sufficiency_amplify_effect": 0.2867,
+          "sufficiency_rand_p95": 0.0648,
+          "necessity_passed": true,
+          "sufficiency_passed": true
+        }
+      }
+    }
+  },
+  "wall_sec": 31.56
+}
