@@ -1,0 +1,139 @@
+{
+  "preregistration_id": "FGL-v1.0-locked",
+  "repo_version_at_lock": "v1.29.2",
+  "created_utc": "2026-12-20T13:46:39.073476+00:00",
+  "base_commit_sha": "56a9a68c05c281a46ce55d1dd1e70ea93675d47c",
+  "fgl_protocol_sha256": "96375b45577d4b285a368a75213d221022f272a82b374eb17ad779623d305476",
+  "weights_frozen": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "verdict_states": [
+    "SUPPORTED",
+    "INCONCLUSIVE",
+    "FALSIFIED"
+  ],
+  "model_weight_hashes": {
+    "GuppyLM_baseline.pt": {
+      "path": "/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt",
+      "sha256": "ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432",
+      "role": "immutable_reference"
+    },
+    "MorbLM_v0.3c_sft.pt": {
+      "path": "/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3c_sft.pt",
+      "sha256": "80e9a638a6e0e2dc0307ba9cd8befc540f8bbaf0dd8b1eec5b996d6b0db64b05",
+      "role": "frozen_until_fgl10_gate"
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "hf_snapshot_commit": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "role": "independent_architecture_control"
+    }
+  },
+  "dev_corpus": {
+    "path": "/home/bromidze/CGE_DATA/fgl_cache/fgl_dev_corpus.json",
+    "n": 480,
+    "sha256": "b8c2a5ccc940bb9a9cff2af0d6dae27ffcd51c50e919a10da58580a147a5f6e5"
+  },
+  "heldout_vault": {
+    "path": "/home/bromidze/CGE_DATA/fgl_cache/HeldOutVault.json",
+    "n": 240,
+    "sha256": "1b5eb9fc309d9655366490c5867dae135a0a750d3959b3241d84a800ecd8f0c2",
+    "sealed_until_stage": "FGL-10",
+    "disjoint_entities": true,
+    "disjoint_attrs": true,
+    "disjoint_values": true
+  },
+  "activation_cache": {
+    "cache_path": "/home/bromidze/CGE_DATA/fgl_cache/guppylm_baseline_dev_activations.pt",
+    "cache_sha256": "6349175b52d3843e058fd46e0c7eac1c304c24328c0a8b1e1ef6c034a14c694d",
+    "num_layers": 6,
+    "layer_map": {
+      "early": 2,
+      "mid": 4,
+      "late": 5
+    },
+    "hidden_dim": 384,
+    "cached_tokens_per_layer": {
+      "early": 14036,
+      "mid": 14036,
+      "late": 14036
+    },
+    "mlp_hooked_layers": [
+      "early",
+      "late",
+      "mid"
+    ]
+  },
+  "stages_roadmap": [
+    {
+      "id": "FGL-01",
+      "name": "TopK SAE on GuppyLM_baseline",
+      "gates": {
+        "min_r2": 0.85,
+        "max_dead_ratio": 0.15,
+        "max_recon_kl": 0.1
+      }
+    },
+    {
+      "id": "FGL-02",
+      "name": "MLP Transcoder on GuppyLM_baseline",
+      "gates": {
+        "min_logit_recovery": 0.85,
+        "beats": [
+          "linear_mlp",
+          "shuffled_io"
+        ]
+      }
+    },
+    {
+      "id": "FGL-03",
+      "name": "Contrastive Feature Discovery",
+      "gates": {
+        "min_auroc": 0.75,
+        "holm_bonferroni_alpha": 0.05,
+        "beats": [
+          "token_length",
+          "permuted_labels"
+        ]
+      }
+    },
+    {
+      "id": "FGL-04",
+      "name": "Feature Attribution Graphs & Activation Patching",
+      "gates": {
+        "max_k_features": 20,
+        "min_causal_recovery": 0.6
+      }
+    },
+    {
+      "id": "FGL-05",
+      "name": "Feature Ablation & Amplification (Necessity/Sufficiency)",
+      "gates": {
+        "max_nll_drift": 0.3,
+        "max_distinct2_drop": 0.15
+      }
+    },
+    {
+      "id": "FGL-06",
+      "name": "Feature Geometry, Cross-Layer & Quantization Survival (FP32/Q8/Q4/Q2)"
+    },
+    {
+      "id": "FGL-07",
+      "name": "Cross-Model Feature Alignment (GuppyLM <-> MorbLM <-> Qwen2.5-0.5B) + R_GEO/R_PSR"
+    },
+    {
+      "id": "FGL-08",
+      "name": "Matched-KL Feature Steering (+f/-f, KL=0.10) & LoReFT vs GEO-11c"
+    },
+    {
+      "id": "FGL-09",
+      "name": "Feature Composition, Minimal Circuits & Iterative Inference"
+    },
+    {
+      "id": "FGL-10",
+      "name": "Blind Causal Validation (Single Opening of HeldOutVault) & MorbLM Go/No-Go"
+    }
+  ]
+}

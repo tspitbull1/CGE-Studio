@@ -599,3 +599,12 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 | **Qwen2.5-0.5B-Instruct -> MorbLM_v0.3c_sft** | **`FALSIFIED`** (`logit_only=False`) | `0.0` / `0.0` / `0.0` / **`0.0`** | `+0.13` / `+0.21` / `+0.41` / **`+0.27`** |
 
 *Джерело: `reports/geo/Stage28C_PSR01_SelfRefinement.json` (`scripts/run_stage28c_psr01_self_refinement.py`).*
+
+## Feature Geometry Lab (`FGL-00` → `FGL-10`) — Pre-Registration Locked (`FGL-00`)
+
+- **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
+- **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
+- **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
+- **Progress:** `FGL-00` complete (`1 / 11`), remaining: `FGL-01` → `FGL-10`.
+
+*Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
