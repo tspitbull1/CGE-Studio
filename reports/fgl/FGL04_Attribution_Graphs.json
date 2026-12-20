@@ -1,0 +1,187 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-04",
+  "model": "GuppyLM_baseline",
+  "weights_modified": false,
+  "heldout_vault_sealed": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "k_patched": 20,
+  "pre_registered_gates": {
+    "max_k_features": 20,
+    "min_causal_recovery": 0.6
+  },
+  "overall_verdict": "SUPPORTED",
+  "layers": {
+    "SAE_mid_L4": {
+      "layer_name": "mid",
+      "layer_idx": 4,
+      "k_patched": 20,
+      "verdict": "SUPPORTED",
+      "verdict_details": {
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "control_median": -0.0107,
+        "control_p95": 0.2109
+      },
+      "summary_mean": {
+        "topK_causal_recovery": 1.8916,
+        "random_active_recovery": 0.0765,
+        "shuffled_edges_recovery": -0.0028
+      },
+      "top_causal_features": [
+        {
+          "feature_id": 48,
+          "mean_abs_attr": 0.0025,
+          "sign": 1
+        },
+        {
+          "feature_id": 343,
+          "mean_abs_attr": 0.00244,
+          "sign": 1
+        },
+        {
+          "feature_id": 437,
+          "mean_abs_attr": 0.00239,
+          "sign": 1
+        },
+        {
+          "feature_id": 1169,
+          "mean_abs_attr": 0.00239,
+          "sign": 1
+        },
+        {
+          "feature_id": 526,
+          "mean_abs_attr": 0.00231,
+          "sign": 1
+        },
+        {
+          "feature_id": 729,
+          "mean_abs_attr": 0.00199,
+          "sign": 1
+        },
+        {
+          "feature_id": 907,
+          "mean_abs_attr": 0.00196,
+          "sign": 1
+        },
+        {
+          "feature_id": 1458,
+          "mean_abs_attr": 0.00185,
+          "sign": 1
+        }
+      ],
+      "per_seed": {
+        "42": {
+          "valid_pairs": 14,
+          "topK_causal_recovery": 2.1113,
+          "random_active_recovery": -0.0143,
+          "shuffled_edges_recovery": -0.0081,
+          "seed_passed": true
+        },
+        "137": {
+          "valid_pairs": 15,
+          "topK_causal_recovery": 1.6498,
+          "random_active_recovery": 0.2768,
+          "shuffled_edges_recovery": 0.013,
+          "seed_passed": true
+        },
+        "2026": {
+          "valid_pairs": 17,
+          "topK_causal_recovery": 1.9137,
+          "random_active_recovery": -0.0331,
+          "shuffled_edges_recovery": -0.0132,
+          "seed_passed": true
+        }
+      }
+    },
+    "SAE_late_L5": {
+      "layer_name": "late",
+      "layer_idx": 5,
+      "k_patched": 20,
+      "verdict": "SUPPORTED",
+      "verdict_details": {
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "control_median": 0.0034,
+        "control_p95": 0.4984
+      },
+      "summary_mean": {
+        "topK_causal_recovery": 2.4709,
+        "random_active_recovery": 0.3184,
+        "shuffled_edges_recovery": -0.0318
+      },
+      "top_causal_features": [
+        {
+          "feature_id": 837,
+          "mean_abs_attr": 0.00349,
+          "sign": 1
+        },
+        {
+          "feature_id": 475,
+          "mean_abs_attr": 0.00322,
+          "sign": 1
+        },
+        {
+          "feature_id": 1120,
+          "mean_abs_attr": 0.00289,
+          "sign": -1
+        },
+        {
+          "feature_id": 294,
+          "mean_abs_attr": 0.00262,
+          "sign": -1
+        },
+        {
+          "feature_id": 1025,
+          "mean_abs_attr": 0.00226,
+          "sign": 1
+        },
+        {
+          "feature_id": 934,
+          "mean_abs_attr": 0.00218,
+          "sign": 1
+        },
+        {
+          "feature_id": 675,
+          "mean_abs_attr": 0.00215,
+          "sign": 1
+        },
+        {
+          "feature_id": 1504,
+          "mean_abs_attr": 0.00212,
+          "sign": 1
+        }
+      ],
+      "per_seed": {
+        "42": {
+          "valid_pairs": 14,
+          "topK_causal_recovery": 2.6534,
+          "random_active_recovery": 0.3975,
+          "shuffled_edges_recovery": -0.0218,
+          "seed_passed": true
+        },
+        "137": {
+          "valid_pairs": 15,
+          "topK_causal_recovery": 2.3369,
+          "random_active_recovery": 0.0255,
+          "shuffled_edges_recovery": -0.0548,
+          "seed_passed": true
+        },
+        "2026": {
+          "valid_pairs": 17,
+          "topK_causal_recovery": 2.4225,
+          "random_active_recovery": 0.5321,
+          "shuffled_edges_recovery": -0.0187,
+          "seed_passed": true
+        }
+      }
+    }
+  },
+  "causal_registry_path": "/home/bromidze/CGE_DATA/fgl_cache/fgl04_causal_features.json",
+  "causal_registry_sha256": "e35c9b1d5ffacdd0fa5d7e199ff5ae4596ac1b1a328710e41d80852a764c9f99",
+  "wall_sec": 10.57
+}
