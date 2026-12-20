@@ -1,0 +1,52 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-06",
+  "model": "GuppyLM_baseline",
+  "weights_modified": false,
+  "heldout_vault_sealed": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "target_feature_ids_L5": [
+    837,
+    475,
+    1120,
+    294,
+    1025,
+    934,
+    675,
+    1504
+  ],
+  "overall_verdict": "SUPPORTED",
+  "cross_layer_tracking": {
+    "early_L2_to_mid_L4_cos_mean": 0.3554,
+    "mid_L4_to_late_L5_cos_mean": 0.3364,
+    "early_L2_to_late_L5_cos_mean": 0.3278
+  },
+  "quantization_survival": {
+    "Q8": {
+      "geometric_feat_cosine": 0.9995,
+      "behavioral_logit_diff_corr": 0.9999,
+      "behavioral_sign_agreement": 1.0,
+      "mean_abs_logit_diff_fp32": 0.8881,
+      "mean_abs_logit_diff_quant": 0.901
+    },
+    "Q4": {
+      "geometric_feat_cosine": 0.9693,
+      "behavioral_logit_diff_corr": 0.9788,
+      "behavioral_sign_agreement": 0.9667,
+      "mean_abs_logit_diff_fp32": 0.8881,
+      "mean_abs_logit_diff_quant": 0.9394
+    },
+    "Q2": {
+      "geometric_feat_cosine": 0.3951,
+      "behavioral_logit_diff_corr": 0.5215,
+      "behavioral_sign_agreement": 0.5333,
+      "mean_abs_logit_diff_fp32": 0.8881,
+      "mean_abs_logit_diff_quant": 0.9301
+    }
+  },
+  "wall_sec": 46.78
+}
