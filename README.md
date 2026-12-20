@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..02` complete (`3 / 11`), remaining: `FGL-03` → `FGL-10`.
+- **Progress:** `FGL-00..03` complete (`4 / 11`), remaining: `FGL-04` → `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -632,3 +632,16 @@ Evaluated across 3 locked seeds (`42, 137, 2026`) on unseen dev split (`weights_
 | `late_L5_k32` (`384→768→384`) | **`INCONCLUSIVE`** | **`0.9132`** | `0.9432` / `-0.1462` | **`0.9705`** | `0.9779` / `-0.1327` | `0.0616` | `0.00567` |
 
 *Джерело: `reports/fgl/FGL02_Transcoder_GuppyLM.json` (`scripts/run_fgl02_transcoder_guppylm.py`).*
+
+### `FGL-03`: Contrastive Feature Discovery on `GuppyLM_baseline` (`Overall = INCONCLUSIVE`)
+
+Evaluated across 3 locked seeds (`42, 137, 2026`), `N=120` permuted-label null draws/family, Holm–Bonferroni FWER (`α=0.05`), and `token_length` control (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`4 / 11`**, remaining: `FGL-04` → `FGL-10`.
+
+| Contrastive Family | Best Dictionary | Verdict | Top-1 Feature `AUROC` | Top-5 Probe `AUROC` | `TokenLength` Ctrl | Holm–Bonferroni `p` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `value_vs_abstain` | `TC_mid_L4` | **`FALSIFIED`** | **`0.4792`** (`f#486`) | `0.4427` | `0.467` | `1.0` |
+| `conflict_vs_corroborated` | `SAE_late_L5` | **`INCONCLUSIVE`** | **`0.6001`** (`f#837`) | `0.6985` | `0.544` | `0.826448` |
+| `temporal_latest_vs_stale` | `SAE_mid_L4` | **`INCONCLUSIVE`** | **`0.5298`** (`f#162`) | `0.5188` | `0.5226` | `1.0` |
+| `fact_swap_symmetric` | `TC_mid_L4` | **`INCONCLUSIVE`** | **`0.5535`** (`f#134`) | `0.5405` | `0.6343` | `0.694216` |
+
+*Джерело: `reports/fgl/FGL03_Contrastive_Features.json` (`scripts/run_fgl03_contrastive_features.py`).*
