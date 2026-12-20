@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..03` complete (`4 / 11`), remaining: `FGL-04` → `FGL-10`.
+- **Progress:** `FGL-00..04` complete (`5 / 11`), remaining: `FGL-05` → `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -645,3 +645,14 @@ Evaluated across 3 locked seeds (`42, 137, 2026`), `N=120` permuted-label null d
 | `fact_swap_symmetric` | `TC_mid_L4` | **`INCONCLUSIVE`** | **`0.5535`** (`f#134`) | `0.5405` | `0.6343` | `0.694216` |
 
 *Джерело: `reports/fgl/FGL03_Contrastive_Features.json` (`scripts/run_fgl03_contrastive_features.py`).*
+
+### `FGL-04`: Feature Attribution Graphs & Activation Patching on `GuppyLM_baseline` (`Overall = SUPPORTED`)
+
+Exact first-order `grad × Δz` SAE attribution and live error-preserving activation patching (`K=20`) across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `HeldOutVault` sealed). Progress: **`5 / 11`**, remaining: `FGL-05` → `FGL-10`.
+
+| Layer (`K` patched) | Verdict | Top-`K` Causal Recovery | Random Active Subgraph | Shuffled Edges Control |
+| :--- | :---: | :---: | :---: | :---: |
+| `SAE_mid_L4` (`K=20`) | **`SUPPORTED`** | **`1.8916`** (`top=f#48`) | `0.0765` | `-0.0028` |
+| `SAE_late_L5` (`K=20`) | **`SUPPORTED`** | **`2.4709`** (`top=f#837`) | `0.3184` | `-0.0318` |
+
+*Джерело: `reports/fgl/FGL04_Attribution_Graphs.json` (`scripts/run_fgl04_attribution_patching.py`).*
