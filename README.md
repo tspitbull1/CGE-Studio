@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..04` complete (`5 / 11`), remaining: `FGL-05` → `FGL-10`.
+- **Progress:** `FGL-00..05` complete (`6 / 11`), remaining: `FGL-06` → `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -656,3 +656,14 @@ Exact first-order `grad × Δz` SAE attribution and live error-preserving activa
 | `SAE_late_L5` (`K=20`) | **`SUPPORTED`** | **`2.4709`** (`top=f#837`) | `0.3184` | `-0.0318` |
 
 *Джерело: `reports/fgl/FGL04_Attribution_Graphs.json` (`scripts/run_fgl04_attribution_patching.py`).*
+
+### `FGL-05`: Feature Ablation (Necessity) & Amplification (Sufficiency) (`Overall = SUPPORTED`)
+
+Evaluated top `K=8` causal features from `FGL-04` across 3 locked seeds (`42, 137, 2026`) against `N=30` random alive feature sets with neutral NLL drift & distinct-2 audit (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`6 / 11`**, remaining: `FGL-06` → `FGL-10`.
+
+| Layer (`K`) | Verdict (`Nec / Suff`) | Necessity Mean-Ablation (`|ΔL|` vs Rand P95) | Sufficiency 2x-Amplify (`|ΔL|` vs Rand P95) | Side Effects (`NLL drift` / `d2 drop`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `SAE_mid_L4` (`K=8`) | **`INCONCLUSIVE`** (`Nec:INCONCLUSIVE` / `Suff:SUPPORTED`) | **`0.1154`** (P95 `0.0964`) | **`0.2535`** (P95 `0.0968`) | `0.0` / `0.0` |
+| `SAE_late_L5` (`K=8`) | **`SUPPORTED`** (`Nec:SUPPORTED` / `Suff:SUPPORTED`) | **`0.0977`** (P95 `0.0496`) | **`0.2635`** (P95 `0.0756`) | `0.0` / `0.0` |
+
+*Джерело: `reports/fgl/FGL05_Ablation_Amplification.json` (`scripts/run_fgl05_ablation_amplification.py`).*
