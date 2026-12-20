@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..01` complete (`2 / 11`), remaining: `FGL-02` → `FGL-10`.
+- **Progress:** `FGL-00..02` complete (`3 / 11`), remaining: `FGL-03` → `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -621,3 +621,14 @@ Evaluated across 3 locked seeds (`42, 137, 2026`) on unseen dev split (`weights_
 | `late_L5_k32` (`384→1536`) | **`INCONCLUSIVE`** | **`0.928`** | `0.8774` / `0.3232` | `0.3392` | `0.01591` | `0.08508` |
 
 *Джерело: `reports/fgl/FGL01_SAE_GuppyLM.json` (`scripts/run_fgl01_sae_guppylm.py`).*
+
+### `FGL-02`: Sparse MLP Transcoder on Immutable `GuppyLM_baseline` (`Overall = INCONCLUSIVE`)
+
+Evaluated across 3 locked seeds (`42, 137, 2026`) on unseen dev split (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`3 / 11`**, remaining: `FGL-03` → `FGL-10`.
+
+| Layer Config | Verdict | Transcoder `R²` | Controls `R²` (`Linear` / `Shuf`) | Logit Recovery | Controls Rec (`Linear` / `Shuf`) | Dead Ratio | Neutral `NLL` Drift |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `mid_L4_k32` (`384→768→384`) | **`INCONCLUSIVE`** | **`0.8931`** | `0.9181` / `-0.1802` | **`0.9557`** | `0.964` / `-0.1079` | `0.0265` | `0.01872` |
+| `late_L5_k32` (`384→768→384`) | **`INCONCLUSIVE`** | **`0.9132`** | `0.9432` / `-0.1462` | **`0.9705`** | `0.9779` / `-0.1327` | `0.0616` | `0.00567` |
+
+*Джерело: `reports/fgl/FGL02_Transcoder_GuppyLM.json` (`scripts/run_fgl02_transcoder_guppylm.py`).*
