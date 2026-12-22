@@ -1,12 +1,12 @@
 # Security Policy
 
-## Cryptographic Artifact Integrity (Fail-Closed)
+## Pre-Registration & Protocol Integrity
 
-CGE Studio and MorbLM Runtime v1.0 enforce **fail-closed Ed25519 verification** before loading external model weights or runtime bundles:
+CGE Studio locks experimental protocols via `SHA-256` hashes verified in CI before running confirmatory checks:
 
-- **Manifest:** `artifacts_manifest.json` records `SHA-256` digests for the frozen backbone, runtime bundle, pinned `ONNX INT8` `L5` graph, and Stage 17.3 adversarial adapter.
-- **Signature & Key:** `artifacts_manifest.json.sig` is verified against the repository-pinned public key `artifacts_manifest.pub`.
-- **Behavior on Tamper or Missing Manifest:** Loading aborts immediately (`FileNotFoundError` / signature verification exception). Never disable `verify_integrity=True` for untrusted artifacts.
+- **Stage 28 Protocol:** `docs/STAGE28_PREREGISTRATION.json` pins `protocol_module_sha256` for `scripts/stage28_protocol.py`.
+- **Feature Geometry Lab Protocol:** `docs/FGL_PREREGISTRATION.json` pins `fgl_protocol_sha256` for `scripts/fgl_protocol.py` and keeps `HeldOutVault.json` sealed until `FGL-10`.
+- **Immutable Control:** `GuppyLM_baseline.pt` is preserved read-only across all research runs.
 
 ## Untrusted-Input & Memory Boundaries
 
@@ -17,4 +17,4 @@ CGE Studio and MorbLM Runtime v1.0 enforce **fail-closed Ed25519 verification** 
 
 ## Reporting a Vulnerability
 
-Please report security issues privately through **GitHub Security Advisories** on the repository (`Security` → `Report a vulnerability`). Do not open public issues for exploitable vulnerabilities, credential leaks, or manifest-bypass bugs.
+Please report security issues privately through **GitHub Security Advisories** on the repository (`Security` → `Report a vulnerability`). Do not open public issues for exploitable vulnerabilities, credential leaks, or validation-bypass bugs.

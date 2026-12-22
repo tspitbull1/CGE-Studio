@@ -1,9 +1,0 @@
-~/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt
-~/CGE_DATA/models/MorbLM/MorbLM_v0.1.pt
-~/CGE_DATA/models/MorbLM/MorbLM_v0.2.pt
-~/CGE_DATA/models/MorbLM/MorbLM_v0.3_adapter.pt
-~/CGE_DATA/validated_models/MorbLM_v0.2_LASER_win.pt
-~/CGE_DATA/validated_models/MorbLM_v0.3b_sft.pt
-~/CGE_DATA/validated_models/MorbLM_v0.3c_sft.pt
-~/CGE_DATA/validated_models/MorbLM_v0.3_geometric_config.pt
-~/CGE_DATA/validated_models/MorbLM_v0.3_sft.pt

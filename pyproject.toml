@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cge-studio"
 version = "1.29.2"
-description = "CPU-first research laboratory for neural representation geometry, mechanistic interpretability (SAE/FGL), and evidence-preserving memory."
+description = "CGE Studio v1.29.2 — Лабораторія причинно-наслідкової геометричної інженерії та пам'яті, що зберігає докази (CPU-first)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -18,9 +18,7 @@ keywords = [
     "cpu-first",
     "pytorch",
 ]
-dependencies = [
-    "cryptography>=42.0",
-]
+dependencies = []
 
 [project.optional-dependencies]
 ml = [
@@ -34,16 +32,13 @@ ui = [
     "nicegui>=2.0",
     "psutil>=5.9",
 ]
-onnx = [
-    "onnxruntime>=1.17",
-]
 dev = [
     "pytest>=8.0",
 ]
 
 [project.urls]
 Repository = "https://github.com/tspitbull1/CGE-Studio"
-RelatedRuntime = "https://github.com/tspitbull1/morblm-evolution-stage0"
+RelatedModel = "https://github.com/tspitbull1/morblm-evolution-stage0"
 
 [tool.setuptools.packages.find]
 include = [
@@ -57,7 +52,6 @@ include = [
     "diagnostics*",
     "donors*",
     "experiments*",
-    "integrations*",
     "interventions*",
     "memory*",
     "models*",

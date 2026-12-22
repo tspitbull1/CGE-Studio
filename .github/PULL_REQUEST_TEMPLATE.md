@@ -1,10 +1,10 @@
 ## Summary
-- What does this PR change and why?
-- Scope: [ ] Research (`CGE-Studio`)  [ ] Applied Runtime / LLM (`morblm-evolution-stage0`)  [ ] Hygiene / Docs / CI
+- What research experiment, memory safeguard, or infrastructure change does this PR make?
+- Scope: [ ] Geometry (`GEO`/`ASG`/`JET`/`PSR`)  [ ] Feature Geometry Lab (`FGL`)  [ ] Memory (`MEM`)  [ ] Hygiene / Docs / CI
 
 ## Reproducibility & Tests
 - [ ] `VERSION`, `pyproject.toml`, and updated `reports/**/*.json` remain consistent.
-- [ ] Locked protocol files (`scripts/stage28_protocol.py`, `scripts/fgl_protocol.py`) were not changed without updating preregistration SHA-256 hashes.
+- [ ] Locked protocol files (`scripts/stage28_protocol.py`, `scripts/fgl_protocol.py`) match their SHA-256 hashes in `docs/*_PREREGISTRATION.json`.
 - [ ] Automated checks ran locally (`pytest` lightweight suite + `py_compile`).
 
 ## Privacy & Portability Checklist
@@ -12,6 +12,3 @@
 - [ ] No personal machine hostnames, email addresses, API keys, or tokens.
 - [ ] No raw OS hardware/package/partition dumps added to `audit/` or `reports/`.
 - [ ] `tests/test_privacy_hygiene.py` passes.
-
-## Manifest Integrity
-- [ ] `artifacts_manifest.json`, `artifacts_manifest.json.sig`, and `artifacts_manifest.pub` are unmodified (or intentionally re-signed).

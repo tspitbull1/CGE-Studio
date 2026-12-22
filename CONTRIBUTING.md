@@ -1,11 +1,11 @@
 # Contributing to CGE Studio
 
-Thank you for contributing to the **CGE Studio** research laboratory!
+Thank you for contributing to **CGE Studio** — the research laboratory for causal geometric engineering and evidence-preserving memory!
 
 ## Repository Split
 
-- Submit **research experiments** (`GEO`, `ASG`, `PSR`, `FGL`, `MEM`), preregistration manifests, and audit UI changes to **`CGE-Studio`**.
-- Submit **applied MorbLM model evolution & Runtime v1.0** changes to **`morblm-evolution-stage0`**.
+- Submit **research experiments** (`GEO`, `MEM`, `ASG`, `ATG`, `JET`, `PSR`, `FGL-00`–`FGL-10`), preregistration manifests, and NiceGUI audit UI changes to **`CGE-Studio`**.
+- Submit **applied `MorbLM` LLM modification, `GOR`/`iWSP` organs, and Runtime v1.0** changes to **[`morblm-evolution-stage0`](https://github.com/tspitbull1/morblm-evolution-stage0)**.
 
 ## Branch & Pull Request Workflow
 
@@ -28,4 +28,4 @@ Thank you for contributing to the **CGE Studio** research laboratory!
 - [ ] No hardcoded absolute home-directory paths (e.g., user-specific home folders or `C:\Users\...`) — use `Path.home()`, `CGE_DATA_DIR`, or `~/CGE_DATA`.
 - [ ] No personal machine hostnames, email addresses, API keys, or tokens.
 - [ ] No raw OS hardware/package/partition dumps in `audit/` or `reports/`.
-- [ ] No edits to `artifacts_manifest.json`, `.sig`, or `.pub` unless intentionally re-signing released artifacts.
+- [ ] Pre-registration SHA-256 protocol locks match `scripts/stage28_protocol.py` and `scripts/fgl_protocol.py`.

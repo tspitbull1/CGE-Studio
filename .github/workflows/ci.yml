@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install lightweight dependencies
-        run: python -m pip install --upgrade pip && python -m pip install pytest cryptography
+        run: python -m pip install --upgrade pip && python -m pip install pytest
 
       - name: Compile Python modules
         run: |
@@ -43,18 +43,20 @@ jobs:
           print("All active Python files compiled cleanly.")
           PY
 
-      - name: Verify Ed25519 artifacts manifest signature
+      - name: Verify pre-registration protocol SHA-256 locks
         run: |
           python - << 'PY'
-          import base64
+          import hashlib, json
           from pathlib import Path
-          from cryptography.hazmat.primitives import serialization
-          from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-          pub = serialization.load_pem_public_key(Path("artifacts_manifest.pub").read_bytes())
-          assert isinstance(pub, Ed25519PublicKey)
-          sig = base64.b64decode(Path("artifacts_manifest.json.sig").read_bytes().strip())
-          pub.verify(sig, Path("artifacts_manifest.json").read_bytes())
-          print("Ed25519 artifacts_manifest.json signature verified.")
+          checks = [
+              ("docs/STAGE28_PREREGISTRATION.json", "protocol_module_sha256", "scripts/stage28_protocol.py"),
+              ("docs/FGL_PREREGISTRATION.json", "fgl_protocol_sha256", "scripts/fgl_protocol.py"),
+          ]
+          for manifest_p, key, script_p in checks:
+              expected = json.loads(Path(manifest_p).read_text(encoding="utf-8"))[key]
+              actual = hashlib.sha256(Path(script_p).read_bytes()).hexdigest()
+              assert actual == expected, f"Hash mismatch for {script_p}: {actual} != {expected}"
+              print(f"Verified {manifest_p} -> {script_p} ({actual[:12]}...)")
           PY
 
       - name: Run lightweight invariant and privacy tests
