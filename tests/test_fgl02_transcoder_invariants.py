@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,5 +40,8 @@ def test_fgl02_report_schema_and_checkpoints():
         s = entry["summary_mean"]
         for req in ("val_r2", "linear_mlp_val_r2", "shuffled_io_val_r2", "logit_recovery", "linear_mlp_logit_recovery", "shuffled_io_logit_recovery"):
             assert req in s
-        ckpt = Path(data["saved_transcoder_checkpoints"][ckey]["path"])
+    if not fp.FGL_CACHE_DIR.exists():
+        pytest.skip("External CGE_DATA cache not present in this environment")
+    for ckey in data["layers"]:
+        ckpt = fp.resolve_data_path(data["saved_transcoder_checkpoints"][ckey]["path"])
         assert ckpt.is_file(), f"Missing saved transcoder checkpoint: {ckpt}"

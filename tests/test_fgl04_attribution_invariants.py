@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -27,5 +28,7 @@ def test_fgl04_report_schema_and_causal_registry():
         for req in ("topK_causal_recovery", "random_active_recovery", "shuffled_edges_recovery"):
             assert req in s
         assert len(entry["top_causal_features"]) >= 1
-    reg = Path(data["causal_registry_path"])
+    if not fp.FGL_CACHE_DIR.exists():
+        pytest.skip("External CGE_DATA cache not present in this environment")
+    reg = fp.resolve_data_path(data["causal_registry_path"])
     assert reg.is_file(), f"Missing causal registry: {reg}"

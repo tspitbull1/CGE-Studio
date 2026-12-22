@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,5 +40,8 @@ def test_fgl01_report_schema_and_saved_sae_checkpoints():
         assert cfg["verdict"] in fp.VALID_VERDICTS
         assert "pca_k_val_r2" in cfg["summary_mean"]
         assert "random_dict_val_r2" in cfg["summary_mean"]
-        ckpt = Path(data["saved_sae_checkpoints"][ckey]["path"])
+    if not fp.FGL_CACHE_DIR.exists():
+        pytest.skip("External CGE_DATA cache not present in this environment")
+    for ckey in data["configs"]:
+        ckpt = fp.resolve_data_path(data["saved_sae_checkpoints"][ckey]["path"])
         assert ckpt.is_file(), f"Missing saved SAE checkpoint: {ckpt}"

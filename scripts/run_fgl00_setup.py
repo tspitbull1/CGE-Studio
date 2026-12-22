@@ -4,7 +4,7 @@ FGL-00: Pre-Registration, Sealed HeldOutVault Creation, and GuppyLM Activation C
 Builds strictly disjoint Dev (N=480) and Sealed HeldOutVault (N=240) corpora covering
 all 4 contrastive families (VALUE/ABSTAIN, CONFLICT, TEMPORAL, FACT_SWAP) plus neutral
 Ukrainian prose, extracts residual & MLP input/output activations for GuppyLM_baseline.pt
-into /home/bromidze/CGE_DATA/fgl_cache/, and freezes docs/FGL_PREREGISTRATION.json.
+into ~/CGE_DATA/fgl_cache/, and freezes docs/FGL_PREREGISTRATION.json.
 """
 
 from __future__ import annotations
@@ -254,7 +254,7 @@ def extract_guppy_dev_activation_cache(ckpt_path: Path, dev_rows: list[dict], ou
     torch.save(payload, out_pt)
 
     return {
-        "cache_path": str(out_pt),
+        "cache_path": fp.portable_data_path(out_pt),
         "cache_sha256": fp.sha256_file(out_pt),
         "num_layers": payload["num_layers"],
         "layer_map": lmap,
@@ -266,8 +266,8 @@ def extract_guppy_dev_activation_cache(ckpt_path: Path, dev_rows: list[dict], ou
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="FGL-00 Pre-Registration, HeldOutVault & Activation Cache")
-    parser.add_argument("--guppy-ckpt", default="/home/bromidze/CGE_DATA/models/GuppyLM/GuppyLM_baseline.pt")
-    parser.add_argument("--morblm-ckpt", default="/home/bromidze/CGE_DATA/validated_models/MorbLM_v0.3c_sft.pt")
+    parser.add_argument("--guppy-ckpt", default=str(fp.DEFAULT_CGE_DATA_DIR / "models/GuppyLM/GuppyLM_baseline.pt"))
+    parser.add_argument("--morblm-ckpt", default=str(fp.DEFAULT_CGE_DATA_DIR / "validated_models/MorbLM_v0.3c_sft.pt"))
     args = parser.parse_args()
 
     t0 = time.time()
@@ -301,8 +301,8 @@ def main() -> None:
     git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     hf_ref = Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/refs/main"
     model_hashes = {
-        "GuppyLM_baseline.pt": {"path": str(guppy_p), "sha256": fp.sha256_file(guppy_p), "role": "immutable_reference"},
-        "MorbLM_v0.3c_sft.pt": {"path": str(morb_p), "sha256": fp.sha256_file(morb_p), "role": "frozen_until_fgl10_gate"},
+        "GuppyLM_baseline.pt": {"path": fp.portable_data_path(guppy_p), "sha256": fp.sha256_file(guppy_p), "role": "immutable_reference"},
+        "MorbLM_v0.3c_sft.pt": {"path": fp.portable_data_path(morb_p), "sha256": fp.sha256_file(morb_p), "role": "frozen_until_fgl10_gate"},
     }
     if hf_ref.is_file():
         model_hashes["Qwen2.5-0.5B-Instruct"] = {
@@ -321,12 +321,12 @@ def main() -> None:
         "verdict_states": list(fp.VALID_VERDICTS),
         "model_weight_hashes": model_hashes,
         "dev_corpus": {
-            "path": str(dev_path),
+            "path": fp.portable_data_path(dev_path),
             "n": len(dev_rows),
             "sha256": fp.sha256_file(dev_path),
         },
         "heldout_vault": {
-            "path": str(vault_path),
+            "path": fp.portable_data_path(vault_path),
             "n": len(vault_rows),
             "sha256": fp.sha256_file(vault_path),
             "sealed_until_stage": "FGL-10",

@@ -181,7 +181,7 @@
       }
     }
   },
-  "causal_registry_path": "/home/bromidze/CGE_DATA/fgl_cache/fgl04_causal_features.json",
+  "causal_registry_path": "~/CGE_DATA/fgl_cache/fgl04_causal_features.json",
   "causal_registry_sha256": "e35c9b1d5ffacdd0fa5d7e199ff5ae4596ac1b1a328710e41d80852a764c9f99",
   "wall_sec": 10.57
 }

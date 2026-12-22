@@ -15,13 +15,34 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from typing import Iterable
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION_PATH = ROOT / "VERSION"
 FGL_PREREG_PATH = ROOT / "docs" / "FGL_PREREGISTRATION.json"
-FGL_CACHE_DIR = Path("/home/bromidze/CGE_DATA/fgl_cache")
+DEFAULT_CGE_DATA_DIR = Path(os.environ.get("CGE_DATA_DIR", str(Path.home() / "CGE_DATA"))).expanduser()
+FGL_CACHE_DIR = DEFAULT_CGE_DATA_DIR / "fgl_cache"
+
+
+def resolve_data_path(raw: str | Path) -> Path:
+    s = str(raw)
+    if s.startswith("~/CGE_DATA/"):
+        return DEFAULT_CGE_DATA_DIR / s[len("~/CGE_DATA/"):]
+    if s == "~/CGE_DATA":
+        return DEFAULT_CGE_DATA_DIR
+    return Path(s).expanduser()
+
+
+def portable_data_path(path: str | Path) -> str:
+    p = Path(path).expanduser().resolve()
+    home = Path.home().resolve()
+    try:
+        rel = p.relative_to(home)
+        return f"~/{rel.as_posix()}"
+    except ValueError:
+        return str(path)
 
 FGL_SEEDS = [42, 137, 2026]
 VALID_VERDICTS = ("SUPPORTED", "INCONCLUSIVE", "FALSIFIED")
@@ -93,11 +114,11 @@ def verify_fgl_locks(allow_vault_open: bool = False) -> dict:
 
     for name, info in prereg["model_weight_hashes"].items():
         if "path" in info and "sha256" in info:
-            p = Path(info["path"])
+            p = resolve_data_path(info["path"])
             assert p.is_file(), f"Missing locked checkpoint: {p}"
             assert sha256_file(p) == info["sha256"], f"Locked weights modified for {name}!"
 
-    vault_p = Path(prereg["heldout_vault"]["path"])
+    vault_p = resolve_data_path(prereg["heldout_vault"]["path"])
     assert vault_p.is_file(), f"Missing HeldOutVault: {vault_p}"
     assert sha256_file(vault_p) == prereg["heldout_vault"]["sha256"], "HeldOutVault tampered!"
     if not allow_vault_open:

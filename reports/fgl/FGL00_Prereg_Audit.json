@@ -3,13 +3,13 @@
   "stage": "FGL-00",
   "status": "LOCKED_AND_VERIFIED",
   "weights_modified": false,
-  "preregistration_path": "/home/bromidze/CGE-Studio/docs/FGL_PREREGISTRATION.json",
+  "preregistration_path": "~/CGE-Studio/docs/FGL_PREREGISTRATION.json",
   "fgl_protocol_sha256": "96375b45577d4b285a368a75213d221022f272a82b374eb17ad779623d305476",
   "dev_n": 480,
   "heldout_vault_n": 240,
   "heldout_vault_sha256": "1b5eb9fc309d9655366490c5867dae135a0a750d3959b3241d84a800ecd8f0c2",
   "activation_cache_summary": {
-    "cache_path": "/home/bromidze/CGE_DATA/fgl_cache/guppylm_baseline_dev_activations.pt",
+    "cache_path": "~/CGE_DATA/fgl_cache/guppylm_baseline_dev_activations.pt",
     "cache_sha256": "6349175b52d3843e058fd46e0c7eac1c304c24328c0a8b1e1ef6c034a14c694d",
     "num_layers": 6,
     "layer_map": {

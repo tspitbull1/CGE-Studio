@@ -303,19 +303,19 @@
   },
   "saved_sae_checkpoints": {
     "mid_L4_k16": {
-      "path": "/home/bromidze/CGE_DATA/fgl_cache/sae_guppylm_mid_L4_k16.pt",
+      "path": "~/CGE_DATA/fgl_cache/sae_guppylm_mid_L4_k16.pt",
       "sha256": "3dfe837475b68dd2f85e31b87a94caf9f74b3196e2c3fbec172e511313c74e96"
     },
     "mid_L4_k32": {
-      "path": "/home/bromidze/CGE_DATA/fgl_cache/sae_guppylm_mid_L4_k32.pt",
+      "path": "~/CGE_DATA/fgl_cache/sae_guppylm_mid_L4_k32.pt",
       "sha256": "e8db1959704889e3dd7347cecb582fa905b7a2bca1579c5c20e6a5996e565d58"
     },
     "late_L5_k16": {
-      "path": "/home/bromidze/CGE_DATA/fgl_cache/sae_guppylm_late_L5_k16.pt",
+      "path": "~/CGE_DATA/fgl_cache/sae_guppylm_late_L5_k16.pt",
       "sha256": "fa2483f556a36950b502742ba8bc81450db6bee25ed4bdf3cdc68b8fc6f96001"
     },
     "late_L5_k32": {
-      "path": "/home/bromidze/CGE_DATA/fgl_cache/sae_guppylm_late_L5_k32.pt",
+      "path": "~/CGE_DATA/fgl_cache/sae_guppylm_late_L5_k32.pt",
       "sha256": "e46b6b083f0765365fd0aec87ebd05d0f4506f541e773930ba89904af5de8d29"
     }
   },

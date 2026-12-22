@@ -217,9 +217,9 @@ def main() -> None:
     t0 = time.time()
     prereg = fp.verify_fgl_locks(allow_vault_open=False)
     seeds = prereg["seeds"]
-    guppy_ckpt = Path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
-    cache_pt = Path(prereg["activation_cache"]["cache_path"])
-    dev_corpus = json.loads(Path(prereg["dev_corpus"]["path"]).read_text(encoding="utf-8"))
+    guppy_ckpt = fp.resolve_data_path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
+    cache_pt = fp.resolve_data_path(prereg["activation_cache"]["cache_path"])
+    dev_corpus = json.loads(fp.resolve_data_path(prereg["dev_corpus"]["path"]).read_text(encoding="utf-8"))
 
     cache = torch.load(cache_pt, map_location="cpu", weights_only=False)
     lmap = cache["layer_map"]
@@ -359,7 +359,7 @@ def main() -> None:
             },
             ckpt_p,
         )
-        saved_ckpts[ckey] = {"path": str(ckpt_p), "sha256": fp.sha256_file(ckpt_p)}
+        saved_ckpts[ckey] = {"path": fp.portable_data_path(ckpt_p), "sha256": fp.sha256_file(ckpt_p)}
 
         layers_out[ckey] = {
             "layer_name": lname,

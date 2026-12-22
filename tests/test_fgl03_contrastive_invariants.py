@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,5 +37,7 @@ def test_fgl03_report_schema_and_registry():
         assert "p_value_holm_bonferroni" in entry
         assert "mean_token_length_auroc" in entry
         assert len(entry["top_stable_features"]) >= 1
-    reg = Path(data["discovered_registry_path"])
+    if not fp.FGL_CACHE_DIR.exists():
+        pytest.skip("External CGE_DATA cache not present in this environment")
+    reg = fp.resolve_data_path(data["discovered_registry_path"])
     assert reg.is_file(), f"Missing discovered feature registry: {reg}"

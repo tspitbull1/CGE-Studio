@@ -314,9 +314,9 @@ def main() -> None:
     t0 = time.time()
     prereg = fp.verify_fgl_locks(allow_vault_open=False)
     seeds = prereg["seeds"]
-    guppy_ckpt = Path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
-    cache_pt = Path(prereg["activation_cache"]["cache_path"])
-    dev_rows = json.loads(Path(prereg["dev_corpus"]["path"]).read_text(encoding="utf-8"))
+    guppy_ckpt = fp.resolve_data_path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
+    cache_pt = fp.resolve_data_path(prereg["activation_cache"]["cache_path"])
+    dev_rows = json.loads(fp.resolve_data_path(prereg["dev_corpus"]["path"]).read_text(encoding="utf-8"))
 
     cache = torch.load(cache_pt, map_location="cpu", weights_only=False)
     lmap = cache["layer_map"]
@@ -431,7 +431,7 @@ def main() -> None:
         "overall_verdict": overall,
         "best_per_family": best_per_family,
         "dictionaries": results_by_dict,
-        "discovered_registry_path": str(reg_path),
+        "discovered_registry_path": fp.portable_data_path(reg_path),
         "discovered_registry_sha256": fp.sha256_file(reg_path),
         "wall_sec": round(time.time() - t0, 2),
     }

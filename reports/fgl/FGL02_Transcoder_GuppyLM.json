@@ -149,11 +149,11 @@
   },
   "saved_transcoder_checkpoints": {
     "mid_L4_k32": {
-      "path": "/home/bromidze/CGE_DATA/fgl_cache/transcoder_guppylm_mid_L4_k32.pt",
+      "path": "~/CGE_DATA/fgl_cache/transcoder_guppylm_mid_L4_k32.pt",
       "sha256": "bbc5fe5ee3dc37af4b1d209cf605807079f50b00b84312ea4a478b7fcfc67ff4"
     },
     "late_L5_k32": {
-      "path": "/home/bromidze/CGE_DATA/fgl_cache/transcoder_guppylm_late_L5_k32.pt",
+      "path": "~/CGE_DATA/fgl_cache/transcoder_guppylm_late_L5_k32.pt",
       "sha256": "8ee080e307c6a3eaba3f81f86dad2da45240d489a128a67c6fc98da29edfeef5"
     }
   },

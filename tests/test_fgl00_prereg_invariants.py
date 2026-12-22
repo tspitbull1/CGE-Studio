@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -11,13 +12,21 @@ import fgl_protocol as fp
 
 
 def test_fgl00_locks_and_vault_disjointness():
-    prereg = fp.verify_fgl_locks(allow_vault_open=False)
+    assert fp.FGL_PREREG_PATH.exists(), f"Missing {fp.FGL_PREREG_PATH}"
+    prereg = json.loads(fp.FGL_PREREG_PATH.read_text(encoding="utf-8"))
+    proto_sha = fp.sha256_file(ROOT / "scripts" / "fgl_protocol.py")
+    assert proto_sha == prereg["fgl_protocol_sha256"], "scripts/fgl_protocol.py changed after FGL-00 lock!"
     assert prereg["weights_frozen"] is True
     assert prereg["seeds"] == [42, 137, 2026]
     assert prereg["heldout_vault"]["sealed_until_stage"] == "FGL-10"
 
-    dev = json.loads(Path(prereg["dev_corpus"]["path"]).read_text(encoding="utf-8"))
-    vault = json.loads(Path(prereg["heldout_vault"]["path"]).read_text(encoding="utf-8"))
+    dev_p = fp.resolve_data_path(prereg["dev_corpus"]["path"])
+    if not dev_p.is_file():
+        pytest.skip("External CGE_DATA artifacts not present in this environment")
+
+    prereg = fp.verify_fgl_locks(allow_vault_open=False)
+    dev = json.loads(dev_p.read_text(encoding="utf-8"))
+    vault = json.loads(fp.resolve_data_path(prereg["heldout_vault"]["path"]).read_text(encoding="utf-8"))
     assert len(dev) == 480
     assert len(vault) == 240
     assert {x["text"] for x in dev}.isdisjoint({x["text"] for x in vault})

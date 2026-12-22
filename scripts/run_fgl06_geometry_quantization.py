@@ -109,8 +109,8 @@ def main() -> None:
     t0 = time.time()
     prereg = fp.verify_fgl_locks(allow_vault_open=False)
     seeds = prereg["seeds"]
-    guppy_ckpt = Path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
-    cache_pt = Path(prereg["activation_cache"]["cache_path"])
+    guppy_ckpt = fp.resolve_data_path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
+    cache_pt = fp.resolve_data_path(prereg["activation_cache"]["cache_path"])
     cache = torch.load(cache_pt, map_location="cpu", weights_only=False)
     lmap = cache["layer_map"]
 

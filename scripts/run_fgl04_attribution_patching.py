@@ -7,7 +7,7 @@ Performs live error-preserving activation patching of the top K <= 20 attributed
 causal logit-diff recovery against:
   1) random_subgraph_K20 (10 random alive K=20 subgraphs per seed)
   2) shuffled_edges_K20 (permuted attribution ranking)
-Saves top causal features to /home/bromidze/CGE_DATA/fgl_cache/fgl04_causal_features.json for FGL-05.
+Saves top causal features to ~/CGE_DATA/fgl_cache/fgl04_causal_features.json for FGL-05.
 Model weights remain frozen and HeldOutVault stays sealed.
 """
 
@@ -151,8 +151,8 @@ def main() -> None:
     t0 = time.time()
     prereg = fp.verify_fgl_locks(allow_vault_open=False)
     seeds = prereg["seeds"]
-    guppy_ckpt = Path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
-    cache_pt = Path(prereg["activation_cache"]["cache_path"])
+    guppy_ckpt = fp.resolve_data_path(prereg["model_weight_hashes"]["GuppyLM_baseline.pt"]["path"])
+    cache_pt = fp.resolve_data_path(prereg["activation_cache"]["cache_path"])
     cache = torch.load(cache_pt, map_location="cpu", weights_only=False)
     lmap = cache["layer_map"]
 
@@ -325,7 +325,7 @@ def main() -> None:
         "pre_registered_gates": gates,
         "overall_verdict": overall,
         "layers": layers_out,
-        "causal_registry_path": str(reg_p),
+        "causal_registry_path": fp.portable_data_path(reg_p),
         "causal_registry_sha256": fp.sha256_file(reg_p),
         "wall_sec": round(time.time() - t0, 2),
     }

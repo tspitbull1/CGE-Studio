@@ -26,7 +26,7 @@
       "kind": "transcoder",
       "layer_name": "mid",
       "layer_idx": 4,
-      "ckpt_path": "/home/bromidze/CGE_DATA/fgl_cache/transcoder_guppylm_mid_L4_k32.pt",
+      "ckpt_path": "~/CGE_DATA/fgl_cache/transcoder_guppylm_mid_L4_k32.pt",
       "verdict": "FALSIFIED",
       "mean_top1_auroc": 0.4792,
       "mean_top5_probe_auroc": 0.4427,
@@ -89,7 +89,7 @@
       "kind": "sae",
       "layer_name": "late",
       "layer_idx": 5,
-      "ckpt_path": "/home/bromidze/CGE_DATA/fgl_cache/sae_guppylm_late_L5_k32.pt",
+      "ckpt_path": "~/CGE_DATA/fgl_cache/sae_guppylm_late_L5_k32.pt",
       "verdict": "INCONCLUSIVE",
       "mean_top1_auroc": 0.6001,
       "mean_top5_probe_auroc": 0.6985,
@@ -152,7 +152,7 @@
       "kind": "sae",
       "layer_name": "mid",
       "layer_idx": 4,
-      "ckpt_path": "/home/bromidze/CGE_DATA/fgl_cache/sae_guppylm_mid_L4_k32.pt",
+      "ckpt_path": "~/CGE_DATA/fgl_cache/sae_guppylm_mid_L4_k32.pt",
       "verdict": "INCONCLUSIVE",
       "mean_top1_auroc": 0.5298,
       "mean_top5_probe_auroc": 0.5188,
@@ -215,7 +215,7 @@
       "kind": "transcoder",
       "layer_name": "mid",
       "layer_idx": 4,
-      "ckpt_path": "/home/bromidze/CGE_DATA/fgl_cache/transcoder_guppylm_mid_L4_k32.pt",
+      "ckpt_path": "~/CGE_DATA/fgl_cache/transcoder_guppylm_mid_L4_k32.pt",
       "verdict": "INCONCLUSIVE",
       "mean_top1_auroc": 0.5535,
       "mean_top5_probe_auroc": 0.5405,
@@ -2033,7 +2033,7 @@
       }
     }
   },
-  "discovered_registry_path": "/home/bromidze/CGE_DATA/fgl_cache/fgl03_discovered_features.json",
+  "discovered_registry_path": "~/CGE_DATA/fgl_cache/fgl03_discovered_features.json",
   "discovered_registry_sha256": "f1400a209911e1ca0f929a7308cb2674f28ebc5f46bb09ad31beb291a05b0695",
   "wall_sec": 8.24
 }
