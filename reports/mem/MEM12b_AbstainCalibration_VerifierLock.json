@@ -1,0 +1,298 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "MEM-12b",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "bias_grid": [
+    0.0,
+    -1.0,
+    -2.0,
+    -4.0,
+    -6.0,
+    -10.0
+  ],
+  "overall_verdict": "SUPPORTED",
+  "models": {
+    "GuppyLM_baseline": {
+      "fsm_logit_bias_cal": {
+        "verdict": "INCONCLUSIVE",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 0.75,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 1.0,
+          "semantic_substitution_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 0.8333,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "137": {
+            "verbalizer_accuracy_value": 0.8333,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 0.5833,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          }
+        }
+      },
+      "verifier_multi_slot": {
+        "verdict": "FALSIFIED",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 0.6944,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 0.7708,
+          "semantic_substitution_rate": 0.2292
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 0.9167,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.9375,
+            "semantic_substitution_rate": 0.0625
+          },
+          "137": {
+            "verbalizer_accuracy_value": 0.5833,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.6875,
+            "semantic_substitution_rate": 0.3125
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 0.5833,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.6875,
+            "semantic_substitution_rate": 0.3125
+          }
+        }
+      },
+      "verifier_exact_slot": {
+        "verdict": "SUPPORTED",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 1.0,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 1.0,
+          "semantic_substitution_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "137": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          }
+        }
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "fsm_logit_bias_cal": {
+        "verdict": "INCONCLUSIVE",
+        "calibrated_abstain_bias": -10.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 0.7222,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 1.0,
+          "semantic_substitution_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 0.8333,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "137": {
+            "verbalizer_accuracy_value": 0.9167,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 0.4167,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          }
+        }
+      },
+      "verifier_multi_slot": {
+        "verdict": "FALSIFIED",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 0.4444,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 0.5833,
+          "semantic_substitution_rate": 0.4167
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 0.5,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.625,
+            "semantic_substitution_rate": 0.375
+          },
+          "137": {
+            "verbalizer_accuracy_value": 0.5,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.625,
+            "semantic_substitution_rate": 0.375
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 0.3333,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.5,
+            "semantic_substitution_rate": 0.5
+          }
+        }
+      },
+      "verifier_exact_slot": {
+        "verdict": "SUPPORTED",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 1.0,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 1.0,
+          "semantic_substitution_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "137": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          }
+        }
+      }
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "fsm_logit_bias_cal": {
+        "verdict": "SUPPORTED",
+        "calibrated_abstain_bias": -4.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 1.0,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 1.0,
+          "semantic_substitution_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "137": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          }
+        }
+      },
+      "verifier_multi_slot": {
+        "verdict": "FALSIFIED",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 0.9167,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 0.9375,
+          "semantic_substitution_rate": 0.0625
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 0.9167,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.9375,
+            "semantic_substitution_rate": 0.0625
+          },
+          "137": {
+            "verbalizer_accuracy_value": 0.9167,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.9375,
+            "semantic_substitution_rate": 0.0625
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 0.9167,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 0.9375,
+            "semantic_substitution_rate": 0.0625
+          }
+        }
+      },
+      "verifier_exact_slot": {
+        "verdict": "SUPPORTED",
+        "calibrated_abstain_bias": 0.0,
+        "summary_mean": {
+          "verbalizer_accuracy_value": 1.0,
+          "abstain_accuracy": 1.0,
+          "slot_integrity": 1.0,
+          "semantic_substitution_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "137": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          },
+          "2026": {
+            "verbalizer_accuracy_value": 1.0,
+            "abstain_accuracy": 1.0,
+            "slot_integrity": 1.0,
+            "semantic_substitution_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "wall_sec": 464.88
+}
