@@ -257,9 +257,11 @@ class MorbLMv1Runtime:
             rep.append(h[:, -1, :].detach().float().cpu())
 
         h_reg = self.model.blocks[self.layer_idx].register_forward_hook(hook)
-        with torch.no_grad():
-            self.model(torch.tensor([ids], dtype=torch.long))
-        h_reg.remove()
+        try:
+            with torch.no_grad():
+                self.model(torch.tensor([ids], dtype=torch.long))
+        finally:
+            h_reg.remove()
         return rep[0]
 
     def generate_fallback(self, text: str, max_new_tokens: int = 24) -> str:
