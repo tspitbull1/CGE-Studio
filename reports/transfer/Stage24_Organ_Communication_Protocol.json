@@ -1,0 +1,64 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 24 (Organ Communication Protocol 16B-128B)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "SUPPORTED",
+  "protocols": {
+    "packet_16B": {
+      "verdict": "SUPPORTED",
+      "summary_mean": {
+        "bytes": 16,
+        "answer_accuracy": 0.9889,
+        "uncertainty_accuracy": 0.9981,
+        "provenance_accuracy": 0.9963,
+        "causal_flip_rate": 0.9963
+      }
+    },
+    "packet_32B": {
+      "verdict": "SUPPORTED",
+      "summary_mean": {
+        "bytes": 32,
+        "answer_accuracy": 0.9963,
+        "uncertainty_accuracy": 0.9981,
+        "provenance_accuracy": 1.0,
+        "causal_flip_rate": 0.9963
+      }
+    },
+    "packet_64B": {
+      "verdict": "SUPPORTED",
+      "summary_mean": {
+        "bytes": 64,
+        "answer_accuracy": 1.0,
+        "uncertainty_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "causal_flip_rate": 1.0
+      }
+    },
+    "packet_128B": {
+      "verdict": "SUPPORTED",
+      "summary_mean": {
+        "bytes": 128,
+        "answer_accuracy": 1.0,
+        "uncertainty_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "causal_flip_rate": 1.0
+      }
+    },
+    "ctrl_random_32B": {
+      "verdict": "FALSIFIED",
+      "summary_mean": {
+        "bytes": 32,
+        "answer_accuracy": 0.1167,
+        "uncertainty_accuracy": 0.513,
+        "provenance_accuracy": 0.3593,
+        "causal_flip_rate": 0.4185
+      }
+    }
+  },
+  "wall_sec": 6.2
+}
