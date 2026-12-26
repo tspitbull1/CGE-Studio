@@ -40,7 +40,7 @@
       "stage": "Stage18_ATG180_Reproduction",
       "repo_version": "v1.29.2",
       "verdict": "RECORDED",
-      "sha256": "e3ac76f8a34756957b54a6f1b0390433643a3a44548ba8b7cad2dbc6e44b3277"
+      "sha256": "0b9cdf7dd8671642fbd5f1019d626469aadd75b4612874182ac830fade95f001"
     },
     {
       "report": "reports/audit/Research_Evidence_Graph.json",
@@ -327,7 +327,7 @@
       "stage": "MEM-13 (Selective Reader Competence & Coverage-Risk Curve)",
       "repo_version": "v1.29.2",
       "verdict": "INCONCLUSIVE",
-      "sha256": "10e5011a628e09cb27f4139c3959eaae8c559af90178b248bbf090d69056e7ef"
+      "sha256": "ece01b256eadccf434f89d35bf2579560b9267d4250c196928cef9f5b71c7205"
     },
     {
       "report": "reports/mem/MEM14_MemKernel_vs_Graph_RAG.json",

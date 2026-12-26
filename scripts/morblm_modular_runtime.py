@@ -71,7 +71,7 @@ def solve_memory_graph(query: str, facts: list[str]) -> tuple[str, bool, int]:
         vals = {(r["v"], r["src"]) for r in latest}
         if len({r["v"] for r in latest}) > 1:
             return "ABSTAIN", True, 0
-        v, src = next(iter(vals))
+        v, src = sorted(vals)[0]
         prov_id = {"SRC-A": 1, "SRC-B": 2, "SRC-C": 3}.get(src, 0)
         return f"{v} | {src}", False, prov_id
 
