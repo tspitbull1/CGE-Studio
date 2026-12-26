@@ -21,3 +21,11 @@
 | **DONE** | **Stage 22** | iWSP Generalization & Compositional Arithmetic (`(a+b)-c`, negatives, decimals, units) | Exact operation/operand routing + zero degradation on free generation |
 | **DONE** | **Stage 24** (`#95`) | Organ Communication Protocol (`16B / 32B / 64B / 128B` vs `Random 32B`) | Preserve uncertainty, provenance, and causality across organs |
 | **DONE** | **Infra** (`#96`) | Research Evidence Graph, Hypothesis & Negative Results Registry, Independent Auditor | Automated link: `Hypothesis -> Experiment -> Artifact SHA-256 -> Verdict` |
+
+## Next Cycle (v2.2.0 — Closing Negative Results & Runtime Integration)
+
+| Order | Stage | Goal | Pass Criterion |
+| :---: | :--- | :--- | :--- |
+| **DONE** | **Stage 21b** | Structured Semantic Verifier for OOD Negation & Contradiction | `OOD >= 0.95`, `TPR/TNR >= 0.95` vs Stage 21 probe (`0.67`) |
+| **2** | **FGL-11b** | AuxK & JumpReLU SAE on full `FGL-00` L4 cache (`14,036` tokens) | `dead_ratio < 0.10`, `R² >= 0.93`, `KL <= 0.02` |
+| **3** | **MorbLM Runtime CLI** | Unified Modular Cognitive Runtime (`Router + MEM-12d + iWSP + 32B + Verifier`) | End-to-end deterministic routing + zero prose interference |
