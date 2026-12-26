@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..06` complete (`7 / 11`), remaining: `FGL-07` → `FGL-10`.
+- **Progress:** `FGL-00..07` complete (`8 / 11`), remaining: `FGL-08` → `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -679,3 +679,14 @@ Cross-layer SAE decoder cosine (`L2→L4`: `0.3555`, `L4→L5`: `0.3364`, `L2→
 | `Q2` | `0.3951` | `0.5215` | `0.5333` |
 
 *Джерело: `reports/fgl/FGL06_Geometry_Quantization.json` (`scripts/run_fgl06_geometry_quantization.py`).*
+
+### `FGL-07`: Cross-Model SAE Feature Alignment (`Overall = INCONCLUSIVE`)
+
+Evaluated across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `HeldOutVault` sealed) + non-gating `Similarity(R_GEO, R_PSR)` diagnostic. Progress: **`8 / 11`**, remaining: `FGL-08` → `FGL-10`.
+
+| Model Pair | Verdict | Mutual Max Corr | Shuffled Prompts Corr | Random Pairing Corr |
+| :--- | :---: | :---: | :---: | :---: |
+| `GuppyLM_baseline <-> MorbLM_v0.3c_sft` | **`INCONCLUSIVE`** | **`0.1677`** | `0.117` | `0.0058` |
+| `GuppyLM_baseline <-> Qwen2.5-0.5B-Instruct` | **`INCONCLUSIVE`** | **`0.1284`** | `0.0708` | `0.0037` |
+
+*Джерело: `reports/fgl/FGL07_CrossModel_Alignment.json` (`scripts/run_fgl07_cross_model_alignment.py`).*
