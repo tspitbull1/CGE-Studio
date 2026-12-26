@@ -1,0 +1,84 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-07",
+  "weights_modified": false,
+  "heldout_vault_sealed": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "INCONCLUSIVE",
+  "pairs": {
+    "GuppyLM_baseline <-> MorbLM_v0.3c_sft": {
+      "verdict": "INCONCLUSIVE",
+      "summary_mean": {
+        "mutual_max_corr": 0.1677,
+        "shuffled_prompts_corr": 0.117,
+        "random_pairing_abs_corr": 0.0058
+      },
+      "per_seed": {
+        "42": {
+          "mutual_max_corr": 0.1697,
+          "shuffled_prompts_corr": 0.1126,
+          "random_pairing_abs_corr": 0.0054,
+          "top1_pair_corr": 1.0,
+          "other_sae_val_r2": 0.9144
+        },
+        "137": {
+          "mutual_max_corr": 0.1674,
+          "shuffled_prompts_corr": 0.1205,
+          "random_pairing_abs_corr": 0.0076,
+          "top1_pair_corr": 1.0,
+          "other_sae_val_r2": 0.9151
+        },
+        "2026": {
+          "mutual_max_corr": 0.1661,
+          "shuffled_prompts_corr": 0.1179,
+          "random_pairing_abs_corr": 0.0045,
+          "top1_pair_corr": 1.0,
+          "other_sae_val_r2": 0.9156
+        }
+      }
+    },
+    "GuppyLM_baseline <-> Qwen2.5-0.5B-Instruct": {
+      "verdict": "INCONCLUSIVE",
+      "summary_mean": {
+        "mutual_max_corr": 0.1284,
+        "shuffled_prompts_corr": 0.0708,
+        "random_pairing_abs_corr": 0.0037
+      },
+      "per_seed": {
+        "42": {
+          "mutual_max_corr": 0.1303,
+          "shuffled_prompts_corr": 0.0738,
+          "random_pairing_abs_corr": 0.0036,
+          "top1_pair_corr": 0.9256,
+          "other_sae_val_r2": 0.9143
+        },
+        "137": {
+          "mutual_max_corr": 0.1305,
+          "shuffled_prompts_corr": 0.069,
+          "random_pairing_abs_corr": 0.0043,
+          "top1_pair_corr": 1.0,
+          "other_sae_val_r2": 0.9107
+        },
+        "2026": {
+          "mutual_max_corr": 0.1244,
+          "shuffled_prompts_corr": 0.0695,
+          "random_pairing_abs_corr": 0.0033,
+          "top1_pair_corr": 1.0,
+          "other_sae_val_r2": 0.909
+        }
+      }
+    }
+  },
+  "operator_similarity_diagnostic": {
+    "status": "diagnostic_non_gating",
+    "note": "Basis-aligned subspace & margin-shift comparison between GEO-11c and PSR-01.",
+    "psr_a_morb_em_delta_0s_to_psr": 0.0,
+    "psr_a_qwen_em_delta_0s_to_psr": 0.0139,
+    "psr_b_cross_model_verdict": "FALSIFIED"
+  },
+  "wall_sec": 517.67
+}
