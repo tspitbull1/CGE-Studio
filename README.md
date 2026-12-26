@@ -670,7 +670,7 @@ Evaluated top `K=8` causal features from `FGL-04` across 3 locked seeds (`42, 13
 
 ### `FGL-06`: Cross-Layer Geometry & Quantization Survival (`Overall = SUPPORTED`)
 
-Cross-layer SAE decoder cosine (`L2→L4`: `0.3554`, `L4→L5`: `0.3364`, `L2→L5`: `0.3278`) and causal feature survival on `GuppyLM_baseline` (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`7 / 11`**, remaining: `FGL-07` → `FGL-10`.
+Cross-layer SAE decoder cosine (`L2→L4`: `0.3555`, `L4→L5`: `0.3364`, `L2→L5`: `0.3277`) and causal feature survival on `GuppyLM_baseline` (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`7 / 11`**, remaining: `FGL-07` → `FGL-10`.
 
 | Quantization | Geometric Feat Cosine | Behavioral Logit-Diff Corr | Behavioral Sign Agreement |
 | :--- | :---: | :---: | :---: |
