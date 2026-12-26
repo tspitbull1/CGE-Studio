@@ -7,16 +7,17 @@
 | Stage | Status | Key Metric / Finding |
 | :--- | :---: | :--- |
 | **FGL-00..10** | `DONE` | 11/11 stages complete; `FGL-10` blind vault -> `NO_GO_WEIGHT_UPDATE` |
-| **MEM-12** | `DONE` | `PrefixTrieFSM` -> `SlotInt=1.00`, `SemSub=0.00`; exposed `MorbLM` over-abstention |
-| **MEM-12b** | `DONE` | `ABSTAIN` logit-bias + `verifier_exact_slot=1.00` across all 3 models (`SUPPORTED`) |
-| **MEM-12c** | `DONE` | Cross-model transfer (`VALUE \| SRC`): `Val/Prov/Temp/Con=1.00`, `Unsup=0.00` (`SUPPORTED`) |
+| **MEM-12 / 12b / 12c** | `DONE` | `PrefixTrieFSM` + `ABSTAIN` calibration + `VALUE \| SRC` transfer = `1.00` across 3 models |
+| **Stage 19 / MEM-12d** | `DONE` | Reader Competence & Multi-hop (`No-Mem` vs `BM25` vs `Graph` vs `Verifier+Lock`), separated `Ret/Read/E2E` |
 | **CI + Hygiene** | `DONE` | `.github/workflows/ci.yml` green, `requirements.txt`, `README.md` CI badge |
 
-## Active Research Queue (Tracked via GitHub Issues)
+## Active Research Queue (Full Ordered Plan — Nothing Dropped)
 
-| Order | Stage | Goal | Pass Criterion |
+| Order | Stage / Issue | Goal | Pass Criterion |
 | :---: | :--- | :--- | :--- |
-| **1** | **MEM-12d (Stage 19)** | MEM Reader Competence + Multi-hop (`No-Memory` vs `BM25` vs `MEM Graph` vs `Verifier + Slot Lock`) | Separate `Retrieval`, `Reader`, `E2E` on blind 3-seed split |
-| **2** | **FGL-11 (Stage 23)** | Dead-Feature Cure (`AuxK` vs `BatchTopK SAE` on `GuppyLM_baseline`) | `dead_ratio < 0.10`, `R² >= 0.93`, `KL <= 0.02`, 3-seed stability |
-| **3** | **Stage 20** | Portable Organ Transfer 2.0 (`Direct` / `Procrustes` / `Shared Latent` / `Socket` + `Random` controls) | Quantify zero-shot vs socket-adapted transfer across models |
-| **4** | **Stage 21** | Semantic Generalization (Negation & Contradiction out-of-template, N=500+) | `Acc >= 0.85` on unseen syntactic structures without `ABSTAIN` collapse |
+| **1** | **FGL-11 / Stage 23** (`#86`) | Dead-Feature Cure (`AuxK` vs `BatchTopK SAE` on `GuppyLM_baseline`) | `dead_ratio < 0.10`, `R² >= 0.93`, `KL <= 0.02`, 3-seed stability |
+| **2** | **Stage 20** (`#87`) | Portable Organ Transfer 2.0 (`Direct` / `Procrustes` / `Shared Latent` / `Socket` + `Random`) | Quantify zero-shot vs socket-adapted transfer across models |
+| **3** | **Stage 21** (`#88`) | Semantic Generalization (Out-of-Template Negation & Contradiction, N=500+) | `Acc >= 0.85` on unseen syntactic structures without `ABSTAIN` collapse |
+| **4** | **Stage 22** | iWSP Generalization & Compositional Arithmetic (`(a+b)-c`, negatives, decimals, units) | Exact operation/operand routing + zero degradation on free generation |
+| **5** | **Stage 24** | Organ Communication Protocol (`16B / 32B / 64B / 128B` vs `Random 32B`) | Preserve uncertainty, provenance, and causality across organs |
+| **6** | **Infra** | Research Evidence Graph, Hypothesis & Negative Results Registry, Independent Auditor | Automated link: `Hypothesis -> Experiment -> Artifact SHA-256 -> Verdict` |
