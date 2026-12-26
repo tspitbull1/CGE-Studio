@@ -98,6 +98,24 @@ EXPERIMENTS = [
         "report": "reports/transfer/Stage24_Organ_Communication_Protocol.json",
         "verdict_key": "overall_verdict",
     },
+    {
+        "id": "H-ST21B",
+        "stage": "Stage 21b",
+        "hypothesis": "Structured Semantic Verifier resolves Stage 21 OOD negation failure without weight updates.",
+        "falsification_rule": "OOD accuracy < 0.95 or TPR/TNR < 0.95",
+        "script": "scripts/run_stage21b_structured_semantic_verifier.py",
+        "report": "reports/semantic/Stage21b_Structured_Semantic_Verifier.json",
+        "verdict_key": "overall_verdict",
+    },
+    {
+        "id": "H-FGL11B",
+        "stage": "FGL-11b",
+        "hypothesis": "Scaling AuxK & JumpReLU SAE to full FGL-00 L4 cache (14,036 tokens) cures dead features.",
+        "falsification_rule": "dead_ratio >= 0.10 or R^2 < 0.93 or KL > 0.02 across all variants",
+        "script": "scripts/run_fgl11b_full_cache_sae.py",
+        "report": "reports/fgl/FGL11b_FullCache_SAE.json",
+        "verdict_key": "overall_verdict",
+    },
 ]
 
 
