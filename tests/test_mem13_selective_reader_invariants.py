@@ -24,3 +24,22 @@ def test_mem13_curve_schema_and_bounds():
             assert 0.0 <= pt["coverage"] <= 1.0
             assert 0.0 <= pt["selective_accuracy"] <= 1.0
             assert abs((pt["selective_accuracy"] + pt["risk"]) - 1.0) < 1e-3 or pt["coverage"] == 0.0
+
+
+def test_mem13_script_passes_abstain_bias():
+    """Regression guard: MEM-13 must forward abstain_bias on every FSM generation call."""
+    import ast
+
+    src = (ROOT / "scripts" / "run_mem13_selective_reader.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    calls = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            fn = node.func
+            name = fn.attr if isinstance(fn, ast.Attribute) else (fn.id if isinstance(fn, ast.Name) else None)
+            if name in ("generate_with_fsm_and_bias", "orig_fn"):
+                calls.append(node)
+    assert len(calls) >= 2, f"Expected >=2 FSM generation calls in MEM-13, found {len(calls)}"
+    for call in calls:
+        kw_names = {kw.arg for kw in call.keywords if kw.arg is not None}
+        assert "abstain_bias" in kw_names, f"Missing abstain_bias kwarg at line {call.lineno}"
