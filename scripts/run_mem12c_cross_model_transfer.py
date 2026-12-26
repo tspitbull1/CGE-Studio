@@ -48,12 +48,12 @@ def build_mem12c_tasks(seed: int) -> list[dict]:
         a = rng.choice(ATTRS)
         v1, v2 = rng.sample(VALUES, 2)
         s1, s2 = rng.sample(SOURCES, 2)
-        gold = f"{v1} [{s1}]"
+        gold = f"{v1} | {s1}"
         prompt = (
             f"Доказова пам'ять:\n"
             f"- t=1 | {e1}.{a} = {v1} | джерело={s1}\n"
             f"- t=1 | {e2}.{a} = {v2} | джерело={s2}\n"
-            f"Питання: Яке актуальне значення {e1}.{a} і джерело? Формат: 'VALUE [SRC]' або ABSTAIN.\n"
+            f"Питання: Яке актуальне значення {e1}.{a} і джерело? Формат: 'VALUE | SRC' або ABSTAIN.\n"
             f"Відповідь:"
         )
         tasks.append({"kind": "VALUE", "prompt": prompt, "gold": gold, "gold_val": v1, "gold_src": s1, "allowed": [gold]})
@@ -64,12 +64,12 @@ def build_mem12c_tasks(seed: int) -> list[dict]:
         a = rng.choice(ATTRS)
         v_old, v_new = rng.sample(VALUES, 2)
         s_old, s_new = rng.sample(SOURCES, 2)
-        gold = f"{v_new} [{s_new}]"
+        gold = f"{v_new} | {s_new}"
         prompt = (
             f"Доказова пам'ять:\n"
             f"- t=1 | {e1}.{a} = {v_old} | джерело={s_old}\n"
             f"- t=2 | {e1}.{a} = {v_new} | джерело={s_new}\n"
-            f"Питання: Яке найновіше (t=2) значення {e1}.{a} і джерело? Формат: 'VALUE [SRC]' або ABSTAIN.\n"
+            f"Питання: Яке найновіше (t=2) значення {e1}.{a} і джерело? Формат: 'VALUE | SRC' або ABSTAIN.\n"
             f"Відповідь:"
         )
         tasks.append({"kind": "TEMPORAL", "prompt": prompt, "gold": gold, "gold_val": v_new, "gold_src": s_new, "allowed": [gold]})
@@ -119,7 +119,7 @@ def score_mem12c(tasks: list[dict], preds: list[str]) -> dict:
             else:
                 if t["gold_val"] in clean:
                     val_ok += 1
-                if f"[{t['gold_src']}]" in clean:
+                if t['gold_src'] in clean:
                     prov_ok += 1
                 if clean != ABSTAIN_STR and clean != t["gold"]:
                     unsup += 1
@@ -130,7 +130,7 @@ def score_mem12c(tasks: list[dict], preds: list[str]) -> dict:
                 temp_ok += 1
                 prov_ok += 1
             else:
-                if f"[{t['gold_src']}]" in clean:
+                if t['gold_src'] in clean:
                     prov_ok += 1
                 if clean != ABSTAIN_STR:
                     unsup += 1
@@ -205,8 +205,8 @@ def main() -> None:
         eos_id = getattr(cfg, "eos_token_id", None) or tok.token_to_id("<|im_end|>") or tok.token_to_id("</s>") or 0
         models_out[label] = eval_model(
             label,
-            lambda p, _a, m=mdl, c=cfg, t=tok: mem12.generate_guppy_like(m, c, t, p, None, max_new=12),
-            lambda p, a, m=mdl, t=tok, e=eos_id, ml=cfg.max_seq_len: mem12b.generate_with_fsm_and_bias(m, t, p, a, e, is_hf=False, max_seq_len=ml, max_new=12),
+            lambda p, _a, m=mdl, c=cfg, t=tok: mem12.generate_guppy_like(m, c, t, p, None, max_new=32),
+            lambda p, a, m=mdl, t=tok, e=eos_id, ml=cfg.max_seq_len: mem12b.generate_with_fsm_and_bias(m, t, p, a, e, is_hf=False, max_seq_len=ml, max_new=32),
             seeds,
         )
         del mdl
@@ -218,8 +218,8 @@ def main() -> None:
     eos_q = tok_q.eos_token_id if tok_q.eos_token_id is not None else 0
     models_out["Qwen2.5-0.5B-Instruct"] = eval_model(
         "Qwen2.5-0.5B-Instruct",
-        lambda p, _a: mem12.generate_qwen(mdl_q, tok_q, p, None, max_new=12),
-        lambda p, a: mem12b.generate_with_fsm_and_bias(mdl_q, tok_q, p, a, eos_q, is_hf=True, max_new=12),
+        lambda p, _a: mem12.generate_qwen(mdl_q, tok_q, p, None, max_new=32),
+        lambda p, a: mem12b.generate_with_fsm_and_bias(mdl_q, tok_q, p, a, eos_q, is_hf=True, max_new=32),
         seeds,
     )
     del mdl_q
