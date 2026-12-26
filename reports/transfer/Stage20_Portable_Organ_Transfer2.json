@@ -1,0 +1,167 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 20 (Portable Organ Transfer 2.0)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "n_samples": 80,
+  "overall_verdict": "SUPPORTED",
+  "pairs": {
+    "GuppyLM_baseline->MorbLM_v0.3c_sft": {
+      "A_direct": {
+        "accuracy": 0.4305,
+        "tpr": 0.4722,
+        "fpr": 0.6111,
+        "ece": 0.3165
+      },
+      "B_procrustes": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4994
+      },
+      "C_shared_latent": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4943
+      },
+      "D_socket": {
+        "accuracy": 0.9861,
+        "tpr": 0.9722,
+        "fpr": 0.0,
+        "ece": 0.5091
+      },
+      "ctrl_random_proj": {
+        "accuracy": 0.6528,
+        "tpr": 0.6389,
+        "fpr": 0.3333,
+        "ece": 0.419
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.5278,
+        "tpr": 0.6111,
+        "fpr": 0.5555,
+        "ece": 0.4634
+      }
+    },
+    "GuppyLM_baseline->Qwen2.5-0.5B-Instruct": {
+      "A_direct": {
+        "accuracy": 0.0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "ece": 0.5
+      },
+      "B_procrustes": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4921
+      },
+      "C_shared_latent": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4971
+      },
+      "D_socket": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4941
+      },
+      "ctrl_random_proj": {
+        "accuracy": 0.4861,
+        "tpr": 0.3889,
+        "fpr": 0.4167,
+        "ece": 0.3624
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.4167,
+        "tpr": 0.4722,
+        "fpr": 0.6389,
+        "ece": 0.4784
+      }
+    },
+    "MorbLM_v0.3c_sft->Qwen2.5-0.5B-Instruct": {
+      "A_direct": {
+        "accuracy": 0.0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "ece": 0.5
+      },
+      "B_procrustes": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.5
+      },
+      "C_shared_latent": {
+        "accuracy": 0.9583,
+        "tpr": 0.9722,
+        "fpr": 0.0556,
+        "ece": 0.4991
+      },
+      "D_socket": {
+        "accuracy": 0.9861,
+        "tpr": 1.0,
+        "fpr": 0.0278,
+        "ece": 0.4958
+      },
+      "ctrl_random_proj": {
+        "accuracy": 0.4167,
+        "tpr": 0.6111,
+        "fpr": 0.7778,
+        "ece": 0.3761
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.4583,
+        "tpr": 0.5555,
+        "fpr": 0.6389,
+        "ece": 0.4941
+      }
+    },
+    "Qwen2.5-0.5B-Instruct->MorbLM_v0.3c_sft": {
+      "A_direct": {
+        "accuracy": 0.0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "ece": 0.5
+      },
+      "B_procrustes": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4942
+      },
+      "C_shared_latent": {
+        "accuracy": 1.0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "ece": 0.4971
+      },
+      "D_socket": {
+        "accuracy": 0.9167,
+        "tpr": 0.9722,
+        "fpr": 0.1389,
+        "ece": 0.4879
+      },
+      "ctrl_random_proj": {
+        "accuracy": 0.2778,
+        "tpr": 0.2778,
+        "fpr": 0.7222,
+        "ece": 0.3612
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.4306,
+        "tpr": 0.5,
+        "fpr": 0.6389,
+        "ece": 0.4828
+      }
+    }
+  },
+  "wall_sec": 50.73
+}
