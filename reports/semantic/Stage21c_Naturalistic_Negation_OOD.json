@@ -1,0 +1,22 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 21c (Naturalistic Ukrainian & English Negation OOD)",
+  "weights_modified": false,
+  "n_items": 48,
+  "provenance": {
+    "git_commit": "0e05275894401e816107889bff3a1a472c613d0c",
+    "script_sha256": "371625e5aacb95bbc49a517d40292c1658ee4d735561fe262b19ea1fb5981a89"
+  },
+  "overall_verdict": "SUPPORTED",
+  "accuracy": 1.0,
+  "tpr": 1.0,
+  "tnr": 1.0,
+  "per_category_accuracy": {
+    "affirmation": 1.0,
+    "causal_negation": 1.0,
+    "direct_negation": 1.0,
+    "double_negation": 1.0,
+    "epistemic_rejection": 1.0
+  },
+  "wall_sec": 0.0017
+}
