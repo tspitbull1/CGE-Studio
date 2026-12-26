@@ -1,6 +1,18 @@
 {
   "repo_version": "v1.29.2",
   "total_reports": 115,
+  "status_counts": {
+    "FAIL": 2,
+    "FAIL (Template Overfit Detected)": 1,
+    "FALSIFIED": 2,
+    "INCONCLUSIVE": 10,
+    "PARTIAL": 4,
+    "PASS": 16,
+    "RECORDED": 65,
+    "SUPPORTED": 14,
+    "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}": 1
+  },
+  "note": "Indexed != Verified. Only entries with verdict SUPPORTED/PASS represent confirmed claims; FALSIFIED/INCONCLUSIVE are preserved as negative results.",
   "reports": [
     {
       "report": "reports/asg/Stage21_ASG01_03_Benchmark.json",
@@ -503,10 +515,7 @@
       "report": "reports/stage12_gor04_socket_control.json",
       "stage": "stage12_gor04_socket_control",
       "repo_version": "v1.29.2",
-      "verdict": {
-        "delta_donor_vs_socket_only": 0.57,
-        "donor_geometry_advantage": true
-      },
+      "verdict": "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}",
       "sha256": "33610161972c1fa25d296f0570f9167543f8768c73ed319aaf5bde627a775fbb"
     },
     {
