@@ -3,8 +3,8 @@
   "stage": "Research Evidence Graph & Independent Auditor",
   "auditor_summary": {
     "status": "PASS",
-    "total_hypotheses": 8,
-    "supported_count": 5,
+    "total_hypotheses": 10,
+    "supported_count": 7,
     "negative_or_inconclusive_count": 3,
     "errors": []
   },
@@ -96,6 +96,28 @@
       "report": "reports/transfer/Stage24_Organ_Communication_Protocol.json",
       "report_sha256": "f971eb3ce52605953b1f76072782a52de05eb6530653468685887d190ff9e419",
       "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST21B",
+      "stage": "Stage 21b",
+      "hypothesis": "Structured Semantic Verifier resolves Stage 21 OOD negation failure without weight updates.",
+      "falsification_rule": "OOD accuracy < 0.95 or TPR/TNR < 0.95",
+      "script": "scripts/run_stage21b_structured_semantic_verifier.py",
+      "script_sha256": "6e48cc8b50fb26c6dadc9bcabd0cb09fd43e8e3671a39f0e77e12632eeb5e86a",
+      "report": "reports/semantic/Stage21b_Structured_Semantic_Verifier.json",
+      "report_sha256": "217f798fb4633a49dbb1a5cfe0e2d33151adfb1389a805c20ee9c74b3d2b11a0",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-FGL11B",
+      "stage": "FGL-11b",
+      "hypothesis": "Scaling AuxK & JumpReLU SAE to full FGL-00 L4 cache (14,036 tokens) cures dead features.",
+      "falsification_rule": "dead_ratio >= 0.10 or R^2 < 0.93 or KL > 0.02 across all variants",
+      "script": "scripts/run_fgl11b_full_cache_sae.py",
+      "script_sha256": "d267a22d71d67b89f15c019ca14b8f4bb6415707c776452d7a7ce25c580d650b",
+      "report": "reports/fgl/FGL11b_FullCache_SAE.json",
+      "report_sha256": "b966994f4936156211faf6534c9640c65c29e464d278e9bac9cdbb656dbdabfa",
+      "verdict": "SUPPORTED"
     }
   ],
   "negative_results_registry": [
@@ -171,6 +193,18 @@
       "from": "H-ST24",
       "via": "scripts/run_stage24_organ_comm_protocol.py",
       "artifact": "reports/transfer/Stage24_Organ_Communication_Protocol.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST21B",
+      "via": "scripts/run_stage21b_structured_semantic_verifier.py",
+      "artifact": "reports/semantic/Stage21b_Structured_Semantic_Verifier.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-FGL11B",
+      "via": "scripts/run_fgl11b_full_cache_sae.py",
+      "artifact": "reports/fgl/FGL11b_FullCache_SAE.json",
       "verdict": "SUPPORTED"
     }
   ],
