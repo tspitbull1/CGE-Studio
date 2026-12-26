@@ -1,10 +1,17 @@
 """Regression test for P2 audit item: _extract_l5() must remove forward hook even on exception."""
 
+import importlib.util
 import types
+from pathlib import Path
 import pytest
 import torch
 import torch.nn as nn
-from morblm_unified_cli import MorbLMv1Runtime
+
+_ROOT_CLI = Path(__file__).resolve().parent.parent / "morblm_unified_cli.py"
+_SPEC = importlib.util.spec_from_file_location("root_morblm_unified_cli", _ROOT_CLI)
+_MOD = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(_MOD)
+MorbLMv1Runtime = _MOD.MorbLMv1Runtime
 
 
 class _FailingModel(nn.Module):
