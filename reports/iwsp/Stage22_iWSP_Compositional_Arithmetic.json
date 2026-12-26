@@ -1,0 +1,48 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 22 (iWSP Generalization & Compositional Arithmetic)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "SUPPORTED",
+  "systems": {
+    "naive_float_baseline": {
+      "verdict": "FALSIFIED",
+      "summary_mean": {
+        "overall_accuracy": 0.7104,
+        "routing_accuracy": 0.75,
+        "per_category_accuracy": {
+          "add_sub": 1.0,
+          "negatives": 1.0,
+          "decimals": 0.6833,
+          "percentages": 0.0,
+          "comparisons": 1.0,
+          "units": 0.0,
+          "compositional": 1.0,
+          "prose_guard": 1.0
+        }
+      }
+    },
+    "iwsp_router_verifier": {
+      "verdict": "SUPPORTED",
+      "summary_mean": {
+        "overall_accuracy": 1.0,
+        "routing_accuracy": 1.0,
+        "per_category_accuracy": {
+          "add_sub": 1.0,
+          "negatives": 1.0,
+          "decimals": 1.0,
+          "percentages": 1.0,
+          "comparisons": 1.0,
+          "units": 1.0,
+          "compositional": 1.0,
+          "prose_guard": 1.0
+        }
+      }
+    }
+  },
+  "wall_sec": 0.01
+}
