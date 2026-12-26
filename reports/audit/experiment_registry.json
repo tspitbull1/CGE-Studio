@@ -1,0 +1,786 @@
+{
+  "repo_version": "v1.29.2",
+  "total_reports": 111,
+  "reports": [
+    {
+      "report": "reports/asg/Stage21_ASG01_03_Benchmark.json",
+      "stage": "Stage21_ASG01_03_Benchmark",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "02accc4ca6e49b134c05467335c82bc9961873d39b2993bca2941fe22dcd4e75"
+    },
+    {
+      "report": "reports/asg/Stage22_ASG04_RelationalJet.json",
+      "stage": "Stage22_ASG04_RelationalJet",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "178cb1a4539bb3be6a89d6311c4a3940bd90766f30417e1e28b5a575192f5b8e"
+    },
+    {
+      "report": "reports/asg/Stage26_ASG05_GEO11_UniversalInvariants.json",
+      "stage": "Stage26_ASG05_GEO11_UniversalInvariants",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "fb6d2fc6a28dd5368f6dcd805048f64899202ee319723659d3371a25f4ac9539"
+    },
+    {
+      "report": "reports/atg/Stage18_ATG180_Reproduction.json",
+      "stage": "Stage18_ATG180_Reproduction",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "0b9cdf7dd8671642fbd5f1019d626469aadd75b4612874182ac830fade95f001"
+    },
+    {
+      "report": "reports/audit/Research_Evidence_Graph.json",
+      "stage": "Research Evidence Graph & Independent Auditor",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "736cb154ecfd6af656d95365abbb4ad369dd22fa6a0b924b3613c47058b8de8f"
+    },
+    {
+      "report": "reports/fgl/FGL00_Prereg_Audit.json",
+      "stage": "FGL-00",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "935574a472f87828a2446476646c43efa4dff1bbef4558ca61412b4b98496aea"
+    },
+    {
+      "report": "reports/fgl/FGL01_SAE_GuppyLM.json",
+      "stage": "FGL-01",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "abf576162c1a0e3ac50038e9fbfee78f0100e7ed0bd5bc16148fe890473ae8b6"
+    },
+    {
+      "report": "reports/fgl/FGL02_Transcoder_GuppyLM.json",
+      "stage": "FGL-02",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "967665d91c408d1b25da5a93c014b87ebccb4ebc7ae7620bf0e0e5e59fa31b23"
+    },
+    {
+      "report": "reports/fgl/FGL03_Contrastive_Features.json",
+      "stage": "FGL-03",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "7850accdd03b5bf8f5c0e5a89f58cf3be5c44462c25c6467271845787aab8c6b"
+    },
+    {
+      "report": "reports/fgl/FGL04_Attribution_Graphs.json",
+      "stage": "FGL-04",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "f91da7fc3dbefc1378e571ec86fef449273ab3f0da49d5b995314ad10818a708"
+    },
+    {
+      "report": "reports/fgl/FGL05_Ablation_Amplification.json",
+      "stage": "FGL-05",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "7d723d7ddebe2baa27e51ca900e591b5291ff4e73e26f5299926ae75a43eb9dc"
+    },
+    {
+      "report": "reports/fgl/FGL06_Geometry_Quantization.json",
+      "stage": "FGL-06",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "406fcdf890d7af307f46434e29f04b68a0fbefce6f0dcff552e788a678eac95d"
+    },
+    {
+      "report": "reports/fgl/FGL07_CrossModel_Alignment.json",
+      "stage": "FGL-07",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "e80b2b45b347ad7e7d813bd201120bc82e43566308e8e4411e92382651ab226d"
+    },
+    {
+      "report": "reports/fgl/FGL08_MatchedKL_Steering.json",
+      "stage": "FGL-08",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "5883f9fae65ce03e4402758d0e5ed17a0af4abd61e3faf5632c8b30d7c35622e"
+    },
+    {
+      "report": "reports/fgl/FGL09_Composition_Circuits.json",
+      "stage": "FGL-09",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "7cc5759e536ba3fdced1b4f3b39331c1952812a27bd52c9ef85b6b3f04f43213"
+    },
+    {
+      "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
+      "stage": "FGL-10",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "7f52e11e69e1b7d7b29021609e3f7eb67727e376f40212e7db77efc788ea5960"
+    },
+    {
+      "report": "reports/fgl/FGL11_DeadFeature_Cure.json",
+      "stage": "FGL-11 (Stage 23)",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "ce616b4b622e9fffb3a8197624a8300a5b46fadec89f8aeb88b38ad622312cb3"
+    },
+    {
+      "report": "reports/fgl/FGL11b_FullCache_SAE.json",
+      "stage": "FGL-11b (Full-Cache AuxK & JumpReLU SAE)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "b966994f4936156211faf6534c9640c65c29e464d278e9bac9cdbb656dbdabfa"
+    },
+    {
+      "report": "reports/fgl01_sae_guppy.json",
+      "stage": "fgl01_sae_guppy",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "fef8048fcddc2c0fe097ac02773844e2c9587437128e736dd53d923260000d8f"
+    },
+    {
+      "report": "reports/fgl02_feature_atlas.json",
+      "stage": "fgl02_feature_atlas",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "c59f1e81aaeba6c005ee6e0d63bc93731ea8c9f67b1bcb64a2c107ae4b1e99dc"
+    },
+    {
+      "report": "reports/fgl03_causal_steering.json",
+      "stage": "fgl03_causal_steering",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "ffc089b5204a59549a3fc8a28ef9edffe81d4abbb6f15fa4e8c534c38fe47001"
+    },
+    {
+      "report": "reports/fgl04_multilayer_sae.json",
+      "stage": "fgl04_multilayer_sae",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "27bc24a9a5f4227aa3234bd15c18fd70c642e10bfe7b7cc38eb0e16853629e5b"
+    },
+    {
+      "report": "reports/fgl05_topk_sae.json",
+      "stage": "fgl05_topk_sae",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "aff565ae5e00696813d7fe65a10298fae637e4a4c248dacca78315e68f4917fc"
+    },
+    {
+      "report": "reports/fgl06_cross_model_alignment.json",
+      "stage": "fgl06_cross_model_alignment",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "1e15d6f4dade41485149f32d940f04d04740d5959a0307308cb6e6a7ce536097"
+    },
+    {
+      "report": "reports/fgl07_feature_guided_placement.json",
+      "stage": "fgl07_feature_guided_placement",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "51f2368f298626aedd89ccfe53f41f9ff812ea3f1e54e71081c0752b17468cf6"
+    },
+    {
+      "report": "reports/fgl08_abstention_circuit.json",
+      "stage": "fgl08_abstention_circuit",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "6d4493643e80b79c0f143cc625ff822d43f4efbe5c80c81f325056fbc04f1c6f"
+    },
+    {
+      "report": "reports/fgl09_sparse_steering_vs_sft.json",
+      "stage": "fgl09_sparse_steering_vs_sft",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "bdd1b55ec2a91d6386e54887e572c0104a01692e08b737604ee54e734f9da826"
+    },
+    {
+      "report": "reports/fgl10_blind_causal_validation.json",
+      "stage": "fgl10_blind_causal_validation",
+      "repo_version": "v1.29.2",
+      "verdict": "FAIL",
+      "sha256": "e393cf10df1cbed3f92dc88829f0db1e53ee197262e6c118c7299665f2ca7c9f"
+    },
+    {
+      "report": "reports/geo/Stage24_GEO09_CrossModelGeometry.json",
+      "stage": "Stage24_GEO09_CrossModelGeometry",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "43fb218ff4a1e736184903fa595a59528899880f7f67fec828411abd3f6fe128"
+    },
+    {
+      "report": "reports/geo/Stage25_GEO10_QuantizationGeometry.json",
+      "stage": "Stage25_GEO10_QuantizationGeometry",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "fc915c1cdbb37e299e0ffa1b937fa6e43a42ca248af54a36d55d23ae6c412e6e"
+    },
+    {
+      "report": "reports/geo/Stage27A_GEO11b_BidirectionalTransfer.json",
+      "stage": "Stage27A_GEO11b_BidirectionalTransfer",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "5228e5446f5aa59aa1a07f7ce8a70aa440f8ca119b31c17320d4ea22735aaec9"
+    },
+    {
+      "report": "reports/geo/Stage28A_GEO11c_Specificity.json",
+      "stage": "Stage28A_GEO11c",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "45240b64d689da1afcdf8e4349874d8478b241f942dd86abcc22411f688cf130"
+    },
+    {
+      "report": "reports/geo/Stage28C_PSR01_SelfRefinement.json",
+      "stage": "Stage28C_PSR01",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "53f96e40ee7a0096ecf4579e54bc833d4457d4cb697a74a2f370d1bdb0f1ef15"
+    },
+    {
+      "report": "reports/iwsp/Stage22_iWSP_Compositional_Arithmetic.json",
+      "stage": "Stage 22 (iWSP Generalization & Compositional Arithmetic)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "103064ef471522b6398a9e7f3e8d1cef4ad5639de6e09ce2b2c634ce52346268"
+    },
+    {
+      "report": "reports/jet/Stage20_JET200_RealHiddenStates.json",
+      "stage": "Stage20_JET200_RealHiddenStates",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "193a83763b4f6f07bf139055d4a608ea21be7c35244815ed07ac06db899adae6"
+    },
+    {
+      "report": "reports/jet/Stage20b_Qwen25_15B_RealHiddenStates.json",
+      "stage": "Stage20b_Qwen25_15B_RealHiddenStates",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "42db59ebb6707dbf7fe6aafd43044a3fb9ebb7515c33e439c4345a5da9f66323"
+    },
+    {
+      "report": "reports/mem/MEM12_SlotLocked_Verbalizer.json",
+      "stage": "MEM-12",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "5c1bb1b979a51016cfc857d0deb8c451eb52a9b2f8020861d9effb2683b03552"
+    },
+    {
+      "report": "reports/mem/MEM12b_AbstainCalibration_VerifierLock.json",
+      "stage": "MEM-12b",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "504011fc5ff6818ba8e9e64d4e3f1b460edc99dcdf8add76615fe46fed2de517"
+    },
+    {
+      "report": "reports/mem/MEM12c_CrossModel_Evidence_Transfer.json",
+      "stage": "MEM-12c",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "3d721ce7668b3a3ef63ded55539ba03ceff3c00a83cedd577c6f4c50ff44f3e2"
+    },
+    {
+      "report": "reports/mem/MEM12d_Reader_Competence_MultiHop.json",
+      "stage": "MEM-12d (Stage 19)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "2705a173de42985cc56b6a160d296c6181d4c419cdf676074c41187d5020c5c0"
+    },
+    {
+      "report": "reports/mem/Stage14_MEM141_ReaderBenchmark.json",
+      "stage": "Stage14_MEM141_ReaderBenchmark",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "3657bed4a53aba7f961666843412c747d97fcbef19e9646892d82760699a4855"
+    },
+    {
+      "report": "reports/mem/Stage15_MEM150_MorbLM_v03_SFT.json",
+      "stage": "Stage15_MEM150_MorbLM_v03_SFT",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "df492d69bcfc45f055349da58e8df15223fa4591ecb753adc94e9a0ca838517a"
+    },
+    {
+      "report": "reports/mem/Stage15b_MEM150_MorbLM_v03b_SFT.json",
+      "stage": "Stage15b_MEM150_MorbLM_v03b_SFT",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "a39e459ac00504645c5f597f7a1c661838395579f714a207fe2efbbbac536b04"
+    },
+    {
+      "report": "reports/mem/Stage15c_MEM150_MorbLM_v03c_SFT.json",
+      "stage": "Stage15c_MEM150_MorbLM_v03c_SFT",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "7a1be3bd47a1fbd0e4d2d921554b3f09d44ec79e400e1eb053e93695e8a96c94"
+    },
+    {
+      "report": "reports/mem/Stage15c_Qwen25_05B_Baseline.json",
+      "stage": "Stage15c_Qwen25_05B_Baseline",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "0fc5658207c73d58eb5410ae548fce0948d5d19339706e6ced232ac7a4f9585b"
+    },
+    {
+      "report": "reports/mem/Stage15d_Qwen25_05B_FewShot.json",
+      "stage": "Stage15d_Qwen25_05B_FewShot",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "4dd361ce508c7005216ca807be02113065066906fabf1da5798cbd63d74fb6e0"
+    },
+    {
+      "report": "reports/mem/Stage15e_Full_Model_Comparison.json",
+      "stage": "Stage15e_Full_Model_Comparison",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "33605a33b163b691d63e7adc52d06e2ae80eacc45a065de169a996dee7b8adcb"
+    },
+    {
+      "report": "reports/mem/Stage15f_Qwen25_05B_BalancedFewShot.json",
+      "stage": "Stage15f_Qwen25_05B_BalancedFewShot",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "a11454ac9c34f6149bb2a2579eddaa34acd4c342a997599a23282d372f11b420"
+    },
+    {
+      "report": "reports/mem/Stage16_MEM160_Baselines.json",
+      "stage": "Stage16_MEM160_Baselines",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "0a79fc7b29f29196f4c2cfeb002d30a1faef3335ea4a1d661d392c83ac005475"
+    },
+    {
+      "report": "reports/mem/Stage17_MEM170_GEO09_Suite.json",
+      "stage": "Stage17_MEM170_GEO09_Suite",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "70b2da02392601599984852ec1e9f83f520a069c85881969e3c8b732d6708486"
+    },
+    {
+      "report": "reports/mem/Stage19_MEM190_ReaderPromptAudit.json",
+      "stage": "Stage19_MEM190_ReaderPromptAudit",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "a1d5dae320081c2676a909a5be00652b49f07c18dab65d5581eda736c74b1734"
+    },
+    {
+      "report": "reports/mem/Stage19b_Qwen25_15B_ReaderAudit.json",
+      "stage": "Stage19b_Qwen25_15B_ReaderAudit",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "0a48a70f1bdb00abdccbd3448e8bd4a7de16b18a0ae93cae058f2823e62da834"
+    },
+    {
+      "report": "reports/mem/Stage23_MEM10_BlindBenchmark.json",
+      "stage": "Stage23_MEM10_BlindBenchmark",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "bcd247bda0106d4f0b6134226ceed3282d0baf4f7c3dbe0bc0d703a180323b3f"
+    },
+    {
+      "report": "reports/mem/Stage27B_MEM11_EvidenceConditionedReader.json",
+      "stage": "Stage27B_MEM11_EvidenceConditionedReader",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "a6574ef7f35796276e3ec0d051fbb833828013e1fe51d365b29d954944220a3c"
+    },
+    {
+      "report": "reports/mem/Stage28B_MEM11c_SlotLocked.json",
+      "stage": "Stage28B_MEM11c",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "83b154158282fd37b9e665acfc2760c5e9663160c279051940951ee843b2c266"
+    },
+    {
+      "report": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "stage": "Stage 29 (MEM Gold-Leakage Audit — Non-Leaky Candidate-Set FSM)",
+      "repo_version": "v1.29.2",
+      "verdict": "FALSIFIED",
+      "sha256": "95426e96385cdb94df71d70f0b3b87dc6200b708135b5c9c5c5971971d180230"
+    },
+    {
+      "report": "reports/mem/mem07_live_traces.json",
+      "stage": "mem07_live_traces",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "6bb3d1f14c7373b0ce2c5df7bfa318d3c3fe155efcdb12f4f39a8295ace20e82"
+    },
+    {
+      "report": "reports/mem/mem07_live_traces_morblm_v03.json",
+      "stage": "mem07_live_traces_morblm_v03",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "0a68fb7a4c7b22fc1a82058a9e8c374166a3fd6d182eeb50a7dab4418f9e41aa"
+    },
+    {
+      "report": "reports/mem/mem07_live_traces_morblm_v03c_max40.json",
+      "stage": "mem07_live_traces_morblm_v03c_max40",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "d8bf909454a2a00bb03b35c239893d202eaa187ae95a524116af7aa00ea08108"
+    },
+    {
+      "report": "reports/mem/mem10_cache/MorbLM_v0.3c_sft.json",
+      "stage": "MorbLM_v0.3c_sft",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "0190dbe90e6b6f6087cd631fbd92acc3d86bdffd0dbea15d2eb2902e2f5184a0"
+    },
+    {
+      "report": "reports/mem/mem10_cache/Qwen2.5-0.5B-Instruct.json",
+      "stage": "Qwen2.5-0.5B-Instruct",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "3c07d78c2d14defabed1cd9d81477bbfabbe53499ea2b3d70aae08f42931b196"
+    },
+    {
+      "report": "reports/mem/mem10_cache/Qwen2.5-1.5B-Instruct.json",
+      "stage": "Qwen2.5-1.5B-Instruct",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "bd882fbc839bb366d45f87c0a7102076e3c042c09452e58b7976bcd4d56e33f4"
+    },
+    {
+      "report": "reports/morblm_l5_onnx_int8_benchmark.json",
+      "stage": "morblm_l5_onnx_int8_benchmark",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "3d04803bc59a4ddd7065e33f153e532d69fb3e72868a320975b871e66d1560bb"
+    },
+    {
+      "report": "reports/morblm_v1_performance_benchmark.json",
+      "stage": "morblm_v1_performance_benchmark",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "db9d1531548a36d0dcff60a4c8bb92dbfcdd1a9aa33a39a83db2499bf3816c00"
+    },
+    {
+      "report": "reports/semantic/Stage21_Semantic_Generalization.json",
+      "stage": "Stage 21 (Semantic Generalization — Out-of-Template Negation)",
+      "repo_version": "v1.29.2",
+      "verdict": "FALSIFIED",
+      "sha256": "05d3f1dc35a0e8f4fb5c37e725bc75e7b17b9ab986e9e7e271157e253e37b694"
+    },
+    {
+      "report": "reports/semantic/Stage21b_Structured_Semantic_Verifier.json",
+      "stage": "Stage 21b (Structured Semantic Verifier — OOD Negation)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "217f798fb4633a49dbb1a5cfe0e2d33151adfb1389a805c20ee9c74b3d2b11a0"
+    },
+    {
+      "report": "reports/stage12_gor01_cka.json",
+      "stage": "stage12_gor01_cka",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "4b635f2a15bff95e8063f2fd670c68647154642699be4e6376d9f59ebf39b169"
+    },
+    {
+      "report": "reports/stage12_gor02_03_passport.json",
+      "stage": "stage12_gor02_03_passport",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "9e6a2b2c447f5e370bcb046dac6a13669acfb156c6f8002d3468f44555013587"
+    },
+    {
+      "report": "reports/stage12_gor04_socket_control.json",
+      "stage": "stage12_gor04_socket_control",
+      "repo_version": "v1.29.2",
+      "verdict": {
+        "delta_donor_vs_socket_only": 0.57,
+        "donor_geometry_advantage": true
+      },
+      "sha256": "33610161972c1fa25d296f0570f9167543f8768c73ed319aaf5bde627a775fbb"
+    },
+    {
+      "report": "reports/stage12_gor05_quant.json",
+      "stage": "stage12_gor05_quant",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "622a19868363f272b8e7590f2ba9737412fbe52dd67cf74188909b0757b29128"
+    },
+    {
+      "report": "reports/stage12_gor06_composition.json",
+      "stage": "stage12_gor06_composition",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "da792c74f31894525498a2ecf32562ef2d575e9d2583bc0eeafa845b4cca4374"
+    },
+    {
+      "report": "reports/stage12_gor06b_gated_router.json",
+      "stage": "stage12_gor06b_gated_router",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "d90cb81c341a352d154ea8233d07df8ff48f70bb8c9cbdf641ec11f68322abea"
+    },
+    {
+      "report": "reports/stage12_gor07_mem10.json",
+      "stage": "stage12_gor07_mem10",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "b76af74945245c25cd54c719a4f5256a34a25c3b700e2c408536eb18bda51bb8"
+    },
+    {
+      "report": "reports/stage12_gor_binary_L5_passport.json",
+      "stage": "stage12_gor_binary_L5_passport",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "5fba51968466b10806a1420506668ad351e05e5abaca0903f7f608dc5410b6b9"
+    },
+    {
+      "report": "reports/stage12_gor_reasoning_passport.json",
+      "stage": "stage12_gor_reasoning_passport",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "5dcaeb0e5cfc3445c15a6362ad8eb74d85a0e2659f3317aad8c239e828ae45e2"
+    },
+    {
+      "report": "reports/stage13_iws01_pilot.json",
+      "stage": "stage13_iws01_pilot",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "1f50f7e432e1ef81edb84aeb74252f7873e63116b5f2e28aef04ab2f8da8327c"
+    },
+    {
+      "report": "reports/stage13_iws02_arithmetic.json",
+      "stage": "stage13_iws02_arithmetic",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "c821185cf9881df78365d953570fb4fe47c1b2fe869c8f91a2df31fb368f42f6"
+    },
+    {
+      "report": "reports/stage13_iws05_hybrid_morblm.json",
+      "stage": "stage13_iws05_hybrid_morblm",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "2d6638f5155c9bf21b4647560b9380bee4e178b40d4d3e17227b1275675a98ea"
+    },
+    {
+      "report": "reports/stage13_iws06_unified_controller.json",
+      "stage": "stage13_iws06_unified_controller",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "e2270b67336dad2f74242e3039130afb47b2046c1830fd60dd6dede43ca62fa8"
+    },
+    {
+      "report": "reports/stage13_iws07_text_bottleneck.json",
+      "stage": "stage13_iws07_text_bottleneck",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "91e6ebc484eec2db8703ad47c579ea409b8371a5945aa7e1a162622ab9a82a12"
+    },
+    {
+      "report": "reports/stage13_iws08_mem10_hybrid.json",
+      "stage": "stage13_iws08_mem10_hybrid",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "09d91f0892e302840e18b3e650f4b901016ba9c4da7735b110c1681a15a13c0f"
+    },
+    {
+      "report": "reports/stage14_0_audit.json",
+      "stage": "stage14_0_audit",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "ec67aacebd2e7fe8139b0dbb492a0005c900702854f5c9c799e5ecac3a2cb1bd"
+    },
+    {
+      "report": "reports/stage14_1_iwsp_generalization.json",
+      "stage": "stage14_1_iwsp_generalization",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "496b8c070026ab38268d1150274faf270e144ae486631c3c5e118d3f95747bf6"
+    },
+    {
+      "report": "reports/stage14_2_feature_to_organ.json",
+      "stage": "stage14_2_feature_to_organ",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "d549d7b2b5efb2abdaecd874091588e7d92f0a6a4cd5d51bd4058e94bad07e49"
+    },
+    {
+      "report": "reports/stage14_3_cross_model_transfer.json",
+      "stage": "stage14_3_cross_model_transfer",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "26ce6c3c68831386769a8c8fd845fdef1bd8c30a96b1cba3564bbdc53f784f82"
+    },
+    {
+      "report": "reports/stage14_4_organ_compiler.json",
+      "stage": "stage14_4_organ_compiler",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "6c9e14dfd02ebef511e532c19ce7a7366a036867393ca2dbf420da9114829c9e"
+    },
+    {
+      "report": "reports/stage15_predictive_geometry.json",
+      "stage": "stage15_predictive_geometry",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "58af891ea9faf3a4c7ba39a45a7292b9630ce4e67590509386787ccc6d3cb11d"
+    },
+    {
+      "report": "reports/stage15b_contrastive_view_adapter.json",
+      "stage": "stage15b_contrastive_view_adapter",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "cb5ca64477d7cf49b8f47f79bc2e7e25ff128e021d48d59dc919d2656a404edb"
+    },
+    {
+      "report": "reports/stage16_3_multifunction_transfer.json",
+      "stage": "stage16_3_multifunction_transfer",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "287d5bd316167a10c084e9282ba3dbfe40fe1c0ca7a8615352d5cbab8eae1fd9"
+    },
+    {
+      "report": "reports/stage16_4_compositional_reasoning.json",
+      "stage": "stage16_4_compositional_reasoning",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "2c24efbd45490aa6b1274229035fcf9c98d66efd1990d99ee6e04f014b611e1e"
+    },
+    {
+      "report": "reports/stage16_5_adversarial_semantics.json",
+      "stage": "stage16_5_adversarial_semantics",
+      "repo_version": "v1.29.2",
+      "verdict": "FAIL (Template Overfit Detected)",
+      "sha256": "93a590b8048878be33f770febd0d532af4fd8ab32de2cba722e39fdea88e6043"
+    },
+    {
+      "report": "reports/stage16_5b_adversarial_fix.json",
+      "stage": "stage16_5b_adversarial_fix",
+      "repo_version": "v1.29.2",
+      "verdict": "PARTIAL",
+      "sha256": "f8d31d307b8c9885e8b81dc221459ddc322fddee6659dedb3294bdbed2eb1041"
+    },
+    {
+      "report": "reports/stage16_6_organ_communication.json",
+      "stage": "stage16_6_organ_communication",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "2e70b5cdd65ebdf2ff41927c2f6e47385e06c31404b49e218405c41f9f8c183a"
+    },
+    {
+      "report": "reports/stage17_2_benchmark_v2.json",
+      "stage": "stage17_2_benchmark_v2",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "104748ccdf6381c5b8385cc91d957807550f90462f3498e82e81111cc033384b"
+    },
+    {
+      "report": "reports/stage17_3_semantic_generalization.json",
+      "stage": "stage17_3_semantic_generalization",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "1436e7c7f3c4e1336722e347f54a0844ea57322902a73602454c8dea6ccb7cfb"
+    },
+    {
+      "report": "reports/stage17_4_compositional_error_propagation.json",
+      "stage": "stage17_4_compositional_error_propagation",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "cd47344eed68a1a9d0444285bbe578b062e90a2547f0118c3c12412f16532e38"
+    },
+    {
+      "report": "reports/stage17_5_open_ended_audit.json",
+      "stage": "stage17_5_open_ended_audit",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "d1403eae7427b379f05d499ce9b49a42e9027bf74a81e11b2d8864f636162d76"
+    },
+    {
+      "report": "reports/stage17_6_protocol_ablation.json",
+      "stage": "stage17_6_protocol_ablation",
+      "repo_version": "v1.29.2",
+      "verdict": "FAIL",
+      "sha256": "2ab6f2cb43b9fcd264eeae1b39b3d60cde51341c2b87b1277f89a2e20a90127c"
+    },
+    {
+      "report": "reports/stage17_9_open_ended_regression.json",
+      "stage": "stage17_9_open_ended_regression",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "585378133eddca888431a74eccc5139c5a2d5f23287b80b15544ce33bd2a8384"
+    },
+    {
+      "report": "reports/stage18_1_shared_latent_space.json",
+      "stage": "stage18_1_shared_latent_space",
+      "repo_version": "v1.29.2",
+      "verdict": "PARTIAL",
+      "sha256": "77bc5b5c7964dd296d9e352afa9f35761dbaa88608f51683549590491b6ce12c"
+    },
+    {
+      "report": "reports/stage18_2_reconstruction_shared_space.json",
+      "stage": "stage18_2_reconstruction_shared_space",
+      "repo_version": "v1.29.2",
+      "verdict": "PARTIAL",
+      "sha256": "d6c9941f3cbdcbe5720f99e7f4cb7fa9a29f8cbedef84fd0d9908655c69aa2fe"
+    },
+    {
+      "report": "reports/stage18_2b_qwen_procrustes.json",
+      "stage": "stage18_2b_qwen_procrustes",
+      "repo_version": "v1.29.2",
+      "verdict": "PARTIAL",
+      "sha256": "ec2252d06bcc16399e6c08958cb0657857dee3db2911529ccbade575e21caf4b"
+    },
+    {
+      "report": "reports/stage18_3_asr_whisper_robustness.json",
+      "stage": "stage18_3_asr_whisper_robustness",
+      "repo_version": "v1.29.2",
+      "verdict": "PASS",
+      "sha256": "a37b6822bb27aa0fb52d6520aeca6874e570e542c4fe02c8e4af731c3095dd42"
+    },
+    {
+      "report": "reports/stage4_sft_v04.json",
+      "stage": "stage4_sft_v04",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "b615b6b6d71d73b4966d28c43f9b1317948d39e7741c0fc9c3e847e292e75804"
+    },
+    {
+      "report": "reports/stage4b_mem10_blind.json",
+      "stage": "stage4b_mem10_blind",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "7126e6cc540308db028872a3bd450c67d266ffc0e3d41f67d66ef1f9fec03606"
+    },
+    {
+      "report": "reports/stage4b_sft_v04b.json",
+      "stage": "stage4b_sft_v04b",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "a25f376b861d2102bffadc9b9518e92e9e1237fa324524e00c018ff2c6b8da53"
+    },
+    {
+      "report": "reports/stage4c_mem10_blind.json",
+      "stage": "stage4c_mem10_blind",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "4885e94399398c6d805fe44da5905dd1418796e70ce38c0ee96da6d33ee02dcf"
+    },
+    {
+      "report": "reports/stage4c_sft_v04c.json",
+      "stage": "stage4c_sft_v04c",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "41a50f12b9d2219f87680be20ecd6f81cbf5572e0b73044d1bca81996609d656"
+    },
+    {
+      "report": "reports/stage5_reasoning_verifier.json",
+      "stage": "stage5_reasoning_verifier",
+      "repo_version": "v1.29.2",
+      "verdict": "RECORDED",
+      "sha256": "ba12c6bdebc5a9d3c305fad395d60728932a2384979fc59b1e178fb73d1143cf"
+    },
+    {
+      "report": "reports/transfer/Stage20_Portable_Organ_Transfer2.json",
+      "stage": "Stage 20 (Portable Organ Transfer 2.0)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "7eca61551b541bfd18e2434bfb6574f1481b7cc1088f60a5bad7a0a6243c35ce"
+    },
+    {
+      "report": "reports/transfer/Stage24_Organ_Communication_Protocol.json",
+      "stage": "Stage 24 (Organ Communication Protocol 16B-128B)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "f971eb3ce52605953b1f76072782a52de05eb6530653468685887d190ff9e419"
+    }
+  ]
+}

@@ -258,6 +258,9 @@ pytest -q
 > [`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md) · [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) · [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) · [`README_MORBLM.md`](README_MORBLM.md) · [`docs/preprint_v1_29_1.pdf`](docs/preprint_v1_29_1.pdf) · [`docs/PREPRINT_v1_29_0.md`](docs/PREPRINT_v1_29_0.md)
 ---
 
+
+> **Audit Clarification (Stage 29):** `MEM 150/150` measures *Storage / Verifier Integrity* only, NOT free-generation LLM Reader Competence. `MEM-12c/12d` `verifier_slot_locked` is now explicitly classified as `oracle_ceiling`; true non-leaky reader selection is tracked in `Stage 29` (`candidate_set_fsm`) and `reports/audit/experiment_registry.json`.
+
 ## MEM-12..12c: Cross-Model Evidence Transfer & Reader Competence (Frozen Weights)
 
 > **Policy:** `NO_GO_WEIGHT_UPDATE` — backbone weights (`GuppyLM_baseline`, `MorbLM_v0.3c_sft`, `Qwen2.5-0.5B-Instruct`) remain strictly frozen.  
