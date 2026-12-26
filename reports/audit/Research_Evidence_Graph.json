@@ -3,9 +3,9 @@
   "stage": "Research Evidence Graph & Independent Auditor",
   "auditor_summary": {
     "status": "PASS",
-    "total_hypotheses": 10,
-    "supported_count": 7,
-    "negative_or_inconclusive_count": 3,
+    "total_hypotheses": 19,
+    "supported_count": 11,
+    "negative_or_inconclusive_count": 8,
     "errors": []
   },
   "hypothesis_registry": [
@@ -118,6 +118,105 @@
       "report": "reports/fgl/FGL11b_FullCache_SAE.json",
       "report_sha256": "b966994f4936156211faf6534c9640c65c29e464d278e9bac9cdbb656dbdabfa",
       "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST29",
+      "stage": "Stage 29 (P0 Audit)",
+      "hypothesis": "Frozen readers select exact VALUE | SRC without oracle gold leakage (candidate_set_fsm).",
+      "falsification_rule": "Exact < 0.85 or Val/Abst < 0.80 under non-leaky candidate_set_fsm -> FALSIFIED",
+      "script": "scripts/run_stage29_mem_gold_leakage_audit.py",
+      "script_sha256": "4fda18c24bdcf40fcad5b5b7a8d29a6033a482552750d39247c2f18079369476",
+      "report": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "report_sha256": "95426e96385cdb94df71d70f0b3b87dc6200b708135b5c9c5c5971971d180230",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "H-MEM13",
+      "stage": "MEM-13 (P1 Rerun)",
+      "hypothesis": "Calibrating abstain_bias yields high selective accuracy at low risk without gold leakage.",
+      "falsification_rule": "Selective accuracy remains low or high risk across coverage curve -> INCONCLUSIVE",
+      "script": "scripts/run_mem13_selective_reader.py",
+      "script_sha256": "4025800597b0d3a00d39f1e45acd5fdaa50ae17f72664e15ae0878c73b6b165d",
+      "report": "reports/mem/MEM13_Selective_Reader_Coverage_Risk.json",
+      "report_sha256": "ece01b256eadccf434f89d35bf2579560b9267d4250c196928cef9f5b71c7205",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H-ST30",
+      "stage": "Stage 30 (P1)",
+      "hypothesis": "Bidirectional organ transfer (GuppyLM <-> MorbLM <-> Qwen) beats Random/Shuffled controls.",
+      "falsification_rule": "Best Procrustes/CCA accuracy <= best control + 0.20",
+      "script": "scripts/run_stage30_bidirectional_causal_portability.py",
+      "script_sha256": "c05a2b85593157f928e953edda924001c003e261bedc61307092aa73433d3b49",
+      "report": "reports/transfer/Stage30_Bidirectional_Causal_Portability.json",
+      "report_sha256": "149b2db6e1ac4a09f67d57a6f1c8b6622ac8120e81c94c7280222b1fbaef07ee",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST32",
+      "stage": "Stage 32 (P2)",
+      "hypothesis": "Activation/Fisher pruning outperforms random pruning at 75%-90% organ sparsity.",
+      "falsification_rule": "Importance pruning <= random pruning + 0.05 at 90% sparsity -> INCONCLUSIVE",
+      "script": "scripts/run_stage32_functional_organ_compression.py",
+      "script_sha256": "a4715699c8e2989f787d8daca9e440a4af5a3e31af6649e3e810fba23f5e246d",
+      "report": "reports/compression/Stage32_Functional_Organ_Compression.json",
+      "report_sha256": "3ad37fa6271535364c51692222096725734051f79da7806f25dcb35d2abd34f1",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H-ST34",
+      "stage": "Stage 34 / GEO-12A (Audited Fix)",
+      "hypothesis": "Quantized Representation & Organ Transfer (fake quant, orthogonal Hadamard padding) preserves accuracy.",
+      "falsification_rule": "TransferAcc < 0.90 (BF16/Q8/Q4) or < 0.85 (Ternary_Rotated)",
+      "script": "scripts/run_stage34_geo12_quantization_transfer.py",
+      "script_sha256": "51f3220b712d561bd2b68d1b4d9a11c317d5768e53409af393a960b49be8a678",
+      "report": "reports/quant/Stage34_GEO12_Quantization_Transfer.json",
+      "report_sha256": "0daf337d8d7f7bff4e39a6d75b4948ffc19b8dc3ae8d986a8306f02f62b9b75f",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-JEPA01",
+      "stage": "CGE-JEPA-01 (P0)",
+      "hypothesis": "Action-conditioned JEPA latent predictor generalizes to OOD transitions without collapse.",
+      "falsification_rule": "OOD top-1 < 0.70 or std_min < 0.05 -> INCONCLUSIVE",
+      "script": "scripts/run_cge_jepa01_predictive_latent.py",
+      "script_sha256": "b7d6a40a10b1fdc5e2eb3007f839088fccfe0ad032ad5d52992462094adbd05d",
+      "report": "reports/jepa/CGE_JEPA01_Predictive_Latent_Geometry.json",
+      "report_sha256": "b0b629335e36e94cc47358754b256c782dea7076e17ec10f5deaf23a0ff3c9dd",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H-MEM14",
+      "stage": "MEM-14 (P0)",
+      "hypothesis": "MemKernel compact binary store (<=128KB) matches MEM Graph accuracy at <25% size and beats Flat RAG.",
+      "falsification_rule": "Acc < 0.99 or bytes >= 25% of MEM Graph or Acc <= Flat RAG + 0.30",
+      "script": "scripts/run_mem14_memkernel_benchmark.py",
+      "script_sha256": "516307e36a422396a1d9509b14c217011be50c5c96d8bd2a2f74cf55858b95d2",
+      "report": "reports/mem/MEM14_MemKernel_vs_Graph_RAG.json",
+      "report_sha256": "3713791caff1c49f9799c331df494bcab9a173e9962df497967516f6510a0502",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-UMB01",
+      "stage": "CGE-UMB-01 (P1)",
+      "hypothesis": "IA3, LoRA, Steering, and GOR achieve >=0.90 ID/OOD with zero base forgetting on frozen MorbLM.",
+      "falsification_rule": "Best OOD < 0.90 or forgetting_delta != 0",
+      "script": "scripts/run_cge_umb01_universal_benchmark.py",
+      "script_sha256": "931a70a0faa324739015e472b690c49e46e461b9d3fa5986461a6c03f366cd5c",
+      "report": "reports/benchmark/CGE_UMB01_Universal_Benchmark.json",
+      "report_sha256": "74355ad4dd695f123c757feb244a76a70ce2a11d123956fa40a538c0069bb553",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-UMB02",
+      "stage": "CGE-UMB-02 (P1)",
+      "hypothesis": "Latent modification methods (IA3/LoRA/Steering/GOR/ROME/TTT) generalize to hard Stage 21 OOD negation.",
+      "falsification_rule": "All 6 methods fail OOD >= 0.85 (TPR/TNR >= 0.75) -> FALSIFIED",
+      "script": "scripts/run_cge_umb02_hard_ood_rome_ttt.py",
+      "script_sha256": "783bb749ae7c3504c491ca051572be2506e9e2c7c1dd281ed545d0c921910dc9",
+      "report": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
+      "report_sha256": "26cd83d4510758c5176a0f9459462a70d314269affe0d2f0207675d9d7debe9a",
+      "verdict": "FALSIFIED"
     }
   ],
   "negative_results_registry": [
@@ -144,6 +243,46 @@
       "report": "reports/semantic/Stage21_Semantic_Generalization.json",
       "report_sha256": "05d3f1dc35a0e8f4fb5c37e725bc75e7b17b9ab986e9e7e271157e253e37b694",
       "lesson": "OOD accuracy < 0.85 or class collapse (TPR/TNR < 0.70)"
+    },
+    {
+      "id": "H-ST29",
+      "stage": "Stage 29 (P0 Audit)",
+      "verdict": "FALSIFIED",
+      "report": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "report_sha256": "95426e96385cdb94df71d70f0b3b87dc6200b708135b5c9c5c5971971d180230",
+      "lesson": "Exact < 0.85 or Val/Abst < 0.80 under non-leaky candidate_set_fsm -> FALSIFIED"
+    },
+    {
+      "id": "H-MEM13",
+      "stage": "MEM-13 (P1 Rerun)",
+      "verdict": "INCONCLUSIVE",
+      "report": "reports/mem/MEM13_Selective_Reader_Coverage_Risk.json",
+      "report_sha256": "ece01b256eadccf434f89d35bf2579560b9267d4250c196928cef9f5b71c7205",
+      "lesson": "Selective accuracy remains low or high risk across coverage curve -> INCONCLUSIVE"
+    },
+    {
+      "id": "H-ST32",
+      "stage": "Stage 32 (P2)",
+      "verdict": "INCONCLUSIVE",
+      "report": "reports/compression/Stage32_Functional_Organ_Compression.json",
+      "report_sha256": "3ad37fa6271535364c51692222096725734051f79da7806f25dcb35d2abd34f1",
+      "lesson": "Importance pruning <= random pruning + 0.05 at 90% sparsity -> INCONCLUSIVE"
+    },
+    {
+      "id": "H-JEPA01",
+      "stage": "CGE-JEPA-01 (P0)",
+      "verdict": "INCONCLUSIVE",
+      "report": "reports/jepa/CGE_JEPA01_Predictive_Latent_Geometry.json",
+      "report_sha256": "b0b629335e36e94cc47358754b256c782dea7076e17ec10f5deaf23a0ff3c9dd",
+      "lesson": "OOD top-1 < 0.70 or std_min < 0.05 -> INCONCLUSIVE"
+    },
+    {
+      "id": "H-UMB02",
+      "stage": "CGE-UMB-02 (P1)",
+      "verdict": "FALSIFIED",
+      "report": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
+      "report_sha256": "26cd83d4510758c5176a0f9459462a70d314269affe0d2f0207675d9d7debe9a",
+      "lesson": "All 6 methods fail OOD >= 0.85 (TPR/TNR >= 0.75) -> FALSIFIED"
     }
   ],
   "evidence_edges": [
@@ -206,6 +345,60 @@
       "via": "scripts/run_fgl11b_full_cache_sae.py",
       "artifact": "reports/fgl/FGL11b_FullCache_SAE.json",
       "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST29",
+      "via": "scripts/run_stage29_mem_gold_leakage_audit.py",
+      "artifact": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "from": "H-MEM13",
+      "via": "scripts/run_mem13_selective_reader.py",
+      "artifact": "reports/mem/MEM13_Selective_Reader_Coverage_Risk.json",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "from": "H-ST30",
+      "via": "scripts/run_stage30_bidirectional_causal_portability.py",
+      "artifact": "reports/transfer/Stage30_Bidirectional_Causal_Portability.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST32",
+      "via": "scripts/run_stage32_functional_organ_compression.py",
+      "artifact": "reports/compression/Stage32_Functional_Organ_Compression.json",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "from": "H-ST34",
+      "via": "scripts/run_stage34_geo12_quantization_transfer.py",
+      "artifact": "reports/quant/Stage34_GEO12_Quantization_Transfer.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-JEPA01",
+      "via": "scripts/run_cge_jepa01_predictive_latent.py",
+      "artifact": "reports/jepa/CGE_JEPA01_Predictive_Latent_Geometry.json",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "from": "H-MEM14",
+      "via": "scripts/run_mem14_memkernel_benchmark.py",
+      "artifact": "reports/mem/MEM14_MemKernel_vs_Graph_RAG.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-UMB01",
+      "via": "scripts/run_cge_umb01_universal_benchmark.py",
+      "artifact": "reports/benchmark/CGE_UMB01_Universal_Benchmark.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-UMB02",
+      "via": "scripts/run_cge_umb02_hard_ood_rome_ttt.py",
+      "artifact": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
+      "verdict": "FALSIFIED"
     }
   ],
   "wall_sec": 0.001
