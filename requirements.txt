@@ -1,0 +1,7 @@
+# Portable CPU dependencies for CGE-Studio invariant suite & benchmarks
+torch>=2.2.0
+pytest>=8.0.0
+numpy>=1.26.0
+cryptography>=42.0.0
+tokenizers>=0.19.0
+transformers>=4.44.0

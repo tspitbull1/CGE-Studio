@@ -1,4 +1,6 @@
 <p align="center">
+
+[![CGE Studio CI (pytest)](https://github.com/tspitbull1/CGE-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/tspitbull1/CGE-Studio/actions/workflows/ci.yml)
   <img src="docs/assets/cge_studio_cover.png" alt="CGE Studio — Causal Geometric Engineering & Feature Geometry Lab" width="100%">
 </p>
 
@@ -254,3 +256,15 @@ pytest -q
 
 > **Документи для глибшого занурення:**
 > [`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md) · [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) · [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) · [`README_MORBLM.md`](README_MORBLM.md) · [`docs/preprint_v1_29_1.pdf`](docs/preprint_v1_29_1.pdf) · [`docs/PREPRINT_v1_29_0.md`](docs/PREPRINT_v1_29_0.md)
+---
+
+## MEM-12..12c: Cross-Model Evidence Transfer & Reader Competence (Frozen Weights)
+
+> **Policy:** `NO_GO_WEIGHT_UPDATE` — backbone weights (`GuppyLM_baseline`, `MorbLM_v0.3c_sft`, `Qwen2.5-0.5B-Instruct`) remain strictly frozen.  
+> **Metric separation:** *Storage / Verifier Integrity* is reported separately from *Free-Greedy Reader Competence*.
+
+| Stage | Protocol (3 seeds: `42, 137, 2026`) | Free Greedy (`ValAcc`) | Slot-Locked / Calibrated (`ValAcc` / `SlotInt`) | Key Finding |
+| :--- | :--- | :---: | :---: | :--- |
+| **MEM-12** | `PrefixTrieFSM` (`[v1, ABSTAIN]`) | `0.00–0.42` | `0.00–0.75` / **`1.00`** | Eliminates semantic substitution (`0.00`); exposes `MorbLM` over-abstention (`ValAcc=0.00`). |
+| **MEM-12b** | `ABSTAIN` logit-bias + `verifier_exact_slot` | `0.00–0.42` | **`1.00`** / **`1.00`** (`exact_slot`) | Bias `-4.0` lifts `Qwen` to `1.00`; bias `-10.0` lifts `MorbLM` `0.00 → 0.72`; `verifier_exact_slot` = `1.00` on all 3 models. |
+| **MEM-12c** | Temporal + Provenance (`VALUE \| SRC`) + Contradiction | `0.00` | **`1.00`** (`Val/Prov/Temp/Con`, `Unsup=0.00`) | Tokenizer-safe `VALUE \| SRC` proves cross-model evidence transfer without weight updates. |
