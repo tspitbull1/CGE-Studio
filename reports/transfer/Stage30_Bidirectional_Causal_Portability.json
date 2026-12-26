@@ -1,0 +1,92 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 30 (Bidirectional Organ Transfer & Feature Causal Portability)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "5bee6473110a5b55002100c1e79afccb1aa2e9ab",
+    "script_sha256": "c05a2b85593157f928e953edda924001c003e261bedc61307092aa73433d3b49",
+    "reference_model": "GuppyLM_baseline.pt",
+    "candidate_model": "MorbLM_v0.3c_sft.pt"
+  },
+  "overall_verdict": "SUPPORTED",
+  "pairs": {
+    "GuppyLM_baseline->MorbLM_v0.3c_sft": {
+      "orthogonal_procrustes": {
+        "accuracy": 1.0,
+        "causal_flip_rate": 0.4444
+      },
+      "cca_aligned": {
+        "accuracy": 1.0,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_random_orthogonal": {
+        "accuracy": 0.5185,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.5833,
+        "causal_flip_rate": 0.9907
+      }
+    },
+    "MorbLM_v0.3c_sft->GuppyLM_baseline": {
+      "orthogonal_procrustes": {
+        "accuracy": 0.9537,
+        "causal_flip_rate": 0.7963
+      },
+      "cca_aligned": {
+        "accuracy": 1.0,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_random_orthogonal": {
+        "accuracy": 0.5185,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.5833,
+        "causal_flip_rate": 0.9537
+      }
+    },
+    "MorbLM_v0.3c_sft->Qwen2.5-0.5B-Instruct": {
+      "orthogonal_procrustes": {
+        "accuracy": 1.0,
+        "causal_flip_rate": 0.4352
+      },
+      "cca_aligned": {
+        "accuracy": 1.0,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_random_orthogonal": {
+        "accuracy": 0.4352,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.4815,
+        "causal_flip_rate": 0.4537
+      }
+    },
+    "Qwen2.5-0.5B-Instruct->MorbLM_v0.3c_sft": {
+      "orthogonal_procrustes": {
+        "accuracy": 0.9815,
+        "causal_flip_rate": 0.213
+      },
+      "cca_aligned": {
+        "accuracy": 1.0,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_random_orthogonal": {
+        "accuracy": 0.6852,
+        "causal_flip_rate": 1.0
+      },
+      "ctrl_shuffled_anchors": {
+        "accuracy": 0.5741,
+        "causal_flip_rate": 0.2685
+      }
+    }
+  },
+  "wall_sec": 37.92
+}

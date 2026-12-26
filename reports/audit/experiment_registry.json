@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 112,
+  "total_reports": 113,
   "reports": [
     {
       "report": "reports/asg/Stage21_ASG01_03_Benchmark.json",
@@ -788,6 +788,13 @@
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
       "sha256": "f971eb3ce52605953b1f76072782a52de05eb6530653468685887d190ff9e419"
+    },
+    {
+      "report": "reports/transfer/Stage30_Bidirectional_Causal_Portability.json",
+      "stage": "Stage 30 (Bidirectional Organ Transfer & Feature Causal Portability)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "149b2db6e1ac4a09f67d57a6f1c8b6622ac8120e81c94c7280222b1fbaef07ee"
     }
   ]
 }
