@@ -1,0 +1,28 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 21b (Structured Semantic Verifier — OOD Negation)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "n_ood_per_seed": 300,
+  "stage21_best_linear_probe_ood": 0.6667,
+  "delta_vs_stage21": 0.3333,
+  "overall_verdict": "SUPPORTED",
+  "summary_mean": {
+    "ood_accuracy": 1.0,
+    "tpr": 1.0,
+    "tnr": 1.0,
+    "per_category_accuracy": {
+      "affirmation": 1.0,
+      "contradiction_or_unverified": 1.0,
+      "direct_negation": 1.0,
+      "double_negation": 1.0,
+      "subject_shift": 1.0,
+      "temporal_reversal": 1.0
+    }
+  },
+  "wall_sec": 0.003
+}
