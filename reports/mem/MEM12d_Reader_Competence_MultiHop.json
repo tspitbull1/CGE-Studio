@@ -1,0 +1,416 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "MEM-12d (Stage 19)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "SUPPORTED",
+  "models": {
+    "GuppyLM_baseline": {
+      "no_memory": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 0.1667,
+          "reader_accuracy": 0.0,
+          "e2e_accuracy": 0.0,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "137": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "2026": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          }
+        }
+      },
+      "flat_bm25": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 0.8333,
+          "reader_accuracy": 0.0,
+          "e2e_accuracy": 0.0,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "137": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "2026": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          }
+        }
+      },
+      "mem_graph_free": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 1.0,
+          "reader_accuracy": 0.0,
+          "e2e_accuracy": 0.0,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "137": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "2026": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          }
+        }
+      },
+      "mem_graph_verifier_locked": {
+        "verdict": "SUPPORTED",
+        "summary_mean": {
+          "retrieval_accuracy": 1.0,
+          "reader_accuracy": 1.0,
+          "e2e_accuracy": 1.0,
+          "per_category_e2e": {
+            "EXACT": 1.0,
+            "PROVENANCE": 1.0,
+            "TEMPORAL": 1.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0,
+            "MULTI_HOP": 1.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          },
+          "137": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          },
+          "2026": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "no_memory": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 0.1667,
+          "reader_accuracy": 0.0,
+          "e2e_accuracy": 0.0,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "137": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "2026": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          }
+        }
+      },
+      "flat_bm25": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 0.8333,
+          "reader_accuracy": 0.0,
+          "e2e_accuracy": 0.0,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "137": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "2026": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          }
+        }
+      },
+      "mem_graph_free": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 1.0,
+          "reader_accuracy": 0.0,
+          "e2e_accuracy": 0.0,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "137": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          },
+          "2026": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.0,
+            "e2e_accuracy": 0.0
+          }
+        }
+      },
+      "mem_graph_verifier_locked": {
+        "verdict": "SUPPORTED",
+        "summary_mean": {
+          "retrieval_accuracy": 1.0,
+          "reader_accuracy": 1.0,
+          "e2e_accuracy": 1.0,
+          "per_category_e2e": {
+            "EXACT": 1.0,
+            "PROVENANCE": 1.0,
+            "TEMPORAL": 1.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0,
+            "MULTI_HOP": 1.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          },
+          "137": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          },
+          "2026": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "no_memory": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 0.1667,
+          "reader_accuracy": 1.0,
+          "e2e_accuracy": 0.25,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.5,
+            "UNSUPPORTED": 1.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 0.25
+          },
+          "137": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 0.1667
+          },
+          "2026": {
+            "retrieval_accuracy": 0.1667,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 0.3333
+          }
+        }
+      },
+      "flat_bm25": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 0.8333,
+          "reader_accuracy": 0.2,
+          "e2e_accuracy": 0.1667,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 1.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.2,
+            "e2e_accuracy": 0.1667
+          },
+          "137": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.2,
+            "e2e_accuracy": 0.1667
+          },
+          "2026": {
+            "retrieval_accuracy": 0.8333,
+            "reader_accuracy": 0.2,
+            "e2e_accuracy": 0.1667
+          }
+        }
+      },
+      "mem_graph_free": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "retrieval_accuracy": 1.0,
+          "reader_accuracy": 0.1667,
+          "e2e_accuracy": 0.1667,
+          "per_category_e2e": {
+            "EXACT": 0.0,
+            "PROVENANCE": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 1.0,
+            "MULTI_HOP": 0.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.1667,
+            "e2e_accuracy": 0.1667
+          },
+          "137": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.1667,
+            "e2e_accuracy": 0.1667
+          },
+          "2026": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 0.1667,
+            "e2e_accuracy": 0.1667
+          }
+        }
+      },
+      "mem_graph_verifier_locked": {
+        "verdict": "SUPPORTED",
+        "summary_mean": {
+          "retrieval_accuracy": 1.0,
+          "reader_accuracy": 1.0,
+          "e2e_accuracy": 1.0,
+          "per_category_e2e": {
+            "EXACT": 1.0,
+            "PROVENANCE": 1.0,
+            "TEMPORAL": 1.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0,
+            "MULTI_HOP": 1.0
+          }
+        },
+        "per_seed": {
+          "42": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          },
+          "137": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          },
+          "2026": {
+            "retrieval_accuracy": 1.0,
+            "reader_accuracy": 1.0,
+            "e2e_accuracy": 1.0
+          }
+        }
+      }
+    }
+  },
+  "wall_sec": 701.19
+}
