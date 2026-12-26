@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 116,
+  "total_reports": 117,
   "status_counts": {
     "FAIL": 2,
     "FAIL (Template Overfit Detected)": 1,
@@ -9,7 +9,7 @@
     "PARTIAL": 4,
     "PASS": 16,
     "RECORDED": 65,
-    "SUPPORTED": 14,
+    "SUPPORTED": 15,
     "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}": 1
   },
   "note": "Indexed != Verified. Only entries with verdict SUPPORTED/PASS represent confirmed claims; FALSIFIED/INCONCLUSIVE are preserved as negative results.",
@@ -314,6 +314,13 @@
       "repo_version": "v1.29.2",
       "verdict": "INCONCLUSIVE",
       "sha256": "10e5011a628e09cb27f4139c3959eaae8c559af90178b248bbf090d69056e7ef"
+    },
+    {
+      "report": "reports/mem/MEM14_MemKernel_vs_Graph_RAG.json",
+      "stage": "MEM-14 (MemKernel 128KB/256KB vs MEM Graph vs Flat RAG)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "3713791caff1c49f9799c331df494bcab9a173e9962df497967516f6510a0502"
     },
     {
       "report": "reports/mem/Stage14_MEM141_ReaderBenchmark.json",
