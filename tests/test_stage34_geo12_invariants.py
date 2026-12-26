@@ -1,4 +1,4 @@
-"""Live quantization tests + report schema invariants for Stage 34 / GEO-12 (P2)."""
+"""Live quantization & orthogonality tests (including 384 & 896) + report schema invariants for Stage 34 / GEO-12A."""
 
 import json
 import sys
@@ -15,12 +15,19 @@ import run_stage34_geo12_quantization_transfer as s34
 
 def test_stage34_ternary_and_hadamard_live():
     rng = np.random.default_rng(42)
-    x = rng.standard_normal((16, 64)).astype(np.float32)
-    H = s34.hadamard_matrix(64)
-    assert np.allclose(H @ H.T, np.eye(64), atol=1e-5)
-    xt = s34.quantize_array(x, "Ternary")
-    # Every row in Ternary has at most 3 unique values (-scale, 0, +scale)
-    assert len(np.unique(np.round(xt[0], 5))) <= 3
+    # Verify strict orthogonality for padded power-of-2 sizes used by MorbLM (384->512) and Qwen (896->1024)
+    for dim in (64, 384, 896):
+        m = s34.next_pow2(dim)
+        H = s34.hadamard_matrix_pow2(m)
+        assert np.allclose(H @ H.T, np.eye(m, dtype=np.float32), atol=1e-4), f"Hadamard not orthogonal for dim={dim} (m={m})"
+        x = rng.standard_normal((8, dim)).astype(np.float32)
+        xr = s34.quantize_array(x, "Ternary_Rotated")
+        assert xr.shape == x.shape
+
+    # Verify Q2 uses 4 distinct quantization levels on wide data
+    x_q2 = np.linspace(-3.0, 3.0, 64, dtype=np.float32).reshape(1, -1)
+    q2 = s34.quantize_array(x_q2, "Q2")
+    assert len(np.unique(np.round(q2[0], 4))) == 4
 
 
 def test_stage34_report_schema_and_regimes():
@@ -29,6 +36,7 @@ def test_stage34_report_schema_and_regimes():
     data = json.loads(rep_p.read_text(encoding="utf-8"))
     assert data["repo_version"] == fp.read_repo_version()
     assert data["weights_modified"] is False
+    assert data["quantization_scope"] == "hidden_representations_and_linear_organ_only_backbone_fp32"
     assert data["overall_verdict"] in fp.VALID_VERDICTS
     for mode in ("FP32", "BF16", "Q8", "Q4", "Q2", "Ternary", "Ternary_Rotated"):
         assert mode in data["regimes"]

@@ -40,7 +40,7 @@
       "stage": "Stage18_ATG180_Reproduction",
       "repo_version": "v1.29.2",
       "verdict": "RECORDED",
-      "sha256": "0b9cdf7dd8671642fbd5f1019d626469aadd75b4612874182ac830fade95f001"
+      "sha256": "e3ac76f8a34756957b54a6f1b0390433643a3a44548ba8b7cad2dbc6e44b3277"
     },
     {
       "report": "reports/audit/Research_Evidence_Graph.json",
@@ -506,10 +506,10 @@
     },
     {
       "report": "reports/quant/Stage34_GEO12_Quantization_Transfer.json",
-      "stage": "Stage 34 / GEO-12 (Quantization Invariant Transfer)",
+      "stage": "Stage 34 / GEO-12A (Quantized Representation & Organ Transfer — Fake Quantization)",
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
-      "sha256": "cf0390f13ee0133d05afff6051d1058ec715b1be514119566d1251a911e705ae"
+      "sha256": "0daf337d8d7f7bff4e39a6d75b4948ffc19b8dc3ae8d986a8306f02f62b9b75f"
     },
     {
       "report": "reports/semantic/Stage21_Semantic_Generalization.json",

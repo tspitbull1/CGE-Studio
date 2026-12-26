@@ -1,6 +1,7 @@
 {
   "repo_version": "v1.29.2",
-  "stage": "Stage 34 / GEO-12 (Quantization Invariant Transfer)",
+  "stage": "Stage 34 / GEO-12A (Quantized Representation & Organ Transfer — Fake Quantization)",
+  "quantization_scope": "hidden_representations_and_linear_organ_only_backbone_fp32",
   "weights_modified": false,
   "seeds": [
     42,
@@ -8,8 +9,8 @@
     2026
   ],
   "provenance": {
-    "git_commit": "c5e2dea5ef781bea821e5341d3a52fd086354158",
-    "script_sha256": "ab672be0f138cf6a9b1e9bb70cc7df8837eb7c0801d781d3f1e77d7e2d13479a",
+    "git_commit": "b27aa49b6341fa0c371104b18dfd3a49abf175f0",
+    "script_sha256": "51f3220b712d561bd2b68d1b4d9a11c317d5768e53409af393a960b49be8a678",
     "reference_model": "MorbLM_v0.3c_sft.pt",
     "candidate_model": "Qwen2.5-0.5B-Instruct"
   },
@@ -41,9 +42,9 @@
     },
     "Q2": {
       "source_accuracy": 1.0,
-      "source_causal_flip": 0.9629,
+      "source_causal_flip": 0.6204,
       "transfer_accuracy": 1.0,
-      "transfer_causal_flip": 0.9907
+      "transfer_causal_flip": 0.787
     },
     "Ternary": {
       "source_accuracy": 1.0,
@@ -58,5 +59,5 @@
       "transfer_causal_flip": 1.0
     }
   },
-  "wall_sec": 37.0
+  "wall_sec": 32.18
 }
