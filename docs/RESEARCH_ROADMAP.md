@@ -16,7 +16,7 @@
 | Order | Stage / Issue | Goal | Pass Criterion |
 | :---: | :--- | :--- | :--- |
 | **DONE** | **FGL-11 / Stage 23** (`#86`) | Dead-Feature Cure (`AuxK` vs `BatchTopK SAE` on `GuppyLM_baseline`) | `dead_ratio < 0.10`, `R² >= 0.93`, `KL <= 0.02`, 3-seed stability |
-| **2** | **Stage 20** (`#87`) | Portable Organ Transfer 2.0 (`Direct` / `Procrustes` / `Shared Latent` / `Socket` + `Random`) | Quantify zero-shot vs socket-adapted transfer across models |
+| **DONE** | **Stage 20** (`#87`) | Portable Organ Transfer 2.0 (`Direct` / `Procrustes` / `Shared Latent` / `Socket` + `Random`) | Quantify zero-shot vs socket-adapted transfer across models |
 | **3** | **Stage 21** (`#88`) | Semantic Generalization (Out-of-Template Negation & Contradiction, N=500+) | `Acc >= 0.85` on unseen syntactic structures without `ABSTAIN` collapse |
 | **4** | **Stage 22** | iWSP Generalization & Compositional Arithmetic (`(a+b)-c`, negatives, decimals, units) | Exact operation/operand routing + zero degradation on free generation |
 | **5** | **Stage 24** | Organ Communication Protocol (`16B / 32B / 64B / 128B` vs `Random 32B`) | Preserve uncertainty, provenance, and causality across organs |
