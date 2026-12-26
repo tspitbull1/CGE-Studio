@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 119,
+  "total_reports": 120,
   "status_counts": {
     "FAIL": 2,
     "FAIL (Template Overfit Detected)": 1,
@@ -9,7 +9,7 @@
     "PARTIAL": 4,
     "PASS": 16,
     "RECORDED": 65,
-    "SUPPORTED": 16,
+    "SUPPORTED": 17,
     "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}": 1
   },
   "note": "Indexed != Verified. Only entries with verdict SUPPORTED/PASS represent confirmed claims; FALSIFIED/INCONCLUSIVE are preserved as negative results.",
@@ -40,7 +40,7 @@
       "stage": "Stage18_ATG180_Reproduction",
       "repo_version": "v1.29.2",
       "verdict": "RECORDED",
-      "sha256": "0b9cdf7dd8671642fbd5f1019d626469aadd75b4612874182ac830fade95f001"
+      "sha256": "42c926aa1029fb8ea0a7dc1d9a56b2a6fd5d3c755512702ab43b326b27e99045"
     },
     {
       "report": "reports/audit/Research_Evidence_Graph.json",
@@ -160,6 +160,13 @@
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
       "sha256": "b966994f4936156211faf6534c9640c65c29e464d278e9bac9cdbb656dbdabfa"
+    },
+    {
+      "report": "reports/fgl/FGL11c_Sparsity_Matched_SAE.json",
+      "stage": "FGL-11c (Sparsity-Matched SAE — TopK vs AuxK vs JumpReLU at L0 <= 32)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "09677045e0c55e8cd74e48bcf59c590bcee476a95bede96730c2203c587cc87e"
     },
     {
       "report": "reports/fgl01_sae_guppy.json",

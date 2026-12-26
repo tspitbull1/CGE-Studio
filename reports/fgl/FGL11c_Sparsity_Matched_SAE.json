@@ -1,0 +1,39 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-11c (Sparsity-Matched SAE — TopK vs AuxK vs JumpReLU at L0 <= 32)",
+  "weights_modified": false,
+  "max_l0_budget": 32.0,
+  "n_tokens_total": 15651,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "9e07c1e50d1e6370f7bbb7808ba181c8b2560f4f",
+    "script_sha256": "297b9520194f71c5d0c1cad1be55f75f99eaf6bd9e28c258fa58c23783dc1068",
+    "reference_model": "MorbLM_v0.3c_sft.pt"
+  },
+  "overall_verdict": "SUPPORTED",
+  "variants": {
+    "topk_baseline": {
+      "mean_l0": 24.0,
+      "dead_ratio": 0.2959,
+      "r2": 0.9418,
+      "sparsity_matched": true
+    },
+    "auxk_sae": {
+      "mean_l0": 24.0,
+      "dead_ratio": 0.291,
+      "r2": 0.942,
+      "sparsity_matched": true
+    },
+    "jumprelu_l0_matched": {
+      "mean_l0": 24.0,
+      "dead_ratio": 0.0042,
+      "r2": 0.9368,
+      "sparsity_matched": true
+    }
+  },
+  "wall_sec": 17.78
+}
