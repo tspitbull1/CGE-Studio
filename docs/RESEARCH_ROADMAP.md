@@ -19,5 +19,5 @@
 | **DONE** | **Stage 20** (`#87`) | Portable Organ Transfer 2.0 (`Direct` / `Procrustes` / `Shared Latent` / `Socket` + `Random`) | Quantify zero-shot vs socket-adapted transfer across models |
 | **DONE** | **Stage 21** (`#88`) | Semantic Generalization (Out-of-Template Negation & Contradiction, N=500+) | `Acc >= 0.85` on unseen syntactic structures without `ABSTAIN` collapse |
 | **DONE** | **Stage 22** | iWSP Generalization & Compositional Arithmetic (`(a+b)-c`, negatives, decimals, units) | Exact operation/operand routing + zero degradation on free generation |
-| **5** | **Stage 24** | Organ Communication Protocol (`16B / 32B / 64B / 128B` vs `Random 32B`) | Preserve uncertainty, provenance, and causality across organs |
+| **DONE** | **Stage 24** (`#95`) | Organ Communication Protocol (`16B / 32B / 64B / 128B` vs `Random 32B`) | Preserve uncertainty, provenance, and causality across organs |
 | **6** | **Infra** | Research Evidence Graph, Hypothesis & Negative Results Registry, Independent Auditor | Automated link: `Hypothesis -> Experiment -> Artifact SHA-256 -> Verdict` |
