@@ -29,3 +29,13 @@ datasets/*/*.jsonl
 bootstrap_cge.py
 assets/pmd_cache/
 package-lock.json
+
+# Local UI/tooling artifacts
+node_modules/
+package.json
+pnpm-lock.yaml
+
+# Local UI/tooling artifacts
+node_modules/
+package.json
+pnpm-lock.yaml
