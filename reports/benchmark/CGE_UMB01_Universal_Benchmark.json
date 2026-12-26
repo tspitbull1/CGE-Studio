@@ -1,0 +1,51 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "CGE-UMB-01 (Universal Modification Benchmark — IA3 / LoRA / Steering / GOR)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "62194d0a30b27a3e241d61f62b71c05e2a6248ab",
+    "script_sha256": "931a70a0faa324739015e472b690c49e46e461b9d3fa5986461a6c03f366cd5c",
+    "reference_model": "MorbLM_v0.3c_sft.pt"
+  },
+  "overall_verdict": "SUPPORTED",
+  "methods": {
+    "ia3_scaling": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 1.0,
+      "base_retention": 1.0,
+      "forgetting_delta": 0.0,
+      "extra_params": 769,
+      "ram_kb": 3.0
+    },
+    "lora_adapter": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 1.0,
+      "base_retention": 1.0,
+      "forgetting_delta": 0.0,
+      "extra_params": 3457,
+      "ram_kb": 13.5
+    },
+    "activation_steering": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 1.0,
+      "base_retention": 1.0,
+      "forgetting_delta": 0.0,
+      "extra_params": 385,
+      "ram_kb": 1.5
+    },
+    "gor_organ": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 1.0,
+      "base_retention": 1.0,
+      "forgetting_delta": 0.0,
+      "extra_params": 385,
+      "ram_kb": 1.5
+    }
+  },
+  "wall_sec": 3.78
+}

@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 117,
+  "total_reports": 118,
   "status_counts": {
     "FAIL": 2,
     "FAIL (Template Overfit Detected)": 1,
@@ -9,7 +9,7 @@
     "PARTIAL": 4,
     "PASS": 16,
     "RECORDED": 65,
-    "SUPPORTED": 15,
+    "SUPPORTED": 16,
     "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}": 1
   },
   "note": "Indexed != Verified. Only entries with verdict SUPPORTED/PASS represent confirmed claims; FALSIFIED/INCONCLUSIVE are preserved as negative results.",
@@ -48,6 +48,13 @@
       "repo_version": "v1.29.2",
       "verdict": "PASS",
       "sha256": "736cb154ecfd6af656d95365abbb4ad369dd22fa6a0b924b3613c47058b8de8f"
+    },
+    {
+      "report": "reports/benchmark/CGE_UMB01_Universal_Benchmark.json",
+      "stage": "CGE-UMB-01 (Universal Modification Benchmark — IA3 / LoRA / Steering / GOR)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "74355ad4dd695f123c757feb244a76a70ce2a11d123956fa40a538c0069bb553"
     },
     {
       "report": "reports/compression/Stage32_Functional_Organ_Compression.json",
