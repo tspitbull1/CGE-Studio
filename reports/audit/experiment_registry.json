@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 111,
+  "total_reports": 112,
   "reports": [
     {
       "report": "reports/asg/Stage21_ASG01_03_Benchmark.json",
@@ -281,6 +281,13 @@
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
       "sha256": "2705a173de42985cc56b6a160d296c6181d4c419cdf676074c41187d5020c5c0"
+    },
+    {
+      "report": "reports/mem/MEM13_Selective_Reader_Coverage_Risk.json",
+      "stage": "MEM-13 (Selective Reader Competence & Coverage-Risk Curve)",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "10e5011a628e09cb27f4139c3959eaae8c559af90178b248bbf090d69056e7ef"
     },
     {
       "report": "reports/mem/Stage14_MEM141_ReaderBenchmark.json",
