@@ -262,6 +262,17 @@ pytest -q
 > **Audit Clarification (Stage 29):** `MEM 150/150` measures *Storage / Verifier Integrity* only, NOT free-generation LLM Reader Competence. `MEM-12c/12d` `verifier_slot_locked` is now explicitly classified as `oracle_ceiling`; true non-leaky reader selection is tracked in `Stage 29` (`candidate_set_fsm`) and `reports/audit/experiment_registry.json`.
 
 
+## Latest Research State: `v2.4.0-jepa-memkernel` + `CGE-UMB-02` (`90/90 pytest`, `119` indexed reports)
+
+> **Policy:** `NO_GO_WEIGHT_UPDATE` remains active. Full verdict breakdown (`SUPPORTED` / `FALSIFIED` / `INCONCLUSIVE` / `RECORDED`) is audited automatically in `reports/audit/experiment_registry.json`.
+
+| Track / ID | Focus | Verdict | Key Finding |
+| :--- | :--- | :---: | :--- |
+| **`CGE-JEPA-01` (P0)** | Predictive Latent Geometry + OOD + Collapse Audit | `INCONCLUSIVE` | No collapse (`std >= 0.21`), high `cos (0.91–0.93)`, but low OOD `top-1 (0.115–0.182)` vs linear (`0.120–0.167`) |
+| **`MEM-14` (P0)** | Compact Memory (`MemKernel 128KB/256KB`) vs `MEM Graph` vs `Flat RAG` | `SUPPORTED` | `MemKernel Acc = 1.0000` at `1,070 B` (`3.69 B/fact`, 20× smaller than `MEM Graph`) vs `Flat RAG 0.6194` |
+| **`CGE-UMB-01` (P1)** | Universal Modification Benchmark (`IA³`, `LoRA`, `Steering`, `GOR`) | `SUPPORTED` | All 4 hit `ID/OOD = 1.0000` with zero forgetting; `GOR/Steering` use `1.5 KB` vs `LoRA 13.5 KB` |
+| **`CGE-UMB-02` (P1)** | Hard Stage 21 OOD Negation (`IA³`, `LoRA`, `Steering`, `GOR`, `ROME`, `TTT`) | `FALSIFIED` | All 6 latent methods hit `ID 0.96–1.00` but drop to `OOD 0.41–0.51` (confirming need for `Stage 21b` verifier) |
+
 ## Latest Release: `v2.3.0-audit-verified` (P0–P2 Audit Fixes, Stage 29–34)
 
 > **Versioning Note:** GitHub releases (`v2.1.0` -> `v2.3.0-audit-verified`) track research milestones; internal report schemas retain the locked core protocol version (`repo_version`). All `115` reports are indexed in `reports/audit/experiment_registry.json` with explicit verdict counts (`SUPPORTED` / `FALSIFIED` / `INCONCLUSIVE` / `RECORDED`). Open tracks are tracked in [`docs/RESEARCH_GAP_REGISTER.md`](docs/RESEARCH_GAP_REGISTER.md).
