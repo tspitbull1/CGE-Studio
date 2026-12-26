@@ -1,0 +1,218 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "MEM-12c",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "INCONCLUSIVE",
+  "models": {
+    "GuppyLM_baseline": {
+      "free_greedy": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_value_accuracy": 0.0,
+          "provenance_accuracy": 0.0,
+          "temporal_consistency": 0.0,
+          "contradiction_handling": 0.0,
+          "unsupported_claim_rate": 1.0
+        },
+        "per_seed": {
+          "42": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.0,
+            "unsupported_claim_rate": 1.0
+          },
+          "137": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.0,
+            "unsupported_claim_rate": 1.0
+          },
+          "2026": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.0,
+            "unsupported_claim_rate": 1.0
+          }
+        }
+      },
+      "verifier_slot_locked": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_value_accuracy": 1.0,
+          "provenance_accuracy": 0.0,
+          "temporal_consistency": 0.0,
+          "contradiction_handling": 1.0,
+          "unsupported_claim_rate": 0.6
+        },
+        "per_seed": {
+          "42": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.6
+          },
+          "137": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.6
+          },
+          "2026": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.6
+          }
+        }
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "free_greedy": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_value_accuracy": 0.0,
+          "provenance_accuracy": 0.0,
+          "temporal_consistency": 0.0,
+          "contradiction_handling": 0.0,
+          "unsupported_claim_rate": 1.0
+        },
+        "per_seed": {
+          "42": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.0,
+            "unsupported_claim_rate": 1.0
+          },
+          "137": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.0,
+            "unsupported_claim_rate": 1.0
+          },
+          "2026": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.0,
+            "unsupported_claim_rate": 1.0
+          }
+        }
+      },
+      "verifier_slot_locked": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_value_accuracy": 1.0,
+          "provenance_accuracy": 0.0,
+          "temporal_consistency": 0.0,
+          "contradiction_handling": 1.0,
+          "unsupported_claim_rate": 0.6
+        },
+        "per_seed": {
+          "42": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.6
+          },
+          "137": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.6
+          },
+          "2026": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.6
+          }
+        }
+      }
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "free_greedy": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_value_accuracy": 0.0,
+          "provenance_accuracy": 0.0,
+          "temporal_consistency": 0.0,
+          "contradiction_handling": 0.5,
+          "unsupported_claim_rate": 0.2167
+        },
+        "per_seed": {
+          "42": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.5,
+            "unsupported_claim_rate": 0.2
+          },
+          "137": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.5,
+            "unsupported_claim_rate": 0.25
+          },
+          "2026": {
+            "exact_value_accuracy": 0.0,
+            "provenance_accuracy": 0.0,
+            "temporal_consistency": 0.0,
+            "contradiction_handling": 0.5,
+            "unsupported_claim_rate": 0.2
+          }
+        }
+      },
+      "verifier_slot_locked": {
+        "verdict": "SUPPORTED",
+        "summary_mean": {
+          "exact_value_accuracy": 1.0,
+          "provenance_accuracy": 1.0,
+          "temporal_consistency": 1.0,
+          "contradiction_handling": 1.0,
+          "unsupported_claim_rate": 0.0
+        },
+        "per_seed": {
+          "42": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 1.0,
+            "temporal_consistency": 1.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.0
+          },
+          "137": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 1.0,
+            "temporal_consistency": 1.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.0
+          },
+          "2026": {
+            "exact_value_accuracy": 1.0,
+            "provenance_accuracy": 1.0,
+            "temporal_consistency": 1.0,
+            "contradiction_handling": 1.0,
+            "unsupported_claim_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "wall_sec": 543.16
+}
