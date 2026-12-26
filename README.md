@@ -261,6 +261,19 @@ pytest -q
 
 > **Audit Clarification (Stage 29):** `MEM 150/150` measures *Storage / Verifier Integrity* only, NOT free-generation LLM Reader Competence. `MEM-12c/12d` `verifier_slot_locked` is now explicitly classified as `oracle_ceiling`; true non-leaky reader selection is tracked in `Stage 29` (`candidate_set_fsm`) and `reports/audit/experiment_registry.json`.
 
+
+## Latest Release: `v2.3.0-audit-verified` (P0–P2 Audit Fixes, Stage 29–34)
+
+> **Versioning Note:** GitHub releases (`v2.1.0` -> `v2.3.0-audit-verified`) track research milestones; internal report schemas retain the locked core protocol version (`repo_version`). All `115` reports are indexed in `reports/audit/experiment_registry.json` with explicit verdict counts (`SUPPORTED` / `FALSIFIED` / `INCONCLUSIVE` / `RECORDED`). Open tracks are tracked in [`docs/RESEARCH_GAP_REGISTER.md`](docs/RESEARCH_GAP_REGISTER.md).
+
+| Stage / ID | Focus | Verdict | Key Finding |
+| :--- | :--- | :---: | :--- |
+| **Stage 29 (P0)** | MEM Gold-Leakage Audit | `FALSIFIED` | Non-leaky `candidate_set_fsm`: `0.27–0.43` vs `oracle_ceiling 1.00` (proves reader != verifier) |
+| **MEM-13 (P1)** | Selective Reader (Coverage-Risk) | `INCONCLUSIVE` | `GuppyLM cov=0.93/risk=0.74`, `MorbLM cov=0.33/risk=0.92`, `Qwen cov=0.00` |
+| **Stage 30 (P1)** | Bidirectional Organ Transfer | `SUPPORTED` | `Procrustes 0.95–1.00`, `CCA 1.00` vs `Rand/Shuf 0.44–0.69` (asymmetric `causal_flip 0.21–0.80`) |
+| **Stage 32 (P2)** | Functional Organ Compression | `INCONCLUSIVE` | At 90% pruning, `Random (0.95–0.98) >= Act/Fisher (0.79–0.94)` (distributed signal) |
+| **Stage 34 / GEO-12A (P2)** | Quantization Invariant Transfer | `SUPPORTED` | `TransferAcc = 1.00` across `FP32..Ternary_Rotated`; `Ternary_Rotated causal_flip = 1.00` |
+
 ## MEM-12..12c: Cross-Model Evidence Transfer & Reader Competence (Frozen Weights)
 
 > **Policy:** `NO_GO_WEIGHT_UPDATE` — backbone weights (`GuppyLM_baseline`, `MorbLM_v0.3c_sft`, `Qwen2.5-0.5B-Instruct`) remain strictly frozen.  
