@@ -1,0 +1,66 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "MEM-14 (MemKernel 128KB/256KB vs MEM Graph vs Flat RAG)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "909dd771bfdb08cba12381940197436cd3892b3b",
+    "script_sha256": "516307e36a422396a1d9509b14c217011be50c5c96d8bd2a2f74cf55858b95d2"
+  },
+  "overall_verdict": "SUPPORTED",
+  "systems": {
+    "mem_graph": {
+      "overall_accuracy": 1.0,
+      "per_category_accuracy": {
+        "EXACT": 1.0,
+        "TEMPORAL": 1.0,
+        "CONTRADICTION": 1.0,
+        "UNSUPPORTED": 1.0
+      },
+      "total_bytes": 21520,
+      "bytes_per_fact": 74.21,
+      "avg_latency_ms": 0.0007
+    },
+    "memkernel_128kb": {
+      "overall_accuracy": 1.0,
+      "per_category_accuracy": {
+        "EXACT": 1.0,
+        "TEMPORAL": 1.0,
+        "CONTRADICTION": 1.0,
+        "UNSUPPORTED": 1.0
+      },
+      "total_bytes": 1070,
+      "bytes_per_fact": 3.69,
+      "avg_latency_ms": 0.0008
+    },
+    "memkernel_256kb": {
+      "overall_accuracy": 1.0,
+      "per_category_accuracy": {
+        "EXACT": 1.0,
+        "TEMPORAL": 1.0,
+        "CONTRADICTION": 1.0,
+        "UNSUPPORTED": 1.0
+      },
+      "total_bytes": 1070,
+      "bytes_per_fact": 3.69,
+      "avg_latency_ms": 0.0007
+    },
+    "flat_rag_bm25": {
+      "overall_accuracy": 0.6194,
+      "per_category_accuracy": {
+        "EXACT": 1.0,
+        "TEMPORAL": 0.4778,
+        "CONTRADICTION": 0.0,
+        "UNSUPPORTED": 1.0
+      },
+      "total_bytes": 9630,
+      "bytes_per_fact": 33.21,
+      "avg_latency_ms": 0.0588
+    }
+  },
+  "wall_sec": 0.033
+}
