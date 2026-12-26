@@ -1,0 +1,66 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 32 (Functional Organ Compression — Pack-of-Pups Pruning)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "cc269d8608db3f01e0910f3f06adc385518b86e3",
+    "script_sha256": "a4715699c8e2989f787d8daca9e440a4af5a3e31af6649e3e810fba23f5e246d",
+    "reference_model": "MorbLM_v0.3c_sft.pt",
+    "candidate_model": "Qwen2.5-0.5B-Instruct"
+  },
+  "overall_verdict": "INCONCLUSIVE",
+  "models": {
+    "MorbLM_v0.3c_sft": {
+      "activation_importance": {
+        "0%": 1.0,
+        "25%": 1.0,
+        "50%": 0.9907,
+        "75%": 0.9537,
+        "90%": 0.8611
+      },
+      "fisher_importance": {
+        "0%": 1.0,
+        "25%": 1.0,
+        "50%": 1.0,
+        "75%": 0.963,
+        "90%": 0.9074
+      },
+      "ctrl_random_pruning": {
+        "0%": 1.0,
+        "25%": 0.9907,
+        "50%": 0.9907,
+        "75%": 0.9722,
+        "90%": 0.9537
+      }
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "activation_importance": {
+        "0%": 1.0,
+        "25%": 1.0,
+        "50%": 0.9907,
+        "75%": 0.8981,
+        "90%": 0.787
+      },
+      "fisher_importance": {
+        "0%": 1.0,
+        "25%": 1.0,
+        "50%": 1.0,
+        "75%": 1.0,
+        "90%": 0.9444
+      },
+      "ctrl_random_pruning": {
+        "0%": 1.0,
+        "25%": 1.0,
+        "50%": 1.0,
+        "75%": 1.0,
+        "90%": 0.9815
+      }
+    }
+  },
+  "wall_sec": 31.03
+}

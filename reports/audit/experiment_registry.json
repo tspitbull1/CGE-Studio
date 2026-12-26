@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 113,
+  "total_reports": 114,
   "reports": [
     {
       "report": "reports/asg/Stage21_ASG01_03_Benchmark.json",
@@ -36,6 +36,13 @@
       "repo_version": "v1.29.2",
       "verdict": "PASS",
       "sha256": "736cb154ecfd6af656d95365abbb4ad369dd22fa6a0b924b3613c47058b8de8f"
+    },
+    {
+      "report": "reports/compression/Stage32_Functional_Organ_Compression.json",
+      "stage": "Stage 32 (Functional Organ Compression — Pack-of-Pups Pruning)",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "3ad37fa6271535364c51692222096725734051f79da7806f25dcb35d2abd34f1"
     },
     {
       "report": "reports/fgl/FGL00_Prereg_Audit.json",
