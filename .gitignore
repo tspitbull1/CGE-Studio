@@ -28,3 +28,4 @@ reports/*.log
 datasets/*/*.jsonl
 bootstrap_cge.py
 assets/pmd_cache/
+package-lock.json
