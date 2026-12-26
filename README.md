@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..07` complete (`8 / 11`), remaining: `FGL-08` → `FGL-10`.
+- **Progress:** `FGL-00..08` complete (`9 / 11`), remaining: `FGL-09` → `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -690,3 +690,15 @@ Evaluated across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `Hel
 | `GuppyLM_baseline <-> Qwen2.5-0.5B-Instruct` | **`INCONCLUSIVE`** | **`0.1284`** | `0.0708` | `0.0037` |
 
 *Джерело: `reports/fgl/FGL07_CrossModel_Alignment.json` (`scripts/run_fgl07_cross_model_alignment.py`).*
+
+### `FGL-08`: Matched-KL Feature Steering & LoReFT (`Overall = INCONCLUSIVE`)
+
+Bidirectional `+v / -v` steering at `KL=0.1` on `GuppyLM_baseline` (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`9 / 11`**, remaining: `FGL-09` → `FGL-10`.
+
+| Steering Mode | Verdict | Bidir Gap (`Δm(+v) - Δm(-v)`) | Calibration Failures |
+| :--- | :---: | :---: | :---: |
+| `sae_sparse_steering` | **`INCONCLUSIVE`** | **`-0.0421`** | `0` |
+| `loreft_low_rank` | **`INCONCLUSIVE`** | **`-0.0270`** | `0` |
+| `dense_ref_orthogonal` | **`INCONCLUSIVE`** | **`+0.0073`** | `0` |
+
+*Джерело: `reports/fgl/FGL08_MatchedKL_Steering.json` (`scripts/run_fgl08_matched_kl_steering.py`).*
