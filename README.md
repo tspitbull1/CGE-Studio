@@ -600,14 +600,34 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 
 *Джерело: `reports/geo/Stage28C_PSR01_SelfRefinement.json` (`scripts/run_stage28c_psr01_self_refinement.py`).*
 
-## Feature Geometry Lab (`FGL-00` → `FGL-10`) — Pre-Registration Locked (`FGL-00`)
+## Feature Geometry Lab (`FGL-00` → `FGL-10`) — Complete Release `v2.0.0-fgl` (`11 / 11`)
 
-- **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
-- **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
-- **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..10` complete (`11 / 11`, ALL DONE).
+> **Статус репозиторію:** `VERSION=v1.29.2` · Тег циклу: **`v2.0.0-fgl`** · Тести: **`53/53 pytest`** · Ваги `GuppyLM_baseline.pt` і `MorbLM_v0.3c_sft.pt`: **заморожені (`weights_modified=False`)** · Рішення `MorbLM`: **`NO_GO_WEIGHT_UPDATE`**.
 
-*Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
+### Зведена матриця експериментів (`FGL-00` → `FGL-10`)
+
+| Етап | PR | Експеримент | Вердикт | Ключовий виміряний результат |
+| :--- | :---: | :--- | :---: | :--- |
+| **`FGL-00`** | `#47` | Передреєстрація, SHA-256 замки, `HeldOutVault` | 🔒 `LOCKED` | `Dev N=480`, `Vault N=240` (0% перетину), кеш `L2/L4/L5` |
+| **`FGL-01`** | `#49` | `TopK SAE` (`384→1536`, `k=16/32`) | 🟡 `INCONCLUSIVE` | `L5 k=32`: `R²=0.928` (`>PCA 0.8774`), `KL=0.01591`, але `dead=0.3392` (`>0.15`) |
+| **`FGL-02`** | `#51` | `MLP Transcoder` (`384→768→384`, `L4/L5`) | 🟡 `INCONCLUSIVE` | `L5`: `LogitRec=0.9705`, `dead=0.0616`, але щільний `linear_mlp=0.9779` |
+| **`FGL-03`** | `#53` | Contrastive Feature Discovery (`4` сімейства) | 🟡 `INCONCLUSIVE` | Немає одиночних детекторів (`max Top1=0.6001`, `Top5=0.6985`, `HB_p=0.826448`) |
+| **`FGL-04`** | `#55` | Attribution Graphs & Activation Patching (`K≤20`) | ✅ `SUPPORTED` | Причинне відновлення: `L4=1.8916`, `L5=2.4709` (`3/3` seeds проти `Rand/Shuf`) |
+| **`FGL-05`** | `#57` | Feature Ablation & Amplification (`K=8`) | ✅ `SUPPORTED` | `L5`: `Nec=0.0977` + `Suff=0.2635` (`NLL drift=0.0`) |
+| **`FGL-06`** | `#59/#62` | Cross-Layer Geometry & Quantization (`Q8/Q4/Q2`) | ✅ `SUPPORTED` | `Q8 sign=1.0`, `Q4 sign=0.9667`, `Q2=0.5333` |
+| **`FGL-07`** | `#64` | Cross-Model SAE Alignment (`Guppy↔Morb↔Qwen`) | 🟡 `INCONCLUSIVE` | Пряма кореляція атомів слабка: `MorbLM=0.1677`, `Qwen=0.1284` (хоч `>rand`) |
+| **`FGL-08`** | `#66` | Matched-KL Feature Steering & `LoReFT` (`KL=0.10`) | 🟡 `INCONCLUSIVE` | Двосторонній розрив нестабільний між `seed` (`SAE gap=-0.0421`, `cal_fail=0`) |
+| **`FGL-09`** | `#68` | Feature Composition & Minimal Circuits | ✅ `SUPPORTED` | `joint3=0.1607` (`>randP95 0.0385`), мінімальний контур **`K=4`** |
+| **`FGL-10`** | `#70` | Blind `HeldOutVault` & `MorbLM` Go/No-Go | 🟡 `INCONCLUSIVE` | `Vault PatchRec=3.3407`, але `AmpTop8=0.04` (`<randP95 0.0667`) |
+
+### Паспорт рішення `MorbLM` (`Go / No-Go`)
+
+- **Рішення:** **`NO_GO_WEIGHT_UPDATE`** — пряме оновлення ваг `MorbLM_v0.3c_sft.pt` заблоковано.
+- **Підтверджено:** підграф `K=20` SAE на `L5` несе сильний причинний сигнал (включно зі сліпим `HeldOutVault`), а квантування `Q8/Q4` зберігає і геометрію, і знак логітів.
+- **Відхилено для деплою:** підсилення топ-8 ознак `L5` не пройшло сліпий `HeldOutVault`, пряме зіставлення атомів SAE між моделями слабке (`FGL-07`), а `KL=0.10` steering нестабільний (`FGL-08`).
+- **Наступний дозволений напрям:** розвиток **slot-locked вербалізатора** поверх перевіреної доказової пам'яті та валідатора без зміни ваг базового backbone.
+
+---
 
 ### `FGL-01`: TopK Sparse Autoencoder on Immutable `GuppyLM_baseline` (`Overall = INCONCLUSIVE`)
 
