@@ -4,7 +4,7 @@ import types
 import pytest
 import torch
 import torch.nn as nn
-from morblm_unified_cli import MorbLMUnifiedRuntime
+from morblm_unified_cli import MorbLMv1Runtime
 
 
 class _FailingModel(nn.Module):
@@ -17,7 +17,7 @@ class _FailingModel(nn.Module):
 
 
 def test_extract_l5_removes_hook_on_exception():
-    rt = MorbLMUnifiedRuntime.__new__(MorbLMUnifiedRuntime)
+    rt = MorbLMv1Runtime.__new__(MorbLMv1Runtime)
     rt.model = _FailingModel()
     rt.layer_idx = 5
     rt.ort_session = None
