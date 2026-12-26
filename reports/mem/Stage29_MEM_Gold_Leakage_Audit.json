@@ -1,0 +1,102 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 29 (MEM Gold-Leakage Audit — Non-Leaky Candidate-Set FSM)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "bf1099fb276e4388fa8983e10e12e8385514bb24",
+    "script_sha256": "4fda18c24bdcf40fcad5b5b7a8d29a6033a482552750d39247c2f18079369476",
+    "reference_model": "GuppyLM_baseline.pt",
+    "candidate_model": "MorbLM_v0.3c_sft.pt",
+    "model_weight_sha256": {
+      "GuppyLM_baseline.pt": "ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432",
+      "MorbLM_v0.3c_sft.pt": "80e9a638a6e0e2dc0307ba9cd8befc540f8bbaf0dd8b1eec5b996d6b0db64b05"
+    }
+  },
+  "overall_verdict": "FALSIFIED",
+  "models": {
+    "GuppyLM_baseline": {
+      "free_greedy": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "abstain_accuracy": 0.0
+        }
+      },
+      "candidate_set_fsm": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_accuracy": 0.2667,
+          "value_accuracy": 0.3889,
+          "abstain_accuracy": 0.0833
+        }
+      },
+      "oracle_ceiling": {
+        "verdict": "ORACLE_CEILING_ONLY",
+        "summary_mean": {
+          "exact_accuracy": 1.0,
+          "value_accuracy": 1.0,
+          "abstain_accuracy": 1.0
+        }
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "free_greedy": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "abstain_accuracy": 0.0
+        }
+      },
+      "candidate_set_fsm": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_accuracy": 0.4333,
+          "value_accuracy": 0.0556,
+          "abstain_accuracy": 1.0
+        }
+      },
+      "oracle_ceiling": {
+        "verdict": "ORACLE_CEILING_ONLY",
+        "summary_mean": {
+          "exact_accuracy": 1.0,
+          "value_accuracy": 1.0,
+          "abstain_accuracy": 1.0
+        }
+      }
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "free_greedy": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_accuracy": 0.1667,
+          "value_accuracy": 0.0,
+          "abstain_accuracy": 0.4167
+        }
+      },
+      "candidate_set_fsm": {
+        "verdict": "FALSIFIED",
+        "summary_mean": {
+          "exact_accuracy": 0.4,
+          "value_accuracy": 0.0,
+          "abstain_accuracy": 1.0
+        }
+      },
+      "oracle_ceiling": {
+        "verdict": "ORACLE_CEILING_ONLY",
+        "summary_mean": {
+          "exact_accuracy": 1.0,
+          "value_accuracy": 1.0,
+          "abstain_accuracy": 1.0
+        }
+      }
+    }
+  },
+  "wall_sec": 544.56
+}
