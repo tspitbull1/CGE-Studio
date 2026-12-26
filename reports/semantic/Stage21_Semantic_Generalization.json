@@ -1,0 +1,64 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 21 (Semantic Generalization — Out-of-Template Negation)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "n_train": 240,
+  "n_ood": 300,
+  "overall_verdict": "FALSIFIED",
+  "models": {
+    "GuppyLM_baseline": {
+      "verdict": "FALSIFIED",
+      "summary_mean": {
+        "ood_accuracy": 0.2822,
+        "tpr": 0.24,
+        "tnr": 0.3033,
+        "per_category_accuracy": {
+          "affirmation": 0.2667,
+          "contradiction_or_unverified": 0.6267,
+          "direct_negation": 0.0267,
+          "double_negation": 0.2133,
+          "subject_shift": 0.5467,
+          "temporal_reversal": 0.0133
+        }
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "verdict": "FALSIFIED",
+      "summary_mean": {
+        "ood_accuracy": 0.6667,
+        "tpr": 0.0,
+        "tnr": 1.0,
+        "per_category_accuracy": {
+          "affirmation": 0.0,
+          "contradiction_or_unverified": 1.0,
+          "direct_negation": 1.0,
+          "double_negation": 0.0,
+          "subject_shift": 1.0,
+          "temporal_reversal": 1.0
+        }
+      }
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "verdict": "FALSIFIED",
+      "summary_mean": {
+        "ood_accuracy": 0.4911,
+        "tpr": 0.6033,
+        "tnr": 0.435,
+        "per_category_accuracy": {
+          "affirmation": 0.98,
+          "contradiction_or_unverified": 0.7533,
+          "direct_negation": 0.9867,
+          "double_negation": 0.2267,
+          "subject_shift": 0.0,
+          "temporal_reversal": 0.0
+        }
+      }
+    }
+  },
+  "wall_sec": 166.75
+}
