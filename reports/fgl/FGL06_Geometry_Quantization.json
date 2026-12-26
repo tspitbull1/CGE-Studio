@@ -21,9 +21,9 @@
   ],
   "overall_verdict": "SUPPORTED",
   "cross_layer_tracking": {
-    "early_L2_to_mid_L4_cos_mean": 0.3554,
+    "early_L2_to_mid_L4_cos_mean": 0.3555,
     "mid_L4_to_late_L5_cos_mean": 0.3364,
-    "early_L2_to_late_L5_cos_mean": 0.3278
+    "early_L2_to_late_L5_cos_mean": 0.3277
   },
   "quantization_survival": {
     "Q8": {
@@ -48,5 +48,5 @@
       "mean_abs_logit_diff_quant": 0.9301
     }
   },
-  "wall_sec": 46.78
+  "wall_sec": 40.86
 }
