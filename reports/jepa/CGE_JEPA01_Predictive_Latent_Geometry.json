@@ -1,0 +1,74 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "CGE-JEPA-01 (Predictive Latent Geometry — OOD & Collapse Audit)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "e16b7fcc855dc2e4ab6b7942e4b40d600e90e830",
+    "script_sha256": "b7d6a40a10b1fdc5e2eb3007f839088fccfe0ad032ad5d52992462094adbd05d",
+    "reference_model": "GuppyLM_baseline.pt",
+    "candidate_model": "MorbLM_v0.3c_sft.pt"
+  },
+  "overall_verdict": "INCONCLUSIVE",
+  "models": {
+    "GuppyLM_baseline": {
+      "jepa_predictor": {
+        "ood_cosine_sim": 0.9105,
+        "ood_retrieval_top1": 0.1823,
+        "collapse_std_min": 0.2069
+      },
+      "linear_predictor": {
+        "ood_cosine_sim": 0.8756,
+        "ood_retrieval_top1": 0.1198,
+        "collapse_std_min": 0.1598
+      },
+      "persistence_baseline": {
+        "ood_cosine_sim": 0.8313,
+        "ood_retrieval_top1": 0.0573,
+        "collapse_std_min": 0.1721
+      },
+      "ctrl_random_predictor": {
+        "ood_cosine_sim": 0.718,
+        "ood_retrieval_top1": 0.0521,
+        "collapse_std_min": 0.3093
+      },
+      "ctrl_shuffled_temporal": {
+        "ood_cosine_sim": 0.1661,
+        "ood_retrieval_top1": 0.0052,
+        "collapse_std_min": 0.6354
+      }
+    },
+    "MorbLM_v0.3c_sft": {
+      "jepa_predictor": {
+        "ood_cosine_sim": 0.9294,
+        "ood_retrieval_top1": 0.1146,
+        "collapse_std_min": 0.4037
+      },
+      "linear_predictor": {
+        "ood_cosine_sim": 0.9042,
+        "ood_retrieval_top1": 0.1666,
+        "collapse_std_min": 0.382
+      },
+      "persistence_baseline": {
+        "ood_cosine_sim": 0.8949,
+        "ood_retrieval_top1": 0.0625,
+        "collapse_std_min": 0.3821
+      },
+      "ctrl_random_predictor": {
+        "ood_cosine_sim": 0.7131,
+        "ood_retrieval_top1": 0.0625,
+        "collapse_std_min": 0.278
+      },
+      "ctrl_shuffled_temporal": {
+        "ood_cosine_sim": 0.2481,
+        "ood_retrieval_top1": 0.0417,
+        "collapse_std_min": 0.6671
+      }
+    }
+  },
+  "wall_sec": 9.2
+}

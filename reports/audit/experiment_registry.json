@@ -1,11 +1,11 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 115,
+  "total_reports": 116,
   "status_counts": {
     "FAIL": 2,
     "FAIL (Template Overfit Detected)": 1,
     "FALSIFIED": 2,
-    "INCONCLUSIVE": 10,
+    "INCONCLUSIVE": 11,
     "PARTIAL": 4,
     "PASS": 16,
     "RECORDED": 65,
@@ -258,6 +258,13 @@
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
       "sha256": "103064ef471522b6398a9e7f3e8d1cef4ad5639de6e09ce2b2c634ce52346268"
+    },
+    {
+      "report": "reports/jepa/CGE_JEPA01_Predictive_Latent_Geometry.json",
+      "stage": "CGE-JEPA-01 (Predictive Latent Geometry — OOD & Collapse Audit)",
+      "repo_version": "v1.29.2",
+      "verdict": "INCONCLUSIVE",
+      "sha256": "b0b629335e36e94cc47358754b256c782dea7076e17ec10f5deaf23a0ff3c9dd"
     },
     {
       "report": "reports/jet/Stage20_JET200_RealHiddenStates.json",
