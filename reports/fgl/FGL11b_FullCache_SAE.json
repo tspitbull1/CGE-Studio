@@ -1,0 +1,76 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-11b (Full-Cache AuxK & JumpReLU SAE)",
+  "layer": "L4",
+  "n_tokens": 14036,
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "SUPPORTED",
+  "variants": {
+    "auxk_full": {
+      "verdict": "INCONCLUSIVE",
+      "summary_mean": {
+        "r2": 0.9741,
+        "dead_ratio": 0.1775,
+        "kl_div": 0.1823,
+        "l0": 15.81,
+        "cross_seed_cosine": 0.452
+      },
+      "per_seed": {
+        "42": {
+          "r2": 0.9741,
+          "dead_ratio": 0.1758,
+          "kl_div": 0.1864,
+          "l0": 15.93
+        },
+        "137": {
+          "r2": 0.974,
+          "dead_ratio": 0.179,
+          "kl_div": 0.1819,
+          "l0": 15.76
+        },
+        "2026": {
+          "r2": 0.9741,
+          "dead_ratio": 0.1777,
+          "kl_div": 0.1787,
+          "l0": 15.74
+        }
+      }
+    },
+    "jumprelu": {
+      "verdict": "SUPPORTED",
+      "summary_mean": {
+        "r2": 0.9791,
+        "dead_ratio": 0.0,
+        "kl_div": 0.0199,
+        "l0": 209.81,
+        "cross_seed_cosine": 0.2259
+      },
+      "per_seed": {
+        "42": {
+          "r2": 0.9877,
+          "dead_ratio": 0.0,
+          "kl_div": 0.0193,
+          "l0": 208.68
+        },
+        "137": {
+          "r2": 0.963,
+          "dead_ratio": 0.0,
+          "kl_div": 0.0208,
+          "l0": 212.54
+        },
+        "2026": {
+          "r2": 0.9866,
+          "dead_ratio": 0.0,
+          "kl_div": 0.0196,
+          "l0": 208.21
+        }
+      }
+    }
+  },
+  "wall_sec": 78.78
+}

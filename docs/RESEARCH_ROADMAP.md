@@ -27,5 +27,5 @@
 | Order | Stage | Goal | Pass Criterion |
 | :---: | :--- | :--- | :--- |
 | **DONE** | **Stage 21b** | Structured Semantic Verifier for OOD Negation & Contradiction | `OOD >= 0.95`, `TPR/TNR >= 0.95` vs Stage 21 probe (`0.67`) |
-| **2** | **FGL-11b** | AuxK & JumpReLU SAE on full `FGL-00` L4 cache (`14,036` tokens) | `dead_ratio < 0.10`, `R² >= 0.93`, `KL <= 0.02` |
+| **DONE** | **FGL-11b** | AuxK & JumpReLU SAE on full `FGL-00` L4 cache (`14,036` tokens) | `dead_ratio < 0.10`, `R² >= 0.93`, `KL <= 0.02` |
 | **3** | **MorbLM Runtime CLI** | Unified Modular Cognitive Runtime (`Router + MEM-12d + iWSP + 32B + Verifier`) | End-to-end deterministic routing + zero prose interference |
