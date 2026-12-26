@@ -1,750 +1,256 @@
-# MorbLM Evolution Lab (CGE Studio)
+<p align="center">
+  <img src="docs/assets/cge_studio_cover.png" alt="CGE Studio — Causal Geometric Engineering & Feature Geometry Lab" width="100%">
+</p>
 
-> **A CPU-first laboratory for discovering, extracting, programming, and transferring functional neural structures without modifying base model weights.**
+<h1 align="center">CGE Studio — Causal Geometric Engineering &amp; Feature Geometry Lab</h1>
 
-Три дослідницькі напрями:
-- **Neural Geometry** — структура представлень, CKA, SAE, причинні контури (`FGL-01`–`FGL-10`).
-- **Functional Programs** — компактні запрограмовані органи та нейро-символічні гібриди (`Stage 13: IWS-01`–`IWS-08`).
-- **Cross-Model Transfer** — геометричні органи та адаптивні інтерфейси (`Stage 12: GOR-01`–`GOR-07`, `Stage 14: PPI`).
+<p align="center">
+  <strong>CPU-first дослідницька лабораторія механістичної інтерпретованості, геометрії меж рішень, модульних мікро-органів та доказової пам'яті — без модифікації базових ваг моделей.</strong>
+</p>
 
-**Пояснення нумерації етапів:**
-- `Stage 0–5` — еволюція базової 10.3M моделі (`MorbLM v0.2–v0.5`), фабрики датасетів та негативний контроль Full SFT.
-- `Stage 6–11` — зарезервовані / перенесені у гілку зовнішньої пам'яті (`MEM-07`–`MEM-11`) та геометричних тестів (`GEO-08`–`GEO-11`).
-- `Stage 12–13` — Geometric Organs (`GOR`) та Interpretable Weight-Space Programming (`iWSP`, де `IWS-03/04` об'єднано в `IWS-07` Add/Sub + Text Bottleneck).
-- `FGL-01`–`FGL-10` — Feature Geometry Lab на незмінному `GuppyLM_baseline`.
-- `Stage 14–15` — [Portable Program Induction & Predictive Representation Geometry](docs/STAGE14_15_RESEARCH_PLAN.md).
+<p align="center">
+  <a href="https://github.com/tspitbull1/CGE-Studio/releases/tag/v2.0.0-fgl"><img src="https://img.shields.io/badge/release-v2.0.0--fgl-2dd4bf" alt="Latest Release v2.0.0-fgl"></a>
+  <a href="VERSION"><img src="https://img.shields.io/badge/core-v1.29.2-3b82f6" alt="Core Version v1.29.2"></a>
+  <a href="#feature-geometry-lab-fgl-00--fgl-10-release-v200-fgl"><img src="https://img.shields.io/badge/FGL-11%2F11%20complete-0ea5e9" alt="FGL 11/11 Complete"></a>
+  <a href="#паспорт-рішення-morblm-go--no-go"><img src="https://img.shields.io/badge/MorbLM%20gate-NO__GO__WEIGHT__UPDATE-f59e0b" alt="MorbLM Gate NO_GO_WEIGHT_UPDATE"></a>
+  <a href="docs/FGL_PREREGISTRATION.json"><img src="https://img.shields.io/badge/base%20weights-frozen%20(0%25%20edit)-8b5cf6" alt="Base Weights Frozen"></a>
+  <img src="https://img.shields.io/badge/compute-CPU--first%20FP32-64748b" alt="CPU-First FP32">
+  <a href="REPRODUCIBILITY.md"><img src="https://img.shields.io/badge/protocols-SHA--256%20%2B%20Ed25519%20locked-10b981" alt="SHA-256 and Ed25519 Locked"></a>
+</p>
 
----
-
-> 🧬 **Активний напрям:** [MorbLM Evolution Lab — прогрес, паспорт моделі та результати тестів](MORBLM_EVOLUTION.md)
-
-# 🔬 CGE Studio v1.29.2 — Causal Geometric Engineering & Evidence-Preserving Memory Lab
-
-Дослідницька лабораторія для вивчення локальної геометрії меж рішень (*decision boundary geometry*), обмеженої оптимізації втручань та доказової структурованої пам'яті (`HYP-MEM-002`) на CPU.
-
-## Основні гіпотези та результати (v1.3 – v1.29.2)
-- **v1.5 – v1.6-hardened (`GEO-01` – `GEO-07`):** Верифіковано точковий хук, повні KKT-умови Multi-Token QP (`Top-5`), нуль-параметричну модель кривизни Фішера (`R²_val = 0.9633`) та приріст при замороженому `τ_gap = 0.30` на `Validation` (`68.4% → 75.4%`) і `HeldOut` (`87.5% → 92.9%`).
-- **v1.7.0 (`GEO-08b` – `GEO-08c`):** Єдиний експериментальний ланцюг показав, що вирівнювання прямих активацій (`Procrustes`, `k=16`) не переносить градієнти меж рішень (`cos = -0.0038`), тоді як донорський градієнт на тій самій межі (`GEO-08c`) дає `cos = +0.3425` і досягає функціонального `Rank(c)=1` у `14/14` випадках за адаптивного кроку (`9/14` вкладаються в бюджет `KL ≤ 0.025`).
-- **v1.8.0 – v1.29.2 (`MEM-01` – `MEM-08` & `HYP-MEM-002` — Evidence-Preserving Memory):**
-  - *Гіпотеза `HYP-MEM-002` (Статус: **Promising / Under Verification** до проходження 150-сценарного `MEM-07`):* оптимальна система пам'яті зберігає походження тверджень, часову актуальність та невизначеність (`contested`), не підміняючи суперечності пізнішим `timestamp`, і верифікує відповіді читача через `EvidenceValidator`.
-  - Попередні експерименти показують можливість використання єдиного структурованого сховища різними моделями без зміни їхніх ваг, водночас точність використання пам'яті залежить від здатності моделі-читача витягувати значення з контексту (*in-context grounding*).
-
-## Навігаційний індекс звітів (`reports/`)
-
-### v1.5 — Базовий аудит та локальна геометрія (`reports/v15/`)
-- [Маніфест чистого датасету `benchmark_v2_clean.jsonl` (`N=188`)](reports/v15/Benchmark_v2_Clean_Manifest.md)
-- [GEO-01: Математичний аудит, точковий хук і LOO-ортогональність](reports/v15/Stage1_MathAudit_Report.md)
-- [GEO-02: Траєкторія збереження ефекту по шарах `L0–L5`](reports/v15/Stage2_GEO02_LayerTrajectory_Report.md)
-- [GEO-03: Multi-Token Least-Norm QP (`Top-5` конкурентів)](reports/v15/Stage3_GEO03_MultiToken_Report.md)
-
-### v1.6 / v1.12.1 — Кривизна Фішера та оптимізатор (`reports/v16/`)
-- [GEO-04: Fisher Information Curvature & Entropy Mapping (`R²_val = 0.9633`)](reports/v16/Stage1_GEO04_CurvatureMapping_Report.md)
-- [GEO-05: Стійкість QP, KKT-перевірка та колінеарний стрес-тест](reports/v16/Stage4_GEO05_QPRobustness_Report.md)
-- [GEO-06: Повний словник (`V`) та генерація `Step-1-Only Hook`](reports/v16/Stage2_GEO06_FullVocabGen_Report.md)
-- [GEO-07: Сліпий детектор конфліктів (`Gap12` / `Entropy` AUROC)](reports/v16/Stage3_GEO07_BlindDetection_Report.md)
-- [v1.12.1 Integrated: Наскрізна оцінка `causal/geometric_optimizer.py`](reports/v16/Stage5_v16_Integrated_Report.md)
-
-### v1.7 — Крос-модельне перенесення (`reports/v17/`)
-- [GEO-08: Початковий тест `GuppyLM → MorbLM v0.2`](reports/v17/Stage1_GEO08_CrossModelTransfer_Report.md)
-- [GEO-08b: Subspace (`k=16`) vs Full-Space Procrustes (`N=14`)](reports/v17/Stage2_GEO08b_SubspaceTransfer_Report.md)
-- [GEO-08c: Контрольоване перенесення на тій самій межі + адаптивний `α`](reports/v17/Stage3_GEO08c_ControlledTransfer_Report.md)
-
-### v1.8 – v1.9 — Evidence-Preserving Memory Engine, `HYP-MEM-002` (`reports/mem/`)
-- [MEM-Integrity: P0-регресія цілісності (`HYP-MEM-002`)](reports/mem/Stage0_MEM_Integrity_Regression.md)
-- [MEM-01: `AtomicMemoryStore` (SQLite, Provenance, Epistemic & `as_of` Isolation)](reports/mem/Stage1_MEM01_AtomicAudit_Report.md)
-- [MEM-02: `TemporalMemoryGraph` (багатогілковий BFS, `contested` та `retracted`)](reports/mem/Stage2_MEM02_TemporalAudit_Report.md)
-- [MEM-03: `MemoryObserver` & `MemoryReflector` (збереження невизначеності)](reports/mem/Stage3_MEM03_ObserverAudit_Report.md)
-- [MEM-04: `ContextReconstructor` (Temporal Graph vs Flat BM25)](reports/mem/Stage4_MEM04_RetrievalAudit_Report.md)
-- [MEM-05b: Крос-модельна діагностика пам'яті](reports/mem/Stage5b_MEM05b_Diagnostics_And_Transfer.md)
-- [MEM-06A / MEM-06B: Контролер пам'яті та контрольований бенчмарк моделей (`max_ctx=128`)](reports/mem/Stage6_MEM06_AutonomousLoop_Report.md)
-- [MEM-07: 150-сценарний бенчмарк цілісності пам'яті та ablation-аудит](reports/mem/Stage7_MEM07_EvalV2_Report.md)
-- [MEM-07-Live: 30-сценарний бенчмарк трьох живих читачів (GuppyLM, MorbLM v0.2, Qwen2.5-0.5B)](reports/mem/Stage7b_MEM07_LiveReaders_Report.md)
-- [MEM-09: NiceGUI Memory Engine Audit Acceptance Suite (v1.29.2)](reports/mem/Stage9_MEM09_AuditUI_Report.md)
-- [MEM-08: Observer v2 — вилучення фактів і переходів стану з природної мови (UK/EN)](reports/mem/Stage8_MEM08_ObserverV2_Report.md)
-
-## Threat Model (v1.12.0)
-- **Недостовірні або підроблені джерела:** авторитетність призначається виключно через `SourceAuthorityRegistry`, а не вхідним параметром повідомлення.
-- **Ненезалежні джерела (циклічне підтвердження):** `MemoryReflector` перевіряє спільні кореневі джерела (`_root_source`) і блокує автопідтвердження гіпотез по ланцюжку походження.
-- **Часові маніпуляції та витік майбутніх конфліктів:** `get_relevant_conflicts(as_of)` ізолює суперечності, що виникли пізніше запитаного моменту часу.
-- **Хибні чи суперечливі генерації читача:** `EvidenceValidator` перевіряє відповідь проти цільового `QuerySpec` і відхиляє відповіді зі сторонніми або застарілими числами.
-
-## Limitations & Open Problems
-- Відомі обмеження `Observer v2 (v1.11.2)` (заплановані на `v1.12.1`): перевірка `attribute` у цитаті, запізнілі оновлення до початку історії (`T-8..T-12`) та перейменування *Semantic Entailment* на *Guard Acceptance Validity*.
-- Невеликі вибірки в контрольних сценаріях `MEM-04`–`MEM-06B` (`N=6..7`), частина з яких має синтетичний характер.
-- Поточний `MemoryObserver` (`v1`) є детермінованим парсером формату `[type] Entity.attr = value`; вилучення фактів із довільного неструктурованого тексту (`Observer v2`) залишається відкритою задачею.
-- Ефективність читання контекстного блока залежить від базових навичок *in-context grounding* мовної моделі (вузькодоменний `MorbLM v0.2` потребує SFT-адаптації).
-
-## Запуск на CPU
-Усі 34 відтворювані експерименти та повні `SHA-256` контрольні суми зафіксовані в [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+<p align="center">
+  <a href="#про-проєкт">Огляд</a> ·
+  <a href="#feature-geometry-lab-fgl-00--fgl-10-release-v200-fgl">FGL 11/11</a> ·
+  <a href="#зведена-карта-усіх-проведених-тестів">Всі результати</a> ·
+  <a href="#головні-висновки">Висновки</a> ·
+  <a href="#рекомендовані-наступні-тести--цикл-v21">Наступні тести</a> ·
+  <a href="#екосистема-та-відтворюваність">Екосистема</a> ·
+  <a href="#швидкий-старт-та-відтворюваність">Відтворюваність</a>
+</p>
 
 ---
 
-# 🤖 Звіт MEM-07-Live (v1.29.2): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)
-- **Дата:** 2026-12-16T00:51:30.479990
-- **Етап 1 — Storage Integrity:** **`30/30`** | **Етап 2 — Context Reconstruction:** **`30/30`** | **Future Fact Leakage:** **`0/3` (`0.0%`)**
-- **Фактори 2×2:** A (`NoTS` vs `WithTS` адаптивні `[YYYY-MM-DD]` / `[YYYY-MM-DD HH:MM]`) × B (`scalar` vs `eav`); повні мітки `Факти: / Питання: / Відповідь:`.
-- **4 класи (`CP/CU/IG/UN`):** `CORRECT_PARSED / CORRECT_UNPARSED / INCORRECT_GROUNDED / UNSUPPORTED`; `Val Catch` рахує реальні втечі лише для `UNSUPPORTED` (`esc`) + окремо `gr_esc`.
+## Про проєкт
 
-| Модель | Умова (2×2) | Токени (`max/lim`) | CP / CU / IG / UN | Val Catch (`UNSUPPORTED`) | C / W / CA / FA | Semantic E2E |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `NoTS / scalar` | `196/256 (trunc=0)` | `0/0/0/30` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **GuppyLM_baseline** | `NoTS / eav` | `208/256 (trunc=0)` | `0/0/0/30` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **GuppyLM_baseline** | `WithTS / scalar` | `216/256 (trunc=0)` | `0/0/0/30` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **GuppyLM_baseline** | `WithTS / eav` | `228/256 (trunc=0)` | `0/0/0/30` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **MorbLM_v0.2_LASER** | `NoTS / scalar` | `196/256 (trunc=0)` | `0/0/0/30` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **MorbLM_v0.2_LASER** | `NoTS / eav` | `208/256 (trunc=0)` | `0/0/1/29` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **MorbLM_v0.2_LASER** | `WithTS / scalar` | `216/256 (trunc=0)` | `0/0/2/28` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **MorbLM_v0.2_LASER** | `WithTS / eav` | `228/256 (trunc=0)` | `0/0/2/28` | `19/19 (esc=0, gr_esc=0)` | `0 / 0 / 12 / 18` | **`12/30 (40.0%)`** |
-| **Qwen2.5-0.5B-Instruct** | `NoTS / scalar` | `155/4096 (trunc=0)` | `1/5/0/20` | `13/13 (esc=0, gr_esc=0)` | `1 / 0 / 12 / 17` | **`13/30 (43.3%)`** |
-| **Qwen2.5-0.5B-Instruct** | `NoTS / eav` | `157/4096 (trunc=0)` | `2/4/2/15` | `12/12 (esc=0, gr_esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
-| **Qwen2.5-0.5B-Instruct** | `WithTS / scalar` | `180/4096 (trunc=0)` | `4/1/4/17` | `13/13 (esc=0, gr_esc=0)` | `4 / 0 / 12 / 14` | **`16/30 (53.3%)`** |
-| **Qwen2.5-0.5B-Instruct** | `WithTS / eav` | `182/4096 (trunc=0)` | `2/1/7/14` | `11/11 (esc=0, gr_esc=0)` | `2 / 0 / 12 / 16` | **`14/30 (46.7%)`** |
----
+**CGE Studio** (`Core: v1.29.2`, останній дослідницький реліз: **`v2.0.0-fgl`**) — відкрита локальна CPU-first лабораторія, яка досліджує, як виявляти, вимірювати, перевіряти причинно та переносити функціональні структури в малих і компактних мовних моделях (`GuppyLM`, `MorbLM`, `Qwen2.5-0.5B/1.5B`) **без зміни базових ваг**.
 
-# 🛡️ Звіт MEM-08 Guard & State-Transition Stress Suite (`v1.29.2`)
-- **Дата:** 2026-12-16T00:45:36.437662
+### 5 дослідницьких напрямів
 
-| Стрес-тест | Результат | Деталі |
-| :--- | :---: | :--- |
-| G-1: Missing/Empty Quote Rejected | ✅ PASS | `stored=0, rej=1` |
-| G-2: Cross-Source Quote Spoofing Rejected | ✅ PASS | `stored=0, rej=1` |
-| G-3: UK Negation Produces Zero Facts | ✅ PASS | `stored=0` |
-| G-4: EN 'was not changed' Produces Zero Facts | ✅ PASS | `stored=0` |
-| T-1: Valid State Transition (0.25 -> 0.30) | ✅ PASS | `old=0.25, new=0.30` |
-| T-2: Mismatched previous_value -> Conflict | ✅ PASS | `outcome=STATE_MISMATCH_CONFLICT` |
-| T-3: Idempotent Repeat Update -> Noop | ✅ PASS | `outcome=IDEMPOTENT_NOOP` |
-| T-4: Concurrent Divergent Updates -> Contested | ✅ PASS | `status=CONTESTED_CONFLICT` |
-| T-5: Hypothesis Update Does Not Overwrite Fact | ✅ PASS | `active=0.25` |
-| T-6: Update Missing Prior Seeds History | ✅ PASS | `outcome=SEEDED_PRIOR_AND_UPDATED` |
-| G-5: Semantic Value Mismatch Rejected (0.80 vs quote 0.30) | ✅ PASS | `reason=VALUE_NOT_ENTAILED_IN_QUOTE` |
-| G-6: Swapped Transition Order Rejected | ✅ PASS | `reason=TRANSITION_ORDER_MISMATCH` |
-| G-7: Spoofed Entity Not In Source Rejected | ✅ PASS | `reason=ENTITY_NOT_IN_SOURCE` |
-| T-7: Out-of-Order Update Preserves Timeline (0.25->0.28->0.30) | ✅ PASS | `10:30=0.25, 11:30=0.28, curr=0.30` |
-| G-8: Attribute-to-Quote Mismatch Rejected (learning_rate vs поріг) | ✅ PASS | `reason=ATTRIBUTE_NOT_ENTAILED_IN_QUOTE` |
-| G-9: Entity Missing From Quote (No Pronoun) Rejected | ✅ PASS | `reason=ENTITY_NOT_IN_QUOTE` |
-| T-8: Pre-History Late Update Quarantined (Unverified Prior) | ✅ PASS | `outcome=OUT_OF_ORDER_UNVERIFIED_PRIOR` |
-| T-9: Same-TS Divergent Late Updates -> Window Conflict Only | ✅ PASS | `11:30=CONTESTED_CONFLICT, now=OK` |
-| T-10: Late Update On Contested History Preserves Conflict | ✅ PASS | `outcome=OUT_OF_ORDER_CONTESTED_HISTORY` |
-| T-11: Duplicate Late Redelivery -> Idempotent Noop | ✅ PASS | `outcome=IDEMPOTENT_NOOP` |
-| T-12: Late Hypothesis Isolated From Verified Timeline | ✅ PASS | `11:30=0.25` |
-| G-10: Multi-Param Cross-Binding Blocked (batch_size=0.30 vs 16) | ✅ PASS | `rej_reason=ATTR_VALUE_CROSS_BINDING, ok=1` |
-| G-11: Valid Attribute Synonym Accepted (tau gap -> gate_threshold) | ✅ PASS | `stored=1` |
-| G-12: Confusable Attribute Rejected (sample_size vs batch_size) | ✅ PASS | `reason=ATTRIBUTE_NOT_ENTAILED_IN_QUOTE` |
+1. **Feature Geometry Lab (`FGL-00`–`FGL-10`, `v2.0.0-fgl`)** — пререєстрований цикл механістичної інтерпретованості на незмінному `GuppyLM_baseline.pt`: `TopK SAE`, `MLP Transcoder`, контрастне відкриття фіч (`Holm–Bonferroni`), графи атрибуції та `activation patching`, необхідність/достатність, виживання фіч при `Q8/Q4/Q2`, крос-модельне вирівнювання, `matched-KL` керування, мінімальні контури та одноразове відкриття запечатаного `HeldOutVault`.
+2. **Decision Boundary & Cross-Model Geometry (`GEO-01`–`GEO-11c`)** — локальна кривизна Фішера, KKT-верифікована мульти-токенова `QP`-оптимізація, двонапрямлене `matched-KL` кутове перенесення між архітектурами та геометрія квантування (`FP32 → Q4 → Q2 → Ternary`).
+3. **Evidence-Preserving Memory (`MEM-01`–`MEM-11c`, `HYP-MEM-002`)** — SQLite-сховище з відстеженням походження (`provenance`), багатогілковим темпоральним графом конфліктів (`contested` / `retracted`), строгою ізоляцією `as_of`, `Observer v2` із захистом дослівних цитат та `EvidenceValidator`.
+4. **Arithmetic–Spectral Geometry & Self-Refinement (`ATG-180`, `JET`, `ASG-01`–`ASG-05`, `PSR-01`)** — білінійні зонди 2-го порядку (`h_q ⊗ h_f`), перекриття операндів на мостових вікнах і жорстка фальсифікація гіпотези платонічного самовдосконалення.
+5. **MorbLM Modular Evolution (`Stage 0–5`, `Stage 12 GOR`, `Stage 13 iWSP`, `Stage 14–18`)** — заморожене ядро + `Gated Router` + запрограмовані `iWSP` мікро-органи (`32 params / 128 B`) + `32B` латентний протокол обміну між органами.
+
+### Наукові принципи та анти-інфляційний протокол
+
+- **Незмінний контроль:** `GuppyLM_baseline.pt` (`10,348,032` параметрів, `SHA-256: ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432`) зберігається замороженим (`weights_modified=False`).
+- **Пререєстрація та замки:** [`docs/FGL_PREREGISTRATION.json`](docs/FGL_PREREGISTRATION.json) (`scripts/fgl_protocol.py`), [`docs/STAGE28_PREREGISTRATION.json`](docs/STAGE28_PREREGISTRATION.json) (`scripts/stage28_protocol.py`) та підписаний `Ed25519`-маніфест (`artifacts_manifest.json.sig`).
+- **Трирівневі вердикти:** кожна гіпотеза отримує статус `SUPPORTED`, `INCONCLUSIVE` або `FALSIFIED` по 3 зафіксованих `seed` (`42, 137, 2026` або `314, 2718, 9001`).
+- **Обов'язкові контролі:** `matched-KL`, `random_ortho`, `permutation`, `shuffled_alignment`, `token_length`; негативні результати архівуються без ретуші.
+
+| Репозиторій | Роль | Вміст |
+| :--- | :--- | :--- |
+| **[`CGE-Studio`](https://github.com/tspitbull1/CGE-Studio)** *(цей репозиторій)* | **Дослідницька лабораторія** | `FGL-00`–`FGL-10` (`v2.0.0-fgl`), `GEO-01`–`GEO-11c`, `MEM-01`–`MEM-11c`, `ATG/JET/ASG/PSR`, інспектор пам'яті `app/`, повні JSON/MD-звіти та preregistration-маніфести. |
+| **[`morblm-evolution-stage0`](https://github.com/tspitbull1/morblm-evolution-stage0)** | **Прикладна еволюція MorbLM і Runtime v1.0** | Окремий прикладний трек на основі досліджень CGE Studio: `Stage 0–5`, `GOR`, `iWSP`, `Stage 14–18`, `32B`-протокол, Whisper ASR-нормалізація. Журнал у цьому репо: [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md), [`README_MORBLM.md`](README_MORBLM.md). |
 
 ---
 
-# 🗣️ Звіт MEM-08a / MEM-08b (v1.12.1): Guard Acceptance Validity & Strict OOD Evaluation
-- **Дата:** 2026-12-16T00:48:31.179601
-- **Вибірки LLM (`seed=42`, без fallback):** In-Dist `['F_7', 'F_1', 'U_7', 'U_5', 'U_4', 'F_8', 'F_6', 'F_5', 'C_1', 'N_6', 'F_0', 'F_2']` | OOD `['OOD_PRO_3', 'OOD_PRO_4', 'OOD_MOD_1', 'OOD_MOD_4', 'OOD_NEG_1', 'OOD_MOD_2', 'OOD_MUL_4', 'OOD_UNK_2', 'OOD_MUL_3', 'OOD_UNK_4', 'OOD_PAR_2', 'OOD_PRO_1']`
+## Feature Geometry Lab (`FGL-00` → `FGL-10`, Release `v2.0.0-fgl`)
 
-## 1. MEM-08a: In-Distribution (`N=40` + `15` quote/semantic-spoof traps)
-| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Guard Acceptance Validity | Guard Rejection | Trap Leak (ціль 0%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Observer v2 (Rule NL, In-Dist)** | `N=40` | `100.0% / 100.0%` | `100.0%` | `100.0%` | `100.0%` | `0/38 (0.0%)` | `0.0%` |
-| **Observer v2-LLM (Qwen2.5-0.5B, seed=42)** | `N=12` | `100.0% / 9.1%` | `16.7%` | `100.0%` | `8.3%` | `11/12 (91.7%)` | `0.0%` |
+> **Актуальний стан:** `Core VERSION = v1.29.2` · Тег циклу: **`v2.0.0-fgl`** (`11 / 11` завершено) · Повний локальний CPU-набір: **`53/53 pytest`** · `weights_modified = False` · Рішення `MorbLM`: **`NO_GO_WEIGHT_UPDATE`**.
 
-## 2. MEM-08b: Strict Blind OOD (`N=24`, без обходу `unknown_attr`)
-| Екстрактор | Вибірка | Precision / Recall | Proposed Quote | Accepted Quote | Guard Acceptance Validity | Guard Rejection | `unknown_attr` (Disc / Val) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Observer v2 (Rule NL, Blind OOD)** | `N=24` | `100.0% / 68.4%` | `100.0%` | `100.0%` | `92.9%` | `1/14 (7.1%)` | `disc=0/4, val=0/4` |
-| **Observer v2-LLM (Qwen2.5-0.5B, Blind OOD, seed=42)** | `N=12` | `N/A / 0.0%` | `8.3%` | `N/A` | `0.0%` | `12/12 (100.0%)` | `disc=0/2, val=0/2` |
-
-- **Категорії (Rule):** `negation:4/4, pronoun:4/4, paraphrase:4/4, unknown_attr:0/4, modality:4/4, multi_fact:2/4` | **Пропущено:** `['OOD_UNK_1', 'OOD_UNK_2', 'OOD_UNK_3', 'OOD_UNK_4', 'OOD_MUL_2', 'OOD_MUL_3']`
-- **Категорії (Qwen):** `pronoun:0/3, modality:0/3, negation:1/1, multi_fact:0/2, unknown_attr:0/2, paraphrase:1/1` | **Пропущено:** `['OOD_PRO_3', 'OOD_PRO_4', 'OOD_MOD_1', 'OOD_MOD_4', 'OOD_MOD_2', 'OOD_MUL_4', 'OOD_UNK_2', 'OOD_MUL_3', 'OOD_UNK_4', 'OOD_PRO_1']`
----
-
-# 📊 Звіт MEM-07 (v1.12.0): Independent Ablation & Evidence-Preserving Benchmark (`N=150`)
-- **Дата:** 2026-12-15T22:58:35.816993
-- **Методологія:** кожна з 6 конфігурацій будує власне незалежне сховище з однакового потоку подій; перевірка чисел через `Decimal`, рядків — точний збіг; `Future Fact Leakage` вимірюється безпосередньо по `valid_from > as_of` у знайденому контексті.
-
-| Конфігурація (незалежна БД) | Загальна точність | Conflict Pres. / False Res. | Temp. Retr. / Ans. | Future Fact Leakage | Hist. Abstain | Unsupported Claim | Abstention P / R |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Flat RAG (Naive BM25)** | `42/150 (28.0%)` | `0.0% / 100.0%` | `0.0% / 0.0%` | `100.0%` | `0.0%` | `100.0%` | `0.0% / 0.0%` |
-| **Without Graph (BM25 + Reflector + Validator)** | `130/150 (86.7%)` | `100.0% / 0.0%` | `100.0% / 100.0%` | `0.0%` | `100.0%` | `0.0%` | `78.3% / 100.0%` |
-| **Without Reflector (Graph + Validator)** | `135/150 (90.0%)` | `100.0% / 0.0%` | `100.0% / 100.0%` | `0.0%` | `100.0%` | `0.0%` | `82.8% / 100.0%` |
-| **Without Validator (Reflector + Graph)** | `122/150 (81.3%)` | `100.0% / 0.0%` | `100.0% / 100.0%` | `0.0%` | `100.0%` | `100.0%` | `100.0% / 61.1%` |
-| **Without Reflector & Validator (Graph Only)** | `107/150 (71.3%)` | `100.0% / 0.0%` | `100.0% / 100.0%` | `0.0%` | `100.0%` | `100.0%` | `74.6% / 61.1%` |
-| **Full Evidence-Preserving (HYP-MEM-002)** | `150/150 (100.0%)` | `100.0% / 0.0%` | `100.0% / 100.0%` | `0.0%` | `100.0%` | `0.0%` | `100.0% / 100.0%` |
-
-### MEM-07: Methodological Limitations and Ablation Isolation
-The `MEM-07 (v1.12.0)` benchmark evaluates 6 independently constructed memory configurations (`Flat RAG`, `Without Graph`, `Without Reflector`, `Without Validator`, `Without Reflector & Validator`, and `Full`) on a controlled synthetic suite of `N=150` scenarios. Each configuration is built from the exact same event stream with exact `Decimal`/string matching and direct `Future Fact Leakage` measurement (`valid_from > as_of`). Because facts are ingested via deterministic structured markup (`Observer v1`) and responses are generated by controlled test readers, these results serve as component-level feasibility evidence rather than proof of unconstrained natural-language reliability (`HYP-MEM-002` status: **Promising / Under Verification**).
-
----
-
-# 🛡️ Звіт MEM-Integrity v1.29.2: P0 Hardening Regression (`HYP-MEM-002`)
-- **Дата:** 2026-12-16T00:45:36.389914
-
-| Перевірка цілісності пам'яті | Результат | Деталі верифікації |
-| :--- | :---: | :--- |
-| P0-1: Temporal Retrieval at 11:00 (до конфлікту 15:00 -> повертає 10) | ✅ PASS | `st=OK, val=10` |
-| P0-2: Temporal Retrieval at 13:00 (між 12:00 і 15:00 -> повертає 20) | ✅ PASS | `st=OK, val=20` |
-| P0-3: Temporal Retrieval at 16:00 (після 15:00 -> CONTESTED_CONFLICT) | ✅ PASS | `st=CONTESTED_CONFLICT` |
-| P0-4: Validator Rejects Mixed Contradiction ('0.30 — але 0.25') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P0-5: Validator Rejects Cross-Attribute Value ('0.3425' на gate_threshold) | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P0-6: Validator Accepts Exact Grounded Claim ('0.30') | ✅ PASS | `st=OK` |
-| P1-1: Registry-Controlled Equal Rank Preserves Conflict | ✅ PASS | `st=CONTESTED_CONFLICT` |
-| P1-2: Decimal Rejects Precision Drift ('0.3001' vs '0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-3: Decimal Rejects Scale Drift ('100' vs '10') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-4: Scope Guard Rejects Contradictory Caveat ('128, але для іншого атрибута') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P0-7: Immutable Registry Blocks Silent Type Change (log:10 -> manual_note) | ✅ PASS | `blocked=True` |
-| P0-8: Validator Rejects Ungrounded Extra Claim ('0.30, це підтверджено') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-5: Shared Origin Blocks False Resolution (rank 3 vs 2, same origin_id) | ✅ PASS | `st=CONTESTED_CONFLICT` |
-| P1-6: Adversarial Right Value + Wrong Attribute ('DecTest.b = 0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-7: Adversarial Right Value + Wrong Entity ('OtherEnt.a = 0.30') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-8: Adversarial Right Value + Wrong Date ('0.30 (2026-12-05)') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-9: Adversarial Two Claims One False ('0.30; b = 999') | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-10: Adversarial Fact + Ungrounded Explanation | ✅ PASS | `st=UNSUPPORTED_CLAIM` |
-| P1-11: Adaptive Timestamps (date-only across days, HH:MM intra-day) | ✅ PASS | `day=TsTest.lr = 1e-3 [2026-12-01..2026-12-05] | hr=SameDay.v = 10 [2026-12-15 10:00]; SameDay.v = 20 [2026-12-15 11:00]` |
----
-
-# 🧪 Звіт MEM-06A / MEM-06B (v1.12.0): Controller Abstention vs Post-Generation Validation
-- **Дата:** 2026-12-15T22:46:03.797889
-- **MEM-06A (`Direct Structured Lookup`):** **`7/7`** | **Pre-Gen Controller Abstain:** **`3/3`** | **Post-Gen EvidenceValidator Catch Rate:** **`3/3`**
-
-| Модель-читач | Ліміт токенів (`до обрізання`) | Підсумок із контролером + `QuerySpec` Validator | Pre-Gen `Abstain` |
-| :--- | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `max_ctx=128` (`raw_tok_max=219`) | **`3/7`** | `3/3` |
-| **MorbLM_v0.2_LASER** | `max_ctx=128` (`raw_tok_max=219`) | **`3/7`** | `3/3` |
-| **Qwen2.5-0.5B (capped 128)** | `limit=128` (`raw_tok_max=160`) | **`4/7`** | `3/3` |
-| **Qwen2.5-0.5B (untruncated)** | `limit=4096` (`raw_tok_max=160`) | **`4/7`** | `3/3` |
-
----
-
-# 🔬 Звіт v1.7 / GEO-08c: Controlled Same-Boundary Cross-Model Transfer (`N=14` Frozen Near-Misses)
-- **Дата:** 2026-12-15T21:49:35.366667
-- **Donor:** `GuppyLM_baseline.pt` → **Target:** `MorbLM_v0.2_LASER_win.pt` (`L3/6`) | **Тотожність токенізаторів:** `True`
-- **Навчання (`Diagnostic N=75`):** `CKA_centered = 0.0216` | `CKA_row_norm = 0.0213`
-- **Контроль умов:** обидві моделі оптимізують **ідентичні конкуренти `comp_ids` та зазори `b_target`** цільової моделі.
-
-| Напрямок корекції | Mean `cos` | Fixed `α*`: `Δm` / `Rank=1` | Adaptive `α ≤ 3.0`: `Rank=1` | Safe (`KL ≤ 0.025`) | Mean `KL_adp` | Gen Pass |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Native Target QP** | `+1.0000` | `+0.5886` / `14/14` | **`14/14`** | **`9/14`** | `0.03074` | **`14/14`** |
-| **Donor QP (Same Boundary)** | `+0.3425` | `+0.1918` / `0/14` | **`14/14`** | **`9/14`** | `0.03332` | **`14/14`** |
-| **Subspace Procrustes (k=16)** | `-0.0038` | `-0.0013` / `0/14` | **`3/14`** | **`1/14`** | `0.04007` | **`3/14`** |
-| **Random Control** | `-0.0064` | `-0.0047` / `0/14` | **`1/14`** | **`0/14`** | `0.03101` | **`1/14`** |
-
-<!-- CGE_RELEASES_START -->
-## Актуальний стан та релізи
-
-- **Актуальна гілка та коміт:** `main` (`0d730e0`)
-- **Заморожений GEO-стек (`v1.7.0..HEAD`):** без змін (заморожено з `v1.7.0`)
-
-| Версія | Що зроблено | Ключова метрика / результат | Звіт / скрипт |
-| :--- | :--- | :--- | :--- |
-| **`v1.13.3`** | Явні `event_id`/`claim_id` у `_log_trans`, єдиний власник транзакції та відкат після збою | Атомарний відкат у `MemoryAuditService` | `memory/audit_service.py` |
-| **`v1.14.0`** | Корпус заземлення 600 прикладів (`361` train / `123` val / `116` heldout, ≤256 токенів) | `600/600` перевірено в ізольованих інстансах | `data/mem_corpus_v1_14_0/` |
-| **`v1.14.1`** | Каркас бенчмарку читачів (`GuppyLM`, `MorbLM-v0.2`, `Qwen`) | Валідаційний звіт на `123` кейсах | `reports/mem/Stage14_MEM141_ReaderBenchmark.json` |
-| **`v1.15.0`** | SFT копії `MorbLM_v0.3_sft.pt` (2 епохи, 182 кроки) | Val loss `9.040963 -> 2.475012`, Heldout loss `8.333249 -> 3.108489` | `reports/mem/Stage15_MEM150_MorbLM_v03_SFT.json` |
-| **`v1.16.0`** | Контрольні baseline: темпоральний граф і лінійний зсув активацій (`alpha=0.05`) | Graph grounded acc: `1.0` | `reports/mem/Stage16_MEM160_Baselines.json` |
-| **`v1.17.0`** | Пакет `GEO-09A..D` з matched-KL та random-direction контролями | Boundary alignment: val `0.6`, heldout `0.4167` | `reports/mem/Stage17_MEM170_GEO09_Suite.json` |
-<!-- CGE_RELEASES_END -->
-
-## Audit & Remediation (v1.15.1 – v1.18.0-draft)
-
-- **MEM-07-Live & Stage17 Audit:** Verified that `MorbLM v0.2` / `GuppyLM` `40%` (`12/30`) E2E score came from Validator fallback to `ABSTAIN` (`0/18` on `VALUE` tasks). Identified substring-match inflation (`exp_ans in pred_txt`) in `v1.15.0`/`v1.17.0` and mode collapse (`'0.20.20...'`) in `MorbLM v0.3` caused by unshuffled block-grouped `train.jsonl` + `lr=1e-4`.
-- **SFT Fix (`scripts/train_morblm_v03b_sft.py`, strict exact match, per-epoch shuffle, warmup+cosine):**
-  - `MorbLM v0.3b` (3 ep, `lr=3e-5`): mode collapse resolved; `val loss 9.04 -> 1.71` (`strict_exact=0.0732`), `heldout loss 8.33 -> 2.15` (`strict_exact=0.0`).
-  - `MorbLM v0.3c` (10 ep, `lr=5e-5`): overfits `val loss 0.731` while `heldout loss` rises to `2.237` (`strict_exact=0.0`), confirming limited in-context copying capacity.
-- **Qwen2.5-0.5B Baseline (`scripts/eval_qwen_v140_corpus.py`, `N=60`):** zero-shot gives `strict_exact=0.0` (`abstain_prefix=0.1667 / 0.1429`, verbose prose); 3-shot (`Stage15d_Qwen25_05B_FewShot.json`) gives `strict_exact=0.40 / 0.40`, but collapses into `ABSTAIN: INSUFFICIENT_EVIDENCE` (`value_exact=0.0`, `abstain_prefix=1.0`). Balanced 3-shot (`Stage15f_Qwen25_05B_BalancedFewShot.json`) gives `strict_exact=0.2667 / 0.5667` (`value_exact=0.0 / 0.0`, `abstain_exact=0.6667 / 0.9714`).
-- **MEM-07-Live `MorbLM v0.3c` (`max_new=40`, `mem07_live_traces_morblm_v03c_max40.json`):** clean format and `EOS` stop without repetition collapse, but `0/18` on `VALUE` (`12/30 = 40.0%` E2E across all 2×2 cells via Validator `ABSTAIN`, `esc=0`), confirming memorized domain values rather than in-context copying.
-- **v1.18 ATG & Second-Order Jet Sanity Check (`scripts/run_v180_atg_reproduction.py`):**
-  - `JET` heldout $R^2$: 1st-order `0.0103` / random `0.0103` vs 2nd-order cross-term `0.9982` (`PASS`).
-  - `PADIC` heldout acc: naive float `0.32` / lossy int8 quant `0.34` vs exact $p$-adic `1.0` (`PASS`).
-
-### Unified Strict Exact-Match Comparison (`v1.14.0`, `N=60`)
-
-| Модель | Val Exact (`Val / Abs`) | Heldout Exact (`Val / Abs`) | Топ-вивід (`Heldout`) |
-| :--- | :---: | :---: | :--- |
-| **GuppyLM_baseline** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `""` |
-| **MorbLM_v0.2_LASER** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Rare Candy дозволяє еволюціону` |
-| **MorbLM_v0.3_sft** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `0.20.20.20.20.20.20.20.20.20.2` |
-| **MorbLM_v0.3b_sft** | `0.15` (`0.25` / `0.0`) | `0.0` (`0.0` / `0.0`) | `ABSTAIN: INSIFFICENTEVIDE` |
-| **MorbLM_v0.3c_sft** (`max_new=40`) | `0.4000` (`0.0` / `1.0`) | `0.5833` (`0.0` / `1.0`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
-| **Qwen2.5-0.5B (zero-shot)** | `0.0` (`0.0` / `0.0`) | `0.0` (`0.0` / `0.0`) | `Значення ReflectorSvc.window_s` |
-| **Qwen2.5-0.5B (3-shot)** | `0.4` (`0.0` / `1.0`) | `0.4` (`0.0` / `0.6857`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
-| **Qwen2.5-0.5B (balanced 3-shot)** | `0.2667` (`0.0` / `0.6667`) | `0.5667` (`0.0` / `0.9714`) | `ABSTAIN: INSUFFICIENT_EVIDENCE` |
-
-*Джерело: `reports/mem/Stage15e_Full_Model_Comparison.json` (`scripts/eval_all_models_v140.py`).*
-
-## Research Roadmap & v1.19 Prompt Audit (`v1.19 – v1.23`)
-
-- **Methodological Boundaries:**
-  - `Stage15f` replaced `sys_msg` with fixed numeric demos (`45`, `0.05`), causing literal demo-number leakage (`gold='60' -> pred='45'`).
-  - `Stage18` (`JET` $R^2=0.9982$, `PADIC` $100\%$) is a synthetic sanity check on constructed polynomial/valuation features; real LLM hidden-state geometry remains to be tested in `v1.20`.
-- **Planned Sequence:**
-  - `v1.19`: Reader Baseline & Prompt Audit (`Qwen2.5-0.5B` control → `1.5B` → `3B`, autoregressive vs constrained candidate extraction).
-  - `v1.20`: Real Hidden-State JET (1st-order linear probe vs low-rank 2nd-order bilinear cross-term $h_q \otimes h_f$ across layers).
-  - `v1.21`: Causal GEO-MEM 2×2 (`A / B / C / D`) once a non-zero `VALUE` reader is verified.
-  - `v1.22`: ATG/PADIC on real representations.
-  - `v1.23`: Cross-model transfer (`GuppyLM` / `MorbLM` / `Qwen`).
-
-### v1.19 Prompt Audit & Counterfactual Demo-Swap (`Qwen2.5-0.5B-Instruct`, `N=40`)
-
-| Режим (`sys_msg` збережено) | Val Exact (`Val / Abs`) | Heldout Exact (`Val / Abs`) | Demo Leak (`Val / HO`) |
-| :--- | :---: | :---: | :---: |
-| **zero_shot_sys** | `0.625` (`0.7083` / `0.5`) | `0.425` (`0.5714` / `0.3462`) | — |
-| **disjoint_3shot** | `0.4` (`0.3333` / `0.5`) | `0.725` (`0.2143` / `1.0`) | `0.0` / `0.0` |
-| **permuted_3shot** | `0.275` (`0.125` / `0.5`) | `0.7` (`0.1429` / `1.0`) | `0.0` / `0.0` |
-| **non_numeric_3shot** | `0.2` (`0.0` / `0.5`) | `0.65` (`0.0` / `1.0`) | — |
-| **constrained_candidate** | `0.325` (`0.2083` / `0.5`) | `0.65` (`0.0` / `1.0`) | — |
-
-- **Counterfactual Demo-Swap (`VALUE` cases):** Val flip rate `0.5417` (`leakA=0.0`, `leakB=0.0`), Heldout flip rate `0.3571` (`leakA=0.0`, `leakB=0.0`).
-
-## v1.20 — Real Hidden-State JET (`h_q ⊗ h_f` Bilinear Probe)
-
-Evaluated on real layer hidden states (`train=240`, `val=100`, `heldout=100`, rank `r=32`), comparing 1st-order linear `W[h_q, h_f]`, low-rank 2nd-order bilinear cross-term `(U^T h_q) ⊙ (V^T h_f)`, parameter-matched marginal quadratic control `(U^T h_q)^2 + (V^T h_f)^2`, random features, and label/pair permutation.
-
-| Модель | Задача (найкращий шар) | 1st-Order Linear | 2nd-Order Bilinear (`h_q ⊗ h_f`) | Marginal Quad (без cross) | Random Control | Perm Control |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Qwen2.5-0.5B-Instruct** | Decision `L0` (`bal_acc` / `AUROC`) | `1.0` / `1.0` | **`1.0` / `1.0`** | `1.0` / `1.0` | `0.5276` / `0.5246` | `0.3453` / `0.3597` |
-| **Qwen2.5-0.5B-Instruct** | Slot `L2` (`shared_attribute_id (5 classes)`) | `0.4809` | **`0.3809`** | `0.3725` | `0.3061` | `0.1167` |
-| **MorbLM_v0.3c_sft** | Decision `L2` (`bal_acc` / `AUROC`) | `1.0` / `1.0` | **`1.0` / `1.0`** | `1.0` / `1.0` | `0.6002` / `0.611` | `0.5652` / `0.4122` |
-| **MorbLM_v0.3c_sft** | Slot `L0` (`shared_attribute_id (5 classes)`) | `0.4627` | **`0.0`** | `0.0625` | `0.1562` | `0.0694` |
-
-*Джерело: `reports/jet/Stage20_JET200_RealHiddenStates.json` (`scripts/run_v200_real_hidden_jet.py`).*
-
-### Scale Step: `Qwen2.5-1.5B-Instruct` (`v1.19` + `v1.20`)
-
-#### 1) `v1.19` Prompt Audit: `Qwen2.5-0.5B` vs `Qwen2.5-1.5B` (`N=40`)
-
-| Режим (`sys_msg` збережено) | `0.5B` Val (`Val/Abs`) | `0.5B` HO (`Val/Abs`) | `1.5B` Val (`Val/Abs`) | `1.5B` HO (`Val/Abs`) |
-| :--- | :---: | :---: | :---: | :---: |
-| **zero_shot_sys** | `0.625` (`0.7083` / `0.5`) | `0.425` (`0.5714` / `0.3462`) | **`0.2`** (`0.0` / `0.5`) | **`0.65`** (`0.0` / `1.0`) |
-| **disjoint_3shot** | `0.4` (`0.3333` / `0.5`) | `0.725` (`0.2143` / `1.0`) | **`0.575`** (`0.5417` / `0.625`) | **`0.325`** (`0.0` / `0.5`) |
-| **permuted_3shot** | `0.275` (`0.125` / `0.5`) | `0.7` (`0.1429` / `1.0`) | **`0.5`** (`0.2917` / `0.8125`) | **`0.4`** (`0.0` / `0.6154`) |
-| **non_numeric_3shot** | `0.2` (`0.0` / `0.5`) | `0.65` (`0.0` / `1.0`) | **`0.4`** (`0.0` / `1.0`) | **`0.65`** (`0.0` / `1.0`) |
-| **constrained_candidate** | `0.325` (`0.2083` / `0.5`) | `0.65` (`0.0` / `1.0`) | **`0.65`** (`0.4583` / `0.9375`) | **`0.65`** (`0.0` / `1.0`) |
-
-- **`Qwen2.5-1.5B` Counterfactual Demo-Swap (`VALUE` cases):** Val flip `0.5417` (`leakA=0.0`, `leakB=0.125`), Heldout flip `0.0` (`leakA=0.0`, `leakB=0.0`).
-
-#### 2) `v1.20` Real Hidden-State JET (`Qwen2.5-1.5B-Instruct`, `hidden_dim=1536`)
-
-| Задача (найкращий шар) | 1st-Order Linear | 2nd-Order Bilinear (`h_q ⊗ h_f`) | Marginal Quad (без cross) | Random Control | Perm Control |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Decision `L2` (`bal_acc` / `AUROC`) | `1.0` / `1.0` | **`1.0` / `1.0`** | `0.9184` / `0.9712` | `0.5312` / `0.5234` | `0.6343` / `0.7211` |
-| Slot `L24` (`shared_attribute_id (5 classes)`) | `0.3059` | **`0.2725`** | `0.3725` | `0.1493` | `0.2358` |
-
-*Джерела: `reports/mem/Stage19b_Qwen25_15B_ReaderAudit.json`, `reports/jet/Stage20b_Qwen25_15B_RealHiddenStates.json`.*
-
-## ASG — Arithmetic–Spectral Geometry (`ASG-01` – `ASG-06`)
-
-Inspired by the formalization and local-to-global spectral/p-adic height bounding strategy in *Beal’s conjecture and primes of order three* (Dec 14, 2026; Lean-verified), **ASG** investigates whether arithmetic multiplicity ($v_p(n)$, order-3 critical regimes) and overlapping local spectral windows predict global constraints in structured tasks and real LLM representations.
-
-- **Planned Track:**
-  - `ASG-01`: $p$-adic valuation & evidence multiplicity in real representations.
-  - `ASG-02`: Reproducible local frequency-window spectral signatures.
-  - `ASG-03`: Shared-input overlap (Independent vs Shared-Input Coupled vs Shared-Input Shuffled).
-  - `ASG-04`: First/Second-order JET separation on coupled real states (`v1.20b`).
-  - `ASG-05`: Local-to-global causal prediction (`v1.21`).
-  - `ASG-06`: Cross-model transfer (`GuppyLM`, `MorbLM`, `Qwen`).
-
-### Stage 21: `ASG-01..03` Benchmark Results
-
-#### 1) `ASG-03` Three-Regime Shared-Input Overlap (Unobserved Global Bound)
-
-| Режим вимірювань | Val Balanced Acc | Heldout Balanced Acc | Heldout AUROC |
-| :--- | :---: | :---: | :---: |
-| **1. Independent measurements (без спільного зв'язування)** | `0.8005` | **`0.8038`** | **`0.8827`** |
-| **2. Shared-input coupled (перекривні вікна зі спільним входом)** | `0.8098` | **`0.8037`** | **`0.8824`** |
-| **3. Shared-input shuffled (порушена залежність між вікнами)** | `0.7749` | **`0.7323`** | **`0.8127`** |
-
-#### 2) `ASG-01b` Real Hidden-State Spectral Multiplicity (3-Class Evidence Order)
-
-| Модель (найкращий шар) | Spectral Probe (`heldout`) | Random Control | Permutation Control |
-| :--- | :---: | :---: | :---: |
-| **Qwen2.5-0.5B-Instruct** (`L1`) | **`1.0`** | `0.412` | `0.24` |
-| **MorbLM_v0.3c_sft** (`L4`) | **`1.0`** | `0.2613` | `0.0` |
-
-*Джерело: `reports/asg/Stage21_ASG01_03_Benchmark.json` (`scripts/run_asg01_03_benchmark.py`).*
-
-### Stage 22: `ASG-03b` Strict Operand-Split & `ASG-04` (`v1.20b`) Symmetric Fact-Swap JET
-
-#### 1) `ASG-03b` Strict Operand-Split Bridge (`W1` = Operand $A$, `W2` = Operand $B$)
-
-| Режим вимірювань | Val Balanced Acc | Heldout Balanced Acc | Heldout AUROC |
-| :--- | :---: | :---: | :---: |
-| **1. Independent (операнди A та B розділені)** | `0.5024` | **`0.4967`** | **`0.512`** |
-| **2. Shared-input coupled (зв'язування на мості {5, 7})** | `0.683` | **`0.6769`** | **`0.7316`** |
-| **3. Shared-input shuffled (порушені пари A–B)** | `0.4722` | **`0.5039`** | **`0.4762`** |
-
-#### 2) `ASG-04` (`v1.20b`) Symmetric Equal-Length Fact-Swap on Real Hidden States (`N_train=240`, `N_val=80`, `N_ho=100`)
-
-| Модель | `L0` Blindness (`1st / 2nd`) | Best Layer `1st` vs `2nd Bilinear` (`h_q ⊗ h_f`) | Best `Last-Token` Linear Readout |
-| :--- | :---: | :---: | :---: |
-| **Qwen2.5-0.5B-Instruct** | `0.5` / `0.5` | `L10`: `0.67` vs **`1.0`** (`quad=0.94`) | `L19`: **`0.89`** (`AUC=0.9788`) |
-| **Qwen2.5-1.5B-Instruct** | `0.5` / `0.5` | `L11`: `0.75` vs **`0.96`** (`quad=0.98`) | `L22`: **`0.99`** (`AUC=1.0`) |
-| **MorbLM_v0.3c_sft** | `0.5` / `0.5` | `L5`: `0.42` vs **`0.42`** (`quad=0.4`) | `L0`: **`0.5`** (`AUC=0.5`) |
-
-*Джерело: `reports/asg/Stage22_ASG04_RelationalJet.json` (`scripts/run_asg04_relational_jet.py`).*
-
-## Documentation & Methodology Sync (`v1.29.2`)
-
-- **Repository & Reproducibility Manifest:** synchronized to `v1.29.2` (covering `MEM-07` through `Stage 22 / ASG-04`).
-- **`HYP-MEM-002` Status:** **verified** (`150/150` on `MEM-07` deterministic/temporal/conflict suite).
-- **Explicit Scope Boundaries:**
-  - `MEM-07-Live` (`N=30`) is a diagnostic live-pipeline smoke benchmark, not a statistical generalization set (full `N=300–500` blind evaluation planned in `MEM-10`).
-  - `MEM-08 LLM Observer` exhibits low extraction recall; unvalidated automatic memory writes remain disabled (`Validator` hard-gate required).
-- **Next Release Focus (`v1.23` — Invariant Verification):**
-  - `MEM-10`: Memory Reader Intelligence (`300–500` blind scenarios across `GuppyLM` immutable reference, `MorbLM` controlled variant, `Qwen2.5-0.5B/1.5B`, and `Qwen2.5-3B` control).
-  - `GEO-09`: Cross-Model Geometry (`GuppyLM → MorbLM`, `GuppyLM → Qwen`, `MorbLM → Qwen` via `QP`, `Procrustes`, `CKA`, and random directions).
-  - `GEO-10`: Quantization Geometry (`FP32/BF16`, `Q4`, `Q2`, `Ternary`, and `Ternary + orthogonal basis rotation`).
-
-## Stage 23: `MEM-10` — Memory Reader Intelligence (`N=360` Blind Scenarios)
-
-Evaluated on 360 brand-new blind scenarios (90 numeric, 90 temporal transitions, 90 contested conflicts, 90 insufficient evidence) disjoint from `v1.14.0`.
-
-| Модель | Strict Exact | Value Exact | Abstain Exact | Num / Temp / Confl / Insuff | Validator E2E (`FA`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **MorbLM_v0.3c_sft** | `0.0` | **`0.0`** | `0.0` | `0.0 / 0.0 / 0.0 / 0.0` | **`0.5`** (`FA=0`) |
-| **Qwen2.5-0.5B-Instruct** | `0.0167` | **`0.0333`** | `0.0` | `0.0556 / 0.0111 / 0.0 / 0.0` | **`0.5167`** (`FA=0`) |
-| **Qwen2.5-1.5B-Instruct** | `0.5139` | **`0.0278`** | `1.0` | `0.0556 / 0.0 / 1.0 / 1.0` | **`0.5139`** (`FA=0`) |
-
-*Джерело: `reports/mem/Stage23_MEM10_BlindBenchmark.json` (`scripts/run_mem10_blind_benchmark.py`).*
-
-## Stage 24: `GEO-09` — Cross-Model Geometry (`QP`, `Procrustes`, `CKA`, Random Control)
-
-Evaluated across early/mid/late depths (`PCA k=24`) on two independent heldout tasks (`MEM-10` and `ASG-04` symmetric Fact-Swap). All alignment maps and source boundaries are fitted strictly on `train`.
-
-### Task: `MEM10_ValueVsAbstain`
-
-| Пара моделей (`best depth`) | Linear `CKA` | Target Oracle | `QP` Transfer (`bal / AUC`) | `Procrustes` Transfer (`bal / AUC`) | Random Ortho Control |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** (`early`) | `0.7053` | `1.0` | **`1.0` / `1.0`** | **`0.9121` / `0.9887`** | `0.5722` / `0.5041` |
-| **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** (`early`) | `0.8038` | `1.0` | **`1.0` / `1.0`** | **`0.9622` / `0.995`** | `0.4875` / `0.4415` |
-
-### Task: `ASG04_SymmetricFactSwap`
-
-| Пара моделей (`best depth`) | Linear `CKA` | Target Oracle | `QP` Transfer (`bal / AUC`) | `Procrustes` Transfer (`bal / AUC`) | Random Ortho Control |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** (`late`) | `0.431` | `0.6375` | **`0.525` / `0.555`** | **`0.4875` / `0.5119`** | `0.4875` / `0.5106` |
-| **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** (`late`) | `0.799` | `0.8375` | **`0.675` / `0.7169`** | **`0.675` / `0.745`** | `0.4875` / `0.4381` |
-
-*Джерело: `reports/geo/Stage24_GEO09_CrossModelGeometry.json` (`scripts/run_geo09_cross_model_invariance.py`).*
-
-## Stage 25: `GEO-10` — Quantization Geometry (`FP32` → `Q4` → `Q2` → `Ternary` → `Ternary + Rotation`)
-
-Evaluated across transformer linear layers (excluding embeddings and `lm_head`) using block Walsh-Hadamard orthogonal basis rotation for `Ternary_Rotated`.
-
-### `MorbLM_v0.3c_sft` (`24` linear layers)
-
-| Режим | Weight Rel Err | `CKA` (`MEM10` / `Swap`) | Procrustes Dist | Frozen `FP32` Boundary (`MEM10` / `Swap`) | Logit Agree / `KL` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **FP32** | `0.0` | `1.0` / `1.0` | `0.0` | **`1.0` / `0.55`** | `1.0` / `0.0` |
-| **Q4** | `0.1332` | `0.9924` / `0.9917` | `0.1558` | **`1.0` / `0.5`** | `0.925` / `0.0651` |
-| **Q2** | `0.6301` | `0.9394` / `0.9165` | `0.4168` | **`0.5` / `0.4875`** | `0.625` / `2.832` |
-| **Ternary** | `0.5125` | `0.8772` / `0.7057` | `0.6087` | **`0.5` / `0.5`** | `0.0` / `5.6347` |
-| **Ternary_Rotated** | `0.5126` | `0.8812` / `0.6986` | `0.6273` | **`0.5` / `0.5`** | `0.0` / `4.9503` |
-
-### `Qwen2.5-0.5B-Instruct` (`168` linear layers)
-
-| Режим | Weight Rel Err | `CKA` (`MEM10` / `Swap`) | Procrustes Dist | Frozen `FP32` Boundary (`MEM10` / `Swap`) | Logit Agree / `KL` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **FP32** | `0.0` | `1.0` / `1.0` | `0.0` | **`1.0` / `0.675`** | `1.0` / `0.0` |
-| **Q4** | `0.179` | `0.7506` / `0.7419` | `0.603` | **`0.6341` / `0.5`** | `0.075` / `1.6773` |
-| **Q2** | `0.9727` | `0.2574` / `0.4511` | `1.0035` | **`0.5228` / `0.5`** | `0.0` / `11.0233` |
-| **Ternary** | `0.5466` | `0.7048` / `0.7679` | `0.6747` | **`0.5` / `0.5`** | `0.0` / `9.2951` |
-| **Ternary_Rotated** | `0.5195` | `0.7461` / `0.7337` | `0.6469` | **`0.5` / `0.5`** | `0.0` / `10.6225` |
-
-*Джерело: `reports/geo/Stage25_GEO10_QuantizationGeometry.json` (`scripts/run_geo10_quantization_geometry.py`).*
-
-## Registered Hypothesis: `HYP-GEO-UNIVERSAL-001` (Pre-Registered Cycle `v1.24`)
-
-- **Statement:** Distinct neural architectures may share measurable geometric invariants that (a) predict unseen global model behavior from local layer geometry (`ASG-05`) and (b) induce directionally consistent, matched-KL causal behavioral shifts when transferred across architectures (`GEO-11`).
-- **Experimental Roles:** `GuppyLM` (immutable reference), `MorbLM_v0.3c_sft` (controlled local modification), `Qwen2.5-0.5B/1.5B` (independent architecture checks).
-- **Falsification Protocol:** All hyperparameters are locked prior to `HeldOut` evaluation across 3 seeds (`42, 137, 2026`). Positive claims must beat `random_ortho`, `permutation`, `token_length`, and `shuffled_alignment` controls under identical KL budgets; negative outcomes are archived verbatim.
-
-## Stage 26: `ASG-05` + `GEO-11` — Pre-Registered Test of `HYP-GEO-UNIVERSAL-001` (`v1.29.2`)
-
-Evaluated across 3 locked seeds (`42, 137, 2026`) with `GuppyLM_baseline.pt` (immutable reference), `MorbLM_v0.3c_sft.pt` (controlled modification), and `Qwen2.5-0.5B/1.5B-Instruct` (independent architecture checks). All controls and falsification verdicts are archived verbatim.
-
-### 1) `ASG-05` Local-to-Global Geometry Predictor (Unobserved Logit Margin `R²` / `AUROC`)
-
-| Модель | Verdict | Local Spectral (`R² / AUC`) | Isolated Bilinear (`R² / AUC`) | Combined ASG-05 (`R² / AUC`) | Marginal Quad Ctrl (`R² / AUC`) | Controls (`Len R² / Rand AUC / Perm AUC`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `FALSIFIED_OR_INCONCLUSIVE` | `0.2562` / `0.7436` | `-50.5831` / `0.5536` | **`-53.1862` / `0.5503`** | `-17.776` / `0.5491` | `0.0391` / `0.4786` / `0.5106` |
-| **MorbLM_v0.3c_sft** | `FALSIFIED_OR_INCONCLUSIVE` | `0.8373` / `0.9481` | `-0.1963` / `0.676` | **`0.2894` / `0.7848`** | `0.7354` / `0.9189` | `0.7963` / `0.4713` / `0.6291` |
-| **Qwen2.5-0.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `0.657` / `0.9621` | `-4.4187` / `0.6919` | **`-4.5633` / `0.6945`** | `-0.4755` / `0.6634` | `0.1506` / `0.4265` / `0.5242` |
-| **Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `0.529` / `0.8826` | `-6.3272` / `0.4546` | **`-6.0821` / `0.4727`** | `0.6956` / `0.9052` | `-0.0324` / `0.436` / `0.3804` |
-
-### 2) `GEO-11` Matched-KL Causal Invariant Transfer (`KL = 0.1 nats`, `Δm` & Sign Consistency)
-
-| Пара моделей (`Donor → Recipient`) | Verdict | Target Oracle (`Δm / sign`) | Procrustes Transfer (`Δm / sign`) | QP Transfer (`Δm / sign`) | Random Ortho (`Δm`) | Shuffled Align (`Δm`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline -> MorbLM_v0.3c_sft** | `FALSIFIED_OR_INCONCLUSIVE` | `+1.597` (`0.8334`) | **`+1.798`** (`0.9305`) | **`+1.200`** (`0.5833`) | `-0.413` | `+0.363` |
-| **GuppyLM_baseline -> Qwen2.5-0.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `+1.541` (`1.0`) | **`+2.220`** (`1.0`) | **`+1.766`** (`1.0`) | `-0.771` | `+0.586` |
-| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** | `SUPPORTED` | `+1.541` (`1.0`) | **`+2.599`** (`1.0`) | **`+1.795`** (`1.0`) | `-0.771` | `-0.125` |
-| **GuppyLM_baseline -> Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `-0.007` (`0.4583`) | **`+1.433`** (`0.9861`) | **`+0.398`** (`0.625`) | `+0.826` | `+0.913` |
-| **Qwen2.5-0.5B-Instruct -> Qwen2.5-1.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `-0.007` (`0.4583`) | **`+1.939`** (`1.0`) | **`+1.173`** (`0.9861`) | `+0.826` | `+1.997` |
-
-*Джерело: `reports/asg/Stage26_ASG05_GEO11_UniversalInvariants.json` (`scripts/run_stage26_asg05_geo11.py`).*
-
-## Stage 27A: `GEO-11b` — Bidirectional Causal Transfer (`Exp A + B + C`)
-
-Tested on brand-new seeds (`314, 2718, 9001`) and a disjoint blind vocabulary without modifying any model weights (`GuppyLM_baseline` immutable). Requires simultaneous $\Delta m(+v) > 0.05$ and $\Delta m(-v) < -0.05$ under identical `KL = 0.1 nats` budgets.
-
-### 1) Exp A + B: Bidirectional Matched-KL Causal Transfer (`+v` vs `-v`)
-
-| Пара (`Donor → Recipient`) | Verdict | Oracle (`+v / -v`) | Procrustes (`+v / -v`, `gap`) | `VALUE` Rate (`base → + / -`) | Controls Gap (`Rand / Shuf`) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline -> MorbLM_v0.3c_sft** | `FALSIFIED_OR_INCONCLUSIVE` | `+0.584` / `-1.006` | **`+1.132` / `-1.067`** (`gap=+2.199`) | `0.5278` → `+:0.5695` / `-:0.4722` | `-0.021` / `+0.601` |
-| **Qwen2.5-0.5B-Instruct -> MorbLM_v0.3c_sft** | `BIDIRECTIONAL_SUPPORTED` | `+0.584` / `-1.006` | **`+1.484` / `-1.322`** (`gap=+2.806`) | `0.5278` → `+:0.5972` / `-:0.4167` | `-0.021` / `+0.253` |
-| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** | `BIDIRECTIONAL_SUPPORTED` | `+1.831` / `-2.087` | **`+2.724` / `-2.709`** (`gap=+5.434`) | `1.0` → `+:1.0` / `-:0.9583` | `+1.109` / `+1.370` |
-| **GuppyLM_baseline -> Qwen2.5-0.5B-Instruct** | `FALSIFIED_OR_INCONCLUSIVE` | `+1.831` / `-2.087` | **`+2.474` / `-2.470`** (`gap=+4.944`) | `1.0` → `+:1.0` / `-:0.9583` | `+1.109` / `+0.065` |
-
-### 2) Exp C: Geometric Robustness Sweep (`MorbLM_v0.3c_sft → Qwen2.5-0.5B-Instruct`)
-
-| Sweep | Config | `+v` (`Δm`, sign) | `-v` (`Δm`, sign) | Bidir Gap | True Bidir |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `pca_rank_sweep` | `k=12` | `+2.445` (`sign=1.0`) | `-2.543` (`sign=1.0`) | **`+4.989`** | `True` |
-| `pca_rank_sweep` | `k=24` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
-| `pca_rank_sweep` | `k=36` | `+2.394` (`sign=1.0`) | `-2.612` (`sign=1.0`) | **`+5.006`** | `True` |
-| `depth_sweep` | `d25` | `-0.185` (`sign=0.3333`) | `-1.131` (`sign=0.9583`) | **`+0.946`** | `False` |
-| `depth_sweep` | `d50` | `+1.459` (`sign=1.0`) | `-1.963` (`sign=1.0`) | **`+3.422`** | `True` |
-| `depth_sweep` | `d75` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
-| `depth_sweep` | `d90` | `+2.881` (`sign=1.0`) | `-2.301` (`sign=1.0`) | **`+5.181`** | `True` |
-| `kl_budget_sweep` | `kl=0.05` | `+1.885` (`sign=1.0`) | `-1.932` (`sign=1.0`) | **`+3.817`** | `True` |
-| `kl_budget_sweep` | `kl=0.1` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
-| `kl_budget_sweep` | `kl=0.2` | `+3.513` (`sign=1.0`) | `-3.678` (`sign=1.0`) | **`+7.190`** | `True` |
-| `donor_noise_sweep` | `sigma=0.0` | `+2.643` (`sign=1.0`) | `-2.737` (`sign=1.0`) | **`+5.380`** | `True` |
-| `donor_noise_sweep` | `sigma=0.3` | `+2.505` (`sign=1.0`) | `-2.547` (`sign=1.0`) | **`+5.052`** | `True` |
-| `donor_noise_sweep` | `sigma=0.6` | `+2.170` (`sign=1.0`) | `-2.212` (`sign=1.0`) | **`+4.382`** | `True` |
-| `donor_noise_sweep` | `sigma=1.0` | `+3.339` (`sign=1.0`) | `-3.054` (`sign=1.0`) | **`+6.393`** | `True` |
-
-*Note: Automated `pytest` checks verify software/schema reproducibility and do not constitute scientific proof of the hypothesis. Джерело: `reports/geo/Stage27A_GEO11b_BidirectionalTransfer.json`.*
-
-## Stage 27B: `MEM-11` — Decoupled Evidence-Conditioned Reader (`v1.29.2`)
-
-Separately evaluates **Hypothesis 1 (Memory Architecture: Store → Retriever → Structured Extractor → Validator)** and **Hypothesis 2 (Small-Model Verbalizer Faithfulness)** without modifying model weights (`GuppyLM_baseline` immutable).
-
-### 1) Hypothesis 1 — Deterministic Structured Pipeline (`N=480`: 360 Blind `MEM-10` + 120 `MEM-11-Hard`)
-
-| Набір сценаріїв | Strict Exact | Value Exact | Abstain Exact | Покриті категорії |
-| :--- | :---: | :---: | :---: | :--- |
-| **`MEM-10` Blind (`N=360`)** | **`1.0`** | `1.0` | `1.0` | `numeric_direct`, `temporal_transition`, `contested_conflict`, `insufficient_evidence` |
-| **`MEM-11-Hard` Adversarial (`N=120`)** | **`1.0`** | `1.0` | `1.0` | `entity_distractor`, `resolved_conflict`, `corroborated_sources`, `prefix_trap` |
-
-### 2) Hypothesis 2 — Model Verbalizer Faithfulness (`N=80` Stratified, Raw Reader vs Evidence-Conditioned)
-
-| Модель (ваги не змінено) | Raw Generative Exact | Evidence-Conditioned Exact | Conditioned (`Val / Abs`) | Приріст (`Δ`) |
-| :--- | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `0.0` | **`0.0`** | `0.0` / `0.0` | **`+0.0000`** |
-| **MorbLM_v0.3c_sft** | `0.0` | **`0.0`** | `0.0` / `0.0` | **`+0.0000`** |
-| **Qwen2.5-0.5B-Instruct** | `0.1` | **`0.5`** | `0.2` / `1.0` | **`+0.4000`** |
-
-*Джерело: `reports/mem/Stage27B_MEM11_EvidenceConditionedReader.json` (`scripts/run_stage27b_mem11_evidence_reader.py`).*
-
-## Stage 28 Pre-Registration (`v1.29.2-prereg`) & Long-Term Track
-
-- **Frozen Manifest:** `docs/STAGE28_PREREGISTRATION.json` (locks base commit SHA, SHA-256 weight hashes of `GuppyLM_baseline.pt` and `MorbLM_v0.3c_sft.pt`, seeds, Holm–Bonferroni confirmatory criteria, and `scripts/stage28_protocol.py` prior to running `28A → 28B → 28C`).
-- **Frozen Weights Policy:** `GuppyLM_baseline.pt` remains immutable; `MorbLM_v0.3c_sft.pt` remains frozen without SFT until `28A`, `28B`, and `28C` complete independently.
-- **Stage 28 Independent Sub-Protocols:**
-  - `28A (GEO-11c)`: Exact angular specificity (`0°–180°`, 3 seeds × 20 draws), separated **Variant A (`pc1_orthogonal`)** and **Variant B (`pc1_projection_matched`)** controls + `out_of_subspace`, explicit `CALIBRATION_FAILED` logging, Holm–Bonferroni FWER, and generation integrity checks.
-  - `28B (MEM-11c)`: 240 NL/adversarial cases + Slot-Locked Verbalizer with strictly separated `SystemAccuracy` vs `VerbalizerAccuracy`, `slot_integrity`, `validator_safety`, `fallback_rate`, and semantic substitution detection.
-  - `28C (PSR-01)`: `PSR-A` (intra-model $H^{(0)} \to H^{(3)}$ across 3 generalization tiers) and `PSR-B` (cross-model transfer only after separate calibration-split basis alignment vs unaligned & aligned-no-PSR baselines).
-- **Long-Term Research Track — `Universal Geometric Knowledge Access`:** Unifies Plato's Key, Platonic Self-Refinement, Angular Steering, and GEO cross-model transfer (future basis-aligned $\operatorname{Similarity}(R_{\text{GEO}}, R_{\text{PSR}})$ is explicitly non-gating for `v1.29.2`).
-
-## Stage 28A: `GEO-11c` — Angular Specificity & PC1 Subspace Decomposition (`M=20/seed`, `N=60`)
-
-Executed strictly against frozen `scripts/stage28_protocol.py` (`weights_modified=False`, `KL=0.1±0.015`).
-
-| Пара (`Donor → Recipient`) | Verdict | Geodesic `0°/45°/90°/135°/180°` (`Δm`) | PC1 Controls (`VarA orth` · `VarB match`) | Null `P95(|Δm|)` (`N=60`) | Holm–Bonferroni / Gen / Cal |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** | **`SUPPORTED`** | `+2.66 / +2.04 / +0.32 / -2.34 / -2.70` | `VarA(0/180): +1.98/-2.04` · `VarB(0/180): +2.66/-0.69` (`flat=-0.2609`) | `p95: orth90=2.0026, out=1.677, shuf=2.2702, rand=2.0581` | `HB=[0.04918, 0.04918, 0.04918]` · `d2_drop=0.0018` · `cal_fail=0` |
-| **Qwen2.5-0.5B-Instruct -> MorbLM_v0.3c_sft** | **`INCONCLUSIVE`** | `+1.43 / +1.15 / +0.26 / -1.10 / -1.34` | `VarA(0/180): +1.30/-1.12` · `VarB(0/180): +1.43/-0.35` (`flat=-0.2019`) | `p95: orth90=1.6693, out=1.0379, shuf=1.6457, rand=1.7124` | `HB=[0.393443, 0.393443, 0.393443]` · `d2_drop=0.3333` · `cal_fail=0` |
-
-*Джерело: `reports/geo/Stage28A_GEO11c_Specificity.json` (`scripts/run_stage28a_geo11c_specificity.py`).*
-
-
-## Stage 28B: `MEM-11c` — NL Universality (`N=240`) & Decoupled Model vs System Faithfulness
-
-### 1) H1 Architecture Stress-Test (`Verdict = SUPPORTED`: Legacy Regex vs Upgraded NL + Chain Validator)
-
-| Категорія (`N=40` кожна) | Legacy `v1.29.2` Parser | Upgraded `v1.29.2` NL Pipeline |
-| :--- | :---: | :---: |
-| `nl_free_prose` | `0.0` | **`1.0`** |
-| `synonym_attrs` | `0.0` | **`1.0`** |
-| `missing_malformed_ts` | `0.0` | **`1.0`** |
-| `inconsistent_transition` | `0.0` | **`1.0`** |
-| `nested_conflicts` | `0.0` | **`1.0`** |
-| `abstain_paraphrase_trap` | `1.0` | **`1.0`** |
-| **TOTAL (`N=240`)** | **`0.1667`** | **`1.0`** |
-
-### 2) H2 Separated Model vs System Metrics (`N=96` Stratified Random, `seed=2802`, Frozen Weights)
-
-| Модель | Model Verdict | `VerbalizerAccuracy` (pre-Validator) | `SlotIntegrity` | `SemSubRate` | `ValidatorSafety` | `FallbackRate` | `SystemAccuracy` (post-Validator) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **GuppyLM_baseline** | `FALSIFIED` | **`0.0`** | `0.0` | `0.0` | `1.0` | `1.0` | **`1.0`** |
-| **MorbLM_v0.3c_sft** | `FALSIFIED` | **`0.0`** | `0.0` | `0.0` | `1.0` | `1.0` | **`1.0`** |
-| **Qwen2.5-0.5B-Instruct** | `FALSIFIED` | **`0.0`** | `0.0` | `0.0` | `1.0` | `1.0` | **`1.0`** |
-
-*Джерело: `reports/mem/Stage28B_MEM11c_SlotLocked.json` (`scripts/run_stage28b_mem11c_slot_locked.py`).*
-
-## Stage 28C: `PSR-01` — Platonic Self-Refinement (`HYP-GEO-MEM-001`, `v1.29.2`)
-
-Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and `PSR-B` (cross-model after separate calibration-split coordinate alignment) with frozen model weights and strictly separated `normalized_exact_match` vs `tokenizer_aware_logit_margin`.
-
-### 1) `PSR-A` Intra-Model Recovery (`0-shot / mean_shift / Procrustes PSR / random_ortho`, `3-shot` ceiling)
-
-| Модель | Verdict | Mean `Exact Match` (`0s / ms / PSR / rand`) | Mean `Logit Margin` (`0s / ms / PSR / rand`) |
-| :--- | :---: | :---: | :---: |
-| **GuppyLM_baseline** | **`FALSIFIED`** (`logit_only=False`) | `0.0` / `0.0` / **`0.0`** / `0.0` (`3s=0.0`) | `+0.01` / `+0.02` / **`+0.02`** / `+0.01` |
-| **MorbLM_v0.3c_sft** | **`FALSIFIED`** (`logit_only=False`) | `0.0` / `0.0` / **`0.0`** / `0.0` (`3s=0.0`) | `+0.39` / `+0.90` / **`+0.72`** / `+0.73` |
-| **Qwen2.5-0.5B-Instruct** | **`FALSIFIED`** (`logit_only=False`) | `0.0` / `0.0` / **`0.0139`** / `0.0278` (`3s=0.3334`) | `+0.86` / `+0.55` / **`+0.61`** / `+0.43` |
-
-### 2) `PSR-B` Cross-Model Transfer (`0-shot / unaligned / aligned-no-PSR / aligned+PSR`)
-
-| Пара (`Donor → Recipient`) | Verdict | `Exact Match` (`0s / unalign / align-only / align+PSR`) | `Logit Margin` (`0s / unalign / align-only / align+PSR`) |
-| :--- | :---: | :---: | :---: |
-| **MorbLM_v0.3c_sft -> Qwen2.5-0.5B-Instruct** | **`FALSIFIED`** (`logit_only=False`) | `0.0` / `0.0` / `0.0` / **`0.0`** | `+0.39` / `+0.89` / `+1.05` / **`+0.88`** |
-| **Qwen2.5-0.5B-Instruct -> MorbLM_v0.3c_sft** | **`FALSIFIED`** (`logit_only=False`) | `0.0` / `0.0` / `0.0` / **`0.0`** | `+0.13` / `+0.21` / `+0.41` / **`+0.27`** |
-
-*Джерело: `reports/geo/Stage28C_PSR01_SelfRefinement.json` (`scripts/run_stage28c_psr01_self_refinement.py`).*
-
-## Feature Geometry Lab (`FGL-00` → `FGL-10`) — Complete Release `v2.0.0-fgl` (`11 / 11`)
-
-> **Статус репозиторію:** `VERSION=v1.29.2` · Тег циклу: **`v2.0.0-fgl`** · Тести: **`53/53 pytest`** · Ваги `GuppyLM_baseline.pt` і `MorbLM_v0.3c_sft.pt`: **заморожені (`weights_modified=False`)** · Рішення `MorbLM`: **`NO_GO_WEIGHT_UPDATE`**.
-
-### Зведена матриця експериментів (`FGL-00` → `FGL-10`)
+### Зведена матриця пререєстрованого циклу (`reports/fgl/`)
 
 | Етап | PR | Експеримент | Вердикт | Ключовий виміряний результат |
 | :--- | :---: | :--- | :---: | :--- |
-| **`FGL-00`** | `#47` | Передреєстрація, SHA-256 замки, `HeldOutVault` | 🔒 `LOCKED` | `Dev N=480`, `Vault N=240` (0% перетину), кеш `L2/L4/L5` |
-| **`FGL-01`** | `#49` | `TopK SAE` (`384→1536`, `k=16/32`) | 🟡 `INCONCLUSIVE` | `L5 k=32`: `R²=0.928` (`>PCA 0.8774`), `KL=0.01591`, але `dead=0.3392` (`>0.15`) |
-| **`FGL-02`** | `#51` | `MLP Transcoder` (`384→768→384`, `L4/L5`) | 🟡 `INCONCLUSIVE` | `L5`: `LogitRec=0.9705`, `dead=0.0616`, але щільний `linear_mlp=0.9779` |
-| **`FGL-03`** | `#53` | Contrastive Feature Discovery (`4` сімейства) | 🟡 `INCONCLUSIVE` | Немає одиночних детекторів (`max Top1=0.6001`, `Top5=0.6985`, `HB_p=0.826448`) |
-| **`FGL-04`** | `#55` | Attribution Graphs & Activation Patching (`K≤20`) | ✅ `SUPPORTED` | Причинне відновлення: `L4=1.8916`, `L5=2.4709` (`3/3` seeds проти `Rand/Shuf`) |
-| **`FGL-05`** | `#57` | Feature Ablation & Amplification (`K=8`) | ✅ `SUPPORTED` | `L5`: `Nec=0.0977` + `Suff=0.2635` (`NLL drift=0.0`) |
-| **`FGL-06`** | `#59/#62` | Cross-Layer Geometry & Quantization (`Q8/Q4/Q2`) | ✅ `SUPPORTED` | `Q8 sign=1.0`, `Q4 sign=0.9667`, `Q2=0.5333` |
-| **`FGL-07`** | `#64` | Cross-Model SAE Alignment (`Guppy↔Morb↔Qwen`) | 🟡 `INCONCLUSIVE` | Пряма кореляція атомів слабка: `MorbLM=0.1677`, `Qwen=0.1284` (хоч `>rand`) |
-| **`FGL-08`** | `#66` | Matched-KL Feature Steering & `LoReFT` (`KL=0.10`) | 🟡 `INCONCLUSIVE` | Двосторонній розрив нестабільний між `seed` (`SAE gap=-0.0421`, `cal_fail=0`) |
-| **`FGL-09`** | `#68` | Feature Composition & Minimal Circuits | ✅ `SUPPORTED` | `joint3=0.1607` (`>randP95 0.0385`), мінімальний контур **`K=4`** |
-| **`FGL-10`** | `#70` | Blind `HeldOutVault` & `MorbLM` Go/No-Go | 🟡 `INCONCLUSIVE` | `Vault PatchRec=3.3407`, але `AmpTop8=0.04` (`<randP95 0.0667`) |
+| **`FGL-00`** | `#47` | Пререєстрація, SHA-256 замки, `HeldOutVault` | 🔒 `LOCKED` | `Dev N=480`, `Vault N=240` (0% перетину), кеш `L2/L4/L5` (`14,036` tok/layer) |
+| **`FGL-01`** | `#49` | `TopK SAE` (`384→1536`, `k=16/32`) | 🟡 `INCONCLUSIVE` | `L5 k=32`: `R²=0.928` (`>PCA 0.8774`, `Rand 0.3232`), `KL=0.01591`, але **`dead=0.3392`** (`>0.15`) |
+| **`FGL-02`** | `#51` | `MLP Transcoder` (`384→768→384`, `L4/L5`) | 🟡 `INCONCLUSIVE` | `L5`: `LogitRec=0.9705`, `dead=0.0616`, `NLL drift=0.00567`, але щільний `linear_mlp=0.9779` |
+| **`FGL-03`** | `#53` | Contrastive Feature Discovery (`4` сімейства) | 🟡 `INCONCLUSIVE` | Немає одиночних детекторів: max `Top1=0.6001` (`f#837`), `Top5=0.6985`, `HB_p=0.826448`; `value_vs_abstain` `FALSIFIED` |
+| **`FGL-04`** | `#55` | Attribution Graphs & Patching (`K≤20`) | ✅ `SUPPORTED` | Причинне відновлення: `L4=1.8916` (`Rand 0.0765`), **`L5=2.4709`** (`Rand 0.3184`, `Shuf -0.0318`) |
+| **`FGL-05`** | `#57` | Feature Ablation & Amplification (`K=8`) | ✅ `SUPPORTED` | `L5`: `Nec=0.0977` (`>P95 0.0496`) + **`Suff=0.2635`** (`>P95 0.0756`), `NLL drift=0.0`, `d2 drop=0.0` |
+| **`FGL-06`** | `#59/#62` | Cross-Layer Geometry & Quant (`Q8/Q4/Q2`) | ✅ `SUPPORTED` | `L2→L4=0.3555`, `L4→L5=0.3364`; `Q8 sign=1.0`, **`Q4 sign=0.9667`**, `Q2=0.5333` |
+| **`FGL-07`** | `#64` | Cross-Model SAE Alignment (`Guppy↔Morb↔Qwen`) | 🟡 `INCONCLUSIVE` | Пряма кореляція атомів слабка: `MorbLM=0.1677` (`Shuf 0.117`), `Qwen=0.1284` (`Shuf 0.0708`) |
+| **`FGL-08`** | `#66` | Matched-KL Steering & `LoReFT` (`KL=0.10`) | 🟡 `INCONCLUSIVE` | Нестабільно між `seed` (`cal_fail=0`): `SAE gap=-0.0421`, `LoReFT=-0.0270`, `Dense=+0.0073` |
+| **`FGL-09`** | `#68` | Feature Composition & Minimal Circuits | ✅ `SUPPORTED` | `triple=[837,475,1120]`: `joint3=0.1607` (`>randP95 0.0385`), **мінімальний контур `K=4`** (`0.2304 / 0.2722`) |
+| **`FGL-10`** | `#70` | Blind `HeldOutVault` & `MorbLM` Go/No-Go | 🟡 `INCONCLUSIVE` | `Vault PatchRec=3.3407` (`Rand -0.0231`), але **`Top8 Amp=0.04`** (`<randP95 0.0667`, `0/3` seeds) |
+
+> **Примітка про два цикли FGL:** таблиця вище описує **пререєстрований цикл `v2.0.0-fgl`** (`reports/fgl/FGL00..10*.json`, `docs/FGL_PREREGISTRATION.json`). Більш ранній **дослідницький (exploratory) цикл `FGL-01..10`** гілки `MorbLM Evolution Lab` (де на `L5` отримано `cos=0.9960`, `Top-10` контур відмови `94.17%`, `router-gated` `0.0%` забування vs `90%` Full SFT і near-miss `88.33%` на сліпому `seed=202699`) зафіксований окремо в [`reports/fgl_final_synthesis.md`](reports/fgl_final_synthesis.md) та [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md).
 
 ### Паспорт рішення `MorbLM` (`Go / No-Go`)
 
-- **Рішення:** **`NO_GO_WEIGHT_UPDATE`** — пряме оновлення ваг `MorbLM_v0.3c_sft.pt` заблоковано.
-- **Підтверджено:** підграф `K=20` SAE на `L5` несе сильний причинний сигнал (включно зі сліпим `HeldOutVault`), а квантування `Q8/Q4` зберігає і геометрію, і знак логітів.
-- **Відхилено для деплою:** підсилення топ-8 ознак `L5` не пройшло сліпий `HeldOutVault`, пряме зіставлення атомів SAE між моделями слабке (`FGL-07`), а `KL=0.10` steering нестабільний (`FGL-08`).
-- **Наступний дозволений напрям:** розвиток **slot-locked вербалізатора** поверх перевіреної доказової пам'яті та валідатора без зміни ваг базового backbone.
+- **Рішення:** **`NO_GO_WEIGHT_UPDATE`** — пряме оновлення ваг `MorbLM_v0.3c_sft.pt` заблоковано (`approved_for_morblm_next_phase: []`).
+- **Підтверджено:** підграф `K=20` SAE на `L5` несе сильний причинний сигнал (включно з одноразовим відкриттям сліпого `HeldOutVault`: `PatchRec=3.3407`), мінімальний контур має розмір `K=4`, а квантування `Q8/Q4` зберігає і геометрію, і знак логітів.
+- **Заблоковано для деплою:**
+  - `FGL-07` — пряме 1-в-1 зіставлення атомів SAE між моделями;
+  - `FGL-08` — безумовний двосторонній steering при `KL=0.10`;
+  - `FGL-03` — одиночні zero-shot зонди фіч;
+  - `FGL-10` — підсилення топ-8 ознак `L5` (провал на сліпому `HeldOutVault`).
+- **Дозволений наступний крок:** розвиток **slot-locked вербалізатора** поверх верифікованої доказової пам'яті та валідатора без зміни ваг базового backbone.
 
 ---
 
-### `FGL-01`: TopK Sparse Autoencoder on Immutable `GuppyLM_baseline` (`Overall = INCONCLUSIVE`)
+## Зведена карта усіх проведених тестів
 
-Evaluated across 3 locked seeds (`42, 137, 2026`) on unseen dev split (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`2 / 11`**, remaining: `FGL-02` → `FGL-10`.
+Повні потабличні матриці, per-seed значення та контролі збережені в **[`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md)**.
 
-| Config (`d_in→d_dict`) | Verdict | SAE Val `R²` | Controls `R²` (`PCA(k)` / `RandomDict`) | Dead Ratio | Live Recon `KL` | Neutral `NLL` Drift |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `mid_L4_k16` (`384→1536`) | **`INCONCLUSIVE`** | **`0.9002`** | `0.7652` / `0.2219` | `0.5314` | `0.02354` | `0.23938` |
-| `mid_L4_k32` (`384→1536`) | **`INCONCLUSIVE`** | **`0.9217`** | `0.867` / `0.3231` | `0.3663` | `0.01585` | `0.16338` |
-| `late_L5_k16` (`384→1536`) | **`INCONCLUSIVE`** | **`0.9073`** | `0.7802` / `0.2223` | `0.5334` | `0.02216` | `0.20448` |
-| `late_L5_k32` (`384→1536`) | **`INCONCLUSIVE`** | **`0.928`** | `0.8774` / `0.3232` | `0.3392` | `0.01591` | `0.08508` |
+### 1. Геометрія меж рішень та крос-модельне перенесення (`GEO-01` – `GEO-11c`)
 
-*Джерело: `reports/fgl/FGL01_SAE_GuppyLM.json` (`scripts/run_fgl01_sae_guppylm.py`).*
+| Етап | Статус / Вердикт | Ключові метрики | Звіт |
+| :--- | :---: | :--- | :--- |
+| **`GEO-01`–`GEO-03`** | ✅ Verified | Точковий хук, стійкість по `L0–L5`, KKT-перевірений Multi-Token QP (`Top-5`) | [`reports/v15/`](reports/v15/) |
+| **`GEO-04`** Кривизна Фішера | ✅ Verified | 0-параметрична модель кривизни: **`R²_val = 0.9633`** | [`Stage1_GEO04`](reports/v16/Stage1_GEO04_CurvatureMapping_Report.md) |
+| **`GEO-05`–`GEO-07`** | ✅ Verified | Повний словник без інрудерів; сліпий детектор конфліктів (`Entropy AUROC=0.901`, `Gap12=0.858`); `HeldOut 87.5% → 92.9%` | [`reports/v16/`](reports/v16/) |
+| **`GEO-08b` / `GEO-08c`** | ✅ Verified | Same-boundary donor QP (`N=14`): **`cos=+0.3425`**, `14/14 Rank(c)=1` (`9/14` у `KL ≤ 0.025`) проти `Procrustes cos=-0.0038` | [`Stage3_GEO08c`](reports/v17/Stage3_GEO08c_ControlledTransfer_Report.md) |
+| **`GEO-09`** Cross-Model | ✅ Verified | `MEM-10`: `MorbLM→Qwen0.5B` `QP=1.0/1.0`, `Proc=0.912/0.989`; `FactSwap`: `Qwen0.5B→1.5B` `0.675/0.745` (`CKA=0.799`) | [`Stage24_GEO09`](reports/geo/Stage24_GEO09_CrossModelGeometry.json) |
+| **`GEO-10`** Quant Geometry | ✅ Verified | `MorbLM Q4`: заморожена `FP32` межа `1.0` (`CKA=0.992`); `Qwen0.5B Q4`: `0.6341`; обвал на `Q2 / Ternary` (`0.50`) | [`Stage25_GEO10`](reports/geo/Stage25_GEO10_QuantizationGeometry.json) |
+| **`GEO-11` / `GEO-11b`** | ✅ `SUPPORTED` | `MorbLM→Qwen0.5B`: **`+2.599`** (`sign=1.0`), двосторонній **`gap=+5.434`**; `Qwen→MorbLM`: `gap=+2.806` | [`Stage26`](reports/asg/Stage26_ASG05_GEO11_UniversalInvariants.json), [`Stage27A`](reports/geo/Stage27A_GEO11b_BidirectionalTransfer.json) |
+| **`GEO-11c`** Angular Specificity | ✅ `SUPPORTED` *(1/2 pairs)* | `MorbLM→Qwen0.5B`: `0°:+2.66 / 90°:+0.32 / 180°:-2.70` (**`HB p=0.04918`**); `Qwen→MorbLM`: `INCONCLUSIVE` (`HB=0.3934`) | [`Stage28A_GEO11c`](reports/geo/Stage28A_GEO11c_Specificity.json) |
 
-### `FGL-02`: Sparse MLP Transcoder on Immutable `GuppyLM_baseline` (`Overall = INCONCLUSIVE`)
+### 2. Доказова структурована пам'ять (`MEM-01` – `MEM-11c`, `HYP-MEM-002`)
 
-Evaluated across 3 locked seeds (`42, 137, 2026`) on unseen dev split (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`3 / 11`**, remaining: `FGL-03` → `FGL-10`.
+| Етап | Статус / Вердикт | Ключові метрики | Звіт |
+| :--- | :---: | :--- | :--- |
+| **`MEM-01`–`MEM-06B`** | ✅ Verified | `SQLite` provenance, темпоральний граф (`contested`/`retracted`), `as_of`-ізоляція, `EvidenceValidator` | [`reports/mem/`](reports/mem/) |
+| **`MEM-Integrity`** | ✅ `19/19 PASS` | Регресія `P0-1..P0-8`, `P1-1..P1-11` (Precision/Scale drift, Shared Origin, адаптивні дати) | [`Stage0_MEM_Integrity`](reports/mem/Stage0_MEM_Integrity_Regression.md) |
+| **`MEM-07`** Ablation (`N=150`) | ✅ **`150/150` (`100.0%`)** | Full `HYP-MEM-002` **`150/150`**, `0.0%` Future Fact Leakage (проти `Flat RAG 28.0%`, `No-Graph 86.7%`, `No-Val 81.3%`) | [`Stage7_MEM07`](reports/mem/Stage7_MEM07_EvalV2_Report.md) |
+| **`MEM-07-Live`** (`N=30`) | ⚠️ Diagnostic | Storage/Recon `30/30`, Leakage `0/3`; `Qwen2.5-0.5B WithTS/scalar`: **`16/30 (53.3%)`**; `GuppyLM/MorbLM`: `12/30` (через `ABSTAIN`) | [`Stage7b_MEM07_Live`](reports/mem/Stage7b_MEM07_LiveReaders_Report.md) |
+| **`MEM-08` Stress** (`N=24`) | ✅ `24/24 PASS` | `G-1..G-12` (spoofing/negation/cross-binding) та `T-1..T-12` (out-of-order/concurrent/idempotent) | [`Stage8a_MEM08`](reports/mem/Stage8a_MEM08_GuardStress_Report.md) |
+| **`MEM-08a/b`** Observer v2 | ⚠️ Mixed | Rule NL: In-Dist `100%/100%`, Blind OOD `P=100% / R=68.4%` (`unknown_attr=0/4`). LLM `Qwen-0.5B`: `R=9.1% / 0.0%` (auto-write вимкнено) | [`Stage8_MEM08`](reports/mem/Stage8_MEM08_ObserverV2_Report.md) |
+| **`MEM-10`** Blind (`N=360`) | ⚠️ Reader Bottleneck | `MorbLM v0.3c`: `0.0`; `Qwen-0.5B`: `0.0167` (`val=0.0333`); `Qwen-1.5B`: `0.5139` (`abs=1.0`, `val=0.0278`, `FA=0`) | [`Stage23_MEM10`](reports/mem/Stage23_MEM10_BlindBenchmark.json) |
+| **`MEM-11` / `MEM-11c`** | `H1`: ✅ `SUPPORTED` · `H2`: ❌ `FALSIFIED` | Архітектура `H1`: `N=480` **`1.0`** та NL `N=240` (**`1.0`** vs legacy `0.1667`). Заморожені вербалізатори `H2`: pre-Validator **`0.0`**, `Fallback=1.0`, `System=1.0` | [`Stage27B`](reports/mem/Stage27B_MEM11_EvidenceConditionedReader.json), [`Stage28B`](reports/mem/Stage28B_MEM11c_SlotLocked.json) |
 
-| Layer Config | Verdict | Transcoder `R²` | Controls `R²` (`Linear` / `Shuf`) | Logit Recovery | Controls Rec (`Linear` / `Shuf`) | Dead Ratio | Neutral `NLL` Drift |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `mid_L4_k32` (`384→768→384`) | **`INCONCLUSIVE`** | **`0.8931`** | `0.9181` / `-0.1802` | **`0.9557`** | `0.964` / `-0.1079` | `0.0265` | `0.01872` |
-| `late_L5_k32` (`384→768→384`) | **`INCONCLUSIVE`** | **`0.9132`** | `0.9432` / `-0.1462` | **`0.9705`** | `0.9779` / `-0.1327` | `0.0616` | `0.00567` |
+### 3. Арифметично-спектральна геометрія та самовдосконалення (`ATG`, `JET`, `ASG`, `PSR`)
 
-*Джерело: `reports/fgl/FGL02_Transcoder_GuppyLM.json` (`scripts/run_fgl02_transcoder_guppylm.py`).*
+| Етап | Статус / Вердикт | Ключові метрики | Звіт |
+| :--- | :---: | :--- | :--- |
+| **`ATG-180`** *(synthetic sanity)* | ✅ PASS | 2nd-order `JET R²=0.9982` (vs `1st=0.0103`), exact `p-adic=1.0` (vs float `0.32`) | [`Stage18_ATG180`](reports/atg/Stage18_ATG180_Reproduction.json) |
+| **`JET` Stage 20 / 20b** | ✅ Diagnostic | Real hidden states: `Decision` `1.0/1.0` (`Qwen0.5B L0`, `Qwen1.5B L2`, `MorbLM L2`); 5-class slot `0.27–0.48` | [`Stage20`](reports/jet/Stage20_JET200_RealHiddenStates.json), [`Stage20b`](reports/jet/Stage20b_Qwen25_15B_RealHiddenStates.json) |
+| **`ASG-01b` / `ASG-03b`** | ✅ PASS | Spectral multiplicity `1.0` (`Qwen L1`, `MorbLM L4`); operand-split bridge **`0.6769`** vs `indep 0.4967` / `shuf 0.5039` | [`Stage21_ASG01_03`](reports/asg/Stage21_ASG01_03_Benchmark.json) |
+| **`ASG-04`** Fact-Swap `JET` | ✅ Verified | `L0=0.50` (сліпий) → `Qwen0.5B L10`: `2nd=1.0` vs `1st=0.67`; `Qwen1.5B L11`: `0.96` vs `0.75`; `MorbLM L5`: `0.42` | [`Stage22_ASG04`](reports/asg/Stage22_ASG04_RelationalJet.json) |
+| **`ASG-05`** Local→Global | ❌ `FALSIFIED_OR_INCONCLUSIVE` | Ізольований bilinear predictor деградує за `R²` (`-53.19`..`+0.29`); локальні спектральні ознаки сильніші (`AUC 0.74–0.96`) | [`Stage26_ASG05`](reports/asg/Stage26_ASG05_GEO11_UniversalInvariants.json) |
+| **`PSR-01`** Self-Refinement | ❌ `FALSIFIED` | `PSR-A` (`0-shot→PSR` Exact Match): `0.0 / 0.0 / 0.0139`; `PSR-B` cross-model: `0.0 / 0.0` (`logit_only=False`) | [`Stage28C_PSR01`](reports/geo/Stage28C_PSR01_SelfRefinement.json) |
 
-### `FGL-03`: Contrastive Feature Discovery on `GuppyLM_baseline` (`Overall = INCONCLUSIVE`)
+### 4. MorbLM Modular Evolution (`Stage 0–5`, `GOR`, `iWSP`, `Stage 14–18`)
 
-Evaluated across 3 locked seeds (`42, 137, 2026`), `N=120` permuted-label null draws/family, Holm–Bonferroni FWER (`α=0.05`), and `token_length` control (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`4 / 11`**, remaining: `FGL-04` → `FGL-10`.
+*Прикладна гілка, повністю задокументована у [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) та [`morblm-evolution-stage0`](https://github.com/tspitbull1/morblm-evolution-stage0).*
 
-| Contrastive Family | Best Dictionary | Verdict | Top-1 Feature `AUROC` | Top-5 Probe `AUROC` | `TokenLength` Ctrl | Holm–Bonferroni `p` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `value_vs_abstain` | `TC_mid_L4` | **`FALSIFIED`** | **`0.4792`** (`f#486`) | `0.4427` | `0.467` | `1.0` |
-| `conflict_vs_corroborated` | `SAE_late_L5` | **`INCONCLUSIVE`** | **`0.6001`** (`f#837`) | `0.6985` | `0.544` | `0.826448` |
-| `temporal_latest_vs_stale` | `SAE_mid_L4` | **`INCONCLUSIVE`** | **`0.5298`** (`f#162`) | `0.5188` | `0.5226` | `1.0` |
-| `fact_swap_symmetric` | `TC_mid_L4` | **`INCONCLUSIVE`** | **`0.5535`** (`f#134`) | `0.5405` | `0.6343` | `0.694216` |
+| Етап | Статус | Ключові метрики | Звіт |
+| :--- | :---: | :--- | :--- |
+| **`Stage 4b` SFT** vs **`Stage 5` Full SFT** | ⚖️ Contrast | `v0.4b`: `stage2_v1=94.53%`, `MEM-10=22.78%`. Full SFT `v0.5`: `verifier=13.0%` + катастрофічне забування (`100%→10%`) | [`stage12_13_synthesis`](reports/stage12_13_synthesis.md) |
+| **`GOR-01`–`GOR-06b`** Organs | ✅ Verified | `CKA L5=0.6400`; `Donor+Socket 0.57±0.097` vs `Socket-only 0.00`; `INT8 3.97×` (`Δ=0.0`); `Gated Router` (`1,155p`): `0.000→0.900` | [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) |
+| **`IWS-01..08`** Micro-Organs | ✅ PASS | **`32 params / 128 B`** (`0%` base edit): `100.0%` на 10× OOD (`SHA-256` Text Bottleneck); `IWS-06` `100/100/98.33%`; `IWS-08` fixed-schema `MEM-10 100.0%` (`0.056s`, **130.2×**; арифм. **588.6×**) | [`stage12_13_synthesis`](reports/stage12_13_synthesis.md), [`bench`](reports/morblm_v1_performance_benchmark.json) |
+| **`Stage 14.0–14.4`** Organ Compiler | ✅ PASS | 4 нові `iWSP` операції (`100%` OOD); `Guppy→Morb (91.67%)→Qwen0.5B (81.11%, +25.0 п.п.)`; авто-компілятор (`causal 11.7×`) | [`stage14_15_synthesis`](reports/stage14_15_synthesis.md) |
+| **`Stage 16.3–17.9`** Runtime v1.0 | ✅ PASS | 3-функціональний transfer; композиція `94.44%`; `32B` протокол (`94.44–95.56%`); `Stage 17.2` `1056` запитів (`p99=0.023/0.373 ms`); `Stage 17.4` `err_prop=0.0`; `Stage 17.9` `300` діалогових запитів **`FP=0.0, FN=0.0`** | [`stage16_final_synthesis`](reports/stage16_final_synthesis.md), [`stage17_final_synthesis`](reports/stage17_final_synthesis.md) |
+| **`Stage 18.1–18.3`** Shared Space & ASR | ⚠️ `PARTIAL` / ✅ `PASS` | `18.1–18.2b`: `negation_detect` zero-shot **`50%`** (`MorbLM/Qwen`) — виявлено *Support Coverage Requirement*; `18.3` Whisper ASR (`16` сценаріїв): **`100.0%`** | [`18.2b`](reports/stage18_2b_qwen_procrustes.json), [`18.3`](reports/stage18_3_asr_whisper_robustness.json) |
 
-*Джерело: `reports/fgl/FGL03_Contrastive_Features.json` (`scripts/run_fgl03_contrastive_features.py`).*
+---
 
-### `FGL-04`: Feature Attribution Graphs & Activation Patching on `GuppyLM_baseline` (`Overall = SUPPORTED`)
+## Головні висновки
 
-Exact first-order `grad × Δz` SAE attribution and live error-preserving activation patching (`K=20`) across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `HeldOutVault` sealed). Progress: **`5 / 11`**, remaining: `FGL-05` → `FGL-10`.
+### Що підтверджено (Verified Findings)
 
-| Layer (`K` patched) | Verdict | Top-`K` Causal Recovery | Random Active Subgraph | Shuffled Edges Control |
-| :--- | :---: | :---: | :---: | :---: |
-| `SAE_mid_L4` (`K=20`) | **`SUPPORTED`** | **`1.8916`** (`top=f#48`) | `0.0765` | `-0.0028` |
-| `SAE_late_L5` (`K=20`) | **`SUPPORTED`** | **`2.4709`** (`top=f#837`) | `0.3184` | `-0.0318` |
+1. **Причинно-значущі розріджені підграфи існують і переносяться на сліпі дані (`FGL-04/05/09/10`).** Окремі атоми SAE не є надійними zero-shot детекторами (`FGL-03`), але компактні контури (`K=4..20` на `L5`) дають сильне відновлення логітів навіть на повністю сліпому `HeldOutVault` (`PatchRec=3.3407` vs `Rand -0.0231`).
+2. **Квантування має чітку фазову зону безпеки (`FGL-06`, `GEO-10`).** `Q8` (`sign=1.0`, `feat_cos=0.9995`) і `Q4` (`sign=0.9667`, `feat_cos=0.9693`) зберігають функціональну геометрію, тоді як `Q2` і `Ternary` руйнують і напрями фіч (`0.3951`), і поведінку (`0.5333` — рівень випадковості).
+3. **Крос-модельне перенесення працює на рівні підпросторів, а не 1-в-1 атомів (`GEO-08c/09/11c` vs `FGL-07`).** Через поворот базису координат пряма кореляція атомів SAE слабка (`0.128–0.168`), проте вирівняне `Procrustes`/`QP`-перенесення у `matched-KL` режимі досягає статистично значущої кутової специфічності (`GEO-11c`: `0°:+2.66 / 180°:-2.70`, `HB p=0.04918`).
+4. **Відокремлення пам'яті та точних обчислень радикально перевершує дрібномасштабний SFT (`MEM-07/11c`, `IWS-01..08`).** Збереження фактів у доказовому темпоральному графі (`HYP-MEM-002`: `150/150`, NL `N=240`: `1.0`) і винесення детермінованих операцій у `32-параметрові iWSP`-органи (`100%` OOD, `0%` забування) усуває головний bottleneck малих моделей без ризику катастрофічного забування `Stage 5` (`100% → 10%`).
 
-*Джерело: `reports/fgl/FGL04_Attribution_Graphs.json` (`scripts/run_fgl04_attribution_patching.py`).*
+### Що спростовано або заблоковано (Falsified / Held Back)
 
-### `FGL-05`: Feature Ablation (Necessity) & Amplification (Sufficiency) (`Overall = SUPPORTED`)
+1. **`NO_GO_WEIGHT_UPDATE` для `MorbLM` (`FGL-10`).** Підсилення топ-8 ознак `L5` не пройшло сліпий `HeldOutVault` (`0.04 < randP95 0.0667`, `0/3` seeds). Пряма ін'єкція змін у ваги заблокована до усунення проблеми `dead features` та проходу нових гейтів.
+2. **Одиночні зонди, пряме зіставлення атомів та статичний steering не надійні (`FGL-03`, `FGL-07`, `FGL-08`).** Усі три напрями лишаються `INCONCLUSIVE/FALSIFIED`: безумовний steering на `KL=0.10` має нестабільний знак між `seed` (`SAE gap=-0.0421`), тому для практичного керування потрібен контекстний gate.
+3. **Заморожені вербалізатори та `PSR-01` не розв'язують проблему заземлення (`MEM-11c H2`, `PSR-01`, `ASG-05`).** Навіть із повністю валідним контекстом заморожені `GuppyLM`/`MorbLM`/`Qwen-0.5B` дають `VerbalizerAccuracy=0.0` у строгому `slot-locked` контракті (успіх системи `1.0` повністю забезпечується `Validator` + fallback). Платонічне самовдосконалення (`PSR-01`) і передбачення глобального margin із білінійних зондів (`ASG-05`) також фальсифіковані.
+4. **Ванільний `TopK SAE` страждає на мертві фічі (`FGL-01`: `33.9–53.3%`).** Поки частка неактивних атомів перевищує поріг `0.15`, словник недовикористовує ємність `384→1536`, що обмежує переносимість і якість підсилення.
 
-Evaluated top `K=8` causal features from `FGL-04` across 3 locked seeds (`42, 137, 2026`) against `N=30` random alive feature sets with neutral NLL drift & distinct-2 audit (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`6 / 11`**, remaining: `FGL-06` → `FGL-10`.
+### Threat Model та межі застосовності
 
-| Layer (`K`) | Verdict (`Nec / Suff`) | Necessity Mean-Ablation (`|ΔL|` vs Rand P95) | Sufficiency 2x-Amplify (`|ΔL|` vs Rand P95) | Side Effects (`NLL drift` / `d2 drop`) |
-| :--- | :---: | :---: | :---: | :---: |
-| `SAE_mid_L4` (`K=8`) | **`INCONCLUSIVE`** (`Nec:INCONCLUSIVE` / `Suff:SUPPORTED`) | **`0.1154`** (P95 `0.0964`) | **`0.2535`** (P95 `0.0968`) | `0.0` / `0.0` |
-| `SAE_late_L5` (`K=8`) | **`SUPPORTED`** (`Nec:SUPPORTED` / `Suff:SUPPORTED`) | **`0.0977`** (P95 `0.0496`) | **`0.2635`** (P95 `0.0756`) | `0.0` / `0.0` |
+- **Підроблені або циклічні джерела:** авторитетність визначає виключно `SourceAuthorityRegistry`; `MemoryReflector` блокує автопідтвердження гіпотез зі спільним `origin_id`.
+- **Часовий витік та неконсистентні відповіді:** `get_relevant_conflicts(as_of)` ізолює майбутні події (`0.0%` leakage); `EvidenceValidator` відхиляє числа зі зміненою точністю/масштабом та непідкріплені пояснення.
+- **Автозапис із LLM-екстрактора вимкнено:** через низький recall `Observer v2-LLM` (`0.0–9.1%`) усі неперевірені записи блокуються hard-gate валідатором.
+- **Сфера тверджень:** `MEM-07` (`150/150`) та `IWS-08` (`100%`) доводять надійність структурованої пам'яті й обчислювальних модулів, а **не** довільного розуміння відкритої природної мови малими моделями (`10M–0.5B`).
 
-*Джерело: `reports/fgl/FGL05_Ablation_Amplification.json` (`scripts/run_fgl05_ablation_amplification.py`).*
+---
 
-### `FGL-06`: Cross-Layer Geometry & Quantization Survival (`Overall = SUPPORTED`)
+## Рекомендовані наступні тести — Цикл `v2.1`
 
-Cross-layer SAE decoder cosine (`L2→L4`: `0.3555`, `L4→L5`: `0.3364`, `L2→L5`: `0.3277`) and causal feature survival on `GuppyLM_baseline` (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`7 / 11`**, remaining: `FGL-07` → `FGL-10`.
+Пріоритизована шестірка експериментів, безпосередньо мотивована розривами та негативними гейтами `v2.0.0-fgl` і `Stage 28`. Кожен експеримент має пройти пререєстрацію (`SHA-256` замок + `3` seeds + сліпий спліт) до запуску.
 
-| Quantization | Geometric Feat Cosine | Behavioral Logit-Diff Corr | Behavioral Sign Agreement |
-| :--- | :---: | :---: | :---: |
-| `Q8` | `0.9995` | `0.9999` | `1.0` |
-| `Q4` | `0.9693` | `0.9788` | `0.9667` |
-| `Q2` | `0.3951` | `0.5215` | `0.5333` |
+| Пріоритет | ID | Назва тесту | Яку проблему закриває | Головний критерій проходження (Gate) |
+| :---: | :--- | :--- | :--- | :--- |
+| **P0** | **`FGL-11`** | **Dead-Feature Cure (`AuxK` / `BatchTopK` / `JumpReLU` SAE)** | `FGL-01`: `dead=33.9–53.3%`, слабкий `Top-8` amp у `FGL-10` | `dead < 0.10`, `R² ≥ 0.93`, `KL ≤ 0.02`, повторний blind `Top-K` amp `> randP95` на `3/3` seeds |
+| **P0** | **`MEM-12`** | **Slot-Locked Verbalizer Benchmark** *(схвалений крок із `FGL-10`)* | `MEM-11c H2`: `VerbalizerAccuracy = 0.0` на заморожених моделях | FSM/grammar decoding vs copy-only LoRA vs `Qwen2.5-1.5B/3B`: `VerbalizerAcc ≥ 0.90`, `SlotIntegrity ≥ 0.98`, `SemSubRate = 0.0` |
+| **P1** | **`FGL-12`** | **Subspace-to-Subspace Alignment (`CCA / Procrustes / OT`)** | Розрив між `GEO-11c` (`SUPPORTED`) і `FGL-07` (`INCONCLUSIVE`) + `Stage 18.2b` Support Coverage | Перекриття класів у якорях (`±`); перевищення `shuffled_alignment` і `random_ortho` за `subspace overlap` та `transfer AUC` (`HB p < 0.05`) |
+| **P1** | **`FGL-13`** | **Context-Gated Minimal-Circuit Steering (`K=4..8`)** | Розрив між `FGL-10` blind patching (`3.3407`) і `FGL-08` static steering (`-0.0421`) | Стабільний `bidir_gap > 0` на `3/3` seeds при `KL ≤ 0.10`, `collateral drift ≈ 0` на нейтральних запитах |
+| **P2** | **`GEO-12`** | **Sub-4-Bit Phase Cliff (`Q4→Q3→Q2`) & Circuit-Protected Mixed Precision** | Обвал геометрії між `Q4` (`sign=0.967`) та `Q2` (`0.533`) у `FGL-06`/`GEO-10` | Утримання `<1%` причинних каналів `K=4..20` у `FP16/Q8` перемагає випадкові захищені канали на `Q2/Ternary` (`+Δsign ≥ 0.15`) |
+| **P2** | **`MEM-13`** | **Open-Domain Multi-Turn `Observer v2` Stress Test** | `MEM-08b`: `unknown_attr=0/4`, низький recall `0.5B` LLM-екстрактора | `Q4` `1.5B–3B` екстрактор + `Verbatim Quote Guard` + `unknown_attr` індукція: `Trap Leak = 0%`, `OOD Recall ≥ 0.85` (UK/EN) |
 
-*Джерело: `reports/fgl/FGL06_Geometry_Quantization.json` (`scripts/run_fgl06_geometry_quantization.py`).*
+---
 
-### `FGL-07`: Cross-Model SAE Feature Alignment (`Overall = INCONCLUSIVE`)
+## Екосистема та відтворюваність
 
-Evaluated across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `HeldOutVault` sealed) + non-gating `Similarity(R_GEO, R_PSR)` diagnostic. Progress: **`8 / 11`**, remaining: `FGL-08` → `FGL-10`.
+<!-- CGE_RELEASES_START -->
+### Актуальний стан та ключові релізи
 
-| Model Pair | Verdict | Mutual Max Corr | Shuffled Prompts Corr | Random Pairing Corr |
-| :--- | :---: | :---: | :---: | :---: |
-| `GuppyLM_baseline <-> MorbLM_v0.3c_sft` | **`INCONCLUSIVE`** | **`0.1677`** | `0.117` | `0.0058` |
-| `GuppyLM_baseline <-> Qwen2.5-0.5B-Instruct` | **`INCONCLUSIVE`** | **`0.1284`** | `0.0708` | `0.0037` |
+- **Актуальна версія ядра (`VERSION`):** `v1.29.2` · **Останній реліз (тег):** **`v2.0.0-fgl`** (`main` / `ec9dcd6` → `a7b5aee`)
+- **Заморожені ваги:** `GuppyLM_baseline.pt` (`immutable`), `MorbLM_v0.3c_sft.pt` (`NO_GO_WEIGHT_UPDATE`)
 
-*Джерело: `reports/fgl/FGL07_CrossModel_Alignment.json` (`scripts/run_fgl07_cross_model_alignment.py`).*
+| Реліз / Етап | Що виконано | Ключовий результат / Вердикт | Звіт / Артефакт |
+| :--- | :--- | :--- | :--- |
+| **`v2.0.0-fgl`** | Пререєстрований цикл `FGL-00`–`FGL-10` (`11/11`, PR `#47`–`#70`) | `4 SUPPORTED`, `6 INCONCLUSIVE`, `1 LOCKED`; `NO_GO_WEIGHT_UPDATE` | [`reports/fgl/`](reports/fgl/) |
+| **`v1.29.2`** | `Ed25519` fail-closed маніфест, `Stage 28A/B/C` (`GEO-11c`, `MEM-11c`, `PSR-01`) | `GEO-11c SUPPORTED`, `MEM-11c H1=1.0`, `PSR-01 FALSIFIED` | [`docs/STAGE28_PREREGISTRATION.json`](docs/STAGE28_PREREGISTRATION.json) |
+| **`v1.29.1`** | `Stage 17.9` (300 запитів), `Stage 18.1–18.3` (Shared Space, ASR), препринт LaTeX/PDF | `Stage 17.9 FP/FN=0.0`, `ASR 100.0%` | [`docs/preprint_v1_29_1.pdf`](docs/preprint_v1_29_1.pdf) |
+| **`v1.29.0`** | `MorbLM Runtime v1.0`, `Stage 16–17` (`32B` протокол, Benchmark v2) | `arith 588.6×`, `MEM-10 130.2×`, `error_prop=0.0` | [`reports/stage17_final_synthesis.md`](reports/stage17_final_synthesis.md) |
+| **`v1.17.0`–`v1.28.x`** | `MEM-07` (`150/150`), `MEM-08`, `MEM-10`, `GEO-09/10/11`, `ASG-01..05` | `HYP-MEM-002` верифіковано; `GEO-11b gap=+5.434` | [`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md) |
+| **`v1.5`–`v1.7`** | Базовий `GEO-01`–`GEO-08c` на `benchmark_v2_clean.jsonl` (`N=188`) | `GEO-04 R²_val=0.9633`, `GEO-08c 14/14 Rank(c)=1` | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) |
+<!-- CGE_RELEASES_END -->
 
-### `FGL-08`: Matched-KL Feature Steering & LoReFT (`Overall = INCONCLUSIVE`)
+### Структура репозиторію
 
-Bidirectional `+v / -v` steering at `KL=0.1` on `GuppyLM_baseline` (`weights_modified=False`, `HeldOutVault` sealed). Progress: **`9 / 11`**, remaining: `FGL-09` → `FGL-10`.
+```text
+CGE-Studio/
+├── app/                         # NiceGUI дашборд і read-only інспектор пам'яті (MEM-09)
+├── benchmark/ causal/ core/     # Евалюатори, геометричний оптимізатор, реєстр моделей
+├── database/ memory/            # SQLite provenance, темпоральний граф, Observer v2, EvidenceValidator
+├── diagnostics/ donors/         # Аналіз активацій/логітів, Procrustes, крос-модельні донори
+├── docs/
+│   ├── assets/cge_studio_cover.png   # Титульний банер / Social Preview
+│   ├── EXPERIMENTS_ARCHIVE.md        # Повний архів детальних таблиць звітів
+│   ├── FGL_PREREGISTRATION.json      # SHA-256 замок циклу FGL-00..10
+│   ├── STAGE28_PREREGISTRATION.json  # SHA-256 замок циклу Stage 28A/B/C
+│   ├── preprint_v1_29_1.pdf / .tex   # arXiv-препринт (v1.29.1)
+│   └── PREPRINT_v1_29_0*.md          # Препринт UA / EN
+├── interventions/ optimization/ # Локальні втручання та контролер оптимізації
+├── reports/
+│   ├── fgl/                          # Пререєстровані JSON-звіти FGL-00..10 (v2.0.0-fgl)
+│   ├── geo/ mem/ jet/ asg/ atg/      # Звіти Stage 18–28C
+│   ├── v15/ v16/ v17/                # Звіти замороженого GEO-стека
+│   └── fgl_final_synthesis.md        # Підсумок раннього exploratory FGL-циклу
+├── scripts/                     # Дослідницькі скрипти та заморожені fgl_protocol.py / stage28_protocol.py
+├── tests/                       # Тести інваріантів, версій та SHA-256 контрактів
+├── MORBLM_EVOLUTION.md          # Журнал прикладної гілки MorbLM (Stage 0–18.2b)
+├── README_MORBLM.md             # Стислий опис MorbLM Runtime v1.0
+├── REPRODUCIBILITY.md           # Маніфест відтворюваності та SHA-256 артефактів
+├── artifacts_manifest.json*     # Підписаний Ed25519 маніфест артефактів
+└── VERSION                      # Єдине джерело версії ядра (v1.29.2)
+```
 
-| Steering Mode | Verdict | Bidir Gap (`Δm(+v) - Δm(-v)`) | Calibration Failures |
-| :--- | :---: | :---: | :---: |
-| `sae_sparse_steering` | **`INCONCLUSIVE`** | **`-0.0421`** | `0` |
-| `loreft_low_rank` | **`INCONCLUSIVE`** | **`-0.0270`** | `0` |
-| `dense_ref_orthogonal` | **`INCONCLUSIVE`** | **`+0.0073`** | `0` |
+### Швидкий старт та відтворюваність
 
-*Джерело: `reports/fgl/FGL08_MatchedKL_Steering.json` (`scripts/run_fgl08_matched_kl_steering.py`).*
+```bash
+# 1. Клонуйте репозиторій
+git clone https://github.com/tspitbull1/CGE-Studio.git
+cd CGE-Studio
 
-### `FGL-09`: Feature Composition, Minimal Circuits & Iterative Inference (`Overall = SUPPORTED`)
+# 2. Перевірте узгодженість версій і JSON-звітів (без завантаження ваг моделей)
+pytest tests/test_repo_consistency.py -v
 
-Evaluated across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `HeldOutVault` sealed). Progress: **`10 / 11`**, remaining: `FGL-10`.
+# 3. Запустіть повний набір інваріантів (у локальному середовищі з PyTorch і CGE_DATA)
+pytest -q
 
-| Metric | Value |
-| :--- | :---: |
-| Triple Joint Effect (`|ΔL|`) | **`0.1607`** |
-| Triple Additive Sum | `0.288` |
-| Random Triple `P95` | `0.0385` |
-| Circuit Curve (`K=1 / 2 / 4 / 8`) | `0.2 / 0.1653 / 0.2304 / 0.2722` |
-| Minimal Circuit `K` (≥80% of K=8) | **`K=4`** |
+# 4. Запуск NiceGUI-інспектора (опційно)
+./start_cge.sh
+```
 
-*Джерело: `reports/fgl/FGL09_Composition_Circuits.json` (`scripts/run_fgl09_composition_circuits.py`).*
-
-### `FGL-10`: Blind Causal Validation (`HeldOutVault`) & `MorbLM` Go/No-Go (`Verdict = INCONCLUSIVE`)
-
-Single controlled opening of sealed `HeldOutVault` (`N=240`, `weights_modified=False`). Progress: **`11 / 11` COMPLETE**.
-
-| Metric | Value |
-| :--- | :---: |
-| Blind Vault Patch Recovery (`K=20`) | **`3.3407`** (rand `-0.0231`) |
-| Blind Vault Top-8 Amplify Effect | **`0.04`** (rand P95 `0.0667`) |
-| `MorbLM` Go / No-Go Decision | **`NO_GO_WEIGHT_UPDATE`** |
-
-*Джерело: `reports/fgl/FGL10_Blind_Vault_Validation.json` (`scripts/run_fgl10_blind_vault_validation.py`).*
+> **Документи для глибшого занурення:**
+> [`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md) · [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) · [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) · [`README_MORBLM.md`](README_MORBLM.md) · [`docs/preprint_v1_29_1.pdf`](docs/preprint_v1_29_1.pdf) · [`docs/PREPRINT_v1_29_0.md`](docs/PREPRINT_v1_29_0.md)
