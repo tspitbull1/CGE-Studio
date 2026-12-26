@@ -1,0 +1,178 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Research Evidence Graph & Independent Auditor",
+  "auditor_summary": {
+    "status": "PASS",
+    "total_hypotheses": 8,
+    "supported_count": 5,
+    "negative_or_inconclusive_count": 3,
+    "errors": []
+  },
+  "hypothesis_registry": [
+    {
+      "id": "H-FGL10",
+      "stage": "FGL-10",
+      "hypothesis": "Top causal SAE features generalize to blind HeldOutVault for safe weight updates.",
+      "falsification_rule": "AmpTop8 < randP95 or blind vault failure -> NO_GO_WEIGHT_UPDATE",
+      "script": "scripts/run_fgl10_blind_causal_validation.py",
+      "script_sha256": "b80432f45a164b0452c67f7965c868a84ad641c6cdd88991ac6e8dc181a7d9e1",
+      "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
+      "report_sha256": "7f52e11e69e1b7d7b29021609e3f7eb67727e376f40212e7db77efc788ea5960",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H-FGL11",
+      "stage": "FGL-11 (Stage 23)",
+      "hypothesis": "AuxK or BatchTopK SAE reduces L4 dead_ratio below 10% at R^2>=0.93 and KL<=0.02.",
+      "falsification_rule": "dead_ratio >= 0.10 across all variants -> INCONCLUSIVE/FALSIFIED",
+      "script": "scripts/run_fgl11_dead_feature_cure.py",
+      "script_sha256": "145e42f9662658c13e0404c35283c89f733459faff23d08eb6ddc3b784675086",
+      "report": "reports/fgl/FGL11_DeadFeature_Cure.json",
+      "report_sha256": "ce616b4b622e9fffb3a8197624a8300a5b46fadec89f8aeb88b38ad622312cb3",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "id": "H-MEM12C",
+      "stage": "MEM-12c",
+      "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC.",
+      "falsification_rule": "Any model fails Val/Prov/Temp/Con >= 0.95 or Unsup > 0.05",
+      "script": "scripts/run_mem12c_cross_model_transfer.py",
+      "script_sha256": "865cee75b55cb1f10d2427af9dbb45ef1209d4f0b84258e66dfe66e1bb526c83",
+      "report": "reports/mem/MEM12c_CrossModel_Evidence_Transfer.json",
+      "report_sha256": "3d721ce7668b3a3ef63ded55539ba03ceff3c00a83cedd577c6f4c50ff44f3e2",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-MEM12D",
+      "stage": "Stage 19 / MEM-12d",
+      "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence.",
+      "falsification_rule": "Multi-hop or E2E < 0.95 under verifier_locked",
+      "script": "scripts/run_mem12d_reader_competence.py",
+      "script_sha256": "c80d7da9fdaad05dae74826a48ab04c357aea53850116fce430dba8205c1b418",
+      "report": "reports/mem/MEM12d_Reader_Competence_MultiHop.json",
+      "report_sha256": "2705a173de42985cc56b6a160d296c6181d4c419cdf676074c41187d5020c5c0",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST20",
+      "stage": "Stage 20",
+      "hypothesis": "Procrustes / Shared Latent transfers a functional organ across frozen models above Random/Shuffled controls.",
+      "falsification_rule": "Best transfer <= best control + 0.15",
+      "script": "scripts/run_stage20_portable_organ_transfer2.py",
+      "script_sha256": "5aa680ea71392ff1a7196ec35bb663f437634524bbd64a9784a904a0bc659e8c",
+      "report": "reports/transfer/Stage20_Portable_Organ_Transfer2.json",
+      "report_sha256": "7eca61551b541bfd18e2434bfb6574f1481b7cc1088f60a5bad7a0a6243c35ce",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST21",
+      "stage": "Stage 21",
+      "hypothesis": "Linear semantic organ trained on basic templates generalizes to unseen OOD negation structures.",
+      "falsification_rule": "OOD accuracy < 0.85 or class collapse (TPR/TNR < 0.70)",
+      "script": "scripts/run_stage21_semantic_generalization.py",
+      "script_sha256": "de64fe51e08ef01df46be61dd414ad84fa01db33cb534f82edab90dc1c87ae31",
+      "report": "reports/semantic/Stage21_Semantic_Generalization.json",
+      "report_sha256": "05d3f1dc35a0e8f4fb5c37e725bc75e7b17b9ab986e9e7e271157e253e37b694",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "H-ST22",
+      "stage": "Stage 22",
+      "hypothesis": "iWSP Decimal Router + Independent Verifier achieves 100% on compositional arithmetic & prose guard.",
+      "falsification_rule": "Accuracy < 1.0 or false-trigger on prose",
+      "script": "scripts/run_stage22_iwsp_generalization.py",
+      "script_sha256": "8fe3256df9cf325051872879ba6bc641032b624b0570e77750db2c61f43b69c1",
+      "report": "reports/iwsp/Stage22_iWSP_Compositional_Arithmetic.json",
+      "report_sha256": "103064ef471522b6398a9e7f3e8d1cef4ad5639de6e09ce2b2c634ce52346268",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST24",
+      "stage": "Stage 24",
+      "hypothesis": "32B int8 latent packet preserves answer, uncertainty, provenance, and causality vs Random 32B.",
+      "falsification_rule": "Any channel < 0.95 or CausalFlip < 0.90",
+      "script": "scripts/run_stage24_organ_comm_protocol.py",
+      "script_sha256": "41e4de3520f2c979449f04b73ddb20e137a14256a248663058415206969db0ab",
+      "report": "reports/transfer/Stage24_Organ_Communication_Protocol.json",
+      "report_sha256": "f971eb3ce52605953b1f76072782a52de05eb6530653468685887d190ff9e419",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "negative_results_registry": [
+    {
+      "id": "H-FGL10",
+      "stage": "FGL-10",
+      "verdict": "INCONCLUSIVE",
+      "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
+      "report_sha256": "7f52e11e69e1b7d7b29021609e3f7eb67727e376f40212e7db77efc788ea5960",
+      "lesson": "AmpTop8 < randP95 or blind vault failure -> NO_GO_WEIGHT_UPDATE"
+    },
+    {
+      "id": "H-FGL11",
+      "stage": "FGL-11 (Stage 23)",
+      "verdict": "INCONCLUSIVE",
+      "report": "reports/fgl/FGL11_DeadFeature_Cure.json",
+      "report_sha256": "ce616b4b622e9fffb3a8197624a8300a5b46fadec89f8aeb88b38ad622312cb3",
+      "lesson": "dead_ratio >= 0.10 across all variants -> INCONCLUSIVE/FALSIFIED"
+    },
+    {
+      "id": "H-ST21",
+      "stage": "Stage 21",
+      "verdict": "FALSIFIED",
+      "report": "reports/semantic/Stage21_Semantic_Generalization.json",
+      "report_sha256": "05d3f1dc35a0e8f4fb5c37e725bc75e7b17b9ab986e9e7e271157e253e37b694",
+      "lesson": "OOD accuracy < 0.85 or class collapse (TPR/TNR < 0.70)"
+    }
+  ],
+  "evidence_edges": [
+    {
+      "from": "H-FGL10",
+      "via": "scripts/run_fgl10_blind_causal_validation.py",
+      "artifact": "reports/fgl/FGL10_Blind_Vault_Validation.json",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "from": "H-FGL11",
+      "via": "scripts/run_fgl11_dead_feature_cure.py",
+      "artifact": "reports/fgl/FGL11_DeadFeature_Cure.json",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "from": "H-MEM12C",
+      "via": "scripts/run_mem12c_cross_model_transfer.py",
+      "artifact": "reports/mem/MEM12c_CrossModel_Evidence_Transfer.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-MEM12D",
+      "via": "scripts/run_mem12d_reader_competence.py",
+      "artifact": "reports/mem/MEM12d_Reader_Competence_MultiHop.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST20",
+      "via": "scripts/run_stage20_portable_organ_transfer2.py",
+      "artifact": "reports/transfer/Stage20_Portable_Organ_Transfer2.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST21",
+      "via": "scripts/run_stage21_semantic_generalization.py",
+      "artifact": "reports/semantic/Stage21_Semantic_Generalization.json",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "from": "H-ST22",
+      "via": "scripts/run_stage22_iwsp_generalization.py",
+      "artifact": "reports/iwsp/Stage22_iWSP_Compositional_Arithmetic.json",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST24",
+      "via": "scripts/run_stage24_organ_comm_protocol.py",
+      "artifact": "reports/transfer/Stage24_Organ_Communication_Protocol.json",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "wall_sec": 0.001
+}
