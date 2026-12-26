@@ -31,9 +31,9 @@ EXPERIMENTS = [
         "stage": "FGL-10",
         "hypothesis": "Top causal SAE features generalize to blind HeldOutVault for safe weight updates.",
         "falsification_rule": "AmpTop8 < randP95 or blind vault failure -> NO_GO_WEIGHT_UPDATE",
-        "script": "scripts/run_fgl10_blind_causal_validation.py",
+        "script": "scripts/run_fgl10_blind_vault_validation.py",
         "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
-        "verdict_key": "verdict",
+        "verdict_key": "overall_verdict",
     },
     {
         "id": "H-FGL11",
@@ -47,7 +47,7 @@ EXPERIMENTS = [
     {
         "id": "H-MEM12C",
         "stage": "MEM-12c",
-        "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC.",
+        "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC (oracle_ceiling under Stage 29 audit; see H-ST29 for non-leaky reader).",
         "falsification_rule": "Any model fails Val/Prov/Temp/Con >= 0.95 or Unsup > 0.05",
         "script": "scripts/run_mem12c_cross_model_transfer.py",
         "report": "reports/mem/MEM12c_CrossModel_Evidence_Transfer.json",
@@ -56,7 +56,7 @@ EXPERIMENTS = [
     {
         "id": "H-MEM12D",
         "stage": "Stage 19 / MEM-12d",
-        "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence.",
+        "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence (verifier_locked = oracle_ceiling under Stage 29 audit).",
         "falsification_rule": "Multi-hop or E2E < 0.95 under verifier_locked",
         "script": "scripts/run_mem12d_reader_competence.py",
         "report": "reports/mem/MEM12d_Reader_Competence_MultiHop.json",
@@ -114,6 +114,15 @@ EXPERIMENTS = [
         "falsification_rule": "dead_ratio >= 0.10 or R^2 < 0.93 or KL > 0.02 across all variants",
         "script": "scripts/run_fgl11b_full_cache_sae.py",
         "report": "reports/fgl/FGL11b_FullCache_SAE.json",
+        "verdict_key": "overall_verdict",
+    },
+    {
+        "id": "H-ST29",
+        "stage": "Stage 29 (P0 Audit)",
+        "hypothesis": "Non-leaky candidate_set_fsm (>=2 distractors + ABSTAIN, zero gold leakage) achieves >=0.85 exact reader accuracy on frozen models.",
+        "falsification_rule": "exact < 0.85 or value < 0.80 or abstain < 0.80 -> FALSIFIED (exposes oracle_ceiling in MEM-12c/12d)",
+        "script": "scripts/run_stage29_mem_gold_leakage_audit.py",
+        "report": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
         "verdict_key": "overall_verdict",
     },
 ]

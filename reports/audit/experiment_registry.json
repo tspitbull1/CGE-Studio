@@ -35,7 +35,7 @@
       "stage": "Research Evidence Graph & Independent Auditor",
       "repo_version": "v1.29.2",
       "verdict": "PASS",
-      "sha256": "736cb154ecfd6af656d95365abbb4ad369dd22fa6a0b924b3613c47058b8de8f"
+      "sha256": "66a89d70948aea5a97d28604e5355023dddfa04ec0f2bc8057c86cdf7fa3ee93"
     },
     {
       "report": "reports/fgl/FGL00_Prereg_Audit.json",

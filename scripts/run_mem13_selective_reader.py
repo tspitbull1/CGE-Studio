@@ -92,9 +92,9 @@ def main() -> None:
         eos_id = getattr(cfg, "eos_token_id", None) or tok.token_to_id("<|im_end|>") or tok.token_to_id("</s>") or 0
 
         def _gen_g(p, cands, bias, m=mdl, t=tok, e=eos_id, ml=cfg.max_seq_len):
-            # Temporarily patch abstain bias via logits processor wrapper
-            orig_fn = mem12b.generate_with_fsm_and_bias
-            return orig_fn(m, t, p, cands, e, is_hf=False, max_seq_len=ml, max_new=16)
+            return mem12b.generate_with_fsm_and_bias(
+                m, t, p, cands, e, is_hf=False, max_seq_len=ml, abstain_bias=bias, max_new=16
+            )
 
         models_out[label] = eval_bias_curve(label, _gen_g, seeds)
         del mdl
@@ -106,7 +106,9 @@ def main() -> None:
     eos_q = tok_q.eos_token_id if tok_q.eos_token_id is not None else 0
     models_out["Qwen2.5-0.5B-Instruct"] = eval_bias_curve(
         "Qwen2.5-0.5B-Instruct",
-        lambda p, cands, bias: mem12b.generate_with_fsm_and_bias(mdl_q, tok_q, p, cands, eos_q, is_hf=True, max_new=16),
+        lambda p, cands, bias: mem12b.generate_with_fsm_and_bias(
+            mdl_q, tok_q, p, cands, eos_q, is_hf=True, abstain_bias=bias, max_new=16
+        ),
         seeds,
     )
     del mdl_q

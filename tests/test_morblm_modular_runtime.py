@@ -40,3 +40,15 @@ def test_runtime_semantic_verifier_ood():
 
     r_no = rt.run_modular_runtime("Значення порт справді стало 8080, однак це стосується Вега, а не Оріон.", verify_mode=True)
     assert r_no["route"] == "SEMANTIC_VERIFY" and r_no["label"] == 0
+
+
+def test_runtime_memory_corroborated_sources_deterministic():
+    facts_ba = [
+        "t=2 | Оріон.порт = 8080 | джерело=SRC-B",
+        "t=2 | Оріон.порт = 8080 | джерело=SRC-A",
+    ]
+    facts_ab = list(reversed(facts_ba))
+    r_ba = rt.run_modular_runtime("Яке значення Оріон.порт?", memory_facts=facts_ba)
+    r_ab = rt.run_modular_runtime("Яке значення Оріон.порт?", memory_facts=facts_ab)
+    assert r_ba["answer"] == "8080 | SRC-A" and r_ba["abstain"] is False
+    assert r_ab["answer"] == "8080 | SRC-A" and r_ab["abstain"] is False

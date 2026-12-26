@@ -3,9 +3,9 @@
   "stage": "Research Evidence Graph & Independent Auditor",
   "auditor_summary": {
     "status": "PASS",
-    "total_hypotheses": 10,
+    "total_hypotheses": 11,
     "supported_count": 7,
-    "negative_or_inconclusive_count": 3,
+    "negative_or_inconclusive_count": 4,
     "errors": []
   },
   "hypothesis_registry": [
@@ -14,8 +14,8 @@
       "stage": "FGL-10",
       "hypothesis": "Top causal SAE features generalize to blind HeldOutVault for safe weight updates.",
       "falsification_rule": "AmpTop8 < randP95 or blind vault failure -> NO_GO_WEIGHT_UPDATE",
-      "script": "scripts/run_fgl10_blind_causal_validation.py",
-      "script_sha256": "b80432f45a164b0452c67f7965c868a84ad641c6cdd88991ac6e8dc181a7d9e1",
+      "script": "scripts/run_fgl10_blind_vault_validation.py",
+      "script_sha256": "57150a755fcc48d9e2eb1c436d82055b938b9f2f02520e945aa3920d55249b76",
       "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
       "report_sha256": "7f52e11e69e1b7d7b29021609e3f7eb67727e376f40212e7db77efc788ea5960",
       "verdict": "INCONCLUSIVE"
@@ -34,7 +34,7 @@
     {
       "id": "H-MEM12C",
       "stage": "MEM-12c",
-      "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC.",
+      "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC (oracle_ceiling under Stage 29 audit; see H-ST29 for non-leaky reader).",
       "falsification_rule": "Any model fails Val/Prov/Temp/Con >= 0.95 or Unsup > 0.05",
       "script": "scripts/run_mem12c_cross_model_transfer.py",
       "script_sha256": "865cee75b55cb1f10d2427af9dbb45ef1209d4f0b84258e66dfe66e1bb526c83",
@@ -45,7 +45,7 @@
     {
       "id": "H-MEM12D",
       "stage": "Stage 19 / MEM-12d",
-      "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence.",
+      "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence (verifier_locked = oracle_ceiling under Stage 29 audit).",
       "falsification_rule": "Multi-hop or E2E < 0.95 under verifier_locked",
       "script": "scripts/run_mem12d_reader_competence.py",
       "script_sha256": "c80d7da9fdaad05dae74826a48ab04c357aea53850116fce430dba8205c1b418",
@@ -118,6 +118,17 @@
       "report": "reports/fgl/FGL11b_FullCache_SAE.json",
       "report_sha256": "b966994f4936156211faf6534c9640c65c29e464d278e9bac9cdbb656dbdabfa",
       "verdict": "SUPPORTED"
+    },
+    {
+      "id": "H-ST29",
+      "stage": "Stage 29 (P0 Audit)",
+      "hypothesis": "Non-leaky candidate_set_fsm (>=2 distractors + ABSTAIN, zero gold leakage) achieves >=0.85 exact reader accuracy on frozen models.",
+      "falsification_rule": "exact < 0.85 or value < 0.80 or abstain < 0.80 -> FALSIFIED (exposes oracle_ceiling in MEM-12c/12d)",
+      "script": "scripts/run_stage29_mem_gold_leakage_audit.py",
+      "script_sha256": "4fda18c24bdcf40fcad5b5b7a8d29a6033a482552750d39247c2f18079369476",
+      "report": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "report_sha256": "95426e96385cdb94df71d70f0b3b87dc6200b708135b5c9c5c5971971d180230",
+      "verdict": "FALSIFIED"
     }
   ],
   "negative_results_registry": [
@@ -144,12 +155,20 @@
       "report": "reports/semantic/Stage21_Semantic_Generalization.json",
       "report_sha256": "05d3f1dc35a0e8f4fb5c37e725bc75e7b17b9ab986e9e7e271157e253e37b694",
       "lesson": "OOD accuracy < 0.85 or class collapse (TPR/TNR < 0.70)"
+    },
+    {
+      "id": "H-ST29",
+      "stage": "Stage 29 (P0 Audit)",
+      "verdict": "FALSIFIED",
+      "report": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "report_sha256": "95426e96385cdb94df71d70f0b3b87dc6200b708135b5c9c5c5971971d180230",
+      "lesson": "exact < 0.85 or value < 0.80 or abstain < 0.80 -> FALSIFIED (exposes oracle_ceiling in MEM-12c/12d)"
     }
   ],
   "evidence_edges": [
     {
       "from": "H-FGL10",
-      "via": "scripts/run_fgl10_blind_causal_validation.py",
+      "via": "scripts/run_fgl10_blind_vault_validation.py",
       "artifact": "reports/fgl/FGL10_Blind_Vault_Validation.json",
       "verdict": "INCONCLUSIVE"
     },
@@ -206,7 +225,13 @@
       "via": "scripts/run_fgl11b_full_cache_sae.py",
       "artifact": "reports/fgl/FGL11b_FullCache_SAE.json",
       "verdict": "SUPPORTED"
+    },
+    {
+      "from": "H-ST29",
+      "via": "scripts/run_stage29_mem_gold_leakage_audit.py",
+      "artifact": "reports/mem/Stage29_MEM_Gold_Leakage_Audit.json",
+      "verdict": "FALSIFIED"
     }
   ],
-  "wall_sec": 0.001
+  "wall_sec": 0.005
 }
