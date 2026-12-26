@@ -273,6 +273,19 @@ pytest -q
 | **`CGE-UMB-01` (P1)** | Universal Modification Benchmark (`IA³`, `LoRA`, `Steering`, `GOR`) | `SUPPORTED` | All 4 hit `ID/OOD = 1.0000` with zero forgetting; `GOR/Steering` use `1.5 KB` vs `LoRA 13.5 KB` |
 | **`CGE-UMB-02` (P1)** | Hard Stage 21 OOD Negation (`IA³`, `LoRA`, `Steering`, `GOR`, `ROME`, `TTT`) | `FALSIFIED` | All 6 latent methods hit `ID 0.96–1.00` but drop to `OOD 0.41–0.51` (confirming need for `Stage 21b` verifier) |
 
+## Latest Audited State: `v2.4.0-jepa-memkernel` + Audit Fixes (`92/92 pytest`, `119` indexed reports, `19` Evidence Graph hypotheses)
+
+> **Policy:** `NO_GO_WEIGHT_UPDATE` remains active. All audited hypotheses (including `FALSIFIED` and `INCONCLUSIVE`) are SHA-256 verified in `reports/audit/Research_Evidence_Graph.json` and `reports/audit/experiment_registry.json`.
+
+| Track / ID | Focus | Verdict | Key Finding |
+| :--- | :--- | :---: | :--- |
+| **`Stage 34 / GEO-12A` (Fix)** | Quantized Representation & Organ Transfer (Fake Quant, Backbone FP32) | `SUPPORTED` | True orthogonal Hadamard padding (`384->512`, `896->1024`) + 4-level `Q2`; `TransferAcc=1.00` |
+| **`MEM-13` (Rerun)** | Selective Reader Competence (`abstain_bias` passthrough verified) | `INCONCLUSIVE` | `Qwen cov=0.63/sel_acc=0.57` at `bias=-6`; `MorbLM cov=0.33..0.97` (`sel_acc<=0.14`) |
+| **`CGE-JEPA-01` (P0)** | Predictive Latent Geometry + OOD + Collapse Audit | `INCONCLUSIVE` | No collapse (`std>=0.21`), `cos=0.91–0.93`, but low OOD `top-1 (0.115–0.182)` vs linear (`0.120–0.167`) |
+| **`MEM-14` (P0)** | Compact Memory (`MemKernel 128KB/256KB`) vs `MEM Graph` vs `Flat RAG` | `SUPPORTED` | `MemKernel Acc=1.0000` at `1,070 B` (`3.69 B/fact`, 20× smaller than `MEM Graph`) vs `Flat RAG 0.6194` |
+| **`CGE-UMB-01` (P1)** | Universal Modification Benchmark (`IA³`, `LoRA`, `Steering`, `GOR`) | `SUPPORTED` | All 4 hit `ID/OOD=1.0000`, zero forgetting; `GOR/Steering 1.5 KB` vs `LoRA 13.5 KB` |
+| **`CGE-UMB-02` (P1)** | Hard Stage 21 OOD Negation (`IA³`, `LoRA`, `Steering`, `GOR`, `ROME`, `TTT`) | `FALSIFIED` | All 6 latent methods hit `ID 0.96–1.00` but drop to `OOD 0.41–0.51` (confirming need for `Stage 21b` verifier) |
+
 ## Latest Release: `v2.3.0-audit-verified` (P0–P2 Audit Fixes, Stage 29–34)
 
 > **Versioning Note:** GitHub releases (`v2.1.0` -> `v2.3.0-audit-verified`) track research milestones; internal report schemas retain the locked core protocol version (`repo_version`). All `115` reports are indexed in `reports/audit/experiment_registry.json` with explicit verdict counts (`SUPPORTED` / `FALSIFIED` / `INCONCLUSIVE` / `RECORDED`). Open tracks are tracked in [`docs/RESEARCH_GAP_REGISTER.md`](docs/RESEARCH_GAP_REGISTER.md).
