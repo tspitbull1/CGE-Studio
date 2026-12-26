@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 120,
+  "total_reports": 121,
   "status_counts": {
     "FAIL": 2,
     "FAIL (Template Overfit Detected)": 1,
@@ -9,7 +9,7 @@
     "PARTIAL": 4,
     "PASS": 16,
     "RECORDED": 65,
-    "SUPPORTED": 17,
+    "SUPPORTED": 18,
     "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}": 1
   },
   "note": "Indexed != Verified. Only entries with verdict SUPPORTED/PASS represent confirmed claims; FALSIFIED/INCONCLUSIVE are preserved as negative results.",
@@ -40,7 +40,7 @@
       "stage": "Stage18_ATG180_Reproduction",
       "repo_version": "v1.29.2",
       "verdict": "RECORDED",
-      "sha256": "42c926aa1029fb8ea0a7dc1d9a56b2a6fd5d3c755512702ab43b326b27e99045"
+      "sha256": "beae0bed12be1f57dfe15b535a3a94b3d5ced1a2b018add9a316e241f23fd29f"
     },
     {
       "report": "reports/audit/Research_Evidence_Graph.json",
@@ -531,6 +531,13 @@
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
       "sha256": "217f798fb4633a49dbb1a5cfe0e2d33151adfb1389a805c20ee9c74b3d2b11a0"
+    },
+    {
+      "report": "reports/semantic/Stage21c_Naturalistic_Negation_OOD.json",
+      "stage": "Stage 21c (Naturalistic Ukrainian & English Negation OOD)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "d5f184768238b1534bb1730c31f37717e5ac4f7821136092b5cd37b7d390b033"
     },
     {
       "report": "reports/stage12_gor01_cka.json",
