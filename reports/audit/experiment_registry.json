@@ -1,10 +1,10 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 118,
+  "total_reports": 119,
   "status_counts": {
     "FAIL": 2,
     "FAIL (Template Overfit Detected)": 1,
-    "FALSIFIED": 2,
+    "FALSIFIED": 3,
     "INCONCLUSIVE": 11,
     "PARTIAL": 4,
     "PASS": 16,
@@ -55,6 +55,13 @@
       "repo_version": "v1.29.2",
       "verdict": "SUPPORTED",
       "sha256": "74355ad4dd695f123c757feb244a76a70ce2a11d123956fa40a538c0069bb553"
+    },
+    {
+      "report": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
+      "stage": "CGE-UMB-02 (Hard OOD Negation — Stage 21 Suite + ROME & TTT)",
+      "repo_version": "v1.29.2",
+      "verdict": "FALSIFIED",
+      "sha256": "26cd83d4510758c5176a0f9459462a70d314269affe0d2f0207675d9d7debe9a"
     },
     {
       "report": "reports/compression/Stage32_Functional_Organ_Compression.json",

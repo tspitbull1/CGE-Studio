@@ -1,0 +1,116 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "CGE-UMB-02 (Hard OOD Negation — Stage 21 Suite + ROME & TTT)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "n_ood_per_seed": 150,
+  "provenance": {
+    "git_commit": "bc246211bbe54211c9f3be00af26151d1b21ef10",
+    "script_sha256": "783bb749ae7c3504c491ca051572be2506e9e2c7c1dd281ed545d0c921910dc9",
+    "reference_model": "MorbLM_v0.3c_sft.pt"
+  },
+  "overall_verdict": "FALSIFIED",
+  "methods": {
+    "ia3_scaling": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 0.4356,
+      "ood_tpr": 0.5733,
+      "ood_tnr": 0.3667,
+      "per_category_ood": {
+        "affirmation": 0.1467,
+        "contradiction_or_unverified": 0.0,
+        "direct_negation": 0.0,
+        "double_negation": 1.0,
+        "subject_shift": 0.48,
+        "temporal_reversal": 0.9867
+      },
+      "extra_params": 769,
+      "ram_kb": 3.0
+    },
+    "lora_adapter": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 0.4489,
+      "ood_tpr": 0.8067,
+      "ood_tnr": 0.27,
+      "per_category_ood": {
+        "affirmation": 0.6133,
+        "contradiction_or_unverified": 0.0,
+        "direct_negation": 0.0,
+        "double_negation": 1.0,
+        "subject_shift": 0.1333,
+        "temporal_reversal": 0.9467
+      },
+      "extra_params": 3457,
+      "ram_kb": 13.5
+    },
+    "activation_steering": {
+      "id_accuracy": 0.9722,
+      "ood_accuracy": 0.4067,
+      "ood_tpr": 0.7867,
+      "ood_tnr": 0.2167,
+      "per_category_ood": {
+        "affirmation": 0.5733,
+        "contradiction_or_unverified": 0.0,
+        "direct_negation": 0.0,
+        "double_negation": 1.0,
+        "subject_shift": 0.0667,
+        "temporal_reversal": 0.8
+      },
+      "extra_params": 385,
+      "ram_kb": 1.5
+    },
+    "gor_organ": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 0.4289,
+      "ood_tpr": 0.6067,
+      "ood_tnr": 0.34,
+      "per_category_ood": {
+        "affirmation": 0.2133,
+        "contradiction_or_unverified": 0.0,
+        "direct_negation": 0.0,
+        "double_negation": 1.0,
+        "subject_shift": 0.36,
+        "temporal_reversal": 1.0
+      },
+      "extra_params": 385,
+      "ram_kb": 1.5
+    },
+    "rome_rank1_edit": {
+      "id_accuracy": 0.963,
+      "ood_accuracy": 0.5089,
+      "ood_tpr": 0.28,
+      "ood_tnr": 0.6233,
+      "per_category_ood": {
+        "affirmation": 0.04,
+        "contradiction_or_unverified": 0.5333,
+        "direct_negation": 0.0667,
+        "double_negation": 0.52,
+        "subject_shift": 0.8933,
+        "temporal_reversal": 1.0
+      },
+      "extra_params": 385,
+      "ram_kb": 1.5
+    },
+    "ttt_test_time_adapt": {
+      "id_accuracy": 1.0,
+      "ood_accuracy": 0.4067,
+      "ood_tpr": 0.38,
+      "ood_tnr": 0.42,
+      "per_category_ood": {
+        "affirmation": 0.0,
+        "contradiction_or_unverified": 0.0,
+        "direct_negation": 0.0267,
+        "double_negation": 0.76,
+        "subject_shift": 0.6533,
+        "temporal_reversal": 1.0
+      },
+      "extra_params": 385,
+      "ram_kb": 1.5
+    }
+  },
+  "wall_sec": 7.13
+}
