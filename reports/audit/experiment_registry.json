@@ -1,6 +1,6 @@
 {
   "repo_version": "v1.29.2",
-  "total_reports": 114,
+  "total_reports": 115,
   "reports": [
     {
       "report": "reports/asg/Stage21_ASG01_03_Benchmark.json",
@@ -463,6 +463,13 @@
       "repo_version": "v1.29.2",
       "verdict": "RECORDED",
       "sha256": "db9d1531548a36d0dcff60a4c8bb92dbfcdd1a9aa33a39a83db2499bf3816c00"
+    },
+    {
+      "report": "reports/quant/Stage34_GEO12_Quantization_Transfer.json",
+      "stage": "Stage 34 / GEO-12 (Quantization Invariant Transfer)",
+      "repo_version": "v1.29.2",
+      "verdict": "SUPPORTED",
+      "sha256": "cf0390f13ee0133d05afff6051d1058ec715b1be514119566d1251a911e705ae"
     },
     {
       "report": "reports/semantic/Stage21_Semantic_Generalization.json",

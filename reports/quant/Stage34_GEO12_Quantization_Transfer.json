@@ -1,0 +1,62 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "Stage 34 / GEO-12 (Quantization Invariant Transfer)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "c5e2dea5ef781bea821e5341d3a52fd086354158",
+    "script_sha256": "ab672be0f138cf6a9b1e9bb70cc7df8837eb7c0801d781d3f1e77d7e2d13479a",
+    "reference_model": "MorbLM_v0.3c_sft.pt",
+    "candidate_model": "Qwen2.5-0.5B-Instruct"
+  },
+  "overall_verdict": "SUPPORTED",
+  "regimes": {
+    "FP32": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 0.4908,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 0.5463
+    },
+    "BF16": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 0.4908,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 0.537
+    },
+    "Q8": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 0.5,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 0.5555
+    },
+    "Q4": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 0.463,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 0.5093
+    },
+    "Q2": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 0.9629,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 0.9907
+    },
+    "Ternary": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 0.8611,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 0.9074
+    },
+    "Ternary_Rotated": {
+      "source_accuracy": 1.0,
+      "source_causal_flip": 1.0,
+      "transfer_accuracy": 1.0,
+      "transfer_causal_flip": 1.0
+    }
+  },
+  "wall_sec": 37.0
+}
