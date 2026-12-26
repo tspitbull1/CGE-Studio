@@ -1,0 +1,212 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "MEM-13 (Selective Reader Competence & Coverage-Risk Curve)",
+  "weights_modified": false,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "provenance": {
+    "git_commit": "b87a0be0b4a49c841e38579acd5e11ceeaa8566d",
+    "script_sha256": "a0dd8a901c7f55141b1b04be6f61b9e4e6b08066bf4f2fc992edb7dc61a30eeb",
+    "reference_model": "GuppyLM_baseline.pt",
+    "candidate_model": "MorbLM_v0.3c_sft.pt"
+  },
+  "overall_verdict": "INCONCLUSIVE",
+  "models": {
+    "GuppyLM_baseline": {
+      "curve": [
+        {
+          "abstain_bias": -10.0,
+          "coverage": 0.9333,
+          "selective_accuracy": 0.2583,
+          "risk": 0.7417,
+          "per_category_accuracy": {
+            "EXACT": 0.5556,
+            "TEMPORAL": 0.2222,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.1667
+          }
+        },
+        {
+          "abstain_bias": -6.0,
+          "coverage": 0.9333,
+          "selective_accuracy": 0.2583,
+          "risk": 0.7417,
+          "per_category_accuracy": {
+            "EXACT": 0.5556,
+            "TEMPORAL": 0.2222,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.1667
+          }
+        },
+        {
+          "abstain_bias": -4.0,
+          "coverage": 0.9333,
+          "selective_accuracy": 0.2583,
+          "risk": 0.7417,
+          "per_category_accuracy": {
+            "EXACT": 0.5556,
+            "TEMPORAL": 0.2222,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.1667
+          }
+        },
+        {
+          "abstain_bias": -2.0,
+          "coverage": 0.9333,
+          "selective_accuracy": 0.2583,
+          "risk": 0.7417,
+          "per_category_accuracy": {
+            "EXACT": 0.5556,
+            "TEMPORAL": 0.2222,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.1667
+          }
+        },
+        {
+          "abstain_bias": 0.0,
+          "coverage": 0.9333,
+          "selective_accuracy": 0.2583,
+          "risk": 0.7417,
+          "per_category_accuracy": {
+            "EXACT": 0.5556,
+            "TEMPORAL": 0.2222,
+            "CONTRADICTION": 0.0,
+            "UNSUPPORTED": 0.1667
+          }
+        }
+      ]
+    },
+    "MorbLM_v0.3c_sft": {
+      "curve": [
+        {
+          "abstain_bias": -10.0,
+          "coverage": 0.3333,
+          "selective_accuracy": 0.0833,
+          "risk": 0.9167,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.1111,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": -6.0,
+          "coverage": 0.3333,
+          "selective_accuracy": 0.0833,
+          "risk": 0.9167,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.1111,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": -4.0,
+          "coverage": 0.3333,
+          "selective_accuracy": 0.0833,
+          "risk": 0.9167,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.1111,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": -2.0,
+          "coverage": 0.3333,
+          "selective_accuracy": 0.0833,
+          "risk": 0.9167,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.1111,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": 0.0,
+          "coverage": 0.3333,
+          "selective_accuracy": 0.0833,
+          "risk": 0.9167,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.1111,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        }
+      ]
+    },
+    "Qwen2.5-0.5B-Instruct": {
+      "curve": [
+        {
+          "abstain_bias": -10.0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0,
+          "risk": 0.0,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": -6.0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0,
+          "risk": 0.0,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": -4.0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0,
+          "risk": 0.0,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": -2.0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0,
+          "risk": 0.0,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        },
+        {
+          "abstain_bias": 0.0,
+          "coverage": 0.0,
+          "selective_accuracy": 0.0,
+          "risk": 0.0,
+          "per_category_accuracy": {
+            "EXACT": 0.0,
+            "TEMPORAL": 0.0,
+            "CONTRADICTION": 1.0,
+            "UNSUPPORTED": 1.0
+          }
+        }
+      ]
+    }
+  },
+  "wall_sec": 474.82
+}
