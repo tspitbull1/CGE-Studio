@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..08` complete (`9 / 11`), remaining: `FGL-09` → `FGL-10`.
+- **Progress:** `FGL-00..09` complete (`10 / 11`), remaining: `FGL-10`.
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -702,3 +702,17 @@ Bidirectional `+v / -v` steering at `KL=0.1` on `GuppyLM_baseline` (`weights_mod
 | `dense_ref_orthogonal` | **`INCONCLUSIVE`** | **`+0.0073`** | `0` |
 
 *Джерело: `reports/fgl/FGL08_MatchedKL_Steering.json` (`scripts/run_fgl08_matched_kl_steering.py`).*
+
+### `FGL-09`: Feature Composition, Minimal Circuits & Iterative Inference (`Overall = SUPPORTED`)
+
+Evaluated across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `HeldOutVault` sealed). Progress: **`10 / 11`**, remaining: `FGL-10`.
+
+| Metric | Value |
+| :--- | :---: |
+| Triple Joint Effect (`|ΔL|`) | **`0.1607`** |
+| Triple Additive Sum | `0.288` |
+| Random Triple `P95` | `0.0385` |
+| Circuit Curve (`K=1 / 2 / 4 / 8`) | `0.2 / 0.1653 / 0.2304 / 0.2722` |
+| Minimal Circuit `K` (≥80% of K=8) | **`K=4`** |
+
+*Джерело: `reports/fgl/FGL09_Composition_Circuits.json` (`scripts/run_fgl09_composition_circuits.py`).*

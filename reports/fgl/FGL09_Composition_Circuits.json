@@ -1,0 +1,79 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-09",
+  "model": "GuppyLM_baseline",
+  "weights_modified": false,
+  "heldout_vault_sealed": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "target_triple": [
+    837,
+    475,
+    1120
+  ],
+  "minimal_circuit_k_80pct": 4,
+  "overall_verdict": "SUPPORTED",
+  "verdict_details": {
+    "verdict": "SUPPORTED",
+    "reasons": [],
+    "control_median": 0.0016,
+    "control_p95": 0.0385
+  },
+  "summary_mean": {
+    "triple_joint_effect": 0.1607,
+    "triple_additive_sum": 0.288,
+    "rand_triple_p95": 0.0385,
+    "circuit_curve": {
+      "1": 0.2,
+      "2": 0.1653,
+      "4": 0.2304,
+      "8": 0.2722
+    },
+    "iterative_nll_drift": 1e-05
+  },
+  "per_seed": {
+    "42": {
+      "triple_joint_effect": 0.1756,
+      "triple_additive_sum": 0.2843,
+      "synergy_ratio_joint_over_sum": 0.6176,
+      "rand_triple_p95": 0.0322,
+      "circuit_curve": {
+        "1": 0.204,
+        "2": 0.1793,
+        "4": 0.2248,
+        "8": 0.2391
+      },
+      "seed_passed": true
+    },
+    "137": {
+      "triple_joint_effect": 0.1289,
+      "triple_additive_sum": 0.2807,
+      "synergy_ratio_joint_over_sum": 0.4591,
+      "rand_triple_p95": 0.0341,
+      "circuit_curve": {
+        "1": 0.1765,
+        "2": 0.1388,
+        "4": 0.2233,
+        "8": 0.2856
+      },
+      "seed_passed": true
+    },
+    "2026": {
+      "triple_joint_effect": 0.1777,
+      "triple_additive_sum": 0.2992,
+      "synergy_ratio_joint_over_sum": 0.5939,
+      "rand_triple_p95": 0.0295,
+      "circuit_curve": {
+        "1": 0.2196,
+        "2": 0.1777,
+        "4": 0.2432,
+        "8": 0.2918
+      },
+      "seed_passed": true
+    }
+  },
+  "wall_sec": 9.11
+}
