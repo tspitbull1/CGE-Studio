@@ -605,7 +605,7 @@ Independently evaluates `PSR-A` (intra-model across 3 generalization tiers) and 
 - **Frozen Manifest:** `docs/FGL_PREREGISTRATION.json` & `scripts/fgl_protocol.py` (SHA-256 locked weights for immutable `GuppyLM_baseline.pt` and frozen `MorbLM_v0.3c_sft.pt`).
 - **Disjoint Splits:** Dev corpus `N=480` vs Sealed `HeldOutVault` `N=240` (zero entity/attribute/value overlap; sealed until `FGL-10`).
 - **Cached `GuppyLM_baseline` Activations:** layers `{'early': 2, 'mid': 4, 'late': 5}`, hidden dim `384`, MLP hooks `['early', 'late', 'mid']`, tokens/layer `{'early': 14036, 'mid': 14036, 'late': 14036}`.
-- **Progress:** `FGL-00..09` complete (`10 / 11`), remaining: `FGL-10`.
+- **Progress:** `FGL-00..10` complete (`11 / 11`, ALL DONE).
 
 *Джерело: `reports/fgl/FGL00_Prereg_Audit.json` (`scripts/run_fgl00_setup.py`).*
 
@@ -716,3 +716,15 @@ Evaluated across 3 locked seeds (`42, 137, 2026`, `weights_modified=False`, `Hel
 | Minimal Circuit `K` (≥80% of K=8) | **`K=4`** |
 
 *Джерело: `reports/fgl/FGL09_Composition_Circuits.json` (`scripts/run_fgl09_composition_circuits.py`).*
+
+### `FGL-10`: Blind Causal Validation (`HeldOutVault`) & `MorbLM` Go/No-Go (`Verdict = INCONCLUSIVE`)
+
+Single controlled opening of sealed `HeldOutVault` (`N=240`, `weights_modified=False`). Progress: **`11 / 11` COMPLETE**.
+
+| Metric | Value |
+| :--- | :---: |
+| Blind Vault Patch Recovery (`K=20`) | **`3.3407`** (rand `-0.0231`) |
+| Blind Vault Top-8 Amplify Effect | **`0.04`** (rand P95 `0.0667`) |
+| `MorbLM` Go / No-Go Decision | **`NO_GO_WEIGHT_UPDATE`** |
+
+*Джерело: `reports/fgl/FGL10_Blind_Vault_Validation.json` (`scripts/run_fgl10_blind_vault_validation.py`).*

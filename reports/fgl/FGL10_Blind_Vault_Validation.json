@@ -1,0 +1,74 @@
+{
+  "repo_version": "v1.29.2",
+  "stage": "FGL-10",
+  "model": "GuppyLM_baseline",
+  "weights_modified": false,
+  "heldout_vault_opened_once": true,
+  "heldout_vault_sha256": "1b5eb9fc309d9655366490c5867dae135a0a750d3959b3241d84a800ecd8f0c2",
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "overall_verdict": "INCONCLUSIVE",
+  "verdict_details": {
+    "verdict": "INCONCLUSIVE",
+    "reasons": [
+      "not_all_seeds_passed ([False, False, False])"
+    ],
+    "control_median": -0.0065,
+    "control_p95": 0.0607
+  },
+  "summary_mean": {
+    "vault_patch_recovery": 3.3407,
+    "vault_rand_patch_recovery": -0.0231,
+    "vault_top8_amplify_effect": 0.04,
+    "vault_rand_amp_p95": 0.0667
+  },
+  "stage_matrix_FGL00_to_FGL10": {
+    "FGL-00": "LOCKED",
+    "FGL-01": "INCONCLUSIVE",
+    "FGL-02": "INCONCLUSIVE",
+    "FGL-03": "INCONCLUSIVE",
+    "FGL-04": "SUPPORTED",
+    "FGL-05": "SUPPORTED",
+    "FGL-06": "SUPPORTED",
+    "FGL-07": "INCONCLUSIVE",
+    "FGL-08": "INCONCLUSIVE",
+    "FGL-09": "SUPPORTED",
+    "FGL-10": "INCONCLUSIVE"
+  },
+  "morblm_go_no_go": {
+    "decision": "NO_GO_WEIGHT_UPDATE",
+    "approved_for_morblm_next_phase": [],
+    "held_back_do_not_deploy": [
+      "FGL-07_direct_cross_model_SAE_atom_matching",
+      "FGL-08_matched_KL_0.10_bidirectional_steering",
+      "FGL-03_single_feature_zero_shot_probes"
+    ]
+  },
+  "per_seed": {
+    "42": {
+      "vault_patch_recovery": 4.2593,
+      "vault_rand_patch_recovery": 0.0682,
+      "vault_top8_amplify_effect": 0.0421,
+      "vault_rand_amp_p95": 0.0604,
+      "seed_passed": false
+    },
+    "137": {
+      "vault_patch_recovery": 2.5004,
+      "vault_rand_patch_recovery": -0.1309,
+      "vault_top8_amplify_effect": 0.0522,
+      "vault_rand_amp_p95": 0.0847,
+      "seed_passed": false
+    },
+    "2026": {
+      "vault_patch_recovery": 3.2625,
+      "vault_rand_patch_recovery": -0.0065,
+      "vault_top8_amplify_effect": 0.0258,
+      "vault_rand_amp_p95": 0.0411,
+      "seed_passed": false
+    }
+  },
+  "wall_sec": 8.68
+}
