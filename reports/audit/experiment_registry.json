@@ -8,9 +8,8 @@
     "INCONCLUSIVE": 11,
     "PARTIAL": 4,
     "PASS": 16,
-    "RECORDED": 65,
-    "SUPPORTED": 18,
-    "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}": 1
+    "RECORDED": 66,
+    "SUPPORTED": 18
   },
   "note": "Indexed != Verified. Only entries with verdict SUPPORTED/PASS represent confirmed claims; FALSIFIED/INCONCLUSIVE are preserved as negative results.",
   "reports": [
@@ -40,14 +39,14 @@
       "stage": "Stage18_ATG180_Reproduction",
       "repo_version": "v1.29.2",
       "verdict": "RECORDED",
-      "sha256": "beae0bed12be1f57dfe15b535a3a94b3d5ced1a2b018add9a316e241f23fd29f"
+      "sha256": "0b9cdf7dd8671642fbd5f1019d626469aadd75b4612874182ac830fade95f001"
     },
     {
       "report": "reports/audit/Research_Evidence_Graph.json",
       "stage": "Research Evidence Graph & Independent Auditor",
       "repo_version": "v1.29.2",
       "verdict": "PASS",
-      "sha256": "f8602b6adeee701c12a7816e8bae3d56c8d8cdea70ce5354de16aae25361ca3b"
+      "sha256": "674d17fa83c45562f3fdb4708e453296d2e8bc782d3d2f24d2f5a84f7585a9cf"
     },
     {
       "report": "reports/benchmark/CGE_UMB01_Universal_Benchmark.json",
@@ -557,7 +556,7 @@
       "report": "reports/stage12_gor04_socket_control.json",
       "stage": "stage12_gor04_socket_control",
       "repo_version": "v1.29.2",
-      "verdict": "{'delta_donor_vs_socket_only': 0.57, 'donor_geometry_advantage': True}",
+      "verdict": "RECORDED",
       "sha256": "33610161972c1fa25d296f0570f9167543f8768c73ed319aaf5bde627a775fbb"
     },
     {
