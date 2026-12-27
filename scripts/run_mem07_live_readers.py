@@ -15,7 +15,8 @@ DATA_DIR = Path.home() / "CGE_DATA"
 MORB_V2 = DATA_DIR / "validated_models" / "MorbLM_v0.2_LASER_win.pt"
 if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
-GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
+_GUPPY_CANDS = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name] if DATA_DIR.exists() else []
+GUPPY_CKPT = _GUPPY_CANDS[0] if _GUPPY_CANDS else None
 MAX_NEW_TOKENS = 20
 EAV_ANS_RE = re.compile(
     r"^\s*([A-Za-z0-9_.\-]+)\.([A-Za-z0-9_.\-]+)\s*(?:=|:|—|-|is|equals|є|дорівнює|значення|становить)\s*([^\n;\[\]]+?)\s*[.;]?\s*$",
@@ -197,6 +198,8 @@ def main():
         recon_ok += int((b.status != "OK" or not tvals) if s.expected_outcome == "ABSTAIN" else (b.status == "OK" and not leaked and any(exact_match(tv, s.expected_outcome[6:]) for tv in tvals)))
         shared.append({"sc": s, "bundle": b, "ctx_no_ts": s.engine.format_compact_context(b, False), "ctx_ts": s.engine.format_compact_context(b, True)})
 
+    if GUPPY_CKPT is None:
+        raise FileNotFoundError(f"Donor GuppyLM checkpoint (*Guppy*.pt) not found in {DATA_DIR}")
     readers = [("GuppyLM_baseline", *make_guppy_reader(GUPPY_CKPT)), ("MorbLM_v0.2_LASER", *make_guppy_reader(MORB_V2)), ("Qwen2.5-0.5B-Instruct", *make_qwen_reader())]
     cells = [(False, "scalar"), (False, "eav"), (True, "scalar"), (True, "eav")]
     rows, all_traces = [], {}
@@ -205,7 +208,9 @@ def main():
             r, tr = eval_cell(m_name, fn, lim, shared, use_ts, amode)
             rows.append(r); all_traces[f"{m_name}|{r['cell']}"] = tr
 
-    (Path.home() / "CGE-Studio" / "reports" / "mem" / "mem07_live_traces.json").write_text(json.dumps(all_traces, ensure_ascii=False, indent=2), encoding="utf-8")
+    out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage7b_MEM07_LiveReaders_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    (out.parent / "mem07_live_traces.json").write_text(json.dumps(all_traces, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [
         "# 🤖 Звіт MEM-07-Live (v1.12.3): 2×2 Factorial Live Reader Evaluation Integrity (`N=30`)",
         f"- **Дата:** {datetime.now().isoformat()}",
@@ -216,7 +221,6 @@ def main():
         "| Модель | Умова (2×2) | Токени (`max/lim`) | CP / CU / IG / UN | Val Catch (`UNSUPPORTED`) | C / W / CA / FA | Semantic E2E |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
     ] + [f"| **{r['model']}** | `{r['cell']}` | `{r['tok']}` | `{r['cls']}` | `{r['catch']}` | `{r['mat']}` | **`{r['e2e']}`** |" for r in rows]
-    out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage7b_MEM07_LiveReaders_Report.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 

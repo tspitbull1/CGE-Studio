@@ -111,11 +111,8 @@ class RunStorage:
             runs.sort(key=lambda r: r.created_at, reverse=True)
             return runs
 
-    def compute_manifest(self, run_id: str) -> str:
-        """Compute deterministic SHA-256 manifest digest over a persisted run."""
-        run = self.load_run(run_id)
-        if run is None:
-            raise FileNotFoundError(f"Run not found: {run_id}")
+    def compute_manifest_for_run(self, run: BenchmarkRun) -> str:
+        """Compute deterministic SHA-256 manifest digest over a BenchmarkRun instance."""
         manifest_obj: dict[str, Any] = {
             "run_id": run.run_id,
             "created_at": run.created_at,
@@ -130,6 +127,7 @@ class RunStorage:
                 {
                     "test_id": r.test_id,
                     "model_id": r.model_id,
+                    "compared_model_ids": list(r.compared_model_ids),
                     "execution_status": r.execution_status.value,
                     "scientific_verdict": r.scientific_verdict.value,
                     "exit_code": r.exit_code,
@@ -140,3 +138,10 @@ class RunStorage:
         }
         canonical = json.dumps(manifest_obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    def compute_manifest(self, run_id: str) -> str:
+        """Compute deterministic SHA-256 manifest digest over a persisted run."""
+        run = self.load_run(run_id)
+        if run is None:
+            raise FileNotFoundError(f"Run not found: {run_id}")
+        return self.compute_manifest_for_run(run)

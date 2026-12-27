@@ -225,6 +225,15 @@ def test_t3_p02_whitebox_vs_blackbox_comparison_run_report(
     assert md_en.status == 200
     assert "P02-WhiteBox-HF" in md_en.text and "mock-gpt-tiny" in md_en.text
     assert run.get("analysis_uk") and run.get("analysis_en")
+    res_by_id = {r["test_id"]: r for r in run["results"]}
+    assert res_by_id[no_llm_entry["id"]]["model_id"] is None
+    assert res_by_id[no_llm_entry["id"]]["compared_model_ids"] == []
+    by_model = run["summary"]["by_model"]
+    assert by_model["no_llm"]["total"] == 1
+    assert by_model["no_llm"]["avg_throughput_tok_s"] is None
+    assert run["analysis_en"]["head_to_head"] is not None
+    assert run["analysis_en"]["head_to_head"]["model_a_id"] == hf_id
+    assert run["analysis_en"]["head_to_head"]["model_b_id"] == api_id
 
 
 def test_t3_p03_run_completion_auto_upload_owner(
@@ -317,7 +326,7 @@ def test_t3_p06_v180_atg_and_evidence_graph_sha256_preserved(
 
     repo_lock_snapshot.verify()
     ev_check = helpers.verify_evidence_graph_pairs(repo_root)
-    assert ev_check["ok"] is True and ev_check["total_pairs"] == 19 and ev_check["mismatches"] == []
+    assert ev_check["ok"] is True and ev_check["total_pairs"] == 20 and ev_check["mismatches"] == []
 
 
 @pytest.mark.installer

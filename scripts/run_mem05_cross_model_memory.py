@@ -14,7 +14,8 @@ DATA_DIR = Path.home() / "CGE_DATA"
 MORB_V2 = DATA_DIR / "validated_models" / "MorbLM_v0.2_LASER_win.pt"
 if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
-GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
+_GUPPY_CANDS = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name] if DATA_DIR.exists() else []
+GUPPY_CKPT = _GUPPY_CANDS[0] if _GUPPY_CANDS else None
 
 def build_shared_memory():
     store = AtomicMemoryStore(":memory:")
@@ -84,6 +85,8 @@ def eval_model(name: str, ckpt: Path, rec: ContextReconstructor):
 
 def main():
     rec = build_shared_memory()
+    if GUPPY_CKPT is None:
+        raise FileNotFoundError(f"Donor GuppyLM checkpoint (*Guppy*.pt) not found in {DATA_DIR}")
     rows = eval_model("GuppyLM_baseline", GUPPY_CKPT, rec) + eval_model("MorbLM_v0.2_LASER", MORB_V2, rec)
 
     lines = [
@@ -98,6 +101,7 @@ def main():
         lines.append(f"| **{m_name}** | {mode_lbl} | **`{h}/{tot}` (`{100*h/tot:.1f}%`)** | `{ab}/{ab_tot}` |")
 
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage5_MEM05_CrossModelMemory_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 

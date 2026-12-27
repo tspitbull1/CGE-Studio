@@ -105,6 +105,16 @@ def _discover_datasets(repo_root: Path, cge_data_dir: Path | None) -> list[str]:
     for rel in KNOWN_DATASETS:
         if (repo_root / rel).exists():
             found.append(rel.rstrip("/"))
+    for base in ("datasets", "data"):
+        base_dir = repo_root / base
+        if base_dir.is_dir():
+            for child in sorted(base_dir.iterdir()):
+                if child.is_file() and child.suffix == ".jsonl":
+                    found.append(f"{base}/{child.name}")
+                elif child.is_dir():
+                    for p in sorted(child.glob("*.jsonl")):
+                        if p.is_file():
+                            found.append(f"{base}/{child.name}/{p.name}")
     if cge_data_dir is not None and cge_data_dir.is_dir():
         for name in ("fgl_cache", "models", "validated_models", "datasets"):
             if (cge_data_dir / name).exists():

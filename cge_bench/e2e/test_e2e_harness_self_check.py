@@ -507,9 +507,9 @@ def test_repo_locks_snapshot_and_evidence_graph_pairs(repo_lock_snapshot: object
 
     graph_check = helpers.verify_evidence_graph_pairs(REPO_ROOT)
     assert graph_check["ok"] is True, graph_check["mismatches"]
-    assert graph_check["total_pairs"] == 19
+    assert graph_check["total_pairs"] == 20
     assert graph_check["mismatches"] == []
-    assert graph_check["verdict_counts"] == {"SUPPORTED": 11, "INCONCLUSIVE": 5, "FALSIFIED": 3}
+    assert graph_check["verdict_counts"] == {"SUPPORTED": 12, "INCONCLUSIVE": 5, "FALSIFIED": 3}
 
 
 def test_find_external_urls_in_html() -> None:

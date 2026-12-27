@@ -7,17 +7,21 @@ import json
 import math
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
 from cge_bench.catalog.verdicts import extract_verdict
-from cge_bench.config import get_hf_home
+from cge_bench.config import discover_cge_data_dir, get_hf_home
 from cge_bench.schemas import (
     ExecutionStatus,
     ModelPassport,
@@ -34,9 +38,16 @@ _ALWAYS_GUARDED_REPORTS = (
     "reports/audit/Research_Evidence_Graph.json",
     "reports/audit/experiment_registry.json",
 )
+_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
 _TAIL_CHARS = 4000
 _OUT_FLAG_RE = re.compile(r'add_argument\(\s*["\'](--out|--output|--out-json|--report)["\']')
+_MODEL_FLAG_RE = re.compile(r'add_argument\(\s*["\']--model["\']')
+
+
+class _ProbeCancelledError(Exception):
+    """Internal signal raised when cancel_event triggers during a probe."""
+
 
 _PROBE_PROMPTS = (
     "The capital of France is",
@@ -115,24 +126,74 @@ def _script_supports_out_flag(script_path: Path) -> str | None:
     return match.group(1) if match else None
 
 
+def _script_supports_model_flag(script_path: Path) -> bool:
+    if not script_path.is_file():
+        return False
+    try:
+        src = script_path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return False
+    return bool(_MODEL_FLAG_RE.search(src))
+
+
+def _is_skippable_report_file(path: Path) -> bool:
+    return "__pycache__" in path.parts or path.suffix == ".pyc"
+
+
+def _copy_report_into_artifact(src: Path, rel: Path, artifact_dir: Path, data: bytes) -> None:
+    suffix = src.suffix.lower()
+    if suffix == ".json":
+        target = artifact_dir / "output.json"
+        if not target.exists():
+            target.write_bytes(data)
+            return
+    elif suffix == ".md":
+        target = artifact_dir / "output.md"
+        if not target.exists():
+            target.write_bytes(data)
+            return
+    else:
+        return
+    extra_target = artifact_dir / "captured_reports" / rel
+    extra_target.parent.mkdir(parents=True, exist_ok=True)
+    extra_target.write_bytes(data)
+
+
 def _snapshot_guarded_files(repo_root: Path, entry: TestEntry) -> dict[Path, bytes | None]:
+    snap, _meta = _snapshot_guarded_state(repo_root, entry)
+    return snap
+
+
+def _snapshot_guarded_state(
+    repo_root: Path,
+    entry: TestEntry,
+) -> tuple[dict[Path, bytes | None], dict[Path, tuple[int, int] | None]]:
     paths: set[Path] = set()
     if entry.writes_repo_report or "v180_atg" in entry.path or "mem06" in entry.path:
+        reports_root = repo_root / "reports"
+        if reports_root.is_dir():
+            for p in reports_root.rglob("*"):
+                if p.is_file() and not _is_skippable_report_file(p):
+                    paths.add(p)
         for rel in _ALWAYS_GUARDED_REPORTS:
             paths.add(repo_root / rel)
-        # Also snapshot any existing report files referenced by the entry
         for req in entry.requires_reports:
             paths.add(repo_root / req)
     snap: dict[Path, bytes | None] = {}
+    meta: dict[Path, tuple[int, int] | None] = {}
     for p in paths:
         if p.is_file():
             try:
+                st = p.stat()
                 snap[p] = p.read_bytes()
+                meta[p] = (st.st_mtime_ns, st.st_ctime_ns)
             except OSError:
                 snap[p] = None
+                meta[p] = None
         else:
             snap[p] = None
-    return snap
+            meta[p] = None
+    return snap, meta
 
 
 def _restore_guarded_files(snap: dict[Path, bytes | None]) -> None:
@@ -146,6 +207,135 @@ def _restore_guarded_files(snap: dict[Path, bytes | None]) -> None:
                 if current != content:
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_bytes(content)
+        except OSError:
+            pass
+
+
+def _capture_and_restore_guarded_files(
+    repo_root: Path,
+    snap: dict[Path, bytes | None],
+    meta: dict[Path, tuple[int, int] | None],
+    artifact_dir: Path,
+    *,
+    capture_outputs: bool = True,
+) -> None:
+    reports_root = repo_root / "reports"
+    extra_new: list[Path] = []
+    changed: list[tuple[Path, Path, bytes]] = []
+    if reports_root.is_dir():
+        for p in sorted(reports_root.rglob("*")):
+            if not p.is_file() or _is_skippable_report_file(p):
+                continue
+            is_new = p not in snap or snap[p] is None
+            if is_new:
+                extra_new.append(p)
+            if capture_outputs:
+                try:
+                    st = p.stat()
+                    cur_bytes = p.read_bytes()
+                except OSError:
+                    continue
+                if is_new:
+                    changed.append((p, p.relative_to(reports_root), cur_bytes))
+                else:
+                    orig_bytes = snap.get(p)
+                    orig_meta = meta.get(p)
+                    cur_meta = (st.st_mtime_ns, st.st_ctime_ns)
+                    if cur_bytes != orig_bytes or (orig_meta is not None and cur_meta != orig_meta):
+                        changed.append((p, p.relative_to(reports_root), cur_bytes))
+
+    # Capture modified/new JSON before MD so output.json is prioritized cleanly
+    changed.sort(key=lambda item: (0 if item[0].suffix.lower() == ".json" else 1, str(item[1])))
+    for src, rel, data in changed:
+        try:
+            _copy_report_into_artifact(src, rel, artifact_dir, data)
+        except OSError:
+            pass
+
+    _restore_guarded_files(snap)
+    for p in extra_new:
+        try:
+            p.unlink(missing_ok=True)
+        except OSError:
+            pass
+    if reports_root.is_dir():
+        # Prune empty directories created inside reports/ during this run
+        for d in sorted((x for x in reports_root.rglob("*") if x.is_dir()), key=lambda x: len(x.parts), reverse=True):
+            if d.name == "__pycache__":
+                continue
+            try:
+                if not any(d.iterdir()):
+                    d.rmdir()
+            except OSError:
+                pass
+
+
+def _prepare_isolated_home(
+    repo_root: Path,
+    artifact_dir: Path,
+) -> tuple[Path, Path, dict[Path, tuple[bytes, int, int]]]:
+    """Create an isolated HOME inside artifact_dir with copied CGE-Studio/reports."""
+    iso_home = artifact_dir / "_iso_home"
+    iso_reports = iso_home / "CGE-Studio" / "reports"
+    (iso_reports / "mem").mkdir(parents=True, exist_ok=True)
+
+    orig_state: dict[Path, tuple[bytes, int, int]] = {}
+    src_reports = repo_root / "reports"
+    if src_reports.is_dir():
+        for src in sorted(src_reports.rglob("*")):
+            rel = src.relative_to(src_reports)
+            dst = iso_reports / rel
+            if src.is_dir():
+                if src.name != "__pycache__":
+                    dst.mkdir(parents=True, exist_ok=True)
+                continue
+            if _is_skippable_report_file(src):
+                continue
+            try:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                st = dst.stat()
+                orig_state[dst] = (dst.read_bytes(), st.st_mtime_ns, st.st_ctime_ns)
+            except OSError:
+                continue
+
+    cge_data = discover_cge_data_dir()
+    if cge_data is not None and cge_data.is_dir():
+        link = iso_home / "CGE_DATA"
+        if not link.exists() and not link.is_symlink():
+            try:
+                link.symlink_to(cge_data)
+            except OSError:
+                pass
+    return iso_home, iso_reports, orig_state
+
+
+def _capture_iso_home_outputs(
+    iso_reports: Path,
+    orig_state: dict[Path, tuple[bytes, int, int]],
+    artifact_dir: Path,
+) -> None:
+    if not iso_reports.is_dir():
+        return
+    changed: list[tuple[Path, Path, bytes]] = []
+    for p in sorted(iso_reports.rglob("*")):
+        if not p.is_file() or _is_skippable_report_file(p):
+            continue
+        if p.suffix.lower() not in (".json", ".md"):
+            continue
+        try:
+            st = p.stat()
+            cur_bytes = p.read_bytes()
+        except OSError:
+            continue
+        prev = orig_state.get(p)
+        if prev is None or cur_bytes != prev[0] or (st.st_mtime_ns, st.st_ctime_ns) != (prev[1], prev[2]):
+            changed.append((p, p.relative_to(iso_reports), cur_bytes))
+
+    changed.sort(key=lambda item: (0 if item[0].suffix.lower() == ".json" else 1, str(item[1])))
+    for src, rel, data in changed:
+        try:
+            _copy_report_into_artifact(src, rel, artifact_dir, data)
         except OSError:
             pass
 
@@ -322,8 +512,9 @@ def run_subprocess_entry(
     cancel_event: threading.Event | None = None,
     on_log: Callable[[str], None] | None = None,
     model: ModelPassport | None = None,
+    has_guppylm: bool | None = None,
 ) -> TestRunResult:
-    """Execute a pytest suite or script entry inside an isolated temp artifact dir."""
+    """Execute a pytest suite or script entry with isolated HOME and reports backup/restore."""
     started_at = _now_iso()
     t0 = time.monotonic()
     artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -350,6 +541,7 @@ def run_subprocess_entry(
     env["CGE_BENCH_ARTIFACT_DIR"] = str(artifact_dir)
     env["CGE_BENCH_MODE"] = mode
     env["CGE_BENCH_DEVICE"] = device
+    # Keep HF_HOME explicitly pinned before isolating HOME for script runs.
     env["HF_HOME"] = str(get_hf_home(ensure=True))
     env["TOKENIZERS_PARALLELISM"] = "false"
     if device == "cpu":
@@ -358,14 +550,24 @@ def run_subprocess_entry(
         env["CGE_MODEL_PATH"] = model.local_path
         env["CGE_MODEL_ID"] = model.model_id
 
+    iso_reports: Path | None = None
+    iso_orig_state: dict[Path, tuple[bytes, int, int]] = {}
+    if entry.category != "pytest_suite":
+        iso_home, iso_reports, iso_orig_state = _prepare_isolated_home(repo_root, artifact_dir)
+        env["HOME"] = str(iso_home)
+
     out_json_target = artifact_dir / "output.json"
     if entry.category == "pytest_suite":
         cmd = [sys.executable, "-m", "pytest", "-q", str(script_path)]
+        if entry.id == "pytest:iwsp_and_cli" and has_guppylm is False:
+            cmd.extend(["-k", "not test_morblm_v1_missing_bundle_compare_views_safe"])
     else:
         cmd = [sys.executable, str(script_path)]
         out_flag = _script_supports_out_flag(script_path)
         if out_flag:
             cmd.extend([out_flag, str(out_json_target)])
+        if model is not None and model.local_path and _script_supports_model_flag(script_path):
+            cmd.extend(["--model", model.local_path])
 
     stdout_path = artifact_dir / "stdout.log"
     stderr_path = artifact_dir / "stderr.log"
@@ -378,14 +580,14 @@ def run_subprocess_entry(
 
     lock_ctx = _REPO_MUTATION_LOCK if needs_guard else threading.Lock()
     with lock_ctx:
-        snap = _snapshot_guarded_files(repo_root, entry) if needs_guard else {}
+        snap, snap_meta = _snapshot_guarded_state(repo_root, entry) if needs_guard else ({}, {})
         try:
             if on_log:
                 on_log(f"[{entry.id}] start: {' '.join(cmd)}")
             with stdout_path.open("wb") as out_fh, stderr_path.open("wb") as err_fh:
                 proc = subprocess.Popen(
                     cmd,
-                    cwd=str(artifact_dir) if entry.category != "pytest_suite" and not entry.requires_reports else str(repo_root),
+                    cwd=str(repo_root),
                     env=env,
                     stdout=out_fh,
                     stderr=err_fh,
@@ -408,7 +610,15 @@ def run_subprocess_entry(
                 exit_code = proc.returncode
         finally:
             if snap:
-                _restore_guarded_files(snap)
+                _capture_and_restore_guarded_files(
+                    repo_root,
+                    snap,
+                    snap_meta,
+                    artifact_dir,
+                    capture_outputs=(entry.category != "pytest_suite"),
+                )
+            if iso_reports is not None:
+                _capture_iso_home_outputs(iso_reports, iso_orig_state, artifact_dir)
 
     latency = round(time.monotonic() - t0, 4)
     stdout = stdout_path.read_text(encoding="utf-8", errors="replace") if stdout_path.is_file() else ""
@@ -491,10 +701,37 @@ def run_subprocess_entry(
     )
 
 
-def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict[str, Any]:
-    """Run real forward-hook geometry, logit-margin, and quantization stability probes on a local HF model."""
+def _prompt_byte_hash_ids(prompts: list[str], seq_len: int, vocab_size: int) -> list[list[int]]:
+    """Expand each prompt's UTF-8 bytes deterministically into bounded token IDs."""
+    mod = max(2, int(vocab_size))
+    rows: list[list[int]] = []
+    for prompt in prompts:
+        raw = prompt.encode("utf-8")
+        stream = bytearray()
+        counter = 0
+        while len(stream) < seq_len * 2:
+            stream.extend(hashlib.sha256(raw + counter.to_bytes(4, "little")).digest())
+            counter += 1
+        ids = [
+            int.from_bytes(stream[i * 2 : i * 2 + 2], "little") % mod
+            for i in range(seq_len)
+        ]
+        rows.append(ids)
+    return rows
+
+
+def _probe_single_hf_model(
+    model: ModelPassport,
+    device: str,
+    mode: str,
+    cancel_event: threading.Event | None = None,
+) -> dict[str, Any]:
+    """Run forward-hook geometry, logit-margin, and logit-rounding probes on a local HF model."""
     import torch  # noqa: PLC0415
-    from transformers import AutoModelForCausalLM  # noqa: PLC0415
+    from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: PLC0415
+
+    if cancel_event is not None and cancel_event.is_set():
+        raise _ProbeCancelledError("Cancelled before model load")
 
     if not model.local_path:
         raise FileNotFoundError(f"Model {model.model_id} has no local_path for white-box adapter")
@@ -505,12 +742,27 @@ def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict
 
     use_device = "cuda" if (device == "cuda" and torch.cuda.is_available()) else "cpu"
     t_load0 = time.monotonic()
-    hf_model = AutoModelForCausalLM.from_pretrained(
-        str(local_dir),
-        local_files_only=True,
-        torch_dtype=torch.float32,
-        low_cpu_mem_usage=False,
-    )
+    try:
+        hf_model = AutoModelForCausalLM.from_pretrained(
+            str(local_dir),
+            local_files_only=True,
+            torch_dtype=torch.float32,
+            low_cpu_mem_usage=True,
+        )
+    except Exception:
+        if cancel_event is not None and cancel_event.is_set():
+            raise _ProbeCancelledError("Cancelled during model load")
+        hf_model = AutoModelForCausalLM.from_pretrained(
+            str(local_dir),
+            local_files_only=True,
+            torch_dtype=torch.float32,
+            low_cpu_mem_usage=False,
+        )
+
+    if cancel_event is not None and cancel_event.is_set():
+        del hf_model
+        raise _ProbeCancelledError("Cancelled after model load")
+
     hf_model.to(use_device)
     hf_model.eval()
     load_sec = round(time.monotonic() - t_load0, 4)
@@ -518,11 +770,43 @@ def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict
     accessor, blocks = resolve_block_accessor(hf_model, model.block_accessor)
     vocab_size = int(getattr(hf_model.config, "vocab_size", 128) or 128)
 
-    # Deterministic synthetic token ids bounded to vocab_size (works even without tokenizer files)
-    gen = torch.Generator(device="cpu").manual_seed(42)
-    n_prompts = 4 if mode == "fast" else len(_PROBE_PROMPTS)
+    prompts = list(_PROBE_PROMPTS[:4] if mode == "fast" else _PROBE_PROMPTS)
     seq_len = 12 if mode == "fast" else 20
-    input_ids = torch.randint(0, max(2, vocab_size), (n_prompts, seq_len), generator=gen).to(use_device)
+    attention_mask = None
+    last_positions = None
+    input_mode = "deterministic_fallback"
+    tokens_total = len(prompts) * seq_len
+
+    try:
+        tok = AutoTokenizer.from_pretrained(str(local_dir), local_files_only=True)
+        tok.padding_side = "right"
+        if tok.pad_token_id is None:
+            tok.pad_token_id = tok.eos_token_id if tok.eos_token_id is not None else 0
+        enc = tok(
+            prompts,
+            padding=True,
+            truncation=True,
+            max_length=64 if mode == "fast" else 128,
+            return_tensors="pt",
+        )
+        raw_ids = enc.get("input_ids")
+        if raw_ids is not None and raw_ids.ndim == 2 and raw_ids.shape[0] == len(prompts) and raw_ids.shape[1] >= 1:
+            input_ids = raw_ids.clamp(min=0, max=max(0, vocab_size - 1)).to(use_device)
+            raw_mask = enc.get("attention_mask")
+            if raw_mask is not None and raw_mask.shape == raw_ids.shape:
+                attention_mask = raw_mask.to(use_device)
+                last_positions = torch.clamp(attention_mask.sum(dim=1) - 1, min=0)
+                tokens_total = max(1, int(attention_mask.sum().item()))
+            else:
+                tokens_total = max(1, int(input_ids.numel()))
+            input_mode = "tokenizer_prompts"
+        else:
+            raise ValueError("Tokenizer returned empty input_ids")
+    except Exception:
+        id_rows = _prompt_byte_hash_ids(prompts, seq_len=seq_len, vocab_size=vocab_size)
+        input_ids = torch.tensor(id_rows, dtype=torch.long, device=use_device)
+        tokens_total = len(prompts) * seq_len
+        input_mode = "deterministic_fallback"
 
     layer_norms: dict[str, list[float]] = {}
     handles = []
@@ -535,23 +819,50 @@ def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict
                 layer_norms.setdefault(f"layer_{_i}", []).append(val)
         handles.append(blocks[idx].register_forward_hook(_hook))
 
+    if cancel_event is not None and cancel_event.is_set():
+        for h in handles:
+            h.remove()
+        del hf_model
+        raise _ProbeCancelledError("Cancelled before forward pass")
+
     t_fwd0 = time.monotonic()
     try:
         with torch.no_grad():
-            outputs = hf_model(input_ids=input_ids, output_hidden_states=True)
+            if attention_mask is not None:
+                try:
+                    outputs = hf_model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        output_hidden_states=True,
+                    )
+                except TypeError:
+                    outputs = hf_model(input_ids=input_ids, output_hidden_states=True)
+            else:
+                outputs = hf_model(input_ids=input_ids, output_hidden_states=True)
     finally:
         for h in handles:
             h.remove()
     fwd_sec = max(1e-6, time.monotonic() - t_fwd0)
 
-    logits = outputs.logits[:, -1, :].float()
+    if last_positions is not None:
+        batch_idx = torch.arange(outputs.logits.shape[0], device=outputs.logits.device)
+        pos_idx = last_positions.to(outputs.logits.device)
+        logits = outputs.logits[batch_idx, pos_idx, :].float()
+        hs_last = (
+            outputs.hidden_states[-1][batch_idx, pos_idx, :].float()
+            if outputs.hidden_states
+            else None
+        )
+    else:
+        logits = outputs.logits[:, -1, :].float()
+        hs_last = outputs.hidden_states[-1][:, -1, :].float() if outputs.hidden_states else None
+
     probs = torch.softmax(logits, dim=-1)
     entropy = float((-(probs * torch.clamp(probs, min=1e-12).log()).sum(dim=-1)).mean().item())
     top2 = torch.topk(logits, k=min(2, logits.shape[-1]), dim=-1).values
     logit_margin = float((top2[:, 0] - top2[:, -1]).mean().item()) if top2.shape[-1] >= 2 else 0.0
 
     # Last hidden-state anisotropy (mean pairwise cosine across prompts)
-    hs_last = outputs.hidden_states[-1][:, -1, :].float() if outputs.hidden_states else None
     anisotropy = 0.0
     eff_rank = 0.0
     if hs_last is not None and hs_last.shape[0] >= 2:
@@ -563,18 +874,16 @@ def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict
         p_sv = svals / torch.clamp(svals.sum(), min=1e-8)
         eff_rank = float(math.exp(float((-(p_sv * torch.clamp(p_sv, min=1e-12).log()).sum()).item())))
 
-    # Perturbation / INT8-like rounding stability on last logits
+    # Symmetric INT8-like rounding cosine on FP32 last-token logits (not weight quantization)
     with torch.no_grad():
-        noisy_logits = logits + 0.0
         scale = float(torch.clamp(logits.abs().max(), min=1e-6).item())
         quant_logits = torch.round(logits / (scale / 127.0)) * (scale / 127.0)
         q_cos = float(
             torch.nn.functional.cosine_similarity(
-                noisy_logits.reshape(-1), quant_logits.reshape(-1), dim=0
+                logits.reshape(-1), quant_logits.reshape(-1), dim=0
             ).item()
         )
 
-    tokens_total = int(n_prompts * seq_len)
     tps = round(tokens_total / fwd_sec, 2)
     param_count = int(sum(p.numel() for p in hf_model.parameters()))
 
@@ -586,6 +895,7 @@ def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict
         "block_accessor": accessor or model.block_accessor,
         "num_blocks_resolved": len(blocks),
         "params_loaded": param_count,
+        "input_mode": input_mode,
         "load_sec": load_sec,
         "forward_sec": round(fwd_sec, 4),
         "throughput_tok_s": tps,
@@ -594,6 +904,7 @@ def _probe_single_hf_model(model: ModelPassport, device: str, mode: str) -> dict
         "hidden_anisotropy": round(anisotropy, 5),
         "hidden_effective_rank": round(eff_rank, 4),
         "int8_logit_cosine": round(q_cos, 6),
+        "int8_logit_cosine_note": "symmetric_int8_logit_rounding_cosine_fp32_backbone",
         "layer_mean_norms": {k: round(sum(v) / len(v), 5) for k, v in layer_norms.items()},
         "finite_outputs": bool(torch.isfinite(logits).all().item()),
     }
@@ -608,24 +919,62 @@ def run_hf_adapted_entry(
     execution_mode: str,
     mode: str,
     device: str,
+    cancel_event: threading.Event | None = None,
     on_log: Callable[[str], None] | None = None,
+    fallback_from: str | None = None,
+    hf_direct_error: str | None = None,
 ) -> TestRunResult:
-    """Execute a genuine HF-adapted single or pairwise white-box probe."""
+    """Execute an HF-adapted single or multi-model (up to 4) white-box probe."""
     started_at = _now_iso()
     t0 = time.monotonic()
     artifact_dir.mkdir(parents=True, exist_ok=True)
+    selected = list(models)[:4]
+    if not selected:
+        return make_skipped_result(
+            run_id,
+            entry,
+            ExecutionStatus.SKIPPED_INCOMPATIBLE,
+            execution_mode,
+            "No local HuggingFace white-box model available for HF adapter.",
+            artifact_dir,
+        )
+
     if on_log:
-        on_log(f"[{entry.id}] hf_adapter ({execution_mode}) on {[m.display_name for m in models]}")
+        on_log(f"[{entry.id}] hf_adapter ({execution_mode}) on {[m.display_name for m in selected]}")
 
     try:
-        profiles = [_probe_single_hf_model(m, device=device, mode=mode) for m in models]
+        profiles = [
+            _probe_single_hf_model(m, device=device, mode=mode, cancel_event=cancel_event)
+            for m in selected
+        ]
+    except _ProbeCancelledError:
+        latency = round(time.monotonic() - t0, 4)
+        return TestRunResult(
+            run_id=run_id,
+            test_id=entry.id,
+            model_id=selected[0].model_id,
+            compared_model_ids=[m.model_id for m in selected],
+            execution_mode=execution_mode,
+            execution_status=ExecutionStatus.CANCELLED,
+            scientific_verdict=ScientificVerdict.NOT_APPLICABLE,
+            verdict_raw="CANCELLED",
+            verdict_rule="cancelled_by_user",
+            caveat_codes=sorted(set(list(entry.caveat_codes) + ["HF_ADAPTED_NON_CANONICAL"])),
+            metrics={"latency_sec": latency},
+            latency_sec=latency,
+            exit_code=None,
+            artifact_dir=str(artifact_dir),
+            reason="Cancelled by user",
+            started_at=started_at,
+            finished_at=_now_iso(),
+        )
     except Exception as exc:
         latency = round(time.monotonic() - t0, 4)
         return TestRunResult(
             run_id=run_id,
             test_id=entry.id,
-            model_id=models[0].model_id if models else None,
-            compared_model_ids=[m.model_id for m in models],
+            model_id=selected[0].model_id,
+            compared_model_ids=[m.model_id for m in selected],
             execution_mode=execution_mode,
             execution_status=ExecutionStatus.ERROR,
             scientific_verdict=ScientificVerdict.NOT_APPLICABLE,
@@ -644,15 +993,40 @@ def run_hf_adapted_entry(
 
     latency = round(time.monotonic() - t0, 4)
     all_finite = all(p["finite_outputs"] for p in profiles)
+    per_model: dict[str, dict[str, Any]] = {
+        p["model_id"]: {
+            "throughput_tok_s": p["throughput_tok_s"],
+            "mean_entropy": p["mean_entropy"],
+            "mean_logit_margin": p["mean_logit_margin"],
+            "hidden_anisotropy": p["hidden_anisotropy"],
+            "hidden_effective_rank": p["hidden_effective_rank"],
+            "int8_logit_cosine": p["int8_logit_cosine"],
+            "load_sec": p["load_sec"],
+            "forward_sec": p["forward_sec"],
+            "finite_outputs": p["finite_outputs"],
+            "input_mode": p["input_mode"],
+        }
+        for p in profiles
+    }
+
     payload: dict[str, Any] = {
         "test_id": entry.id,
         "execution_mode": execution_mode,
         "adapter": "UniversalModelAdapter",
         "mode": mode,
         "models": profiles,
+        "per_model": per_model,
         "all_finite": all_finite,
-        "note": "HF-adapted geometric/activation probe (distinct from canonical Guppy/MorbLM run).",
+        "int8_logit_cosine_note": "Measures symmetric INT8-like rounding cosine on FP32 logits (not backbone weight quantization).",
+        "note": (
+            "HF-adapted geometric/activation probe using tokenized _PROBE_PROMPTS "
+            "(deterministic prompt-byte fallback when no tokenizer files exist); "
+            "distinct from canonical Guppy/MorbLM experiment scripts."
+        ),
     }
+    if fallback_from:
+        payload["fallback_from"] = fallback_from
+        payload["hf_direct_error"] = hf_direct_error
     if len(profiles) >= 2:
         a, b = profiles[0], profiles[1]
         payload["comparison_deltas"] = {
@@ -683,16 +1057,28 @@ def run_hf_adapted_entry(
         "mean_entropy": profiles[0]["mean_entropy"],
         "hidden_anisotropy": profiles[0]["hidden_anisotropy"],
         "int8_logit_cosine": profiles[0]["int8_logit_cosine"],
+        "int8_logit_cosine_note": "symmetric_int8_logit_rounding_cosine_fp32_backbone",
+        "input_mode": profiles[0]["input_mode"],
         "model_count": len(profiles),
+        "per_model": per_model,
     }
+    if fallback_from:
+        metrics["fallback_from"] = fallback_from
+        if hf_direct_error:
+            metrics["hf_direct_error"] = hf_direct_error
     if "comparison_deltas" in payload:
         metrics.update({f"delta_{k}": v for k, v in payload["comparison_deltas"].items()})
 
+    reason = (
+        f"Fallback from {fallback_from} to UniversalModelAdapter (HF_ADAPTED_NON_CANONICAL): {hf_direct_error}"
+        if fallback_from
+        else "Executed via UniversalModelAdapter (HF-adapted probe)."
+    )
     return TestRunResult(
         run_id=run_id,
         test_id=entry.id,
-        model_id=models[0].model_id if models else None,
-        compared_model_ids=[m.model_id for m in models],
+        model_id=selected[0].model_id,
+        compared_model_ids=[m.model_id for m in selected],
         execution_mode=execution_mode,
         execution_status=ExecutionStatus.PASSED if all_finite else ExecutionStatus.FAILED,
         scientific_verdict=sci_verdict,
@@ -706,7 +1092,347 @@ def run_hf_adapted_entry(
         artifact_dir=str(artifact_dir),
         output_json_path=str(out_path),
         output_sha256=_sha256_bytes(raw),
-        reason="Executed via UniversalModelAdapter (HF-adapted probe).",
+        reason=reason,
+        started_at=started_at,
+        finished_at=_now_iso(),
+    )
+
+
+def _is_loopback_url(url: str) -> bool:
+    parsed = urllib.parse.urlsplit(url)
+    return (parsed.hostname or "").lower() in _LOOPBACK_HOSTS
+
+
+def _scrub_secret(text: str, secret: str | None) -> str:
+    if not secret:
+        return text
+    return text.replace(secret, "[REDACTED]")
+
+
+def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: float) -> tuple[int, Any]:
+    body = json.dumps(payload).encode("utf-8")
+    req_headers = dict(headers)
+    req_headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=req_headers, method="POST")
+    handlers: list[Any] = [urllib.request.ProxyHandler({})] if _is_loopback_url(url) else []
+    opener = urllib.request.build_opener(*handlers)
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            return int(resp.getcode()), json.loads(raw)
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        try:
+            parsed: Any = json.loads(raw)
+        except Exception:
+            parsed = raw[:300]
+        return int(exc.code), parsed
+
+
+def _probe_single_api_model(
+    model: ModelPassport,
+    prompts: list[str],
+    *,
+    timeout_sec: float,
+    api_key: str | None = None,
+    cancel_event: threading.Event | None = None,
+) -> dict[str, Any]:
+    base = (model.api_base_url or model.source_uri or "").rstrip("/")
+    if not base:
+        raise ValueError(f"Model {model.model_id} has no api_base_url")
+    model_name = (model.api_model_name or model.display_name).strip()
+
+    headers = {"Accept": "application/json", "User-Agent": "cge-bench/0.1"}
+    if api_key and api_key.strip():
+        headers["Authorization"] = f"Bearer {api_key.strip()}"
+
+    chat_url = f"{base}/chat/completions" if base.endswith("/v1") else f"{base}/v1/chat/completions"
+    comp_url = f"{base}/completions" if base.endswith("/v1") else f"{base}/v1/completions"
+    ollama_base = base[:-3] if base.endswith("/v1") else base
+    ollama_url = f"{ollama_base}/api/generate"
+
+    t0 = time.monotonic()
+    ok_count = 0
+    total_tokens = 0
+    snippets: list[str] = []
+    errors: list[str] = []
+    endpoint_used: str | None = None
+
+    for prompt in prompts:
+        if cancel_event is not None and cancel_event.is_set():
+            raise _ProbeCancelledError("Cancelled during black-box API probe")
+        candidates = (
+            (
+                "/v1/chat/completions",
+                chat_url,
+                {
+                    "model": model_name,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "max_tokens": 32,
+                    "temperature": 0.0,
+                },
+            ),
+            (
+                "/v1/completions",
+                comp_url,
+                {
+                    "model": model_name,
+                    "prompt": prompt,
+                    "max_tokens": 32,
+                    "temperature": 0.0,
+                },
+            ),
+            (
+                "/api/generate",
+                ollama_url,
+                {
+                    "model": model_name,
+                    "prompt": prompt,
+                    "stream": False,
+                },
+            ),
+        )
+        matched = False
+        last_err = ""
+        for ep_name, ep_url, payload in candidates:
+            try:
+                status, data = _post_json(ep_url, payload, headers, timeout=timeout_sec)
+            except Exception as exc:
+                last_err = _scrub_secret(f"{ep_name}: {type(exc).__name__}: {exc}", api_key)
+                continue
+            if 200 <= status < 300 and isinstance(data, dict):
+                snippet = ""
+                toks = 0
+                if ep_name == "/v1/chat/completions":
+                    choices = data.get("choices")
+                    if isinstance(choices, list) and choices:
+                        msg = choices[0].get("message") if isinstance(choices[0], dict) else None
+                        if isinstance(msg, dict) and msg.get("content") is not None:
+                            snippet = str(msg["content"])
+                    usage = data.get("usage")
+                    if isinstance(usage, dict) and isinstance(usage.get("completion_tokens"), (int, float)):
+                        toks = int(usage["completion_tokens"])
+                elif ep_name == "/v1/completions":
+                    choices = data.get("choices")
+                    if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+                        snippet = str(choices[0].get("text") or "")
+                    usage = data.get("usage")
+                    if isinstance(usage, dict) and isinstance(usage.get("completion_tokens"), (int, float)):
+                        toks = int(usage["completion_tokens"])
+                else:
+                    snippet = str(data.get("response") or "")
+                    if isinstance(data.get("eval_count"), (int, float)):
+                        toks = int(data["eval_count"])
+                ok_count += 1
+                total_tokens += max(0, toks)
+                snippets.append(_scrub_secret(snippet[:160], api_key))
+                endpoint_used = ep_name
+                matched = True
+                break
+            last_err = _scrub_secret(f"{ep_name}: HTTP {status}", api_key)
+            if status in (401, 403):
+                # Auth failure will apply across endpoints; stop fallback attempts cleanly.
+                break
+        if not matched and last_err:
+            errors.append(last_err)
+
+    dur = max(1e-6, time.monotonic() - t0)
+    return {
+        "model_id": model.model_id,
+        "display_name": model.display_name,
+        "api_model_name": model_name,
+        "endpoint_used": endpoint_used,
+        "total_prompts": len(prompts),
+        "success_count": ok_count,
+        "api_success_rate": round(ok_count / max(1, len(prompts)), 4),
+        "latency_sec": round(dur, 4),
+        "avg_prompt_latency_sec": round(dur / max(1, len(prompts)), 4),
+        "resp_per_sec": round(ok_count / dur, 4),
+        "completion_tokens": total_tokens if total_tokens > 0 else None,
+        "throughput_tok_s": round(total_tokens / dur, 2) if total_tokens > 0 else None,
+        "snippets": snippets,
+        "errors": errors,
+    }
+
+
+def run_black_box_api_entry(
+    *,
+    run_id: str,
+    entry: TestEntry,
+    models: list[ModelPassport],
+    artifact_dir: Path,
+    execution_mode: str,
+    mode: str,
+    timeout_sec: int = 30,
+    cancel_event: threading.Event | None = None,
+    on_log: Callable[[str], None] | None = None,
+    api_keys: dict[str, str] | None = None,
+) -> TestRunResult:
+    """Probe black-box OpenAI-compatible or Ollama API models on TEXT_GEN_ONLY prompts."""
+    started_at = _now_iso()
+    t0 = time.monotonic()
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    selected = list(models)[:4]
+    if not selected:
+        return make_skipped_result(
+            run_id,
+            entry,
+            ExecutionStatus.SKIPPED_INCOMPATIBLE,
+            execution_mode,
+            "No black-box API model available for text-generation probe.",
+            artifact_dir,
+        )
+
+    prompts = list(_PROBE_PROMPTS[:2] if mode == "fast" else _PROBE_PROMPTS[:4])
+    per_req_timeout = max(1.0, min(float(timeout_sec), 30.0))
+    if on_log:
+        on_log(f"[{entry.id}] black_box_api_probe on {[m.display_name for m in selected]} ({len(prompts)} prompts)")
+
+    profiles: list[dict[str, Any]] = []
+    try:
+        for m in selected:
+            key = (api_keys or {}).get(m.model_id)
+            profiles.append(
+                _probe_single_api_model(
+                    m,
+                    prompts,
+                    timeout_sec=per_req_timeout,
+                    api_key=key,
+                    cancel_event=cancel_event,
+                )
+            )
+    except _ProbeCancelledError:
+        latency = round(time.monotonic() - t0, 4)
+        return TestRunResult(
+            run_id=run_id,
+            test_id=entry.id,
+            model_id=selected[0].model_id,
+            compared_model_ids=[m.model_id for m in selected],
+            execution_mode=execution_mode,
+            execution_status=ExecutionStatus.CANCELLED,
+            scientific_verdict=ScientificVerdict.NOT_APPLICABLE,
+            verdict_raw="CANCELLED",
+            verdict_rule="cancelled_by_user",
+            caveat_codes=sorted(set(list(entry.caveat_codes) + ["BLACK_BOX_API_PROBE"])),
+            metrics={"latency_sec": latency},
+            latency_sec=latency,
+            exit_code=None,
+            artifact_dir=str(artifact_dir),
+            reason="Cancelled by user",
+            started_at=started_at,
+            finished_at=_now_iso(),
+        )
+    except Exception as exc:
+        latency = round(time.monotonic() - t0, 4)
+        err_msg = f"{type(exc).__name__}: {exc}"
+        for k in (api_keys or {}).values():
+            err_msg = _scrub_secret(err_msg, k)
+        return TestRunResult(
+            run_id=run_id,
+            test_id=entry.id,
+            model_id=selected[0].model_id,
+            compared_model_ids=[m.model_id for m in selected],
+            execution_mode=execution_mode,
+            execution_status=ExecutionStatus.ERROR,
+            scientific_verdict=ScientificVerdict.NOT_APPLICABLE,
+            verdict_raw="API_PROBE_ERROR",
+            verdict_rule="black_box_api_exception",
+            caveat_codes=sorted(set(list(entry.caveat_codes) + ["BLACK_BOX_API_PROBE"])),
+            metrics={"latency_sec": latency},
+            latency_sec=latency,
+            exit_code=1,
+            stderr_tail=err_msg,
+            artifact_dir=str(artifact_dir),
+            reason=err_msg,
+            started_at=started_at,
+            finished_at=_now_iso(),
+        )
+
+    latency = round(time.monotonic() - t0, 4)
+    all_ok = all(p["success_count"] > 0 for p in profiles)
+    per_model: dict[str, dict[str, Any]] = {
+        p["model_id"]: {
+            "throughput_tok_s": p["throughput_tok_s"],
+            "resp_per_sec": p["resp_per_sec"],
+            "api_success_rate": p["api_success_rate"],
+            "success_count": p["success_count"],
+            "total_prompts": p["total_prompts"],
+            "latency_sec": p["latency_sec"],
+            "endpoint_used": p["endpoint_used"],
+        }
+        for p in profiles
+    }
+    payload: dict[str, Any] = {
+        "test_id": entry.id,
+        "execution_mode": execution_mode,
+        "adapter": "BlackBoxAPIProbe",
+        "mode": mode,
+        "models": profiles,
+        "per_model": per_model,
+        "all_ok": all_ok,
+        "note": "Black-box HTTP text-generation latency/availability probe (no white-box hooks/logits).",
+    }
+    if len(profiles) >= 2:
+        a, b = profiles[0], profiles[1]
+        deltas: dict[str, Any] = {
+            "latency_delta_sec": round(b["latency_sec"] - a["latency_sec"], 4),
+            "resp_per_sec_ratio_b_over_a": round(
+                b["resp_per_sec"] / max(1e-6, a["resp_per_sec"]), 4
+            ),
+            "api_success_rate_delta": round(b["api_success_rate"] - a["api_success_rate"], 4),
+        }
+        if a["throughput_tok_s"] is not None and b["throughput_tok_s"] is not None:
+            deltas["throughput_ratio_b_over_a"] = round(
+                b["throughput_tok_s"] / max(1e-6, a["throughput_tok_s"]), 4
+            )
+        payload["comparison_deltas"] = deltas
+
+    out_path = artifact_dir / "output.json"
+    raw = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    out_path.write_bytes(raw)
+
+    if entry.verdict_schema == "NO_EXPLICIT_VERDICT":
+        sci_verdict = ScientificVerdict.RECORDED_NO_THRESHOLD
+        raw_v = "RECORDED_API_PROBE"
+    else:
+        sci_verdict = ScientificVerdict.PARTIAL if all_ok else ScientificVerdict.INCONCLUSIVE
+        raw_v = "BLACK_BOX_API_PROBE"
+
+    metrics: dict[str, Any] = {
+        "latency_sec": latency,
+        "model_count": len(profiles),
+        "api_success_rate": profiles[0]["api_success_rate"],
+        "resp_per_sec": profiles[0]["resp_per_sec"],
+        "per_model": per_model,
+    }
+    if profiles[0]["throughput_tok_s"] is not None:
+        metrics["throughput_tok_s"] = profiles[0]["throughput_tok_s"]
+    if "comparison_deltas" in payload:
+        metrics.update({f"delta_{k}": v for k, v in payload["comparison_deltas"].items()})
+
+    return TestRunResult(
+        run_id=run_id,
+        test_id=entry.id,
+        model_id=selected[0].model_id,
+        compared_model_ids=[m.model_id for m in selected],
+        execution_mode=execution_mode,
+        execution_status=ExecutionStatus.PASSED if all_ok else ExecutionStatus.FAILED,
+        scientific_verdict=sci_verdict,
+        verdict_raw=raw_v,
+        verdict_rule="black_box_api_text_gen_probe",
+        oracle_ceiling_flag=False,
+        caveat_codes=sorted(set(list(entry.caveat_codes) + ["BLACK_BOX_API_PROBE"])),
+        metrics=metrics,
+        latency_sec=latency,
+        exit_code=0 if all_ok else 1,
+        artifact_dir=str(artifact_dir),
+        output_json_path=str(out_path),
+        output_sha256=_sha256_bytes(raw),
+        reason=(
+            "Executed HTTP text-generation probe against black-box API."
+            if all_ok
+            else "; ".join(err for p in profiles for err in p["errors"])[:400] or "API probe failed."
+        ),
         started_at=started_at,
         finished_at=_now_iso(),
     )

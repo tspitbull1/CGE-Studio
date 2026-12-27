@@ -503,9 +503,9 @@ def create_app(repo_root: Path | None = None) -> FastAPI:
     @app.post("/api/runs/{run_id}/cancel")
     async def api_runs_cancel(run_id: str) -> dict[str, Any]:
         rid = _validate_run_id_param(run_id)
-        if not executor.cancel_run(rid):
+        if executor.get_run_state(rid) is None:
             raise HTTPException(status_code=404, detail="Run not found")
-        return {"run_id": rid, "cancelled": True}
+        return {"run_id": rid, "cancelled": bool(executor.cancel_run(rid))}
 
     @app.get("/api/runs/{run_id}/export/{fmt}")
     async def api_runs_export(run_id: str, fmt: str, lang: str = Query(default="uk")) -> Any:

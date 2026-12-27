@@ -375,7 +375,9 @@ def test_catalog_completeness_192_entries_and_disk_parity():
         for c in e.caveat_codes:
             assert c in CAVEAT_DESCRIPTIONS, f"Missing caveat description for {c}"
 
-    # AST test_fn_count parity summing to exactly 96
+    # Static fallback sums to 96; live AST refresh with REPO_ROOT sums to 97 (PR #139 added fgl11c test).
+    static_pytest_total = sum(e.test_fn_count for e in load_catalog() if e.category == "pytest_suite")
+    assert static_pytest_total == 96
     ast_total = 0
     for e in pytest_entries:
         tree = ast.parse((REPO_ROOT / e.path).read_text(encoding="utf-8"))
@@ -386,7 +388,7 @@ def test_catalog_completeness_192_entries_and_disk_parity():
         )
         assert e.test_fn_count == fn_count, f"test_fn_count mismatch for {e.id}: {e.test_fn_count} != {fn_count}"
         ast_total += fn_count
-    assert ast_total == 96
+    assert ast_total == 97
 
     # Reconciled run_* verdict schema totals
     vs_counts = Counter(e.verdict_schema for e in run_entries)

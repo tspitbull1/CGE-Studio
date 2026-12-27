@@ -30,11 +30,27 @@ def export_json(run: BenchmarkRun) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
+def _fmt_models(r: Any) -> str:
+    if r.compared_model_ids:
+        return ", ".join(r.compared_model_ids)
+    if r.model_id:
+        return r.model_id
+    return "no_llm"
+
+
+def _fmt_num(val: Any, spec: str, suffix: str = "") -> str:
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        return f"{val:{spec}}{suffix}"
+    return "—"
+
+
 def export_markdown(run: BenchmarkRun, lang: str = "uk") -> str:
     """Render a bilingual XSS-escaped Markdown report separating Passed vs Positive axes."""
     is_uk = lang.lower().startswith("uk")
     analysis = (run.analysis_uk if is_uk else run.analysis_en) or generate_analysis(run, lang="uk" if is_uk else "en")
     hm = analysis["headline_metrics"]
+    model_rows = analysis.get("model_comparison") or []
+    h2h = analysis.get("head_to_head")
 
     lines: list[str] = []
     if is_uk:
@@ -70,6 +86,41 @@ def export_markdown(run: BenchmarkRun, lang: str = "uk") -> str:
             )
         lines.append("")
 
+    if model_rows:
+        lines.append("## Порівняння моделей" if is_uk else "## Model Comparison")
+        lines.append("")
+        lines.append("| Model | Tests | Passed | Positive | Negative | Avg Latency (s) | Avg Throughput (tok/s) | Mean Entropy | Anisotropy | INT8 Cosine |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for row in model_rows:
+            lines.append(
+                f"| {_md_esc(row.get('display_name') or row.get('model_id'))} "
+                f"| {int(row.get('tests_count', 0))} "
+                f"| {int(row.get('passed', 0))} "
+                f"| {int(row.get('positive', 0))} "
+                f"| {int(row.get('negative', 0))} "
+                f"| {_fmt_num(row.get('avg_latency_sec'), '.3f')} "
+                f"| {_fmt_num(row.get('avg_throughput_tok_s'), '.2f')} "
+                f"| {_fmt_num(row.get('mean_entropy'), '.5f')} "
+                f"| {_fmt_num(row.get('hidden_anisotropy'), '.5f')} "
+                f"| {_fmt_num(row.get('int8_logit_cosine'), '.6f')} |"
+            )
+        lines.append("")
+        if isinstance(h2h, dict):
+            lines.append("### Дельти віч-на-віч (B − A)" if is_uk else "### Head-to-Head Deltas (B − A)")
+            lines.append("")
+            lines.append(
+                f"- **A:** {_md_esc(h2h.get('model_a_name') or h2h.get('model_a_id'))} · "
+                f"**B:** {_md_esc(h2h.get('model_b_name') or h2h.get('model_b_id'))}"
+            )
+            lines.append(f"- **passed_delta:** {_fmt_num(h2h.get('passed_delta'), '+d')}")
+            lines.append(f"- **positive_delta:** {_fmt_num(h2h.get('positive_delta'), '+d')}")
+            lines.append(f"- **latency_delta_sec:** {_fmt_num(h2h.get('latency_delta_sec'), '+.3f', 's')}")
+            lines.append(f"- **throughput_ratio_b_over_a:** {_fmt_num(h2h.get('throughput_ratio_b_over_a'), '.4f', 'x')}")
+            lines.append(f"- **mean_entropy_delta:** {_fmt_num(h2h.get('mean_entropy_delta'), '+.5f')}")
+            lines.append(f"- **anisotropy_delta:** {_fmt_num(h2h.get('anisotropy_delta'), '+.5f')}")
+            lines.append(f"- **int8_cosine_delta:** {_fmt_num(h2h.get('int8_cosine_delta'), '+.6f')}")
+            lines.append("")
+
     lines.append("## Двоосьова зведена таблиця (Execution vs Scientific)" if is_uk else "## Two-Axis Summary (Execution vs Scientific)")
     lines.append("")
     lines.append(
@@ -86,12 +137,12 @@ def export_markdown(run: BenchmarkRun, lang: str = "uk") -> str:
 
     lines.append("## Детальні результати" if is_uk else "## Detailed Results")
     lines.append("")
-    lines.append("| Test ID | Execution Status | Scientific Verdict | Latency (s) | Caveats |")
-    lines.append("|---|---|---|---|---|")
+    lines.append("| Test ID | Model(s) | Execution Status | Scientific Verdict | Latency (s) | Caveats |")
+    lines.append("|---|---|---|---|---|---|")
     for r in run.results:
         cav = ", ".join(r.caveat_codes) if r.caveat_codes else "-"
         lines.append(
-            f"| `{_md_esc(r.test_id)}` | `{_md_esc(r.execution_status.value)}` "
+            f"| `{_md_esc(r.test_id)}` | `{_md_esc(_fmt_models(r))}` | `{_md_esc(r.execution_status.value)}` "
             f"| `{_md_esc(r.scientific_verdict.value)}` | {r.latency_sec:.3f} | {_md_esc(cav)} |"
         )
     lines.append("")
@@ -161,6 +212,8 @@ def export_html(run: BenchmarkRun, lang: str = "uk") -> str:
     is_uk = lang.lower().startswith("uk")
     analysis = (run.analysis_uk if is_uk else run.analysis_en) or generate_analysis(run, lang="uk" if is_uk else "en")
     hm = analysis["headline_metrics"]
+    model_rows = analysis.get("model_comparison") or []
+    h2h = analysis.get("head_to_head")
 
     rows_html = []
     for r in run.results:
@@ -168,6 +221,7 @@ def export_html(run: BenchmarkRun, lang: str = "uk") -> str:
         rows_html.append(
             "<tr>"
             f"<td><code>{_esc(r.test_id)}</code></td>"
+            f"<td><code>{_esc(_fmt_models(r))}</code></td>"
             f"<td><span class='badge exec'>{_esc(r.execution_status.value)}</span></td>"
             f"<td><span class='badge sci'>{_esc(r.scientific_verdict.value)}</span></td>"
             f"<td>{r.latency_sec:.3f}s</td>"
@@ -183,6 +237,50 @@ def export_html(run: BenchmarkRun, lang: str = "uk") -> str:
             for m in run.models
         ]
         models_html = f"<section><h2>{'Моделі' if is_uk else 'Models'}</h2><ul>{''.join(m_items)}</ul></section>"
+
+    comparison_html = ""
+    if model_rows:
+        mc_rows = []
+        for row in model_rows:
+            mc_rows.append(
+                "<tr>"
+                f"<td><strong>{_esc(row.get('display_name') or row.get('model_id'))}</strong></td>"
+                f"<td>{int(row.get('tests_count', 0))}</td>"
+                f"<td>{int(row.get('passed', 0))}</td>"
+                f"<td>{int(row.get('positive', 0))}</td>"
+                f"<td>{int(row.get('negative', 0))}</td>"
+                f"<td>{_esc(_fmt_num(row.get('avg_latency_sec'), '.3f', 's'))}</td>"
+                f"<td>{_esc(_fmt_num(row.get('avg_throughput_tok_s'), '.2f'))}</td>"
+                f"<td>{_esc(_fmt_num(row.get('mean_entropy'), '.5f'))}</td>"
+                f"<td>{_esc(_fmt_num(row.get('hidden_anisotropy'), '.5f'))}</td>"
+                f"<td>{_esc(_fmt_num(row.get('int8_logit_cosine'), '.6f'))}</td>"
+                "</tr>"
+            )
+        h2h_html = ""
+        if isinstance(h2h, dict):
+            h2h_items = [
+                f"<li><strong>passed_delta:</strong> <code>{_esc(_fmt_num(h2h.get('passed_delta'), '+d'))}</code></li>",
+                f"<li><strong>positive_delta:</strong> <code>{_esc(_fmt_num(h2h.get('positive_delta'), '+d'))}</code></li>",
+                f"<li><strong>latency_delta_sec:</strong> <code>{_esc(_fmt_num(h2h.get('latency_delta_sec'), '+.3f', 's'))}</code></li>",
+                f"<li><strong>throughput_ratio_b_over_a:</strong> <code>{_esc(_fmt_num(h2h.get('throughput_ratio_b_over_a'), '.4f', 'x'))}</code></li>",
+                f"<li><strong>mean_entropy_delta:</strong> <code>{_esc(_fmt_num(h2h.get('mean_entropy_delta'), '+.5f'))}</code></li>",
+                f"<li><strong>anisotropy_delta:</strong> <code>{_esc(_fmt_num(h2h.get('anisotropy_delta'), '+.5f'))}</code></li>",
+                f"<li><strong>int8_cosine_delta:</strong> <code>{_esc(_fmt_num(h2h.get('int8_cosine_delta'), '+.6f'))}</code></li>",
+            ]
+            h2h_html = (
+                f"<h3>{'Дельти віч-на-віч (B − A)' if is_uk else 'Head-to-Head Deltas (B − A)'}</h3>"
+                f"<p class='meta'>A: {_esc(h2h.get('model_a_name') or h2h.get('model_a_id'))} · "
+                f"B: {_esc(h2h.get('model_b_name') or h2h.get('model_b_id'))}</p>"
+                f"<ul class='deltas'>{''.join(h2h_items)}</ul>"
+            )
+        comparison_html = (
+            f"<section><h2>{'Порівняння моделей' if is_uk else 'Model Comparison'}</h2>"
+            "<table><thead><tr>"
+            "<th>Model</th><th>Tests</th><th>Passed</th><th>Positive</th><th>Negative</th>"
+            "<th>Avg Latency</th><th>Avg tok/s</th><th>Entropy</th><th>Anisotropy</th><th>INT8 Cos</th>"
+            f"</tr></thead><tbody>{''.join(mc_rows)}</tbody></table>"
+            f"{h2h_html}</section>"
+        )
 
     cav_html = ""
     if analysis["caveats"]:
@@ -202,8 +300,9 @@ def export_html(run: BenchmarkRun, lang: str = "uk") -> str:
 <style>
   body{{margin:0;padding:24px;font-family:system-ui,-apple-system,sans-serif;background:#0b1120;color:#e2e8f0;line-height:1.5}}
   main{{max-width:1080px;margin:0 auto}}
-  h1,h2{{color:#f8fafc;margin-top:0}}
-  section{{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px}}
+  h1,h2,h3{{color:#f8fafc;margin-top:0}}
+  h3{{font-size:15px;margin-top:16px}}
+  section{{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px;overflow-x:auto}}
   .cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}}
   .card{{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px;text-align:center}}
   .card .num{{font-size:24px;font-weight:700;color:#38bdf8}}
@@ -216,6 +315,7 @@ def export_html(run: BenchmarkRun, lang: str = "uk") -> str:
   .badge.exec{{background:#1e3a8a;color:#bfdbfe}}
   .badge.sci{{background:#064e3b;color:#a7f3d0}}
   .meta{{color:#94a3b8;font-size:13px}}
+  .deltas{{display:flex;flex-wrap:wrap;gap:8px 18px;padding-left:18px;margin:6px 0 0}}
 </style>
 </head>
 <body>
@@ -235,10 +335,11 @@ def export_html(run: BenchmarkRun, lang: str = "uk") -> str:
     {svg}
   </section>
   {models_html}
+  {comparison_html}
   <section>
     <h2>{'Результати тестів' if is_uk else 'Test Results'}</h2>
     <table>
-      <thead><tr><th>Test ID</th><th>Execution</th><th>Scientific Verdict</th><th>Latency</th><th>Caveats</th></tr></thead>
+      <thead><tr><th>Test ID</th><th>Model(s)</th><th>Execution</th><th>Scientific Verdict</th><th>Latency</th><th>Caveats</th></tr></thead>
       <tbody>{''.join(rows_html)}</tbody>
     </table>
   </section>

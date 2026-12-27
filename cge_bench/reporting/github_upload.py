@@ -270,6 +270,7 @@ def upload_run_to_github(
         f"{prefix}/report_uk.md": export_markdown(run, lang="uk").encode("utf-8"),
         f"{prefix}/report_en.md": export_markdown(run, lang="en").encode("utf-8"),
         f"{prefix}/report_uk.html": export_html(run, lang="uk").encode("utf-8"),
+        f"{prefix}/report_en.html": export_html(run, lang="en").encode("utf-8"),
         f"{prefix}/manifest.json": (
             json.dumps(
                 {

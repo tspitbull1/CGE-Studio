@@ -167,6 +167,7 @@ def main() -> None:
         "wall_sec": round(time.time() - t0, 2),
     }
     out = Path("reports/stage14_1_iwsp_generalization.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Verdict: {report['overall_verdict']} | Saved: {out} [{report['wall_sec']}s]")
 

@@ -555,7 +555,7 @@ class RepoLockGuard:
 
 @pytest.fixture()
 def repo_lock_snapshot(repo_root: Path) -> Iterator[RepoLockGuard]:
-    """Snapshot locked scripts, reports, and all 19 Evidence Graph pairs; assert zero drift on teardown."""
+    """Snapshot locked scripts, reports, and all 20 Evidence Graph pairs; assert zero drift on teardown."""
     guard = RepoLockGuard(
         snapshot=helpers.snapshot_repo_locks(repo_root=repo_root),
         repo_root=repo_root,

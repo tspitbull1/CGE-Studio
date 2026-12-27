@@ -64,6 +64,7 @@ def main():
     for name, ok, det in checks:
         lines.append(f"| {name} | {'✅ PASS' if ok else '❌ FAIL'} | `{det}` |")
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage9_MEM09_AuditUI_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
     assert passed == len(checks), f"Expected {len(checks)}/{len(checks)} PASS, got {passed}/{len(checks)}"

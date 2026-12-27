@@ -14,7 +14,8 @@ DATA_DIR = Path.home() / "CGE_DATA"
 MORB_V2 = DATA_DIR / "validated_models" / "MorbLM_v0.2_LASER_win.pt"
 if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
-GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
+_GUPPY_CANDS = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name] if DATA_DIR.exists() else []
+GUPPY_CKPT = _GUPPY_CANDS[0] if _GUPPY_CANDS else None
 
 def build_shared_memory() -> ContextReconstructor:
     store = AtomicMemoryStore(":memory:")
@@ -123,6 +124,8 @@ def try_qwen_local(rec: ContextReconstructor):
 
 def main():
     rec = build_shared_memory()
+    if GUPPY_CKPT is None:
+        raise FileNotFoundError(f"Donor GuppyLM checkpoint (*Guppy*.pt) not found in {DATA_DIR}")
     r1, s1 = run_guppy_family("GuppyLM_baseline", GUPPY_CKPT, rec)
     r2, s2 = run_guppy_family("MorbLM_v0.2_LASER", MORB_V2, rec)
     r3, s3 = try_qwen_local(rec)
@@ -149,6 +152,7 @@ def main():
         lines.append(f"| `{m_name}` (`{ctx_info}`) | {q_txt} | `{exp}` | `{ans}` |")
 
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage5b_MEM05b_Diagnostics_And_Transfer.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 

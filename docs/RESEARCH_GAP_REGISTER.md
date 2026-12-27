@@ -23,3 +23,5 @@
 | **P2** | **`GEO-12C`** | Circuit-Protected Mixed Precision (`K=4..20` causal channels kept in `FP16/Q8`) | Random protected channels of equal byte budget |
 | **P2** | **`GEO-13 / GOR-08`** | Cross-model causal portability & `162–172 KB` reasoning organ transfer | Random organ, adapter, Procrustes, CCA, Optimal Transport |
 | **P2** | **`GEO-14`** | Structural MoE / channel pruning (Pack-of-Pups vs Magnitude vs Fisher vs Random) | Equal parameter budget, generative + reasoning retention |
+
+> **Benchmark Runner (`cge-bench`, PR `#140`):** See [`cge_bench/README.md`](../cge_bench/README.md) for portable verification and honest two-axis scoring across arbitrary local HF models and black-box APIs.

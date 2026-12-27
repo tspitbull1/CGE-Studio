@@ -17,6 +17,7 @@ from cge_bench.llm.hardware import probe_environment
 from cge_bench.runner.adapters import (
     make_skipped_result,
     make_stub_result,
+    run_black_box_api_entry,
     run_hf_adapted_entry,
     run_subprocess_entry,
 )
@@ -35,10 +36,60 @@ from cge_bench.schemas import (
 
 POSITIVE_VERDICTS = frozenset({ScientificVerdict.POSITIVE_SUPPORTED, ScientificVerdict.POSITIVE_PASS})
 NEGATIVE_VERDICTS = frozenset({ScientificVerdict.NEGATIVE_FALSIFIED, ScientificVerdict.NEGATIVE_FAIL})
+_BAD_PROBE_STATUSES = frozenset({"error", "unreachable"})
 
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _unique_by_id(models: list[ModelPassport]) -> list[ModelPassport]:
+    seen: set[str] = set()
+    out: list[ModelPassport] = []
+    for m in models:
+        if m.model_id not in seen:
+            seen.add(m.model_id)
+            out.append(m)
+    return out
+
+
+def _is_num(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _is_hf_direct_fallback_error(res: TestRunResult, model: ModelPassport) -> bool:
+    """Return True when an hf_direct script failed due to hardcoded Qwen/Guppy/offline/tokenizer mismatch."""
+    if res.execution_status not in (ExecutionStatus.ERROR, ExecutionStatus.FAILED):
+        return False
+    text = f"{res.stderr_tail}\n{res.stdout_tail}".lower()
+    always_markers = (
+        "qwen2.5-0.5b-instruct",
+        "guppy",
+        "localentrynotfounderror",
+        "couldn't connect",
+        "offline mode",
+        "cannot find the requested files in the local cache",
+    )
+    if any(tok in text for tok in always_markers):
+        return True
+    model_desc = f"{model.display_name} {model.source_uri} {model.local_path or ''}".lower()
+    is_non_qwen = "qwen" not in model_desc
+    if is_non_qwen and any(
+        tok in text
+        for tok in (
+            "list index out of range",
+            "can't load tokenizer",
+            "does not appear to have a file named tokenizer",
+            "tokenizer",
+        )
+    ):
+        return True
+    return False
+
+
+def _short_err_line(res: TestRunResult) -> str:
+    lines = [ln.strip() for ln in (res.stderr_tail or res.stdout_tail or "").splitlines() if ln.strip()]
+    return (lines[-1] if lines else f"exit_code={res.exit_code}")[:240]
 
 
 def _build_summary(results: list[TestRunResult], entries_by_id: dict[str, TestEntry]) -> dict[str, Any]:
@@ -46,7 +97,9 @@ def _build_summary(results: list[TestRunResult], entries_by_id: dict[str, TestEn
     sci_counts = Counter(r.scientific_verdict.value for r in results)
 
     by_family: dict[str, dict[str, int]] = {}
-    by_model: dict[str, dict[str, int]] = {}
+    by_model: dict[str, dict[str, Any]] = {}
+    model_latencies: dict[str, list[float]] = {}
+    model_tps: dict[str, list[float]] = {}
 
     for r in results:
         fam = entries_by_id[r.test_id].family if r.test_id in entries_by_id else "UNKNOWN"
@@ -61,15 +114,55 @@ def _build_summary(results: list[TestRunResult], entries_by_id: dict[str, TestEn
         if r.scientific_verdict == ScientificVerdict.INCONCLUSIVE:
             fb["inconclusive"] += 1
 
-        mk = r.model_id or "no_llm"
-        mb = by_model.setdefault(mk, {"total": 0, "passed": 0, "positive": 0, "negative": 0})
-        mb["total"] += 1
-        if r.execution_status == ExecutionStatus.PASSED:
-            mb["passed"] += 1
-        if r.scientific_verdict in POSITIVE_VERDICTS:
-            mb["positive"] += 1
-        if r.scientific_verdict in NEGATIVE_VERDICTS:
-            mb["negative"] += 1
+        raw_keys = list(r.compared_model_ids) if r.compared_model_ids else ([r.model_id] if r.model_id else ["no_llm"])
+        model_keys = list(dict.fromkeys(raw_keys))
+        per_model_metrics = r.metrics.get("per_model") if isinstance(r.metrics.get("per_model"), dict) else {}
+
+        for mid in model_keys:
+            mb = by_model.setdefault(
+                mid,
+                {
+                    "total": 0,
+                    "passed": 0,
+                    "positive": 0,
+                    "negative": 0,
+                    "avg_latency_sec": 0.0,
+                    "avg_throughput_tok_s": None,
+                },
+            )
+            mb["total"] += 1
+            if r.execution_status == ExecutionStatus.PASSED:
+                mb["passed"] += 1
+            if r.scientific_verdict in POSITIVE_VERDICTS:
+                mb["positive"] += 1
+            if r.scientific_verdict in NEGATIVE_VERDICTS:
+                mb["negative"] += 1
+
+            pm = per_model_metrics.get(mid) if isinstance(per_model_metrics, dict) else None
+            if isinstance(pm, dict):
+                if _is_num(pm.get("latency_sec")):
+                    lat_val = float(pm["latency_sec"])
+                elif _is_num(pm.get("load_sec")) and _is_num(pm.get("forward_sec")):
+                    lat_val = float(pm["load_sec"]) + float(pm["forward_sec"])
+                else:
+                    lat_val = float(r.latency_sec)
+                model_latencies.setdefault(mid, []).append(lat_val)
+                if _is_num(pm.get("throughput_tok_s")):
+                    model_tps.setdefault(mid, []).append(float(pm["throughput_tok_s"]))
+            else:
+                model_latencies.setdefault(mid, []).append(float(r.latency_sec))
+                if (
+                    r.model_id == mid
+                    and not r.compared_model_ids
+                    and _is_num(r.metrics.get("throughput_tok_s"))
+                ):
+                    model_tps.setdefault(mid, []).append(float(r.metrics["throughput_tok_s"]))
+
+    for mid, mb in by_model.items():
+        lats = model_latencies.get(mid) or []
+        mb["avg_latency_sec"] = round(sum(lats) / len(lats), 4) if lats else 0.0
+        tps_vals = model_tps.get(mid) or []
+        mb["avg_throughput_tok_s"] = round(sum(tps_vals) / len(tps_vals), 2) if tps_vals else None
 
     total = len(results)
     passed = exec_counts.get(ExecutionStatus.PASSED.value, 0)
@@ -261,9 +354,10 @@ class BenchmarkExecutor:
         emit("run_started", {"run_id": run.run_id, "status": "running", "total": len(run.selected_test_ids)})
         try:
             total = len(run.selected_test_ids)
+            cancelled = False
             for idx, tid in enumerate(run.selected_test_ids, start=1):
                 if ctx.cancel_event.is_set():
-                    run.status = "cancelled"
+                    cancelled = True
                     break
                 entry = entries_by_id[tid]
                 decision = decisions.get(tid)
@@ -276,6 +370,7 @@ class BenchmarkExecutor:
                 if entry.is_stub:
                     res = make_stub_result(run.run_id, entry, art_dir)
                 elif decision is not None and decision.execution_mode == "black_box_skipped":
+                    bb_models = _unique_by_id([m for m in run.models if m.black_box_only])
                     res = make_skipped_result(
                         run.run_id,
                         entry,
@@ -283,16 +378,26 @@ class BenchmarkExecutor:
                         "black_box_skipped",
                         decision.reason_en,
                         art_dir,
-                        model_id=run.models[0].model_id if run.models else None,
+                        model_id=bb_models[0].model_id if len(bb_models) == 1 else None,
                     )
+                    if len(bb_models) > 1:
+                        res.compared_model_ids = [m.model_id for m in bb_models]
                 elif (
                     decision is not None
                     and decision.execution_mode in ("hf_adapted_single", "hf_adapted_pair")
                     and run.models
                 ):
-                    hf_models = [m for m in run.models if not m.black_box_only and m.local_path]
+                    hf_models = _unique_by_id(
+                        [
+                            m
+                            for m in run.models
+                            if not m.black_box_only
+                            and m.local_path
+                            and m.probe_status not in _BAD_PROBE_STATUSES
+                        ]
+                    )
                     if hf_models:
-                        chosen = hf_models[:2] if decision.execution_mode == "hf_adapted_pair" else hf_models[:1]
+                        chosen = hf_models[:4]
                         res = run_hf_adapted_entry(
                             run_id=run.run_id,
                             entry=entry,
@@ -301,8 +406,44 @@ class BenchmarkExecutor:
                             execution_mode=decision.execution_mode,
                             mode=run.mode,
                             device=run.device,
+                            cancel_event=ctx.cancel_event,
                             on_log=_log_line,
                         )
+                    elif decision.reason_code == "OK_TEXT_GEN_API":
+                        api_models = _unique_by_id(
+                            [
+                                m
+                                for m in run.models
+                                if m.black_box_only
+                                and m.probe_status not in _BAD_PROBE_STATUSES
+                            ]
+                        )[:4]
+                        if api_models:
+                            eff_timeout = (
+                                min(timeout_sec, max(1, entry.default_timeout_sec))
+                                if timeout_sec > 0
+                                else entry.default_timeout_sec
+                            )
+                            res = run_black_box_api_entry(
+                                run_id=run.run_id,
+                                entry=entry,
+                                models=api_models,
+                                artifact_dir=art_dir,
+                                execution_mode=decision.execution_mode,
+                                mode=run.mode,
+                                timeout_sec=eff_timeout,
+                                cancel_event=ctx.cancel_event,
+                                on_log=_log_line,
+                            )
+                        else:
+                            res = make_skipped_result(
+                                run.run_id,
+                                entry,
+                                ExecutionStatus.SKIPPED_INCOMPATIBLE,
+                                "incompatible",
+                                "No reachable black-box API model available for text-generation probe.",
+                                art_dir,
+                            )
                     else:
                         res = make_skipped_result(
                             run.run_id,
@@ -322,11 +463,46 @@ class BenchmarkExecutor:
                         decision.execution_mode if decision else "incompatible",
                         decision.reason_en if decision else "Requires GuppyLM or MorbLM local bundle.",
                         art_dir,
-                        model_id=run.models[0].model_id if run.models else None,
+                        model_id=None,
                     )
                 else:
                     exec_mode = decision.execution_mode if decision else ("pytest" if entry.category == "pytest_suite" else "native")
-                    chosen_model = run.models[0] if run.models else None
+                    is_model_agnostic = (
+                        exec_mode in ("native", "pytest")
+                        or entry.category == "pytest_suite"
+                        or entry.execution_tier in ("NO_LLM", "PYTEST_PORTABLE")
+                        or (entry.execution_tier == "EXTRA_EVAL" and entry.model_bucket == "NO_LLM")
+                    )
+                    hf_models: list[ModelPassport] = []
+                    if is_model_agnostic:
+                        chosen_model = None
+                    elif exec_mode == "hf_direct":
+                        hf_models = _unique_by_id(
+                            [
+                                m
+                                for m in run.models
+                                if not m.black_box_only
+                                and m.local_path
+                                and m.probe_status not in _BAD_PROBE_STATUSES
+                            ]
+                        )
+                        chosen_model = hf_models[0] if hf_models else None
+                    else:
+                        guppy_models = _unique_by_id(
+                            [
+                                m
+                                for m in run.models
+                                if m.is_guppy_or_morb
+                                and m.probe_status not in _BAD_PROBE_STATUSES
+                            ]
+                        )
+                        chosen_model = guppy_models[0] if guppy_models else None
+
+                    eff_timeout = (
+                        min(timeout_sec, max(1, entry.default_timeout_sec))
+                        if timeout_sec > 0
+                        else entry.default_timeout_sec
+                    )
                     res = run_subprocess_entry(
                         run_id=run.run_id,
                         entry=entry,
@@ -335,11 +511,36 @@ class BenchmarkExecutor:
                         execution_mode=exec_mode,
                         mode=run.mode,
                         device=run.device,
-                        timeout_sec=min(timeout_sec, max(1, entry.default_timeout_sec)) if timeout_sec > 0 else entry.default_timeout_sec,
+                        timeout_sec=eff_timeout,
                         cancel_event=ctx.cancel_event,
                         on_log=_log_line,
                         model=chosen_model,
+                        has_guppylm=run.environment.has_guppylm,
                     )
+                    if (
+                        exec_mode == "hf_direct"
+                        and hf_models
+                        and not ctx.cancel_event.is_set()
+                        and _is_hf_direct_fallback_error(res, hf_models[0])
+                    ):
+                        err_summary = _short_err_line(res)
+                        _log_line(
+                            f"[{entry.id}] hf_direct failed ({err_summary}); "
+                            "falling back honestly to UniversalModelAdapter (HF_ADAPTED_NON_CANONICAL)"
+                        )
+                        res = run_hf_adapted_entry(
+                            run_id=run.run_id,
+                            entry=entry,
+                            models=hf_models[:4],
+                            artifact_dir=art_dir,
+                            execution_mode="hf_adapted_pair" if len(hf_models) >= 2 else "hf_adapted_single",
+                            mode=run.mode,
+                            device=run.device,
+                            cancel_event=ctx.cancel_event,
+                            on_log=_log_line,
+                            fallback_from="hf_direct",
+                            hf_direct_error=err_summary,
+                        )
 
                 with self._lock:
                     run.results.append(res)
@@ -359,56 +560,78 @@ class BenchmarkExecutor:
                     },
                 )
                 if ctx.cancel_event.is_set() or res.execution_status == ExecutionStatus.CANCELLED:
-                    run.status = "cancelled"
+                    cancelled = True
                     break
 
-            if run.status != "cancelled":
-                run.status = "completed"
-            run.finished_at = _now_iso()
-            run.summary = _build_summary(run.results, entries_by_id)
+            final_status = "cancelled" if (cancelled or ctx.cancel_event.is_set()) else "completed"
+            finished_at = _now_iso()
+            summary = _build_summary(run.results, entries_by_id)
+            snapshot_run = run.model_copy(
+                update={
+                    "status": final_status,
+                    "finished_at": finished_at,
+                    "summary": summary,
+                },
+                deep=True,
+            )
 
             # Generate bilingual full analysis automatically (if reporting module exists)
+            analysis_uk: dict[str, Any] | None = None
+            analysis_en: dict[str, Any] | None = None
             try:
                 from cge_bench.reporting.analyzer import generate_analysis  # noqa: PLC0415
 
-                run.analysis_uk = generate_analysis(run, lang="uk")
-                run.analysis_en = generate_analysis(run, lang="en")
+                analysis_uk = generate_analysis(snapshot_run, lang="uk")
+                analysis_en = generate_analysis(snapshot_run, lang="en")
+                snapshot_run.analysis_uk = analysis_uk
+                snapshot_run.analysis_en = analysis_en
             except Exception as exc:
                 emit("log", {"run_id": run.run_id, "line": f"analysis skipped: {type(exc).__name__}: {exc}"})
 
-            with self._lock:
-                self.storage.save_run(run)
-                run.manifest_sha256 = self.storage.compute_manifest(run.run_id)
-                self.storage.save_run(run)
+            # Re-check cancellation before starting any optional upload so manifest & status stay consistent.
+            if ctx.cancel_event.is_set() and final_status != "cancelled":
+                final_status = "cancelled"
+                snapshot_run.status = "cancelled"
 
-            if auto_upload and run.status == "completed":
+            manifest_sha = self.storage.compute_manifest_for_run(snapshot_run)
+            snapshot_run.manifest_sha256 = manifest_sha
+
+            github_upload: dict[str, Any] | None = None
+            if auto_upload and final_status == "completed":
                 try:
                     from cge_bench.reporting.github_upload import check_github_owner, upload_run_to_github  # noqa: PLC0415
 
                     status = check_github_owner()
                     if status.is_owner:
-                        run.github_upload = upload_run_to_github(run, branch=status.target_branch, dry_run=False)
+                        github_upload = upload_run_to_github(snapshot_run, branch=status.target_branch, dry_run=False)
                     else:
-                        run.github_upload = {
+                        github_upload = {
                             "status": "locked",
                             "uploaded": False,
                             "skipped": True,
                             "reason": "owner_gate_locked",
                         }
-                    with self._lock:
-                        self.storage.save_run(run)
                 except Exception as exc:
-                    run.github_upload = {"uploaded": False, "error": f"{type(exc).__name__}: {exc}"}
-                    with self._lock:
-                        self.storage.save_run(run)
+                    github_upload = {"uploaded": False, "error": f"{type(exc).__name__}: {exc}"}
 
-            ev_name = "run_cancelled" if run.status == "cancelled" else "run_completed"
-            emit(ev_name, {"run_id": run.run_id, "status": run.status, "summary": run.summary})
-        except Exception as exc:
-            run.status = "failed"
-            run.finished_at = _now_iso()
-            run.summary = {"error": f"{type(exc).__name__}: {exc}"}
             with self._lock:
+                run.summary = summary
+                run.finished_at = finished_at
+                run.analysis_uk = analysis_uk
+                run.analysis_en = analysis_en
+                run.manifest_sha256 = manifest_sha
+                if github_upload is not None:
+                    run.github_upload = github_upload
+                run.status = final_status
+                self.storage.save_run(run)
+
+            ev_name = "run_cancelled" if final_status == "cancelled" else "run_completed"
+            emit(ev_name, {"run_id": run.run_id, "status": final_status, "summary": summary})
+        except Exception as exc:
+            with self._lock:
+                run.status = "failed"
+                run.finished_at = _now_iso()
+                run.summary = {"error": f"{type(exc).__name__}: {exc}"}
                 try:
                     self.storage.save_run(run)
                 except Exception:
@@ -417,13 +640,26 @@ class BenchmarkExecutor:
         finally:
             ctx.finish()
 
+    def is_active(self, run_id: str) -> bool:
+        with self._lock:
+            ctx = self._contexts.get(run_id)
+            run = self._active_runs.get(run_id)
+            return ctx is not None and not ctx.done and run is not None and run.status == "running"
+
+    def run_exists(self, run_id: str) -> bool:
+        with self._lock:
+            if run_id in self._active_runs:
+                return True
+        return self.storage.run_exists(run_id)
+
     def cancel_run(self, run_id: str) -> bool:
         with self._lock:
             ctx = self._contexts.get(run_id)
-            if ctx is not None:
+            run = self._active_runs.get(run_id)
+            if ctx is not None and not ctx.done and run is not None and run.status == "running":
                 ctx.cancel_event.set()
                 return True
-            return self.storage.run_exists(run_id)
+            return False
 
     def get_run_state(self, run_id: str) -> BenchmarkRun | None:
         with self._lock:

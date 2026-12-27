@@ -36,3 +36,5 @@
 | **P1** | **`MEM-14b`** | Non-leaky `candidate_set_fsm` LLM reader over `MemKernel` + `>128 KB` eviction test | Deterministic tie-break, eviction policy verified, real reader metrics reported |
 | **P1** | **`Stage 20b` / `Stage 24b`** | New script fixing `ECE = abs(acc - confidence)`; live `L5` hidden states in `32B` packet | True calibrated `ECE < 0.15`; real `L5` packet beats `Random 32B` |
 | **P2** | **`GEO-12B/C` / `GEO-13/14`** | Sub-4-bit generative cliff, circuit-protected mixed precision, `162–172 KB` organ transfer, MoE pruning | Beats random matched-budget controls on held-out tasks |
+
+> **Standalone LLM Benchmark App (PR `#140`):** See [`cge_bench/README.md`](../cge_bench/README.md) for the offline 2-window UI and headless CLI covering all 192 catalog entries (`HF_ADAPTED_NON_CANONICAL` vs canonical `CGE_DATA` suites).

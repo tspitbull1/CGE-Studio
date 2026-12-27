@@ -495,6 +495,13 @@
     document.getElementById("start-run-btn").addEventListener("click", async () => {
       const testIds = Array.from(state.selectedTestIds);
       if (!testIds.length) { appendLog("Select at least 1 test."); return; }
+      const startBtn = document.getElementById("start-run-btn");
+      const cancelBtn = document.getElementById("cancel-run-btn");
+      const fill = document.getElementById("run-progress-fill");
+      const bar = document.getElementById("run-progress-bar");
+      startBtn.disabled = true;
+      fill.style.width = "0%";
+      bar.setAttribute("aria-valuenow", "0");
       const body = {
         model_ids: Array.from(state.selectedModelIds),
         test_ids: testIds,
@@ -507,46 +514,89 @@
         const res = await api("/api/runs", { method: "POST", body: JSON.stringify(body) });
         const runId = res.run_id;
         state.activeRunId = runId;
-        document.getElementById("cancel-run-btn").disabled = false;
+        cancelBtn.disabled = false;
         document.getElementById("run-status-badge").textContent = "running";
         clear(document.getElementById("sse-log-panel"));
         appendLog(`Started ${runId}`);
-        if (state.runEventSource) state.runEventSource.close();
+        if (state.runEventSource) {
+          state.runEventSource.close();
+          state.runEventSource = null;
+        }
         const es = new EventSource(`/api/runs/${encodeURIComponent(runId)}/events`);
         state.runEventSource = es;
-        const fill = document.getElementById("run-progress-fill");
-        const bar = document.getElementById("run-progress-bar");
+        let finalized = false;
+        const resetControls = () => {
+          es.close();
+          if (state.runEventSource === es) state.runEventSource = null;
+          if (state.activeRunId === runId) state.activeRunId = null;
+          cancelBtn.disabled = true;
+          startBtn.disabled = false;
+        };
         es.addEventListener("test_completed", (ev) => {
-          const d = JSON.parse(ev.data);
-          const pct = Math.round((d.index / Math.max(1, d.total)) * 100);
-          fill.style.width = `${pct}%`;
-          bar.setAttribute("aria-valuenow", String(pct));
-          appendLog(`${d.test_id}: ${d.execution_status} / ${d.scientific_verdict} (${d.latency_sec}s)`);
+          try {
+            const d = JSON.parse(ev.data);
+            const pct = Math.round((d.index / Math.max(1, d.total)) * 100);
+            fill.style.width = `${pct}%`;
+            bar.setAttribute("aria-valuenow", String(pct));
+            appendLog(`${d.test_id}: ${d.execution_status} / ${d.scientific_verdict} (${d.latency_sec}s)`);
+          } catch (err) {
+            appendLog(`Error parsing progress event: ${err.message}`);
+          }
         });
         es.addEventListener("log", (ev) => {
-          const d = JSON.parse(ev.data);
-          appendLog(d.line || "");
+          try {
+            const d = JSON.parse(ev.data);
+            appendLog(d.line || "");
+          } catch (err) {
+            appendLog(`Error parsing log event: ${err.message}`);
+          }
         });
         const finish = async () => {
-          es.close();
-          if (state.activeRunId === runId) state.activeRunId = null;
-          document.getElementById("cancel-run-btn").disabled = true;
-          state.currentRun = await api(`/api/runs/${encodeURIComponent(runId)}`);
-          await refreshRuns();
-          renderResults();
+          if (finalized) return;
+          finalized = true;
+          resetControls();
+          try {
+            state.currentRun = await api(`/api/runs/${encodeURIComponent(runId)}`);
+            await refreshRuns();
+            renderResults();
+          } catch (err) {
+            document.getElementById("run-status-badge").textContent = "error";
+            appendLog(`Error loading run results: ${err.message}`);
+          }
         };
         es.addEventListener("run_completed", finish);
         es.addEventListener("run_cancelled", finish);
         es.addEventListener("run_failed", finish);
+        es.addEventListener("error", async () => {
+          if (finalized) return;
+          finalized = true;
+          resetControls();
+          appendLog(`Stream connection error for ${runId}`);
+          try {
+            state.currentRun = await api(`/api/runs/${encodeURIComponent(runId)}`);
+            await refreshRuns();
+            renderResults();
+          } catch (err) {
+            document.getElementById("run-status-badge").textContent = "error";
+            appendLog(`Error refreshing run status: ${err.message}`);
+          }
+        });
       } catch (err) {
+        startBtn.disabled = false;
+        cancelBtn.disabled = true;
         appendLog(`Error: ${err.message}`);
       }
     });
 
     document.getElementById("cancel-run-btn").addEventListener("click", async () => {
       const targetId = state.activeRunId || (state.currentRun && state.currentRun.status === "running" ? state.currentRun.run_id : null);
-      if (targetId) {
+      if (!targetId) return;
+      try {
         await api(`/api/runs/${encodeURIComponent(targetId)}/cancel`, { method: "POST" });
+      } catch (err) {
+        appendLog(`Cancel error: ${err.message}`);
+        document.getElementById("cancel-run-btn").disabled = true;
+        document.getElementById("start-run-btn").disabled = false;
       }
     });
 

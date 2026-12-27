@@ -8,16 +8,14 @@
   <strong>CPU-first дослідницька лабораторія механістичної інтерпретованості, геометрії меж рішень, MemKernel, модульних органів та доказової пам'яті — без модифікації базових ваг моделей.</strong>
 </p>
 
-<p align="center">
-  <a href="https://github.com/tspitbull1/CGE-Studio/actions/workflows/ci.yml"><img src="https://github.com/tspitbull1/CGE-Studio/actions/workflows/ci.yml/badge.svg" alt="CGE Studio CI (pytest)"></a>
-  <a href="https://github.com/tspitbull1/CGE-Studio/releases/tag/v2.4.0-jepa-memkernel"><img src="https://img.shields.io/badge/release-v2.4.0--jepa--memkernel-2dd4bf" alt="Latest Release v2.4.0-jepa-memkernel"></a>
-  <a href="VERSION"><img src="https://img.shields.io/badge/core-v1.29.2-3b82f6" alt="Core Version v1.29.2"></a>
-  <a href="reports/audit/Research_Evidence_Graph.json"><img src="https://img.shields.io/badge/evidence%20graph-20%20audited%20(12%2B%20%2F%208%20neg)-10b981" alt="Evidence Graph 20 Audited"></a>
-  <a href="reports/audit/experiment_registry.json"><img src="https://img.shields.io/badge/reports-121%20SHA--256-0ea5e9" alt="121 SHA-256 Reports"></a>
-  <a href="#паспорт-рішення-morblm-go--no-go"><img src="https://img.shields.io/badge/MorbLM%20gate-NO__GO__WEIGHT__UPDATE-f59e0b" alt="MorbLM Gate NO_GO_WEIGHT_UPDATE"></a>
-  <a href="docs/FGL_PREREGISTRATION.json"><img src="https://img.shields.io/badge/base%20weights-frozen%20(0%25%20edit)-8b5cf6" alt="Base Weights Frozen"></a>
-  <img src="https://img.shields.io/badge/compute-CPU--first%20FP32-64748b" alt="CPU-First FP32">
-</p>
+[![CGE Studio CI (pytest)](https://github.com/tspitbull1/CGE-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/tspitbull1/CGE-Studio/actions/workflows/ci.yml)
+[![Latest Release v2.4.0-jepa-memkernel](https://img.shields.io/badge/release-v2.4.0--jepa--memkernel-2dd4bf)](https://github.com/tspitbull1/CGE-Studio/releases/tag/v2.4.0-jepa-memkernel)
+[![Core Version v1.29.2](https://img.shields.io/badge/core-v1.29.2-3b82f6)](VERSION)
+[![Evidence Graph 20 Audited](https://img.shields.io/badge/evidence%20graph-20%20audited%20(12%2B%20%2F%208%20neg)-10b981)](reports/audit/Research_Evidence_Graph.json)
+[![121 SHA-256 Reports](https://img.shields.io/badge/reports-121%20SHA--256-0ea5e9)](reports/audit/experiment_registry.json)
+[![MorbLM Gate NO_GO_WEIGHT_UPDATE](https://img.shields.io/badge/MorbLM%20gate-NO__GO__WEIGHT__UPDATE-f59e0b)](#паспорт-рішення-morblm-go--no-go)
+[![Base Weights Frozen](https://img.shields.io/badge/base%20weights-frozen%20(0%25%20edit)-8b5cf6)](docs/FGL_PREREGISTRATION.json)
+![CPU-First FP32](https://img.shields.io/badge/compute-CPU--first%20FP32-64748b)
 
 <p align="center">
   <a href="#про-проєкт">Огляд</a> ·
@@ -25,8 +23,9 @@
   <a href="#цикл-v21v22-pr-73109">v2.1–v2.2</a> ·
   <a href="#feature-geometry-lab-fgl-00--fgl-10-release-v200-fgl">FGL 00..10</a> ·
   <a href="#зведена-карта-базових-треків">Базові результати</a> ·
-  <a href="#головні-висновки-та-чесні-обмеження">Висновки й аудит</a> ·
-  <a href="#відкриті-прогалини--черга-v25">Черга v2.5</a> ·
+  <a href="#головні-висновки-та-чесні-обмеження">Обмеження</a> ·
+  <a href="#автономний-застосунок-cge-bench-порівняння-llm">CGE-Bench</a> ·
+  <a href="#висновки-та-рекомендації-v25-roadmap">Висновки й v2.5</a> ·
   <a href="#релізи-структура-та-запуск">Запуск</a>
 </p>
 
@@ -34,18 +33,20 @@
 
 ## Про проєкт
 
-**CGE Studio** (`Core: v1.29.2`, останній реліз: **`v2.4.0-jepa-memkernel`**, актуальний `main` + аудит-фікси після `PR #138`) — відкрита локальна CPU-first лабораторія для дослідження представлень, причинних контурів, квантування, компактної пам'яті (`MemKernel`), латентного передбачення (`JEPA`) і модульних мікро-органів у малих мовних моделях (`GuppyLM`, `MorbLM`, `Qwen2.5-0.5B/1.5B`) **без зміни базових ваг (`NO_GO_WEIGHT_UPDATE`)**.
+**CGE Studio** (`Core: v1.29.2`, останній реліз: **`v2.4.0-jepa-memkernel`**, актуальний `main` + аудит-фікси `PR #139`) — відкрита локальна CPU-first лабораторія для дослідження представлень, причинних контурів, квантування, компактної пам'яті (`MemKernel`), латентного передбачення (`JEPA`) і модульних мікро-органів у малих мовних моделях (`GuppyLM`, `MorbLM`, `Qwen2.5-0.5B/1.5B`) **без зміни базових ваг (`NO_GO_WEIGHT_UPDATE`)**.
 
 ### Наукові принципи та анти-інфляційний протокол
 
-- **Незмінні ваги:** `GuppyLM_baseline.pt` (`10,348,032` параметрів, `SHA-256: ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432`) і `MorbLM_v0.3c_sft.pt` лишаються замороженими (`weights_modified=False`).
-- **Суворе розмежування метрик (`Stage 29`):** *Storage / Verifier Integrity* (`150/150` у `MEM-07`, `1.00` у `oracle_ceiling`, `MEM-14` storage-only) завжди відокремлюється від справжньої не-витікаючої *LLM Reader Competence* (`free_greedy`, `candidate_set_fsm`).
-- **Автоматизований аудит доказів:** [`reports/audit/Research_Evidence_Graph.json`](reports/audit/Research_Evidence_Graph.json) перевіряє `20` гіпотез (`12 SUPPORTED`, `8 NEG/INC`) за ланцюгом `Hypothesis → Script (SHA-256) → Report (SHA-256) → Verdict`, а [`reports/audit/experiment_registry.json`](reports/audit/experiment_registry.json) індексує **`121`** JSON-звіт (`Indexed ≠ Verified`).
+- **Незмінні базові ваги (`NO_GO_WEIGHT_UPDATE`):** `GuppyLM_baseline.pt` (`10,348,032` параметрів, `SHA-256: ea3ad7c4245722790c54154add639b854e719d42059fdb6d74ff2b3757d47432`) і `MorbLM_v0.3c_sft.pt` / `MorbLM_v0.4b_sft.pt` залишаються замороженими (`weights_modified=False`, `0%` змін).
+- **Модульні органи та `iWSP` поверх замороженого ядра:** замість ризикованого Full SFT (який спричиняє забування у `MorbLM_v0.5`) застосовуються компактні зовнішні органи — портативні геометричні органи (`GOR`, `Socket`), `32B` латентний протокол обміну та детермінований **`iWSP`** (`Stage 22` Decimal AST: `1.00`, `0%` забування).
+- **Суворе розмежування метрик (`Stage 29`):** *Storage / Verifier Integrity* (`150/150` у `MEM-07`, `1.00` у `oracle_ceiling`, а також **`MEM-14` `MemKernel` storage-only** без LLM-читача й `>128 KB` eviction) завжди відокремлюється від справжньої не-витікаючої *LLM Reader Competence* (`free_greedy`, `candidate_set_fsm`).
+- **Аудит доказів (`Evidence Graph`):** [`reports/audit/Research_Evidence_Graph.json`](reports/audit/Research_Evidence_Graph.json) перевіряє **`20` гіпотез** (`12 SUPPORTED`, `8 NEG/INC`) за ланцюгом `Hypothesis → Script (SHA-256) → Report (SHA-256) → Verdict`, а [`reports/audit/experiment_registry.json`](reports/audit/experiment_registry.json) індексує **`121`** JSON-звіт (`Indexed ≠ Verified`).
+- **Відкриті методологічні застереження:** у **`FGL-11c`** витік калібрування `theta` на `X_ev` виправлено кодом (+ AST-тест), але потрібен локальний перезапуск на `CGE_DATA` з живим `KL`; **`Stage 21c`** (`1.00` на 48 фразах UK/EN) обмежений in-file keyword-маркерами й потребує сліпого `Stage 21d`.
 - **Замки пререєстрації:** [`docs/FGL_PREREGISTRATION.json`](docs/FGL_PREREGISTRATION.json), [`docs/STAGE28_PREREGISTRATION.json`](docs/STAGE28_PREREGISTRATION.json) та `Ed25519`-маніфест (`artifacts_manifest.json.sig`).
 
 | Репозиторій | Роль | Вміст |
 | :--- | :--- | :--- |
-| **[`CGE-Studio`](https://github.com/tspitbull1/CGE-Studio)** *(цей репозиторій)* | **Дослідницька лабораторія** | `FGL-00..11c`, `GEO-01..12A`, `MEM-01..14`, `Stage 19–34`, `CGE-JEPA-01`, `CGE-UMB-01/02`, `ATG/JET/ASG/PSR`, `MorbLM Modular Runtime CLI`, `Evidence Graph` і NiceGUI інспектор `app/`. |
+| **[`CGE-Studio`](https://github.com/tspitbull1/CGE-Studio)** *(цей репозиторій)* | **Дослідницька лабораторія** | `FGL-00..11c`, `GEO-01..12A`, `MEM-01..14`, `Stage 19–34`, `CGE-JEPA-01`, `CGE-UMB-01/02`, `ATG/JET/ASG/PSR`, `MorbLM Modular Runtime CLI`, `Evidence Graph`, NiceGUI інспектор `app/` та автономний **`cge_bench/`**. |
 | **[`morblm-evolution-stage0`](https://github.com/tspitbull1/morblm-evolution-stage0)** | **Прикладна еволюція MorbLM і Runtime v1.0** | Окремий прикладний трек на основі досліджень CGE Studio: `Stage 0–5`, `GOR`, `iWSP`, `Stage 14–18`, `32B`-протокол, Whisper ASR. Журнал: [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md), [`README_MORBLM.md`](README_MORBLM.md). |
 
 ---
@@ -159,17 +160,72 @@
 
 ---
 
+## Автономний застосунок CGE-Bench (Порівняння LLM)
+
+**`cge-bench`** ([`cge_bench/README.md`](cge_bench/README.md)) — автономний Linux-застосунок (**`FastAPI` + `uvicorn` + zero-build офлайн ES2022/HTML/CSS/SVG SPA без зовнішніх CDN**, мова за замовчуванням **UK** із перемикачем **UK / EN**, плюс **headless CLI**), який індексує **усі 192 тести** `CGE-Studio` (`135` `scripts/run_*.py` + `11` додаткових eval/audit скриптів + `46` `tests/test_*.py`) і автоматично підбирає сумісні тести під обрані мовні моделі.
+
+> **Статус гілки / PR:** пакет `cge_bench/` наразі розміщений у гілці **`feat/standalone-bench-app`** (відкритий PR `#140` поверх змерджених аудит-фіксів PR `#139`). До злиття PR `#140` у `main` при автономному встановленні передавайте `--branch feat/standalone-bench-app`.
+
+### Встановлення через термінал і основні команди
+
+```bash
+git clone --branch feat/standalone-bench-app https://github.com/tspitbull1/CGE-Studio.git
+cd CGE-Studio
+bash cge_bench/install.sh              # auto CUDA (cu124) / CPU; uv з fallback на python3 -m venv
+bash cge_bench/install.sh --dry-run    # план без змін на диску
+bash cge_bench/install.sh --cpu        # або --cuda (PyTorch cu124 wheel index)
+bash cge_bench/install.sh --uninstall  # (--purge додатково очищує дані/кеш XDG)
+```
+
+- Підтримує `--branch <ref>` (для автономного `git clone --depth 1` поза чекаутом) та `--repo <path>`.
+- Встановлюється у XDG **`~/.local/share/cge-bench/venv`** із лаунчером **`~/.local/bin/cge-bench`**.
+- **CLI-команди:** `cge-bench doctor` · `catalog` · `models` · `serve` · `run` · `report` (`--fmt json|md|html|all` / `--out-dir`) · `upload`.
+
+### Двовіконний робочий процес
+
+1. **Вікно 1 (`#models` — Моделі та залізо):** проба `CPU`/`SIMD`/`RAM`/`disk`/`GPU` і локальних активів (`CGE_DATA`, `guppylm`, `MorbLM`), 6 CPU-friendly пресетів (`tiny-gpt2`, `SmolLM2-135M/360M`, `Qwen2.5-0.5B/1.5B`, `TinyLlama-1.1B`), пошук/завантаження з HuggingFace Hub (SSE), реєстрація локальних HF-директорій / `.pt` / `.pth` / `.gguf` і зовнішніх OpenAI/Ollama API.
+2. **Вікно 2 (`#arena` — Арена тестів і звіт):** матриця сумісності 192 тестів із причинами пропуску, живий запуск через SSE із таймаутами й чистим скасуванням, двоосьові картки вердиктів, офлайн SVG-графіки порівняння всіх обраних моделей поруч (`pass / positive / latency / throughput`), двомовний висновок (`UK`/`EN`) з `head_to_head` дельтами й експорти **JSON / Markdown / HTML**.
+
+### Ключові принципи роботи
+
+- **Чесне порівняння кількох локальних HF-моделей (`UniversalModelAdapter`):** зондує **усі обрані локальні white-box HF-моделі (до 4)** поруч на реальних `_PROBE_PROMPTS`, токенізованих локальним `AutoTokenizer` (детермінований fallback лише для синтетичних моделей без файлів токенізатора), вимірюючи `throughput`, `latency`, ентропію, logit margin, анізотропію та ефективний ранг прихованих станів і косинусну стабільність INT8-округлення логітів. Прогони явно позначаються **`HF_ADAPTED_NON_CANONICAL`** — вони не підміняють канонічні скрипти `GuppyLM`/`MorbLM`.
+- **Black-box API (OpenAI-сумісні / Ollama):** HTTP text-gen зонд затримки та доступності для тестів `TEXT_GEN_ONLY` (без white-box хуків чи логітів; API-ключ ніколи не зберігається).
+- **Повна двоосьова шкала вердиктів (`ExecutionStatus ≠ ScientificVerdict`):** `POSITIVE_SUPPORTED`, `POSITIVE_PASS`, `CONTRACT_VERIFIED`, `PARTIAL`, `INCONCLUSIVE`, `RECORDED_NO_THRESHOLD`, `ORACLE_CEILING_ONLY`, `NEGATIVE_FALSIFIED`, `NEGATIVE_FAIL`, `STUB_EXCLUDED` (плюс `NOT_APPLICABLE` при пропуску/помилці).
+- **Універсальний запуск і owner-only GitHub upload:** застосунок працює без GitHub-токена для будь-якого користувача Linux. Пряме завантаження у `tspitbull1/CGE-Studio` (гілка **`benchmark-results`**, ніколи не `main`/`master` і без `force: true`; бандл містить `run.json`, `report_uk.md`, `report_en.md`, `report_uk.html`, `report_en.html`, `manifest.json`) має **потрійний замок власника**: `login.lower() == "tspitbull1"`, `id == 353578039`, `permissions.push == true` (`0600` зберігання токена, `HTTP 403` для всіх інших).
+
+### Чесні обмеження портативності (`cge-bench`)
+
+| Режим / ресурс | Покриття | Примітка |
+| :--- | :---: | :--- |
+| **Портативний CPU + довільні HF-моделі** | `NO_LLM` (20) + портативні `pytest` + `HF_ADAPTED_NON_CANONICAL` | Працює одразу без приватних даних; `HF_ADAPTED_NON_CANONICAL` дає універсальний геометричний профіль, а не канонічні експерименти `GuppyLM`/`MorbLM`. |
+| **Канонічні `GuppyLM` / `MorbLM` / `FGL` скрипти** | `122` потребують `CGE_DATA`, `113` — `guppylm`, `31` — FGL locks | Без локальних активів чесно позначаються як несумісні (`MISSING_CGE_DATA` / `MISSING_GUPPYLM` / `MISSING_DATASET`). |
+| **Спеціалізовані залежності** | `18` — `scipy`, `1` — `onnxruntime` | Опційні пакети поза базовим списком `install.sh` (потрібні лише для відповідних тестів). |
+| **Black-box API / пам'ять CPU** | Тільки `TEXT_GEN_ONLY` (8 записів у каталозі) | Немає доступу до активацій/логітів; локальне завантаження ваг у `FP32` обмежується вільною RAM CPU. |
+
+---
+
+## Висновки та рекомендації (`v2.5` Roadmap)
+
+- **Що надійно підтверджено на заморожених вагах (`NO_GO_WEIGHT_UPDATE`):** декомпозиція через зовнішні модулі (`iWSP`, `GOR`, `32B` протокол) і структурована пам'ять (`MEM-07`, storage-only `MEM-14`) уникають катастрофічного забування; причинні контури `K=4..20` (`FGL-04/05/09/10`) переносяться на сліпий `HeldOutVault`; фазова межа квантування — `Q4`.
+- **Де зафіксовано чесні межі й негативні результати (`8/20` в `Evidence Graph`):** латентні методи не витримують складне заперечення (`CGE-UMB-02`: `OOD 0.407–0.509`), заморожені читачі під не-витікаючим `candidate_set_fsm` обмежені `26.67%–43.33%` (`Stage 29`), а `oracle_ceiling` та storage-only метрики не можна прирівнювати до компетенції читача.
+- **Пріоритетні кроки на цикл `v2.5`:**
+  1. **P0:** перезапустити пропатчений `FGL-11c` локально на `CGE_DATA` (без витоку `theta`) із живим `KL ≤ 0.02` і контролем на `GuppyLM_baseline.pt`; провести незалежний сліпий **`Stage 21d`** (`≥300` UK/EN фраз, ізольованих від коду верифікатора).
+  2. **P1:** побудувати **`MEM-14b`** (реальний не-витікаючий LLM-читач поверх `MemKernel` + `>128 KB` eviction-тест), **`Stage 20b`** (виправлений `ECE`) та **`Stage 24b`** (`32B` пакет на живих `L5`-активаціях).
+  3. **P2:** виконати **`GEO-12B/12C/13/14`** (sub-4-bit cliff на перплексії, circuit-protected mixed precision, перенесення `162–172 KB` органу, структурний MoE pruning) та розширити незалежну перевірку довільних HF-моделей через **`cge-bench`**.
+
+---
+
 ## Релізи, структура та запуск
 
 <!-- CGE_RELEASES_START -->
 ### Актуальний стан та ключові релізи
 
-- **Версія ядра (`VERSION`):** `v1.29.2` · **Останній тег:** **`v2.4.0-jepa-memkernel`** (+ `#130`–`#138` та аудит-фікси)
+- **Версія ядра (`VERSION`):** `v1.29.2` · **Останній тег:** **`v2.4.0-jepa-memkernel`** (+ `#130`–`#139` та `cge-bench` у PR `#140`)
 - **Evidence Graph:** `20` гіпотез (`12 SUPPORTED`, `8 NEG/INC`) · **Registry:** **`121`** SHA-256 звіт · **Політика:** `NO_GO_WEIGHT_UPDATE`
 
 | Реліз / Етап | Що виконано | Ключовий результат / Вердикт | Артефакт |
 | :--- | :--- | :--- | :--- |
-| **`post-v2.4.0`** | `#130` Hadamard fix, `#132` `MEM-13` rerun, `#134` EG, `#136` `FGL-11c`, `#138` `Stage 21c`, аудит-фікси | `EG=20`, `Reg=121` (clean); `FGL-11c` leakage fixed (rerun pending) | [`Research_Evidence_Graph.json`](reports/audit/Research_Evidence_Graph.json) |
+| **`post-v2.4.0`** | `#130` Hadamard fix, `#132` `MEM-13` rerun, `#134` EG, `#136` `FGL-11c`, `#138` `Stage 21c`, `#139` аудит-фікси | `EG=20`, `Reg=121` (clean); `FGL-11c` leakage fixed (rerun pending) | [`Research_Evidence_Graph.json`](reports/audit/Research_Evidence_Graph.json) |
 | **`v2.4.0-jepa-memkernel`** | `CGE-JEPA-01`, `MEM-14`, `CGE-UMB-01`, `CGE-UMB-02` | `MEM-14 1,070 B`, `UMB-01 1.00`, `UMB-02 FALSIFIED`, `JEPA-01 INC` | [`docs/RESEARCH_GAP_REGISTER.md`](docs/RESEARCH_GAP_REGISTER.md) |
 | **`v2.3.0-audit-verified`** | `Stage 29`, `Stage 30`, `Stage 32`, `Stage 34 / GEO-12A` | `Stage 29 FALS`, `Stage 30/34 SUP`, `Stage 32 INC` | [`docs/RESEARCH_ROADMAP.md`](docs/RESEARCH_ROADMAP.md) |
 | **`v2.1`–`v2.2`** | `MEM-12..12d`, `FGL-11/11b`, `Stage 20–24`, `Modular Runtime CLI` | `Stage 22 1.00`, `Stage 24 32B 99.6%`, `Stage 21 FALS` | [`morblm_modular_runtime.py`](scripts/morblm_modular_runtime.py) |
@@ -184,10 +240,11 @@ CGE-Studio/
 ├── .github/workflows/ci.yml      # GitHub Actions CI (portable pytest на CPU)
 ├── app/                          # NiceGUI дашборд і read-only інспектор пам'яті
 ├── benchmark/ causal/ core/      # Евалюатори, геометричний оптимізатор, реєстр моделей
+├── cge_bench/                    # Автономний 2-віконний LLM-бенчмарк (FastAPI + офлайн SPA + CLI)
 ├── database/ memory/             # SQLite provenance, темпоральний граф, Observer v2, EvidenceValidator
 ├── diagnostics/ donors/          # Аналіз активацій/логітів, Procrustes, крос-модельні донори
 ├── docs/
-│   ├── assets/                   # cge_studio_cover.png + cge_social_preview_1280x640.jpg
+│   ├── assets/                   # cge_studio_cover.png
 │   ├── EXPERIMENTS_ARCHIVE.md    # Архів детальних таблиць v1.5–v2.0.0-fgl
 │   ├── RESEARCH_ROADMAP.md       # Поточний трекер v2.0–v2.5
 │   ├── RESEARCH_GAP_REGISTER.md  # Реєстр відкритих прогалин
@@ -228,6 +285,9 @@ python scripts/run_fgl11c_sparsity_matched_sae.py
 
 # 3. Запуск модульного когнітивного рантайму
 python scripts/morblm_modular_runtime.py "(347 + 589) - 126"
+
+# 4. Автономний 2-віконний бенчмарк порівняння LLM (гілка PR #140)
+bash cge_bench/install.sh && cge-bench serve
 ```
 
-> **Документація:** [`docs/RESEARCH_ROADMAP.md`](docs/RESEARCH_ROADMAP.md) · [`docs/RESEARCH_GAP_REGISTER.md`](docs/RESEARCH_GAP_REGISTER.md) · [`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md) · [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) · [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) · [`README_MORBLM.md`](README_MORBLM.md) · [`docs/preprint_v1_29_1.pdf`](docs/preprint_v1_29_1.pdf)
+> **Документація:** [`cge_bench/README.md`](cge_bench/README.md) · [`docs/RESEARCH_ROADMAP.md`](docs/RESEARCH_ROADMAP.md) · [`docs/RESEARCH_GAP_REGISTER.md`](docs/RESEARCH_GAP_REGISTER.md) · [`docs/EXPERIMENTS_ARCHIVE.md`](docs/EXPERIMENTS_ARCHIVE.md) · [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) · [`MORBLM_EVOLUTION.md`](MORBLM_EVOLUTION.md) · [`README_MORBLM.md`](README_MORBLM.md) · [`docs/preprint_v1_29_1.pdf`](docs/preprint_v1_29_1.pdf)

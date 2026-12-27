@@ -8,6 +8,7 @@ Totals reconciled against feat/standalone-bench-app @ b815253:
 
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 from typing import Any
 
@@ -493,11 +494,54 @@ def _materialize(raw: dict[str, Any]) -> TestEntry:
 CATALOG_ENTRIES: tuple[TestEntry, ...] = tuple(_materialize(r) for r in _RAW_ENTRIES)
 
 
+def _refresh_test_fn_count(entry: TestEntry, repo_root: Path) -> TestEntry:
+    test_path = repo_root / entry.path
+    if not test_path.is_file():
+        return entry
+    try:
+        tree = ast.parse(test_path.read_text(encoding="utf-8", errors="ignore"))
+        fn_count = sum(
+            1
+            for node in tree.body
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_")
+        )
+    except (OSError, SyntaxError):
+        return entry
+    if entry.test_fn_count == fn_count:
+        return entry
+    updated = entry.model_copy(deep=True)
+    updated.test_fn_count = fn_count
+    raw = {
+        "id": updated.id,
+        "family": updated.family,
+        "title": updated.title,
+        "execution_tier": updated.execution_tier,
+        "access_depth": updated.access_depth.value,
+        "verdict_schema": updated.verdict_schema,
+        "test_fn_count": fn_count,
+        "category": updated.category,
+        "path": updated.path,
+        "is_stub": updated.is_stub,
+    }
+    desc_uk, desc_en = _build_descriptions(raw)
+    updated.description_uk = desc_uk
+    updated.description_en = desc_en
+    return updated
+
+
 def load_catalog(repo_root: Path | None = None) -> list[TestEntry]:
     """Return all 192 catalog entries as fresh, deterministically sorted TestEntry copies.
 
-    ``repo_root`` is accepted for interface parity with callers that pass the
-    active checkout path; catalog metadata is static and read-only.
+    When ``repo_root`` points at a checkout with ``tests/test_*.py``, each
+    pytest entry's ``test_fn_count`` (and count text in descriptions) is
+    refreshed via AST while leaving the static catalog untouched.
     """
-    del repo_root
-    return [entry.model_copy(deep=True) for entry in CATALOG_ENTRIES]
+    entries = [entry.model_copy(deep=True) for entry in CATALOG_ENTRIES]
+    if repo_root is not None:
+        resolved = Path(repo_root)
+        if (resolved / "tests").is_dir():
+            entries = [
+                _refresh_test_fn_count(e, resolved) if e.category == "pytest_suite" else e
+                for e in entries
+            ]
+    return entries

@@ -118,11 +118,20 @@ def _wait_run_terminal(base_url: str, run_id: str, *, timeout: float = 120.0) ->
     raise AssertionError(f"Run {run_id} did not finish in {timeout}s; last={last.get('status')}")
 
 
-def _assert_svg_non_zero(page: Any, testid: str) -> None:
+def _assert_svg_non_zero(page: Any, testid: str, *, timeout_sec: float = 15.0) -> None:
     svg = ui_selectors.by_testid(page, testid).locator("svg").first
-    svg.wait_for(state="visible", timeout=15_000)
-    box = svg.bounding_box()
-    assert box is not None and box["width"] > 0 and box["height"] > 0, f"SVG {testid} has empty bbox: {box}"
+    deadline = time.monotonic() + timeout_sec
+    last_box: dict[str, float] | None = None
+    while time.monotonic() < deadline:
+        try:
+            svg.wait_for(state="visible", timeout=2_000)
+            last_box = svg.bounding_box()
+            if last_box is not None and last_box["width"] > 0 and last_box["height"] > 0:
+                return
+        except Exception:
+            pass
+        page.wait_for_timeout(100)
+    raise AssertionError(f"SVG {testid} has empty bbox: {last_box}")
 
 
 def _verify_local_exports(base_url: str, run_id: str) -> dict[str, str]:
@@ -374,9 +383,20 @@ def test_t4_w03_dual_model_comparison(
     run = _wait_run_terminal(cge_server.base_url, run_id)
     assert run["status"] == "completed"
     assert run.get("analysis_uk") and run.get("analysis_en")
+    for r in run["results"]:
+        assert r["model_id"] is None
+        assert r["compared_model_ids"] == []
+    by_model = run["summary"]["by_model"]
+    assert list(by_model.keys()) == ["no_llm"]
+    assert by_model["no_llm"]["total"] == 2
+    assert by_model["no_llm"]["avg_throughput_tok_s"] is None
+    assert run["analysis_en"]["head_to_head"] is not None
+    assert run["analysis_en"]["head_to_head"]["model_a_id"] == id_a
+    assert run["analysis_en"]["head_to_head"]["model_b_id"] == id_b
 
     ui_selectors.by_testid(page, ui_selectors.GOTO_ARENA_BTN).click()
-    ui_selectors.by_testid(page, ui_selectors.run_history_item(run_id)).click()
+    with page.expect_response(lambda resp: f"/api/runs/{run_id}" in resp.url and resp.status == 200):
+        ui_selectors.by_testid(page, ui_selectors.run_history_item(run_id)).click()
     _assert_svg_non_zero(page, ui_selectors.CHART_COMPARISON_BARS)
     exports = _verify_local_exports(cge_server.base_url, run_id)
     assert "W03-Llama-A" in exports["md"] and "W03-GPT2-B" in exports["md"]
@@ -459,7 +479,8 @@ def test_t4_w05_universal_non_owner_full_workflow(
     _set_token(srv.base_url, _TOK_GUEST)
     page = browser_page.page
     page.goto(f"{srv.base_url}/#arena", wait_until="networkidle")
-    ui_selectors.by_testid(page, ui_selectors.run_history_item(run_id)).click()
+    with page.expect_response(lambda resp: f"/api/runs/{run_id}" in resp.url and resp.status == 200):
+        ui_selectors.by_testid(page, ui_selectors.run_history_item(run_id)).click()
     _assert_svg_non_zero(page, ui_selectors.CHART_VERDICT_STACKED)
     assert ui_selectors.by_testid(page, ui_selectors.GITHUB_UPLOAD_LOCKED_BANNER).is_visible()
     assert ui_selectors.by_testid(page, ui_selectors.GITHUB_UPLOAD_BTN).is_disabled()
@@ -557,9 +578,9 @@ def test_t4_w07_evidence_graph_and_sha256_lock_preservation(
 
     ev_check = helpers.verify_evidence_graph_pairs(repo_root)
     assert ev_check["ok"] is True
-    assert ev_check["total_pairs"] == 19
+    assert ev_check["total_pairs"] == 20
     assert ev_check["mismatches"] == []
-    assert ev_check["verdict_counts"] == {"SUPPORTED": 11, "INCONCLUSIVE": 5, "FALSIFIED": 3}
+    assert ev_check["verdict_counts"] == {"SUPPORTED": 12, "INCONCLUSIVE": 5, "FALSIFIED": 3}
     repo_lock_snapshot.verify()
 
 

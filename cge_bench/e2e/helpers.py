@@ -35,13 +35,13 @@ CLEARED_GITHUB_ENV_VARS: tuple[str, ...] = (
     "GITHUB_TOKEN_FILE",
 )
 
-# Canonical locked SHA-256 baseline at HEAD b815253 (TEST_INFRA.md Section 5).
+# Canonical locked SHA-256 baseline at post-PR#139 HEAD 8731956.
 DEFAULT_LOCKED_FILES: dict[str, str] = {
     "scripts/fgl_protocol.py": "96375b45577d4b285a368a75213d221022f272a82b374eb17ad779623d305476",
     "scripts/stage28_protocol.py": "256633f19f94bb4fcee945ccfbc07a5ba6d6c77a4852738c659af464bc12b6a1",
     "reports/atg/Stage18_ATG180_Reproduction.json": "0b9cdf7dd8671642fbd5f1019d626469aadd75b4612874182ac830fade95f001",
-    "reports/audit/Research_Evidence_Graph.json": "f8602b6adeee701c12a7816e8bae3d56c8d8cdea70ce5354de16aae25361ca3b",
-    "reports/audit/experiment_registry.json": "a7a2ee494e509cf8024598b99643aeb72fec23b757799521083e2a08ab14bd93",
+    "reports/audit/Research_Evidence_Graph.json": "674d17fa83c45562f3fdb4708e453296d2e8bc782d3d2f24d2f5a84f7585a9cf",
+    "reports/audit/experiment_registry.json": "90bd13d2b729149e3e95187ee6e0f5ecced54d3e7cf633f407369c41faf464b8",
 }
 
 SYNTHETIC_ARCH_SPECS: dict[str, dict[str, str]] = {

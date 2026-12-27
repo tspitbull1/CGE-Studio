@@ -305,7 +305,7 @@ def test_t1_catalog_total_192_and_exact_category_breakdown(cge_server: Any, e2e_
 
 
 @pytest.mark.tier1
-def test_t1_catalog_pytest_function_count_96(cge_server: Any, e2e_timeout: int) -> None:
+def test_t1_catalog_pytest_function_count_97(cge_server: Any, e2e_timeout: int) -> None:
     entries = _fetch_catalog(cge_server.base_url, e2e_timeout)
     pytest_entries = [e for e in entries if e["category"] == "pytest_suite"]
     assert len(pytest_entries) == 46
@@ -314,7 +314,7 @@ def test_t1_catalog_pytest_function_count_96(cge_server: Any, e2e_timeout: int) 
         count = entry.get("test_fn_count")
         assert isinstance(count, int) and count >= 1, f"Invalid test_fn_count on {entry['id']}: {count!r}"
     total_fns = sum(e["test_fn_count"] for e in pytest_entries)
-    assert total_fns == 96, f"Expected 96 pytest test functions across 46 suites, got {total_fns}"
+    assert total_fns == 97, f"Expected 97 pytest test functions across 46 suites, got {total_fns}"
 
 
 @pytest.mark.tier1

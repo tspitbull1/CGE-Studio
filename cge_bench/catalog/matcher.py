@@ -141,9 +141,12 @@ def _unique_by_id(models: list[ModelPassport]) -> list[ModelPassport]:
     return unique
 
 
+_BAD_PROBE_STATUSES: frozenset[str] = frozenset({"error", "unreachable"})
+
+
 def _check_capability(entry: TestEntry, model: ModelPassport) -> tuple[bool, str]:
     depth = entry.access_depth
-    if model.probe_status == "error":
+    if model.probe_status in _BAD_PROBE_STATUSES:
         return (False, "PROBE_FAILED")
     if depth == AccessDepth.TEXT_GEN_ONLY:
         return (model.supports_generation, "MODEL_NO_GENERATION")
@@ -411,7 +414,7 @@ def _match_entry(
                 reason_uk="Не вибрано жодної моделі GuppyLM/MorbLM.",
                 reason_en="No GuppyLM/MorbLM model selected.",
             )
-        guppy_models = [m for m in real_models if m.is_guppy_or_morb and m.probe_status != "error"]
+        guppy_models = [m for m in real_models if m.is_guppy_or_morb and m.probe_status not in _BAD_PROBE_STATUSES]
         if not guppy_models:
             return _decision(
                 tid,
@@ -487,7 +490,7 @@ def _match_entry(
                 reason_uk="Скрипт потребує FGL-локів із CGE_DATA (без HF-адаптера).",
                 reason_en="Script requires FGL locks from CGE_DATA (no HF adapter support).",
             )
-        guppy_models = [m for m in real_models if m.is_guppy_or_morb and m.probe_status != "error"]
+        guppy_models = [m for m in real_models if m.is_guppy_or_morb and m.probe_status not in _BAD_PROBE_STATUSES]
         if not guppy_models:
             return _decision(
                 tid,
@@ -522,7 +525,7 @@ def _match_entry(
     # Black-box API check: allow TEXT_GEN_ONLY when generation is supported; skip white-box/logits.
     if all(m.black_box_only for m in real_models):
         if entry.access_depth == AccessDepth.TEXT_GEN_ONLY:
-            non_errored = [m for m in real_models if m.probe_status != "error"]
+            non_errored = [m for m in real_models if m.probe_status not in _BAD_PROBE_STATUSES]
             if not non_errored:
                 uk, en = _capability_error_messages("PROBE_FAILED", entry.access_depth)
                 return _decision(

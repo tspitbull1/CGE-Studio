@@ -47,28 +47,75 @@
   }
 
   function renderComparisonBars(container, run) {
-    const svg = el("svg", { viewBox: "0 0 380 120", width: 380, height: 120, role: "img" });
     const byModel = (run && run.summary && run.summary.by_model) || {};
-    const keys = Object.keys(byModel);
+    const rawKeys = Object.keys(byModel);
+    const modelKeys = rawKeys.filter((k) => k !== "no_llm");
+    const keys = modelKeys.length ? modelKeys : rawKeys;
     if (!keys.length) {
-      svg.appendChild(el("rect", { x: 10, y: 20, width: 360, height: 80, rx: 8, fill: "#131d31", stroke: "#1e293b" }));
-      svg.appendChild(el("text", { x: 190, y: 64, fill: "#94a3b8", "font-size": 12, "text-anchor": "middle" }, "No run data"));
-      clearAndMount(container, svg);
+      const emptySvg = el("svg", { viewBox: "0 0 380 120", width: 380, height: 120, role: "img", "aria-label": "Model comparison" });
+      emptySvg.appendChild(el("rect", { x: 10, y: 20, width: 360, height: 80, rx: 8, fill: "#131d31", stroke: "#1e293b" }));
+      emptySvg.appendChild(el("text", { x: 190, y: 64, fill: "#94a3b8", "font-size": 12, "text-anchor": "middle" }, "No run data"));
+      clearAndMount(container, emptySvg);
       return;
     }
+
+    const displayNames = {};
+    if (run && Array.isArray(run.models)) {
+      run.models.forEach((m) => {
+        if (m && m.model_id) displayNames[m.model_id] = m.display_name || m.model_id;
+      });
+    }
+    const analysisRows = {};
+    const analysis = run && (run.analysis_en || run.analysis_uk);
+    if (analysis && Array.isArray(analysis.model_comparison)) {
+      analysis.model_comparison.forEach((row) => {
+        if (row && row.model_id) analysisRows[row.model_id] = row;
+      });
+    }
+
+    const rowH = 32;
+    const svgH = Math.max(120, 26 + keys.length * rowH + 8);
+    const svg = el("svg", { viewBox: `0 0 380 ${svgH}`, width: 380, height: svgH, role: "img", "aria-label": "Model comparison" });
+
+    // Compact legend
+    svg.appendChild(el("rect", { x: 112, y: 6, width: 8, height: 8, rx: 2, fill: "#38bdf8" }));
+    svg.appendChild(el("text", { x: 124, y: 13, fill: "#94a3b8", "font-size": 9 }, "pass"));
+    svg.appendChild(el("rect", { x: 158, y: 6, width: 8, height: 8, rx: 2, fill: "#22c55e" }));
+    svg.appendChild(el("text", { x: 170, y: 13, fill: "#94a3b8", "font-size": 9 }, "positive"));
+    svg.appendChild(el("text", { x: 238, y: 13, fill: "#94a3b8", "font-size": 9 }, "pass/tot · lat · tok/s"));
+
     const maxTotal = Math.max(1, ...keys.map((k) => Number(byModel[k].total || 0)));
-    const rowH = Math.min(28, 92 / keys.length);
-    keys.slice(0, 4).forEach((k, idx) => {
-      const m = byModel[k];
-      const y = 16 + idx * (rowH + 6);
-      const shortLabel = k.length > 18 ? k.slice(0, 17) + "…" : k;
-      svg.appendChild(el("text", { x: 8, y: y + 12, fill: "#e2e8f0", "font-size": 10.5 }, shortLabel));
-      const pW = Math.max(2, (Number(m.passed || 0) / maxTotal) * 200);
-      const posW = Math.max(0, (Number(m.positive || 0) / maxTotal) * 200);
-      svg.appendChild(el("rect", { x: 135, y: y + 2, width: 200, height: 10, rx: 3, fill: "#1e293b" }));
-      svg.appendChild(el("rect", { x: 135, y: y + 2, width: pW.toFixed(1), height: 10, rx: 3, fill: "#38bdf8" }));
-      if (posW > 0) svg.appendChild(el("rect", { x: 135, y: y + 13, width: posW.toFixed(1), height: 6, rx: 2, fill: "#22c55e" }));
-      svg.appendChild(el("text", { x: 342, y: y + 11, fill: "#cbd5e1", "font-size": 10 }, `${m.passed}/${m.total}`));
+    const barW = 120;
+    keys.forEach((k, idx) => {
+      const m = byModel[k] || {};
+      const mc = analysisRows[k] || {};
+      const y = 24 + idx * rowH;
+      const fullLabel = displayNames[k] || k;
+      const shortLabel = fullLabel.length > 15 ? fullLabel.slice(0, 14) + "…" : fullLabel;
+      const passed = Number(m.passed || 0);
+      const total = Number(m.total || 0);
+      const positive = Number(m.positive || 0);
+      const lat = typeof m.avg_latency_sec === "number" ? m.avg_latency_sec : (typeof mc.avg_latency_sec === "number" ? mc.avg_latency_sec : null);
+      const tps = typeof m.avg_throughput_tok_s === "number" ? m.avg_throughput_tok_s : (typeof mc.avg_throughput_tok_s === "number" ? mc.avg_throughput_tok_s : null);
+      const latStr = lat !== null ? `${lat.toFixed(2)}s` : "—";
+      const tpsStr = tps !== null ? `${tps.toFixed(1)} t/s` : "—";
+
+      const g = el("g");
+      g.appendChild(el("title", {}, `${fullLabel}: ${passed}/${total} passed, ${positive} positive, ${latStr}, ${tpsStr}`));
+      g.appendChild(el("text", { x: 8, y: y + 12, fill: "#e2e8f0", "font-size": 10 }, shortLabel));
+      g.appendChild(el("rect", { x: 112, y: y + 2, width: barW, height: 9, rx: 3, fill: "#1e293b" }));
+      if (passed > 0) {
+        const pW = Math.max(2, (passed / maxTotal) * barW);
+        g.appendChild(el("rect", { x: 112, y: y + 2, width: pW.toFixed(1), height: 9, rx: 3, fill: "#38bdf8" }));
+      }
+      g.appendChild(el("rect", { x: 112, y: y + 13, width: barW, height: 6, rx: 2, fill: "#0f172a" }));
+      if (positive > 0) {
+        const posW = Math.max(2, (positive / maxTotal) * barW);
+        g.appendChild(el("rect", { x: 112, y: y + 13, width: posW.toFixed(1), height: 6, rx: 2, fill: "#22c55e" }));
+      }
+      g.appendChild(el("text", { x: 238, y: y + 10, fill: "#cbd5e1", "font-size": 9.5 }, `${passed}/${total} · +${positive}`));
+      g.appendChild(el("text", { x: 238, y: y + 21, fill: "#94a3b8", "font-size": 9 }, `${latStr} · ${tpsStr}`));
+      svg.appendChild(g);
     });
     clearAndMount(container, svg);
   }

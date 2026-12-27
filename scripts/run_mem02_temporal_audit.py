@@ -67,6 +67,7 @@ def main():
         lines.append(f"| {name} | {'✅ PASS' if ok else '❌ FAIL'} | `{det}` |")
 
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage2_MEM02_TemporalAudit_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 

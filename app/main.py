@@ -10,12 +10,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from nicegui import ui
 from causal.hypothesis_agent import get_all_hypotheses, propose_next_hypothesis
 from core.resource_monitor import get_system_metrics
-from database.repository import get_stats, init_db
+from database.repository import init_db
 from database.v13_repo import init_v13_db
 
 init_db()
 init_v13_db()
-BASE_DIR = Path.home() / "CGE-Studio"
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = Path.home() / "CGE_DATA"
 
 HYP_COLORS = {

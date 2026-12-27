@@ -24,6 +24,7 @@ UNINSTALL=0
 PURGE=0
 FORCE_DEVICE=""
 REPO_OVERRIDE=""
+BRANCH=""
 
 usage() {
   cat <<EOF
@@ -36,6 +37,7 @@ Options:
   --cpu            Force CPU-only PyTorch wheel
   --cuda           Force CUDA PyTorch wheel (cu124)
   --repo <path>    Use explicit CGE-Studio checkout path
+  --branch <ref>   Git branch/tag to clone when outside a checkout
   -h, --help       Show this help message
 EOF
 }
@@ -51,6 +53,12 @@ while [[ $# -gt 0 ]]; do
       shift
       [[ $# -gt 0 ]] || { echo "Error: --repo requires a path" >&2; exit 2; }
       REPO_OVERRIDE="$1"
+      shift
+      ;;
+    --branch)
+      shift
+      [[ $# -gt 0 ]] || { echo "Error: --branch requires a ref" >&2; exit 2; }
+      BRANCH="$1"
       shift
       ;;
     -h|--help) usage; exit 0 ;;
@@ -94,6 +102,12 @@ elif [[ -x /usr/local/cuda/bin/nvcc ]]; then
   DEVICE="cuda"
 fi
 
+if [[ "$DEVICE" == "cuda" ]]; then
+  TORCH_INDEX_URL="https://download.pytorch.org/whl/cu124"
+else
+  TORCH_INDEX_URL="https://download.pytorch.org/whl/cpu"
+fi
+
 # Select uv vs python3 -m venv
 INSTALLER="venv"
 if command -v uv >/dev/null 2>&1; then
@@ -102,10 +116,13 @@ fi
 
 echo "cge-bench install plan:"
 echo "  repo_root:  $REPO_ROOT"
+if [[ -n "$BRANCH" ]]; then
+  echo "  branch:     $BRANCH"
+fi
 echo "  xdg_data:   $INSTALL_ROOT"
 echo "  venv_dir:   $VENV_DIR"
 echo "  launcher:   $LAUNCHER"
-echo "  torch_mode: $DEVICE"
+echo "  torch_mode: $DEVICE ($TORCH_INDEX_URL)"
 echo "  installer:  $INSTALLER (uv with python3 -m venv fallback)"
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
@@ -117,7 +134,11 @@ mkdir -p "$INSTALL_ROOT" "$XDG_CACHE_HOME/$APP_NAME" "$XDG_CONFIG_HOME/$APP_NAME
 
 if [[ ! -f "$REPO_ROOT/VERSION" || ! -d "$REPO_ROOT/scripts" ]]; then
   echo "Cloning CGE-Studio into $REPO_ROOT..."
-  git clone --depth 1 "$DEFAULT_REPO_URL" "$REPO_ROOT"
+  CLONE_ARGS=(--depth 1)
+  if [[ -n "$BRANCH" ]]; then
+    CLONE_ARGS+=(--branch "$BRANCH")
+  fi
+  git clone "${CLONE_ARGS[@]}" "$DEFAULT_REPO_URL" "$REPO_ROOT"
 fi
 
 if [[ "$INSTALLER" == "uv" ]]; then
@@ -127,21 +148,13 @@ else
 fi
 
 VENV_PY="$VENV_DIR/bin/python"
-CORE_PKGS=(fastapi uvicorn pydantic psutil httpx numpy transformers huggingface_hub pytest cryptography)
+CORE_PKGS=(fastapi uvicorn pydantic psutil httpx numpy transformers huggingface_hub pytest cryptography tokenizers)
 
 if [[ "$INSTALLER" == "uv" ]]; then
-  if [[ "$DEVICE" == "cuda" ]]; then
-    uv pip install --python "$VENV_PY" torch "${CORE_PKGS[@]}"
-  else
-    uv pip install --python "$VENV_PY" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch "${CORE_PKGS[@]}"
-  fi
+  uv pip install --python "$VENV_PY" --index-url "$TORCH_INDEX_URL" --extra-index-url https://pypi.org/simple torch "${CORE_PKGS[@]}"
 else
   "$VENV_PY" -m pip install --upgrade pip
-  if [[ "$DEVICE" == "cuda" ]]; then
-    "$VENV_PY" -m pip install torch "${CORE_PKGS[@]}"
-  else
-    "$VENV_PY" -m pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch "${CORE_PKGS[@]}"
-  fi
+  "$VENV_PY" -m pip install --index-url "$TORCH_INDEX_URL" --extra-index-url https://pypi.org/simple torch "${CORE_PKGS[@]}"
 fi
 
 cat > "$LAUNCHER" <<EOF

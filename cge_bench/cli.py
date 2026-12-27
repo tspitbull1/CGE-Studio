@@ -20,7 +20,7 @@ from cge_bench.llm.presets import list_presets
 from cge_bench.llm.prober import probe_api_endpoint, probe_local_model
 from cge_bench.llm.store import ModelStore
 from cge_bench.reporting.exporter import export_html, export_json, export_markdown, write_export_bundle
-from cge_bench.reporting.github_upload import check_github_owner, upload_run_to_github
+from cge_bench.reporting.github_upload import _sanitize_secret, check_github_owner, upload_run_to_github
 from cge_bench.runner.executor import BenchmarkExecutor
 from cge_bench.runner.storage import RunStorage
 
@@ -91,6 +91,10 @@ def _cmd_models(args: argparse.Namespace) -> int:
         return 0
     if action == "register-api":
         p = probe_api_endpoint(args.base_url, args.model_name, api_key=args.api_key)
+        if p.probe_status != "ok":
+            err = _sanitize_secret(p.probe_error or f"API endpoint unreachable ({p.probe_status})", args.api_key)
+            print(f"Error: {err}", file=sys.stderr)
+            return 1
         store.upsert(p)
         print(json.dumps(p.model_dump(mode="json"), ensure_ascii=False, indent=2))
         return 0
@@ -228,6 +232,20 @@ def _cmd_report(args: argparse.Namespace) -> int:
         print(export_json(run))
     elif args.fmt == "html":
         print(export_html(run, lang=args.lang))
+    elif args.fmt == "all":
+        print(
+            json.dumps(
+                {
+                    "run_id": run.run_id,
+                    "lang": args.lang,
+                    "json": json.loads(export_json(run)),
+                    "md": export_markdown(run, lang=args.lang),
+                    "html": export_html(run, lang=args.lang),
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
     else:
         print(export_markdown(run, lang=args.lang))
     return 0
