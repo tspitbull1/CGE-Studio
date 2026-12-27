@@ -1,9 +1,10 @@
 from pathlib import Path
 from nicegui import ui
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 REPORT_DIRS = [
-    ("Етап C (v1.4)", Path.home() / "CGE-Studio" / "reports" / "stage_c"),
-    ("Етап B.4 (v1.3.2)", Path.home() / "CGE-Studio" / "reports" / "stage_b4"),
+    ("Етап C (v1.4)", REPO_ROOT / "reports" / "stage_c"),
+    ("Етап B.4 (v1.3.2)", REPO_ROOT / "reports" / "stage_b4"),
     ("База знань (B.1–B.3)", Path.home() / "CGE_DATA" / "knowledge_base"),
 ]
 

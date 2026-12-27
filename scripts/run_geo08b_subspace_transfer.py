@@ -16,7 +16,8 @@ BENCH_FILE = DATA_DIR / "benchmarks" / "benchmark_v2_clean.jsonl"
 MORB_V2 = DATA_DIR / "validated_models" / "MorbLM_v0.2_LASER_win.pt"
 if not MORB_V2.exists():
     MORB_V2 = DATA_DIR / "models" / "MorbLM" / "MorbLM_v0.2.pt"
-GUPPY_CKPT = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name][0]
+_GUPPY_CANDS = [p for p in sorted(DATA_DIR.rglob("*Guppy*.pt")) if "Morb" not in p.name] if DATA_DIR.exists() else []
+GUPPY_CKPT = _GUPPY_CANDS[0] if _GUPPY_CANDS else None
 LAYER_IDX = 3
 
 def aligned_tail(tok, prompt: str, expected: str, max_seq_len: int, max_new: int = 36):
@@ -88,6 +89,8 @@ def get_donor_qp_dir(model, layer_idx: int, ctx_ids: list[int], c_tid: int, top_
 
 def main():
     raw = [json.loads(l) for l in BENCH_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if GUPPY_CKPT is None:
+        raise FileNotFoundError(f"Donor GuppyLM checkpoint (*Guppy*.pt) not found in {DATA_DIR}")
     m_donor, cfg_a, tok_a, _ = load_guppy(GUPPY_CKPT)
     m_target, cfg_b, tok_b, _ = load_guppy(MORB_V2)
     for m in (m_donor, m_target):
@@ -183,6 +186,7 @@ def main():
             f"| **`{d['rk1']}/{n_eval}`** | **`{d['gen_pass']}/{n_eval}`** |"
         )
     out = Path.home() / "CGE-Studio" / "reports" / "v17" / "Stage2_GEO08b_SubspaceTransfer_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 

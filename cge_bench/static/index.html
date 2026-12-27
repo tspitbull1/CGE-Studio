@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGE-Bench — CGE-Studio LLM Arena</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header" role="banner" data-testid="app-header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">◆</div>
+      <div>
+        <div class="brand-title">CGE-Bench</div>
+        <div class="brand-subtitle" data-i18n="subtitle">Автономна лабораторія геометрії та порівняння LLM</div>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <button id="nav-models" class="nav-btn active" type="button" data-testid="nav-window-models" data-i18n="navModels">1. Моделі та залізо</button>
+      <button id="nav-arena" class="nav-btn" type="button" data-testid="nav-window-arena" data-i18n="navArena">2. Арена тестів і звіт</button>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="lang-uk" class="pill-btn" type="button" role="button" aria-pressed="true" data-testid="lang-toggle-uk">UK</button>
+        <button id="lang-en" class="pill-btn" type="button" role="button" aria-pressed="false" data-testid="lang-toggle-en">EN</button>
+      </div>
+      <span id="gh-auth-badge" class="badge badge-muted" data-testid="github-auth-badge">GitHub: ...</span>
+      <button id="gh-token-btn" class="btn btn-secondary btn-sm" type="button" data-testid="github-token-btn" data-i18n="ghTokenBtn">GitHub токен</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- WINDOW 1: MODELS & HARDWARE -->
+    <section id="window-models" class="view-pane" data-testid="window-models">
+      <div class="card" data-testid="hardware-panel">
+        <div class="card-head">
+          <h2 data-i18n="hwTitle">Середовище та ресурси</h2>
+          <span id="repo-meta" class="mono muted">CGE-Studio</span>
+        </div>
+        <div class="hw-grid">
+          <div class="hw-stat"><span class="label" data-i18n="hwCpu">CPU / SIMD</span><span id="hw-cpu" class="value mono" data-testid="hw-cpu">—</span></div>
+          <div class="hw-stat"><span class="label" data-i18n="hwRam">RAM (вільно / всього)</span><span id="hw-ram" class="value mono" data-testid="hw-ram">—</span></div>
+          <div class="hw-stat"><span class="label" data-i18n="hwDisk">Диск (вільно)</span><span id="hw-disk" class="value mono" data-testid="hw-disk">—</span></div>
+          <div class="hw-stat"><span class="label" data-i18n="hwGpu">GPU / CUDA</span><span id="hw-gpu" class="value mono" data-testid="hw-gpu">—</span></div>
+          <div class="hw-stat"><span class="label" data-i18n="hwAssets">Локальні активи</span><span id="hw-assets" class="value mono" data-testid="hw-assets">—</span></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2 data-i18n="presetsTitle">Рекомендовані моделі (CPU-friendly)</h2>
+          <div id="preset-list" class="preset-grid" data-testid="preset-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="hfSearchTitle">Пошук та завантаження з HuggingFace</h2>
+          <form id="hf-search-form" class="inline-form" data-testid="hf-search-form">
+            <input id="hf-search-input" class="input" type="text" placeholder="Qwen2.5, SmolLM2, tiny-gpt2..." data-testid="hf-search-input">
+            <button id="hf-search-submit" class="btn btn-primary" type="submit" data-testid="hf-search-submit" data-i18n="searchBtn">Знайти</button>
+          </form>
+          <div id="hf-download-jobs" class="jobs-list"></div>
+          <div id="hf-search-results" class="results-list" data-testid="hf-search-results"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2 data-i18n="localRegTitle">Реєстрація локальної моделі (HF / .pt / .gguf)</h2>
+          <form id="register-local-form" class="stack-form" data-testid="register-local-form">
+            <input id="local-path-input" class="input mono" type="text" placeholder="/path/to/hf_model_dir" data-testid="local-path-input" required>
+            <input id="local-name-input" class="input" type="text" placeholder="Назва моделі (опціонально)" data-testid="local-name-input">
+            <button id="local-register-submit" class="btn btn-primary" type="submit" data-testid="local-register-submit" data-i18n="registerLocalBtn">Зареєструвати локальну</button>
+          </form>
+          <div id="local-reg-msg" class="form-msg"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="apiRegTitle">Підключення API (OpenAI / Ollama, black-box)</h2>
+          <form id="register-api-form" class="stack-form" data-testid="register-api-form">
+            <input id="api-url-input" class="input mono" type="text" placeholder="http://127.0.0.1:11434" data-testid="api-url-input" required>
+            <input id="api-model-input" class="input mono" type="text" placeholder="llama3.2:1b" data-testid="api-model-input" required>
+            <input id="api-key-input" class="input mono" type="password" placeholder="API ключ (опціонально, не зберігається)" data-testid="api-key-input">
+            <button id="api-register-submit" class="btn btn-primary" type="submit" data-testid="api-register-submit" data-i18n="registerApiBtn">Підключити API</button>
+          </form>
+          <div id="api-reg-msg" class="form-msg"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 data-i18n="libraryTitle">Бібліотека зареєстрованих моделей</h2>
+          <span class="muted" data-i18n="libraryHint">Позначте 1 або кілька моделей для порівняння на Арені</span>
+        </div>
+        <div id="model-library" class="library-grid" data-testid="model-library"></div>
+      </div>
+
+      <div class="compare-bar" data-testid="compare-summary-bar">
+        <div class="compare-metrics">
+          <span><strong id="compare-selected-count" data-testid="compare-selected-count">0</strong> <span data-i18n="selectedLbl">обрано моделей</span></span>
+          <span class="sep">•</span>
+          <span><strong id="compare-compatible-count" data-testid="compare-compatible-count">0</strong> <span data-i18n="compatibleLbl">сумісних тестів</span></span>
+        </div>
+        <button id="goto-arena-btn" class="btn btn-accent" type="button" data-testid="goto-arena-btn" data-i18n="gotoArenaBtn">Перейти на Арену тестів →</button>
+      </div>
+    </section>
+
+    <!-- WINDOW 2: BENCHMARK ARENA & REPORT -->
+    <section id="window-arena" class="view-pane" data-testid="window-arena" hidden>
+      <div class="card" data-testid="run-controls">
+        <div class="card-head">
+          <h2 data-i18n="arenaTitle">Арена бенчмарків та порівняння</h2>
+          <span id="run-status-badge" class="badge badge-muted" data-testid="run-status-badge">idle</span>
+        </div>
+        <div class="controls-row">
+          <label class="field">
+            <span data-i18n="modeLbl">Режим</span>
+            <select id="run-mode-select" class="input" data-testid="run-mode-select">
+              <option value="fast">fast</option>
+              <option value="standard">standard</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="deviceLbl">Пристрій</span>
+            <select id="run-device-select" class="input" data-testid="run-device-select">
+              <option value="cpu">cpu</option>
+              <option value="cuda">cuda</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="timeoutLbl">Таймаут (с)</span>
+            <input id="run-timeout-input" class="input mono" type="number" min="1" max="3600" value="120" data-testid="run-timeout-input">
+          </label>
+          <label class="field field-check">
+            <input id="auto-upload-toggle" type="checkbox" data-testid="auto-upload-toggle">
+            <span data-i18n="autoUploadLbl">Авто-завантаження (owner)</span>
+          </label>
+          <div class="btn-group">
+            <button id="start-run-btn" class="btn btn-accent" type="button" data-testid="start-run-btn" data-i18n="startRunBtn">Запустити вибрані</button>
+            <button id="cancel-run-btn" class="btn btn-danger" type="button" data-testid="cancel-run-btn" data-i18n="cancelRunBtn" disabled>Скасувати</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div id="run-progress-bar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-testid="run-progress-bar">
+            <div id="run-progress-fill" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arena-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="matrixTitle">Матриця сумісності тестів (192)</h2>
+            <span id="match-summary-counts" class="mono muted" data-testid="match-summary-counts">—</span>
+          </div>
+          <div class="inline-form">
+            <input id="match-filter-input" class="input" type="text" placeholder="Фільтр за ID, назвою або сімейством..." data-testid="match-filter-input">
+            <select id="match-filter-status" class="input" data-testid="match-filter-status">
+              <option value="all">all</option>
+              <option value="compatible">compatible</option>
+              <option value="incompatible">incompatible</option>
+              <option value="stub">stub</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" data-testid="match-table">
+              <thead>
+                <tr>
+                  <th>✓</th>
+                  <th data-i18n="colTest">Тест</th>
+                  <th data-i18n="colFamily">Сімейство</th>
+                  <th data-i18n="colMode">Режим</th>
+                  <th data-i18n="colReason">Причина / статус</th>
+                </tr>
+              </thead>
+              <tbody id="match-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <h2 data-i18n="historyTitle">Історія запусків</h2>
+            <div id="run-history-list" class="history-list" data-testid="run-history-list"></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="sseLogTitle">Живий журнал подій (SSE)</h2>
+            <div id="sse-log-panel" class="log-panel mono" data-testid="sse-log-panel">
+              <div class="log-line muted" data-testid="sse-log-line">Очікування запуску...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-row" data-testid="results-summary-cards">
+        <div class="kpi-card"><div id="res-pass" class="kpi-val ok" data-testid="results-pass-count">0</div><div class="kpi-lbl" data-i18n="kpiPassed">PASSED (запуск)</div></div>
+        <div class="kpi-card"><div id="res-pos" class="kpi-val pos" data-testid="results-positive-count">0</div><div class="kpi-lbl" data-i18n="kpiPositive">POSITIVE (науковий)</div></div>
+        <div class="kpi-card"><div id="res-inc" class="kpi-val warn" data-testid="results-inconclusive-count">0</div><div class="kpi-lbl" data-i18n="kpiInconclusive">INCONCLUSIVE</div></div>
+        <div class="kpi-card"><div id="res-neg" class="kpi-val neg" data-testid="results-negative-count">0</div><div class="kpi-lbl" data-i18n="kpiNegative">NEGATIVE</div></div>
+        <div class="kpi-card"><div id="res-rec" class="kpi-val rec" data-testid="results-recorded-count">0</div><div class="kpi-lbl" data-i18n="kpiRecorded">RECORDED</div></div>
+        <div class="kpi-card"><div id="res-stub" class="kpi-val muted" data-testid="results-stub-count">0</div><div class="kpi-lbl" data-i18n="kpiStub">STUB_EXCLUDED</div></div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3 data-i18n="chartVerdictsTitle">Розподіл двоосьових вердиктів</h3>
+          <div id="chart-verdict-stacked" class="chart-box" data-testid="chart-verdict-stacked"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="chartCompareTitle">Порівняння моделей (pass / positive / latency)</h3>
+          <div id="chart-comparison-bars" class="chart-box" data-testid="chart-comparison-bars"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="chartHeatmapTitle">Теплова карта за сімействами</h3>
+          <div id="chart-family-heatmap" class="chart-box" data-testid="chart-family-heatmap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="resultsTitle">Результати тестів (вісь запуску ≠ науковий вердикт)</h2>
+        <div class="table-scroll">
+          <table class="data-table" data-testid="results-table">
+            <thead>
+              <tr>
+                <th data-i18n="colTest">Тест</th>
+                <th data-i18n="colExec">Виконання</th>
+                <th data-i18n="colSci">Науковий вердикт</th>
+                <th data-i18n="colCaveats">Застереження</th>
+                <th data-i18n="colLatency">Час (с)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" data-testid="analysis-panel">
+        <div class="card-head">
+          <h2 data-i18n="analysisTitle">Автоматичний аналітичний висновок</h2>
+          <div class="btn-group">
+            <button id="export-json-btn" class="btn btn-secondary btn-sm" type="button" data-testid="export-json-btn">JSON</button>
+            <button id="export-md-btn" class="btn btn-secondary btn-sm" type="button" data-testid="export-md-btn">Markdown</button>
+            <button id="export-html-btn" class="btn btn-secondary btn-sm" type="button" data-testid="export-html-btn">HTML</button>
+          </div>
+        </div>
+        <p id="analysis-exec-summary" class="summary-text" data-testid="analysis-executive-summary">—</p>
+        <div class="three-col">
+          <div>
+            <h4 data-i18n="caveatsTitle">Методологічні застереження</h4>
+            <ul id="analysis-caveats-list" class="clean-list" data-testid="analysis-caveats-list"></ul>
+          </div>
+          <div>
+            <h4 data-i18n="negativeTitle">Негативні / невизначені знахідки</h4>
+            <ul id="analysis-negative-list" class="clean-list" data-testid="analysis-negative-list"></ul>
+          </div>
+          <div>
+            <h4 data-i18n="recommendationsTitle">Рекомендації</h4>
+            <ul id="analysis-recommendations" class="clean-list" data-testid="analysis-recommendations"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-testid="github-upload-section">
+        <div class="card-head">
+          <h2 data-i18n="ghUploadTitle">Завантаження результатів на GitHub (тільки власник tspitbull1)</h2>
+        </div>
+        <div id="gh-locked-banner" class="banner-locked" data-testid="github-upload-locked-banner" data-i18n="ghLockedBanner">
+          Завантаження на GitHub заблоковано: функція доступна лише власнику tspitbull1 (id=353578039, push=true). Локальні експорти JSON/MD/HTML доступні всім.
+        </div>
+        <div class="controls-row">
+          <label class="field">
+            <span data-i18n="ghBranchLbl">Гілка</span>
+            <input id="gh-branch-input" class="input mono" type="text" value="benchmark-results" data-testid="github-branch-input">
+          </label>
+          <div class="btn-group">
+            <button id="gh-dry-run-btn" class="btn btn-secondary" type="button" data-testid="github-dry-run-btn" disabled data-i18n="ghDryRunBtn">Dry-run</button>
+            <button id="gh-upload-btn" class="btn btn-primary" type="button" data-testid="github-upload-btn" disabled data-i18n="ghUploadBtn">Завантажити в GitHub</button>
+          </div>
+        </div>
+        <div id="gh-upload-result" class="mono muted" data-testid="github-upload-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GitHub Token Modal -->
+  <div id="github-token-modal" class="modal-backdrop" role="dialog" aria-modal="true" data-testid="github-token-modal" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h3 data-i18n="ghModalTitle">Токен GitHub (зберігається локально 0600)</h3>
+        <button id="gh-token-close" class="pill-btn" type="button" data-testid="github-token-close">✕</button>
+      </div>
+      <p class="muted" data-i18n="ghModalDesc">Перевірка власника виконується наживо за login=tspitbull1, id=353578039 та push=true. Токен ніколи не повертається в інтерфейс.</p>
+      <input id="gh-token-input" class="input mono" type="password" placeholder="ghp_... або github_pat_..." data-testid="github-token-input">
+      <div class="btn-group modal-actions">
+        <button id="gh-token-save" class="btn btn-primary" type="button" data-testid="github-token-save" data-i18n="saveBtn">Зберегти</button>
+        <button id="gh-token-clear" class="btn btn-danger" type="button" data-testid="github-token-clear" data-i18n="clearBtn">Очистити</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

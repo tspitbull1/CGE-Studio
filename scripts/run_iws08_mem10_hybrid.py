@@ -102,6 +102,7 @@ def main() -> None:
     }
 
     out = Path("reports/stage13_iws08_mem10_hybrid.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report["comparison_strict_exact"], indent=2))
     print(f"strict={metrics['strict_exact']} | value={metrics['value_exact']} | abstain={metrics['abstain_exact']} | e2e={metrics['validator_e2e']} (FA={metrics['false_accepts']}) | wall={metrics['wall_sec']}s")

@@ -182,6 +182,7 @@ def main():
         f"- **Категорії (Qwen):** `{o_q['cats']}` | **Пропущено:** `{m_q}`",
     ]
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage8_MEM08_ObserverV2_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 

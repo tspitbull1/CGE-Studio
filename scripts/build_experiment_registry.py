@@ -14,6 +14,22 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import fgl_protocol as fp
 
 
+def _extract_verdict(data: dict) -> str:
+    for candidate in (
+        data.get("overall_verdict"),
+        data.get("verdict"),
+        (data.get("auditor_summary") or {}).get("status") if isinstance(data.get("auditor_summary"), dict) else None,
+    ):
+        if isinstance(candidate, str) and candidate.strip():
+            return candidate.strip()
+        if isinstance(candidate, dict):
+            for subkey in ("overall_verdict", "verdict", "status"):
+                subval = candidate.get(subkey)
+                if isinstance(subval, str) and subval.strip():
+                    return subval.strip()
+    return "RECORDED"
+
+
 def main() -> None:
     entries = []
     counts: Counter[str] = Counter()
@@ -26,13 +42,8 @@ def main() -> None:
             continue
         if not isinstance(data, dict):
             continue
-        verdict = (
-            data.get("overall_verdict")
-            or data.get("verdict")
-            or (data.get("auditor_summary") or {}).get("status")
-            or "RECORDED"
-        )
-        counts[str(verdict)] += 1
+        verdict = _extract_verdict(data)
+        counts[verdict] += 1
         entries.append(
             {
                 "report": p.relative_to(ROOT).as_posix(),

@@ -33,3 +33,24 @@ def test_fgl11c_report_schema_and_sparsity_match():
         assert r["mean_l0"] <= 32.0
         assert r["sparsity_matched"] is True
         assert 0.0 <= r["dead_ratio"] <= 1.0
+
+
+def test_fgl11c_no_eval_threshold_leakage():
+    """Regression guard: calibrate_jumprelu_threshold must never receive eval tensors (pre_ev/X_ev)."""
+    import ast
+
+    src = (ROOT / "scripts" / "run_fgl11c_sparsity_matched_sae.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    calls = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            fn = node.func
+            name = fn.attr if isinstance(fn, ast.Attribute) else (fn.id if isinstance(fn, ast.Name) else None)
+            if name == "calibrate_jumprelu_threshold":
+                calls.append(node)
+                for arg in node.args + [kw.value for kw in node.keywords]:
+                    if isinstance(arg, ast.Name):
+                        assert arg.id not in ("pre_ev", "X_ev"), (
+                            f"Eval threshold leakage at line {node.lineno}: {arg.id}"
+                        )
+    assert len(calls) >= 2

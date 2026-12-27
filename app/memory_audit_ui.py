@@ -3,7 +3,8 @@ from pathlib import Path
 from nicegui import ui
 from memory.audit_service import MemoryAuditService
 
-DEFAULT_DB = str(Path.home() / "CGE-Studio" / "reports" / "mem" / "cge_audit_memory.db")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DB = str(REPO_ROOT / "reports" / "mem" / "cge_audit_memory.db")
 
 def render_memory_audit_page(db_path: str = DEFAULT_DB, read_only: bool = True, demo_mode: bool = False):
     svc = MemoryAuditService(db_path)

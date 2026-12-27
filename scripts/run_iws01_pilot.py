@@ -132,6 +132,7 @@ def main() -> None:
     }
 
     out = Path("reports/stage13_iws01_pilot.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))
 

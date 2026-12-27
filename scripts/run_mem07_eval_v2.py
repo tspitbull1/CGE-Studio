@@ -94,6 +94,7 @@ def main():
     for r in rows:
         lines.append(f"| **{r['mode']}** | `{r['pass']}` | `{r['conf']}` | `{r['temp']}` | `{r['leak']}` | `{r['hist_ab']}` | `{r['unsupp']}` | `{r['abst_pr']}` |")
     out = Path.home() / "CGE-Studio" / "reports" / "mem" / "Stage7_MEM07_EvalV2_Report.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n" + out.read_text(encoding="utf-8"))
 
