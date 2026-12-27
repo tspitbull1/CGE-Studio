@@ -32,4 +32,4 @@ def test_evidence_graph_sha256_and_negative_results_preserved():
 
     # Verify negative/inconclusive results are explicitly preserved (no verdict inflation)
     neg_ids = {n["id"] for n in data["negative_results_registry"]}
-    assert {"H-FGL10", "H-FGL11", "H-ST21"}.issubset(neg_ids)
+    assert {"H-FGL10", "H-FGL11", "H-ST21", "H-ST29", "H-MEM13", "H-ST32", "H-JEPA01", "H-UMB02"}.issubset(neg_ids)

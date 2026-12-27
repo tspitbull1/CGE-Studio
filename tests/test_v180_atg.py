@@ -24,17 +24,21 @@ def _flatten_values(obj, prefix=""):
     return items
 
 
-def test_v180_atg_script_runs_and_writes_report():
+def test_v180_atg_script_runs_and_writes_report(tmp_path: Path):
     assert SCRIPT.exists(), f"Missing script: {SCRIPT}"
+    tmp_out = tmp_path / "Stage18_ATG180_Reproduction.json"
     res = subprocess.run(
-        [sys.executable, str(SCRIPT)],
+        [sys.executable, str(SCRIPT), "--out", str(tmp_out)],
         cwd=str(ROOT),
         capture_output=True,
         text=True,
         check=False,
     )
     assert res.returncode == 0, f"Script failed:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
-    assert REPORT.exists(), f"Missing report: {REPORT}"
+    assert tmp_out.exists(), f"Missing temp report: {tmp_out}"
+    out_data = json.loads(tmp_out.read_text(encoding="utf-8"))
+    assert out_data.get("overall_gate_pass") is True
+    assert REPORT.exists(), f"Missing canonical report: {REPORT}"
 
 
 def test_v180_atg_report_invariants():
