@@ -3,8 +3,8 @@
   "stage": "Research Evidence Graph & Independent Auditor",
   "auditor_summary": {
     "status": "PASS",
-    "total_hypotheses": 19,
-    "supported_count": 11,
+    "total_hypotheses": 20,
+    "supported_count": 12,
     "negative_or_inconclusive_count": 8,
     "errors": []
   },
@@ -14,8 +14,8 @@
       "stage": "FGL-10",
       "hypothesis": "Top causal SAE features generalize to blind HeldOutVault for safe weight updates.",
       "falsification_rule": "AmpTop8 < randP95 or blind vault failure -> NO_GO_WEIGHT_UPDATE",
-      "script": "scripts/run_fgl10_blind_causal_validation.py",
-      "script_sha256": "b80432f45a164b0452c67f7965c868a84ad641c6cdd88991ac6e8dc181a7d9e1",
+      "script": "scripts/run_fgl10_blind_vault_validation.py",
+      "script_sha256": "57150a755fcc48d9e2eb1c436d82055b938b9f2f02520e945aa3920d55249b76",
       "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
       "report_sha256": "7f52e11e69e1b7d7b29021609e3f7eb67727e376f40212e7db77efc788ea5960",
       "verdict": "INCONCLUSIVE"
@@ -34,7 +34,7 @@
     {
       "id": "H-MEM12C",
       "stage": "MEM-12c",
-      "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC.",
+      "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC (oracle_ceiling under Stage 29 audit; see H-ST29).",
       "falsification_rule": "Any model fails Val/Prov/Temp/Con >= 0.95 or Unsup > 0.05",
       "script": "scripts/run_mem12c_cross_model_transfer.py",
       "script_sha256": "865cee75b55cb1f10d2427af9dbb45ef1209d4f0b84258e66dfe66e1bb526c83",
@@ -45,7 +45,7 @@
     {
       "id": "H-MEM12D",
       "stage": "Stage 19 / MEM-12d",
-      "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence.",
+      "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence (oracle_ceiling under Stage 29 audit; see H-ST29).",
       "falsification_rule": "Multi-hop or E2E < 0.95 under verifier_locked",
       "script": "scripts/run_mem12d_reader_competence.py",
       "script_sha256": "c80d7da9fdaad05dae74826a48ab04c357aea53850116fce430dba8205c1b418",
@@ -217,6 +217,17 @@
       "report": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
       "report_sha256": "26cd83d4510758c5176a0f9459462a70d314269affe0d2f0207675d9d7debe9a",
       "verdict": "FALSIFIED"
+    },
+    {
+      "id": "H-ST21C",
+      "stage": "Stage 21c (P1)",
+      "hypothesis": "Structured keyword verifier classifies a controlled 48-item in-file UK/EN negation & epistemic suite (scoped; requires blind Stage 21d holdout for true OOD).",
+      "falsification_rule": "Acc < 0.90 or TPR/TNR < 0.85 -> INCONCLUSIVE",
+      "script": "scripts/run_stage21c_naturalistic_negation.py",
+      "script_sha256": "371625e5aacb95bbc49a517d40292c1658ee4d735561fe262b19ea1fb5981a89",
+      "report": "reports/semantic/Stage21c_Naturalistic_Negation_OOD.json",
+      "report_sha256": "d5f184768238b1534bb1730c31f37717e5ac4f7821136092b5cd37b7d390b033",
+      "verdict": "SUPPORTED"
     }
   ],
   "negative_results_registry": [
@@ -288,7 +299,7 @@
   "evidence_edges": [
     {
       "from": "H-FGL10",
-      "via": "scripts/run_fgl10_blind_causal_validation.py",
+      "via": "scripts/run_fgl10_blind_vault_validation.py",
       "artifact": "reports/fgl/FGL10_Blind_Vault_Validation.json",
       "verdict": "INCONCLUSIVE"
     },
@@ -399,7 +410,13 @@
       "via": "scripts/run_cge_umb02_hard_ood_rome_ttt.py",
       "artifact": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
       "verdict": "FALSIFIED"
+    },
+    {
+      "from": "H-ST21C",
+      "via": "scripts/run_stage21c_naturalistic_negation.py",
+      "artifact": "reports/semantic/Stage21c_Naturalistic_Negation_OOD.json",
+      "verdict": "SUPPORTED"
     }
   ],
-  "wall_sec": 0.001
+  "wall_sec": 0.004
 }

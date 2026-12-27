@@ -31,9 +31,9 @@ EXPERIMENTS = [
         "stage": "FGL-10",
         "hypothesis": "Top causal SAE features generalize to blind HeldOutVault for safe weight updates.",
         "falsification_rule": "AmpTop8 < randP95 or blind vault failure -> NO_GO_WEIGHT_UPDATE",
-        "script": "scripts/run_fgl10_blind_causal_validation.py",
+        "script": "scripts/run_fgl10_blind_vault_validation.py",
         "report": "reports/fgl/FGL10_Blind_Vault_Validation.json",
-        "verdict_key": "verdict",
+        "verdict_key": "overall_verdict",
     },
     {
         "id": "H-FGL11",
@@ -47,7 +47,7 @@ EXPERIMENTS = [
     {
         "id": "H-MEM12C",
         "stage": "MEM-12c",
-        "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC.",
+        "hypothesis": "Structured evidence store transfers across frozen GuppyLM, MorbLM, and Qwen via VALUE | SRC (oracle_ceiling under Stage 29 audit; see H-ST29).",
         "falsification_rule": "Any model fails Val/Prov/Temp/Con >= 0.95 or Unsup > 0.05",
         "script": "scripts/run_mem12c_cross_model_transfer.py",
         "report": "reports/mem/MEM12c_CrossModel_Evidence_Transfer.json",
@@ -56,7 +56,7 @@ EXPERIMENTS = [
     {
         "id": "H-MEM12D",
         "stage": "Stage 19 / MEM-12d",
-        "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence.",
+        "hypothesis": "MEM Graph + Verifier + Slot-Lock solves Multi-hop and separates Retrieval from Reader Competence (oracle_ceiling under Stage 29 audit; see H-ST29).",
         "falsification_rule": "Multi-hop or E2E < 0.95 under verifier_locked",
         "script": "scripts/run_mem12d_reader_competence.py",
         "report": "reports/mem/MEM12d_Reader_Competence_MultiHop.json",
@@ -195,6 +195,15 @@ EXPERIMENTS = [
         "falsification_rule": "All 6 methods fail OOD >= 0.85 (TPR/TNR >= 0.75) -> FALSIFIED",
         "script": "scripts/run_cge_umb02_hard_ood_rome_ttt.py",
         "report": "reports/benchmark/CGE_UMB02_Hard_OOD_ROME_TTT.json",
+        "verdict_key": "overall_verdict",
+    },
+    {
+        "id": "H-ST21C",
+        "stage": "Stage 21c (P1)",
+        "hypothesis": "Structured keyword verifier classifies a controlled 48-item in-file UK/EN negation & epistemic suite (scoped; requires blind Stage 21d holdout for true OOD).",
+        "falsification_rule": "Acc < 0.90 or TPR/TNR < 0.85 -> INCONCLUSIVE",
+        "script": "scripts/run_stage21c_naturalistic_negation.py",
+        "report": "reports/semantic/Stage21c_Naturalistic_Negation_OOD.json",
         "verdict_key": "overall_verdict",
     },
 ]

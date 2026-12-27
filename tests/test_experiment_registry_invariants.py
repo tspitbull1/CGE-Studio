@@ -13,8 +13,13 @@ def test_experiment_registry_matches_disk_verdicts_and_counts():
     reg = json.loads(reg_p.read_text(encoding="utf-8"))
     assert reg["total_reports"] == len(reg["reports"])
     assert sum(reg["status_counts"].values()) == reg["total_reports"]
+    for key in reg["status_counts"]:
+        assert not key.startswith(("{", "[")), f"Serialized dict/list verdict in status_counts: {key}"
     # Spot-check key audit reports for exact SHA-256 and non-inflated verdicts
     by_path = {r["report"]: r for r in reg["reports"]}
+    for r in reg["reports"]:
+        assert not r["verdict"].startswith(("{", "[")), f"Serialized verdict in {r['report']}: {r['verdict']}"
+    assert by_path["reports/stage12_gor04_socket_control.json"]["verdict"] == "RECORDED"
     assert by_path["reports/mem/Stage29_MEM_Gold_Leakage_Audit.json"]["verdict"] == "FALSIFIED"
     assert by_path["reports/compression/Stage32_Functional_Organ_Compression.json"]["verdict"] == "INCONCLUSIVE"
     assert by_path["reports/quant/Stage34_GEO12_Quantization_Transfer.json"]["verdict"] == "SUPPORTED"

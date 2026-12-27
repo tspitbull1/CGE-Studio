@@ -154,11 +154,13 @@ def train_and_eval_variant(
         opt.step()
         sae.normalize_decoder()
 
-    # Final evaluation on held-out split
+    # Final evaluation on held-out split (calibrate theta strictly on X_tr, never X_ev)
     with torch.no_grad():
+        if variant == "jumprelu_l0_matched":
+            pre_tr_final = sae.encode_pre(X_tr)
+            theta = calibrate_jumprelu_threshold(pre_tr_final, target_l0=float(TARGET_K))
         pre_ev = sae.encode_pre(X_ev)
         if variant == "jumprelu_l0_matched":
-            theta = calibrate_jumprelu_threshold(pre_ev, target_l0=float(TARGET_K))
             z_ev = pre_ev * (pre_ev > theta).float()
         else:
             z_ev = apply_topk(pre_ev, TARGET_K)
