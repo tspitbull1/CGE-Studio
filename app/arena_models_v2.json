@@ -1,0 +1,18 @@
+{
+  "profiles": [
+    {
+      "name": "llama.cpp local",
+      "backend": "openai",
+      "base_url": "http://127.0.0.1:8081/v1",
+      "model": "REPLACE_WITH_MODEL_ID_FROM_V1_MODELS",
+      "timeout": 180
+    },
+    {
+      "name": "Ollama local",
+      "backend": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "REPLACE_WITH_MODEL_FROM_OLLAMA_LIST",
+      "timeout": 180
+    }
+  ]
+}
