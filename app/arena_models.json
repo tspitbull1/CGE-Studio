@@ -1,1 +1,28 @@
-PLACEHOLDER_MODELS
+{
+  "models": [
+    {
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "label": "Qwen2.5-0.5B-Instruct"
+    },
+    {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "label": "Qwen2.5-1.5B-Instruct"
+    },
+    {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "label": "Qwen2.5-3B-Instruct"
+    },
+    {
+      "id": "microsoft/Phi-3.5-mini-instruct",
+      "label": "Phi-3.5-mini"
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "label": "SmolLM2-360M"
+    },
+    {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "label": "SmolLM2-1.7B"
+    }
+  ]
+}
