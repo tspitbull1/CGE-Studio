@@ -258,3 +258,19 @@ python app/dual_arena.py
 Арена розрахована на `AutoModelForCausalLM`.
 
 ---
+
+---
+
+## CGE Dual-Window LLM Arena v2.4.1 (isolated rollout)
+
+A safer alternative implementation is included **alongside** the legacy Arena. The original `app/dual_arena.py`, `app/arena_models.json`, and main `requirements.txt` are intentionally unchanged.
+
+- Uses local Ollama or OpenAI-compatible inference servers (including llama.cpp server); model weights are not loaded by the Arena process.
+- Sequential comparison is the default; parallel mode is opt-in.
+- Generation failures and timeouts are explicitly marked and are not counted as successful answers.
+- Reports include unique run IDs and are saved locally under `reports/arena/`; there is no automatic Git push.
+- Model IDs in the separate config are placeholders and must be replaced with IDs reported by the local servers.
+
+**Ubuntu setup, configuration, launch commands, and test instructions:** [docs/ARENA_V2_SETUP.md](docs/ARENA_V2_SETUP.md)
+
+Entry point: `python app/dual_arena_v2.py` (local UI at `http://127.0.0.1:8091`).
